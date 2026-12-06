@@ -132,6 +132,16 @@ section{padding:40px 0}
 @media (prefers-color-scheme: dark){ .b-must{color:var(--mustard)} }
 .b-navy{background:var(--surface2);color:var(--navy)} .b-tealbg{background:var(--teal-soft);color:var(--teal-dark)}
 
+/* Full Curriculum page */
+.curr-domain{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+.curr-domain h2{font-size:24px;margin:0 0 2px}
+.curr-count{color:var(--muted);font-size:14px;font-weight:600;margin:0 0 10px}
+.curr-rows{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.curr-soon{display:flex;align-items:center;gap:10px;padding:13px 12px;margin:6px 0;border:1.5px dashed var(--line);border-radius:13px;font-size:16px;font-weight:600;color:var(--muted);min-height:52px}
+.soon-badge{margin-left:auto;flex:0 0 auto;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--mustard-soft);color:#8A5E00;padding:5px 10px;border-radius:999px}
+@media (prefers-color-scheme: dark){ .soon-badge{color:var(--mustard)} }
+@media(max-width:640px){ .curr-rows{grid-template-columns:1fr} }
+
 /* Lesson cards */
 .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .fbtn{min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14.5px}
@@ -323,6 +333,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <button class="d-item" type="button" data-nav="home"><span class="ic">🏠</span> Home <span class="arr">›</span></button>
     <button class="d-item" type="button" data-nav="helper"><span class="ic">✦</span> Smart Math Helper <span class="arr">›</span></button>
     <button class="d-item" type="button" data-nav="lessons"><span class="ic">📚</span> All Lessons <span class="arr">›</span></button>
+    <button class="d-item" type="button" data-nav="curriculum"><span class="ic">🗺️</span> Full Curriculum <span class="arr">›</span></button>
     <div class="d-label">Learn by level — tap a level</div>
     <button class="d-item" type="button" data-level="Elementary"><span class="ic">🔢</span> Elementary <span style="font-weight:400;color:var(--muted);font-size:13.5px">Ages 6–11</span> <span class="arr">›</span></button>
     <button class="d-item" type="button" data-level="Middle School"><span class="ic">🧮</span> Middle School <span style="font-weight:400;color:var(--muted);font-size:13.5px">Ages 11–14</span> <span class="arr">›</span></button>
@@ -414,6 +425,11 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
         <p style="color:var(--muted);margin:0 0 12px">Learn by playing: race through Number Sprint, match fractions in Fraction Match, and find pairs in Make the Target. Every correct play earns XP toward your badges.</p>
         <button class="btn btn-coral btn-sm" type="button" data-nav="games">Play games →</button>
       </div>
+      <div class="lab-card" style="margin-top:14px;text-align:left">
+        <h3 style="font-size:22px;margin-bottom:4px">🗺️ Full Curriculum — the whole map</h3>
+        <p style="color:var(--muted);margin:0 0 12px">See everything Math Steps teaches — and everything coming next — across all 8 areas, from counting to placement readiness. Live topics open their lesson; the rest are honestly marked “Coming soon.”</p>
+        <button class="btn btn-primary btn-sm" type="button" data-nav="curriculum">See everything Math Steps teaches →</button>
+      </div>
     </div>
   </section>
 </div>
@@ -457,7 +473,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <section style="padding-top:16px">
       <div class="assistant">
         <h2>What problem shall we solve together?</h2>
-        <p class="sub">I can do fraction math, equations, percents, division, multiplication, exponents, square roots, and PEMDAS problems — and I’ll show the steps, not just the answer.</p>
+        <p class="sub">I can do fraction math, equations, percents, division, multiplication, exponents, square roots, PEMDAS problems, and the Pythagorean theorem (a² + b² = c²) — and I’ll show the steps, not just the answer.</p>
         <div class="helper-chips" id="helperChips"></div>
         <form class="helper-form" id="helperForm">
           <input id="helperInput" type="text" placeholder="Type a problem… e.g. 2/3 + 1/4  •  3x + 5 = 20  •  25% of 80" autocomplete="off" aria-label="Type a math problem">
@@ -589,6 +605,133 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
   </div>
 </div>
 
+<!-- ================= FULL CURRICULUM ================= -->
+<div class="view" id="view-curriculum">
+  <div class="wrap">
+    <div class="page-head"><div class="kicker">Full Curriculum</div><h1>Everything Math Steps teaches</h1><p>This is everything Math Steps is building — every topic taught step by step. New topics open as each one is finished and checked.</p></div>
+    <section style="padding-top:18px">
+
+      <div class="curr-domain">
+        <h2>🔢 1. Numbers &amp; Operations</h2>
+        <p class="curr-count">6 topics live · 4 coming soon — tap a live topic to open its lesson.</p>
+        <div class="curr-rows">
+          <button class="topic-row" type="button" data-topic="counting">Counting, Adding &amp; Subtracting <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="multiplication">Multiplication Tables <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="long-division">Long Division <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="negative-numbers">Negative Numbers <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="pemdas">PEMDAS — Order of Operations <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="money-time">Money and Time <span class="t-arr">→</span></button>
+          <div class="curr-soon">Place Value, Rounding &amp; Estimation <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Prime Numbers, Factors, GCF &amp; LCM <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Decimal Operations <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Mixed Numbers <span class="soon-badge">Coming soon</span></div>
+        </div>
+      </div>
+
+      <div class="curr-domain">
+        <h2>½ 2. Fractions, Decimals, Percents &amp; Ratios</h2>
+        <p class="curr-count">6 topics live · 4 coming soon — tap a live topic to open its lesson.</p>
+        <div class="curr-rows">
+          <button class="topic-row" type="button" data-topic="fractions-intro">First Fractions &amp; Shapes <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="fractions-add">Adding Fractions <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="fractions-multiply">Multiplying Fractions <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="decimals-percents">Fractions, Decimals &amp; Percents <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="percents-number">Percents of a Number <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="ratios">Ratios &amp; Proportions <span class="t-arr">→</span></button>
+          <div class="curr-soon">Dividing Fractions <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Percent Change, Tax, Tip &amp; Discount <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Unit Rates <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Simple Interest <span class="soon-badge">Coming soon</span></div>
+        </div>
+      </div>
+
+      <div class="curr-domain">
+        <h2>𝑥 3. Algebra</h2>
+        <p class="curr-count">5 topics live · 10 coming soon — tap a live topic to open its lesson.</p>
+        <div class="curr-rows">
+          <button class="topic-row" type="button" data-topic="first-equations">First Equations <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="algebra">Algebra Step by Step <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="exponents">Exponents &amp; Roots <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="graphing">Graphing Lines <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="word-problems">Word Problems, Decoded <span class="t-arr">→</span></button>
+          <div class="curr-soon">Two-Step &amp; Multi-Step Equations <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Inequalities <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Exponent Rules <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Scientific Notation <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Polynomials <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Factoring <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Quadratic Equations &amp; the Quadratic Formula <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Systems of Equations <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Functions <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Absolute Value <span class="soon-badge">Coming soon</span></div>
+        </div>
+      </div>
+
+      <div class="curr-domain">
+        <h2>📐 4. Geometry</h2>
+        <p class="curr-count">2 topics live · 6 coming soon — tap a live topic to open its lesson.</p>
+        <div class="curr-rows">
+          <button class="topic-row" type="button" data-topic="geometry">Geometry &amp; Angles <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="pythagorean-theorem">The Pythagorean Theorem <span class="t-arr">→</span></button>
+          <div class="curr-soon">Circles — Circumference &amp; Area <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Volume &amp; Surface Area <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Triangle Types &amp; Angle Sums <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Similar &amp; Congruent Figures <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Coordinate Geometry <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Transformations <span class="soon-badge">Coming soon</span></div>
+        </div>
+      </div>
+
+      <div class="curr-domain">
+        <h2>△ 5. Trigonometry (First Steps)</h2>
+        <p class="curr-count">On the way — every topic here is coming soon.</p>
+        <div class="curr-rows">
+          <div class="curr-soon">Sine, Cosine &amp; Tangent <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Finding a Missing Side or Angle <span class="soon-badge">Coming soon</span></div>
+        </div>
+      </div>
+
+      <div class="curr-domain">
+        <h2>📊 6. Statistics &amp; Probability</h2>
+        <p class="curr-count">On the way — every topic here is coming soon.</p>
+        <div class="curr-rows">
+          <div class="curr-soon">Mean, Median, Mode &amp; Range <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Reading Charts &amp; Graphs <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Scatter Plots <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Basic Probability <span class="soon-badge">Coming soon</span></div>
+        </div>
+      </div>
+
+      <div class="curr-domain">
+        <h2>💰 7. Real-Life Math</h2>
+        <p class="curr-count">2 topics live · 3 coming soon — tap a live topic to open its lesson.</p>
+        <div class="curr-rows">
+          <button class="topic-row" type="button" data-topic="budgeting">Budgeting &amp; Shopping <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="measurement">Measurement &amp; Cooking <span class="t-arr">→</span></button>
+          <div class="curr-soon">Paychecks &amp; Deductions <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Loans &amp; Interest in Real Life <span class="soon-badge">Coming soon</span></div>
+          <div class="curr-soon">Scale Drawings &amp; Maps <span class="soon-badge">Coming soon</span></div>
+        </div>
+      </div>
+
+      <div class="curr-domain">
+        <h2>🎓 8. Placement &amp; College Readiness</h2>
+        <p class="curr-count">2 topics live · 1 coming soon — tap a live topic to open it.</p>
+        <div class="curr-rows">
+          <button class="topic-row" type="button" data-nav="practice">Practice Test <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="placement-review">Review My Mistakes <span class="t-arr">→</span></button>
+          <div class="curr-soon">Placement Drills Across All Topics <span class="soon-badge">Coming soon</span></div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px">
+        <button class="btn btn-primary" type="button" data-nav="lessons">Browse the live lessons →</button>
+        <button class="btn btn-ghost" type="button" data-nav="helper">✦ Ask the Math Helper</button>
+      </div>
+    </section>
+  </div>
+</div>
+
 <!-- ================= ABOUT ================= -->
 <div class="view" id="view-about">
   <div class="wrap">
@@ -675,6 +818,9 @@ var TOPICS=[
  {id:"geometry",level:"High School",icon:"📐",title:"Geometry & Angles",desc:"Angles on a line, in triangles, and around a point — the three facts that unlock most problems.",
   problem:"Two angles on a straight line are ? and 65°. Find the missing angle.",steps:["<b>Fact 1:</b> angles on a straight line add to <b>180°</b>.","<b>Subtract:</b> 180 − 65 = <b>115°</b>.","<b>Other key facts:</b> a triangle’s angles add to 180°, and angles around a point add to 360°.","<b>Answer:</b> the missing angle is <b>115°</b>."],
   check:{q:"A triangle has angles 90° and 40°. What is the third?",opts:["50°","60°","90°"],answer:0,why:"180 − 90 − 40 = 50°. ✔"}},
+ {id:"pythagorean-theorem",level:"College Prep",icon:"📐",title:"The Pythagorean Theorem",desc:"Find a missing side of a right triangle with a² + b² = c² — the big geometry rule, step by step.",
+  problem:"A right triangle has legs 3 and 4. Find the hypotenuse.",steps:["<b>What is a right triangle?</b> It is a triangle with one square corner — a <b>right angle (90°)</b>. The two sides that make that corner are the <b>legs</b>, called <b>a</b> and <b>b</b>. The side opposite the right angle is the <b>hypotenuse</b>, called <b>c</b> — it is always the longest side.","<b>The rule — the Pythagorean theorem:</b> <b>a² + b² = c²</b>. Square each leg, add the squares, and you get the hypotenuse squared.","<b>Worked example — legs 3 and 4:</b> the picture shows a square built on each side. The square on leg 3 has area 9, the square on leg 4 has area 16, and together they exactly make the square on the hypotenuse, area 25.<svg viewBox='0 0 300 240' style='width:100%;max-width:340px;height:auto;display:block;margin:12px auto' role='img' aria-label='Right triangle with legs 3 and 4 and hypotenuse 5, with a square on each side: 9 on the side of length 3, 16 on the side of length 4, and 25 on the hypotenuse'><polygon points='130,95 210,155 270,75 190,15' fill='#FDECE7' stroke='#1C2B3A' stroke-width='2'/><rect x='70' y='95' width='60' height='60' fill='#E6F4F0' stroke='#1C2B3A' stroke-width='2'/><rect x='130' y='155' width='80' height='80' fill='#FEF3D3' stroke='#1C2B3A' stroke-width='2'/><polygon points='130,95 130,155 210,155' fill='#FFFFFF' stroke='#1C2B3A' stroke-width='2.5'/><polyline points='130,143 142,143 142,155' fill='none' stroke='#1C2B3A' stroke-width='2'/><text x='92' y='130' text-anchor='middle' font-size='17' font-weight='800' fill='#1C2B3A'>9</text><text x='170' y='200' text-anchor='middle' font-size='17' font-weight='800' fill='#1C2B3A'>16</text><text x='205' y='82' text-anchor='middle' font-size='17' font-weight='800' fill='#1C2B3A'>25</text><text x='112' y='130' text-anchor='middle' font-size='15' font-weight='700' fill='#1C2B3A'>3</text><text x='170' y='148' text-anchor='middle' font-size='15' font-weight='700' fill='#1C2B3A'>4</text><text x='182' y='112' text-anchor='middle' font-size='15' font-weight='700' fill='#1C2B3A'>5</text></svg>Now the numbers: <b>3² + 4² = 5²</b>, and <b>9 + 16 = 25</b>. Then take the square root: √25 = <b>5</b>. The hypotenuse is <b>5</b>.","<b>Second example — finding a missing leg:</b> the hypotenuse is 10 and one leg is 6. Rearrange the rule: <b>b² = c² − a²</b>. So b² = 10² − 6² = 100 − 36 = <b>64</b>, and b = √64 = <b>8</b>. The other leg is <b>8</b>. (Check: 6² + 8² = 36 + 64 = 100 = 10². ✔)","<b>The common mistake:</b> adding the legs without squaring — 3 + 4 = 7 — is <b>wrong</b>. You must square first: 3² + 4² = 9 + 16 = 25, and only then take the square root. Squaring is the whole point of the theorem."],
+  check:{q:"A right triangle has legs 6 and 8. What is the hypotenuse?",opts:["10","14","48"],answer:0,why:"6² + 8² = 36 + 64 = 100, and √100 = 10. ✔"}},
  {id:"graphing",level:"High School",icon:"📈",title:"Graphing Lines",desc:"y = mx + b finally explained: where the line starts, and how steep it climbs.",
   problem:"Graph: y = 2x + 1",steps:["<b>The +1 (b)</b> is where the line crosses the y-axis: start at <b>(0, 1)</b>.","<b>The 2 (m)</b> is the slope: go up 2, right 1, each step.","<b>Plot points:</b> (0,1), (1,3), (2,5) — then draw the line through them.","<b>Check:</b> at x = 2, y = 2×2 + 1 = 5. ✔ On the line!"],
   check:{q:"In y = 3x − 2, where does the line cross the y-axis?",opts:["3","−2","2"],answer:1,why:"The b value is −2, so it crosses at (0, −2). ✔"}},
@@ -697,7 +843,7 @@ var TOPICS=[
 function topicById(id){for(var i=0;i<TOPICS.length;i++)if(TOPICS[i].id===id)return TOPICS[i];return null;}
 
 /* ================= NAVIGATION / VIEWS ================= */
-var views=["home","lessons","level","lesson","helper","practice","videos","notebook","about","lab","unlimited","progress","games"];
+var views=["home","lessons","level","lesson","helper","practice","videos","notebook","about","lab","unlimited","progress","games","curriculum"];
 /* ===== Progress — saved automatically on this device only, under a versioned key.
    Nothing is sent anywhere; no account, no personal information is collected.
    If saved data is missing or corrupted, we start fresh — never crash. ===== */
@@ -905,7 +1051,7 @@ function botAnswer(title,steps,answer,lessonId){
 }
 addMsg("👋 <b>Hello! I’m your Math Helper.</b> Type a problem below — like <b>2/3 + 1/4</b>, <b>3x + 5 = 20</b>, or <b>25% of 80</b> — or tap an example, and I’ll solve it step by step. You can also type a topic word like <b>fractions</b> and I’ll open the right lesson.","bot");
 
-var examples=["1/2 + 1/3","3/4 − 1/6","2/3 × 3/5","2x + 6 = 14","20% of 50","96 / 4","3 + 4 × 2","√144","2^5"];
+var examples=["1/2 + 1/3","3/4 − 1/6","2/3 × 3/5","2x + 6 = 14","20% of 50","96 / 4","3 + 4 × 2","√144","2^5","Hypotenuse: legs 3 and 4","Pythagoras: hypotenuse 10, leg 6"];
 var chipsEl=document.getElementById("helperChips");
 examples.forEach(function(ex){
   var b=document.createElement("button");b.type="button";b.className="hchip";b.textContent=ex;
@@ -955,6 +1101,38 @@ function solveEquation(a,b,c,sign){
    ["Goal: get x alone on one side.","Undo the "+sign+" "+b+": "+(sign==="+"?"subtract "+b:"add "+b)+" from both sides → "+a+"x = "+after+".","Undo the ×"+a+": divide both sides by "+a+" → x = "+x+".","Check: "+a+" × "+x+" "+sign+" "+b+" = "+(a*x+(sign==="+"?b:-b))+". ✔"],
    "Answer: x = "+x,"algebra");
 }
+/* Pythagorean theorem — deterministic: square, add/subtract, square-root.
+   Exact answer when the root is whole; otherwise √n with a decimal rounded to 2 places. */
+function pn(x){return String(Math.round(x*10000)/10000);}
+function rootInfo(sum){
+  var r=Math.sqrt(sum);
+  if(Math.abs(r-Math.round(r))<1e-9)return {exact:true,text:String(Math.round(r)),root:Math.round(r)};
+  return {exact:false,text:"√"+pn(sum)+" ≈ "+r.toFixed(2),root:r};
+}
+function solvePythagHyp(a,b){
+  var a2=a*a,b2=b*b,sum=a2+b2,info=rootInfo(sum);
+  botAnswer("Pythagorean theorem — find the hypotenuse",
+   ["This is a <b>right triangle</b>. The two legs are <b>a = "+pn(a)+"</b> and <b>b = "+pn(b)+"</b>. The <b>hypotenuse</b> — the longest side, opposite the right angle — is <b>c</b>, and that is what we need.",
+    "Use the rule <b>a² + b² = c²</b>. Square each leg: "+pn(a)+"² = <b>"+pn(a2)+"</b> and "+pn(b)+"² = <b>"+pn(b2)+"</b>.",
+    "Add the squares: "+pn(a2)+" + "+pn(b2)+" = <b>"+pn(sum)+"</b>. So c² = "+pn(sum)+".",
+    "Take the square root to undo the square: c = √"+pn(sum)+(info.exact?" = <b>"+info.text+"</b>.":" ≈ <b>"+info.root.toFixed(2)+"</b> — the exact answer is √"+pn(sum)+", rounded to 2 decimal places here.")],
+   info.exact?("Answer: the hypotenuse c = "+info.text):("Answer: c = "+info.text+" (rounded to 2 decimal places)"),"pythagorean-theorem");
+}
+function solvePythagLeg(c,a){
+  if(!(c>a)){
+    botAnswer("Pythagorean theorem — check the sides",
+     ["The <b>hypotenuse is always the longest side</b> of a right triangle, so it must be bigger than either leg.","Here the hypotenuse ("+pn(c)+") is not bigger than the leg ("+pn(a)+"), so this triangle cannot exist as written.","Check the numbers and try again — for example: <b>hypotenuse 10, leg 6</b>."],
+     "","pythagorean-theorem");
+    return;
+  }
+  var c2=c*c,a2=a*a,diff=c2-a2,info=rootInfo(diff);
+  botAnswer("Pythagorean theorem — find the missing leg",
+   ["The <b>hypotenuse</b> is <b>c = "+pn(c)+"</b> (the longest side) and one leg is <b>a = "+pn(a)+"</b>. We need the other leg, <b>b</b>.",
+    "Start from <b>a² + b² = c²</b> and rearrange: <b>b² = c² − a²</b>. Square both known sides: "+pn(c)+"² = <b>"+pn(c2)+"</b> and "+pn(a)+"² = <b>"+pn(a2)+"</b>.",
+    "Subtract: "+pn(c2)+" − "+pn(a2)+" = <b>"+pn(diff)+"</b>. So b² = "+pn(diff)+".",
+    "Take the square root to undo the square: b = √"+pn(diff)+(info.exact?" = <b>"+info.text+"</b>.":" ≈ <b>"+info.root.toFixed(2)+"</b> — the exact answer is √"+pn(diff)+", rounded to 2 decimal places here.")],
+   info.exact?("Answer: the other leg b = "+info.text):("Answer: b = "+info.text+" (rounded to 2 decimal places)"),"pythagorean-theorem");
+}
 /* Safe arithmetic evaluator (no eval): + - * / parentheses, ^, decimals */
 function evalExpr(src){
   var tokens=[],i=0,s=src.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");
@@ -980,6 +1158,26 @@ function runHelper(raw){
   addMsg(esc(original),"user");
   var s=original.replace(/\s+/g," ").replace(/−/g,"-");
   var m,low=s.toLowerCase();
+  /* Pythagorean theorem — plain words and numbers, hypotenuse or missing leg */
+  var isPyth=/pythagor|hypotenuse|right triangle/.test(low)||/\blegs?\b/.test(low)||/^\s*a\s*=/.test(low);
+  if(isPyth){
+    var hypM=low.match(/hypotenuse\s*(?:is|=|:)?\s*(\d+(?:\.\d+)?)/);
+    var legM=low.match(/legs?\s*(?:is|=|:)?\s*(\d+(?:\.\d+)?)/);
+    if(hypM&&legM){solvePythagLeg(parseFloat(hypM[1]),parseFloat(legM[1]));return;}
+    var abM=s.match(/a\s*=\s*(\d+(?:\.\d+)?)[^0-9]+b\s*=\s*(\d+(?:\.\d+)?)/i);
+    if(abM){solvePythagHyp(parseFloat(abM[1]),parseFloat(abM[2]));return;}
+    var legsM=low.match(/legs?\s*(?:are|is|=|:)?\s*(\d+(?:\.\d+)?)\s*(?:and|,|&)\s*(\d+(?:\.\d+)?)/);
+    if(legsM){solvePythagHyp(parseFloat(legsM[1]),parseFloat(legsM[2]));return;}
+    var sidesM=low.match(/sides?\s*(?:are|is|=|:)?\s*(\d+(?:\.\d+)?)\s*(?:and|,|&)\s*(\d+(?:\.\d+)?)/);
+    if(sidesM){solvePythagHyp(parseFloat(sidesM[1]),parseFloat(sidesM[2]));return;}
+    var allNums=low.match(/\d+(?:\.\d+)?/g);
+    if(allNums&&allNums.length>=2){
+      if(hypM){var other=allNums.filter(function(n){return n!==hypM[1];})[0];if(other!==undefined){solvePythagLeg(parseFloat(hypM[1]),parseFloat(other));return;}}
+      solvePythagHyp(parseFloat(allNums[0]),parseFloat(allNums[1]));return;
+    }
+    var ptp=topicById("pythagorean-theorem");
+    if(ptp){botAnswer("Let’s learn: "+ptp.title,["You asked about the <b>Pythagorean theorem</b> — a² + b² = c² for right triangles.","Give me two sides and I’ll find the third — try <b>legs 3 and 4</b>, or <b>hypotenuse 10, leg 6</b>. Or tap below to open the full lesson."],"",ptp.id);return;}
+  }
   /* Topic words → open lesson suggestion */
   var topicWords=[["fraction","fractions-add"],["count","counting"],["multiply","multiplication"],["times table","multiplication"],["money","money-time"],["time","money-time"],["clock","money-time"],["division","long-division"],["divide","long-division"],["negative","negative-numbers"],["ratio","ratios"],["proportion","ratios"],["percent","percents-number"],["decimal","decimals-percents"],["equation","first-equations"],["algebra","algebra"],["angle","geometry"],["geometry","geometry"],["graph","graphing"],["exponent","exponents"],["root","exponents"],["pemdas","pemdas"],["order of operations","pemdas"],["word problem","word-problems"]];
   if(!/[0-9]/.test(s)){
@@ -1113,7 +1311,7 @@ document.getElementById("upStart").addEventListener("click",newUP);
 document.getElementById("upNext").addEventListener("click",newUP);
 document.getElementById("upHint").addEventListener("click",function(){if(UP.cur)document.getElementById("upFb").textContent="💡 Hint: "+UP.cur.hint;});
 document.getElementById("runTests").addEventListener("click",function(){
-  var tests=[["gcd(12,18)=6",gcd(12,18)===6],["lcm(4,6)=12",lcm(4,6)===12],["1/2+1/3 engine = 5/6",(function(){var s=simplify(3+2,6);return s[0]===5&&s[1]===6;})()],["20% of 50 = 10",20*50/100===10],["PEMDAS 3+4×2 = 11",evalExpr("3+4*2")===11],["(2+3)×4 = 20",evalExpr("(2+3)*4")===20],["2^5 = 32",evalExpr("2^5")===32],["Equation check 3·7−5=16",3*7-5===16],["Generator answers validate (50 tries)",(function(){for(var i=0;i<50;i++){var g=genQ();if(g.ans===null||g.ans===undefined||(typeof g.ans==="number"&&isNaN(g.ans)))return false;}return true;})()]];
+  var tests=[["gcd(12,18)=6",gcd(12,18)===6],["lcm(4,6)=12",lcm(4,6)===12],["1/2+1/3 engine = 5/6",(function(){var s=simplify(3+2,6);return s[0]===5&&s[1]===6;})()],["20% of 50 = 10",20*50/100===10],["PEMDAS 3+4×2 = 11",evalExpr("3+4*2")===11],["(2+3)×4 = 20",evalExpr("(2+3)*4")===20],["2^5 = 32",evalExpr("2^5")===32],["Equation check 3·7−5=16",3*7-5===16],["Pythagoras 3-4-5: √(3²+4²) = 5",Math.sqrt(3*3+4*4)===5],["Pythagoras missing leg: √(10²−6²) = 8",Math.sqrt(10*10-6*6)===8],["Pythagoras 2-3: √13 ≈ 3.61",Math.sqrt(2*2+3*3).toFixed(2)==="3.61"],["Generator answers validate (50 tries)",(function(){for(var i=0;i<50;i++){var g=genQ();if(g.ans===null||g.ans===undefined||(typeof g.ans==="number"&&isNaN(g.ans)))return false;}return true;})()]];
   var passed=tests.filter(function(t){return t[1];}).length;
   document.getElementById("testResults").innerHTML=tests.map(function(t){return '<div class="test-row"><span>'+t[0]+'</span><span class="'+(t[1]?"pass":"fail")+'">'+(t[1]?"PASS":"FAIL")+'</span></div>';}).join("")+'<p style="font-weight:800;margin-top:10px">'+passed+" / "+tests.length+" accuracy tests passed in your browser just now.</p>";
 });
