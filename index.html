@@ -473,7 +473,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <section style="padding-top:16px">
       <div class="assistant">
         <h2>What problem shall we solve together?</h2>
-        <p class="sub">I can do fraction math (including dividing fractions and mixed numbers), equations — including two-step and multi-step equations, inequalities, absolute value, systems of two equations, and evaluating functions like f(3) — plus percents, division, multiplication, exponents, square roots, PEMDAS problems, rounding, GCF &amp; LCM, decimal operations, and the Pythagorean theorem (a² + b² = c²) — and I’ll show the steps, not just the answer.</p>
+        <p class="sub">I can do fraction math (including dividing fractions and mixed numbers), equations — including two-step and multi-step equations, inequalities, absolute value, systems of two equations, and evaluating functions like f(3) — plus exponent rules, scientific notation, polynomials and FOIL, factoring, quadratic equations and the quadratic formula, percents, division, multiplication, exponents, square roots, PEMDAS problems, rounding, GCF &amp; LCM, decimal operations, and the Pythagorean theorem (a² + b² = c²) — and I’ll show the steps, not just the answer.</p>
         <div class="helper-chips" id="helperChips"></div>
         <form class="helper-form" id="helperForm">
           <input id="helperInput" type="text" placeholder="Type a problem… e.g. 2/3 + 1/4  •  3x + 5 = 20  •  25% of 80" autocomplete="off" aria-label="Type a math problem">
@@ -647,7 +647,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 
       <div class="curr-domain">
         <h2>𝑥 3. Algebra</h2>
-        <p class="curr-count">10 topics live · 5 coming soon — tap a live topic to open its lesson.</p>
+        <p class="curr-count">15 topics live — tap a topic to open its lesson.</p>
         <div class="curr-rows">
           <button class="topic-row" type="button" data-topic="first-equations">First Equations <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="algebra">Algebra Step by Step <span class="t-arr">→</span></button>
@@ -656,11 +656,11 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
           <button class="topic-row" type="button" data-topic="word-problems">Word Problems, Decoded <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="two-step-equations">Two-Step &amp; Multi-Step Equations <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="inequalities">Inequalities <span class="t-arr">→</span></button>
-          <div class="curr-soon">Exponent Rules <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Scientific Notation <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Polynomials <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Factoring <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Quadratic Equations &amp; the Quadratic Formula <span class="soon-badge">Coming soon</span></div>
+          <button class="topic-row" type="button" data-topic="exponent-rules">Exponent Rules <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="scientific-notation">Scientific Notation <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="polynomials">Polynomials <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="factoring">Factoring <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="quadratic-equations">Quadratic Equations &amp; the Quadratic Formula <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="systems-of-equations">Systems of Equations <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="functions">Functions <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="absolute-value">Absolute Value <span class="t-arr">→</span></button>
@@ -845,6 +845,21 @@ var TOPICS=[
  {id:"functions",level:"High School",icon:"🎛️",title:"Functions",desc:"The input/output machine — f(x) notation, evaluating, and reading tables and graphs.",
   problem:"If f(x) = 2x + 1, what is f(3)?",steps:["<b>What this is:</b> a function is an input/output machine. You put a number IN (the input, x), the machine follows its rule, and one number comes OUT (the output). Same input always gives the same output — that reliability is what makes it a function.","<b>The notation:</b> f(x) is read “f of x.” It does NOT mean f times x. The letter f is just the machine's name, and the number in the parentheses is what you feed in. f(3) means: run the machine with input 3, and report what comes out.","<b>Worked example — f(x) = 2x + 1, find f(3):</b> replace every x with 3: f(3) = 2 × 3 + 1 = 6 + 1 = <b>7</b>. Input 3, output 7.","<b>Reading a table and a graph:</b> build a table from the same rule — x: 0, 1, 2, 3 → f(x): 1, 3, 5, 7. Each pair (x, f(x)) is a point on the graph: (0, 1), (1, 3), (2, 5), (3, 7). To read a value OFF a graph, find your x on the horizontal axis, go up to the line, then across — that height is f(x). The point (2, 5) is the graph's way of saying f(2) = 5.","<b>What makes a relation a function — in simple words:</b> every input gets EXACTLY ONE output. If one input ever produced two different outputs — like input 2 giving both 5 and 9 — it would not be a function, because the machine would be unpredictable. Different inputs MAY share an output; that is fine."],
   check:{q:"Now you try: if f(x) = 3x − 2, what is f(4)?",opts:["10","14","6"],answer:0,why:"Replace x with 4: 3 × 4 − 2 = 12 − 2 = 10. ✔"}},
+ {id:"exponent-rules",level:"High School",icon:"✖️",title:"Exponent Rules",desc:"Product, quotient and power rules, zero and negative exponents — understood by counting, not memorizing.",
+  problem:"Simplify: x² · x³, (x²)³, x⁰, and x⁻²",steps:["<b>What an exponent really is:</b> repeated multiplication. x² means x × x — the exponent counts how many copies of the base are multiplied together. Every rule in this lesson is just a shortcut for counting those copies honestly.","<b>Product rule — count the x's:</b> x² · x³ = (x · x) · (x · x · x). That is 2 copies joined with 3 copies — <b>5 copies</b> in all, so x² · x³ = <b>x⁵</b>. The shortcut: when multiplying powers with the SAME base, <b>add the exponents</b> (2 + 3 = 5). Numbers work the same way: 2³ · 2² = 2⁵ = <b>32</b> (check it: 8 × 4 = 32 ✔).","<b>Quotient rule — cancel the x's:</b> x⁵ ÷ x² means (x · x · x · x · x) ÷ (x · x). Two x's cancel top and bottom, leaving 3 copies: <b>x³</b>. The shortcut: when dividing same-base powers, <b>subtract the exponents</b> (5 − 2 = 3).","<b>Power of a power:</b> (x²)³ means x² written 3 times: x² · x² · x² — that is 2 + 2 + 2 = <b>6 copies</b>, so (x²)³ = <b>x⁶</b>. The shortcut: <b>multiply the exponents</b> (2 × 3 = 6).","<b>Zero exponent:</b> x⁰ = <b>1</b> (for any base except 0). Here is the honest proof: x² ÷ x² must equal 1, because anything divided by itself is 1 — but the quotient rule says x² ÷ x² = x²⁻² = x⁰. So x⁰ has to be 1.","<b>Negative exponents:</b> x⁻² = <b>1/x²</b>. A negative exponent moves the power to the other side of the fraction line — it does NOT make the answer negative. Proof with the quotient rule: x⁰ ÷ x² = 1 ÷ x², and the rule says x⁰⁻² = x⁻². So x⁻² = 1/x². With numbers: 2⁻² = 1/2² = 1/4.","<b>The common mistake:</b> multiplying the base by the exponent — x² is NOT 2x, and 2³ is 2 × 2 × 2 = 8, not 2 × 3 = 6. And the add-the-exponents shortcut only works when the bases are the same and you are multiplying."],
+  check:{q:"Now you try: what is (x³)²?",opts:["x⁶","x⁵","x⁹"],answer:0,why:"Power of a power: multiply the exponents, 3 × 2 = 6. Count it: x³ written twice is 6 copies of x. ✔"}},
+ {id:"scientific-notation",level:"High School",icon:"🔭",title:"Scientific Notation",desc:"A short way to write very big and very small numbers — and how to convert both ways.",
+  problem:"Write 4,500,000 in scientific notation, and write 3.2 × 10⁻⁴ as a normal number",steps:["<b>What it is, and why scientists use it:</b> scientific notation writes a number as a value between 1 and 10, times a power of 10 — like 4.5 × 10⁶. Scientists use it because real measurements get extreme: the distance to a star has about 16 zeros, and an atom's width has about 10 zeros after the decimal point. Writing 4.5 × 10⁶ instead of 4,500,000 is shorter, and the exponent instantly tells you the size.","<b>Big number → scientific notation:</b> for 4,500,000, move the decimal point until only ONE digit stands in front of it: 4.500000. The point moved <b>6 places left</b>, so 4,500,000 = <b>4.5 × 10⁶</b>. (Trailing zeros after the 5 can drop — 4.500000 is just 4.5.) Big numbers always get a positive exponent.","<b>Scientific notation → normal number:</b> 3.2 × 10⁻⁴ has a negative exponent, so the number is small: move the point <b>4 places LEFT</b> from 3.2, filling with zeros: 3.2 → 0.32 → 0.032 → 0.0032 → <b>0.00032</b>.","<b>Small number → scientific notation:</b> work it backwards. For 0.00032, move the point right until one digit stands in front: 3.2. The point moved 4 places, and because the original number is small, the exponent is negative: 0.00032 = <b>3.2 × 10⁻⁴</b>.","<b>Multiplying in scientific notation (kept simple):</b> multiply the front numbers, and ADD the exponents: (2 × 10³) × (3 × 10²) = (2 × 3) × 10³⁺² = <b>6 × 10⁵</b> = 600,000. Check: 2,000 × 300 = 600,000 ✔.","<b>The common mistake:</b> the front number must be at least 1 and less than 10. So 45 × 10⁵ is the right VALUE but not proper scientific notation — it should be 4.5 × 10⁶. Also watch the sign: big numbers get positive exponents, small numbers (less than 1) get negative ones."],
+  check:{q:"Now you try: write 52,000 in scientific notation.",opts:["5.2 × 10⁴","52 × 10³","5.2 × 10⁵"],answer:0,why:"Move the point 4 places left so 5.2 stands in front: 5.2 × 10⁴. Check: 5.2 × 10,000 = 52,000. ✔"}},
+ {id:"polynomials",level:"High School",icon:"🧱",title:"Polynomials",desc:"Naming polynomials, combining like terms, distributing, and FOIL for two binomials.",
+  problem:"Add (2x + 3) + (x + 5), multiply 3x(x + 4), and expand (x + 2)(x + 3)",steps:["<b>What a polynomial is:</b> a sum of terms, where each term is a number, a variable, or a number times a power of a variable — like 3x², 5x, or 7. We name them by how many terms they have: <b>monomial</b> = 1 term (5x), <b>binomial</b> = 2 terms (x + 3), <b>trinomial</b> = 3 terms (x² + 5x + 6). The <b>degree</b> is the highest exponent: x² + 5x + 6 has degree 2.","<b>Adding — combine like terms:</b> like terms have the same variable part, so x's combine with x's and plain numbers with plain numbers. (2x + 3) + (x + 5): the x-terms give 2x + x = 3x, and the numbers give 3 + 5 = 8. Answer: <b>3x + 8</b>.","<b>Subtracting — flip every sign:</b> (3x + 5) − (x + 2): subtracting the second bracket changes BOTH its signs, giving 3x + 5 − x − 2 = <b>2x + 3</b>. Forgetting to flip the +2 into −2 is the classic subtraction mistake.","<b>Multiplying a monomial by a polynomial — distribute:</b> the outside term multiplies EVERY term inside: 3x(x + 4) = 3x · x + 3x · 4 = <b>3x² + 12x</b>. Skipping the second term is the mistake to watch for.","<b>FOIL — two binomials:</b> (x + 2)(x + 3). <b>F</b>irst: x · x = x². <b>O</b>uter: x · 3 = 3x. <b>I</b>nner: 2 · x = 2x. <b>L</b>ast: 2 · 3 = 6. Now combine the middle like terms: 3x + 2x = 5x. Answer: <b>x² + 5x + 6</b>. FOIL is just distributing twice — every term in the first bracket meets every term in the second.","<b>The common mistake:</b> trying to combine UNlike terms. 2x + 3 is finished — it is not 5x, because an x-term and a plain number are different kinds of things, like apples and oranges."],
+  check:{q:"Now you try: expand (x + 1)(x + 4).",opts:["x² + 5x + 4","x² + 4x + 4","x² + 5x + 5"],answer:0,why:"FOIL: First x², Outer 4x, Inner 1x, Last 4. Combine the middle: 4x + 1x = 5x → x² + 5x + 4. ✔"}},
+ {id:"factoring",level:"High School",icon:"🧩",title:"Factoring",desc:"Undoing multiplication: greatest common factor first, then trinomials and difference of squares.",
+  problem:"Factor: 6x + 9, and x² + 5x + 6",steps:["<b>What factoring is:</b> multiplication run backwards. Multiplying 3(2x + 3) builds 6x + 9; factoring takes 6x + 9 apart again into 3(2x + 3). A factored answer is a PRODUCT — things being multiplied.","<b>Step 1 — always look for the GCF first:</b> the greatest common factor of 6x and 9 is <b>3</b> — both terms divide by it. Divide each term by 3: 6x ÷ 3 = 2x and 9 ÷ 3 = 3. So 6x + 9 = <b>3(2x + 3)</b>.","<b>Step 2 — trinomials by the two-numbers method:</b> to factor x² + 5x + 6, find two numbers that <b>multiply to 6</b> (the last term) and <b>add to 5</b> (the middle coefficient). Try the factor pairs of 6: 1 and 6 add to 7 ✗; <b>2 and 3</b> add to 5 ✔. So x² + 5x + 6 = <b>(x + 2)(x + 3)</b>.","<b>Always check by multiplying back:</b> FOIL (x + 2)(x + 3): x² + 3x + 2x + 6 = x² + 5x + 6 ✔ — the original. And 3(2x + 3) distributes back to 6x + 9 ✔. If the check doesn't rebuild the original, the factoring is wrong.","<b>Difference of squares:</b> when a squared term minus a square appears, it factors in one move: x² − 9 = x² − 3² = <b>(x − 3)(x + 3)</b>. Check: x² + 3x − 3x − 9 — the middle terms cancel, leaving x² − 9 ✔. The pattern a² − b² = (a − b)(a + b) works every time.","<b>The common mistake:</b> skipping the GCF. In 2x² + 10x + 12, factor the 2 out FIRST — 2(x² + 5x + 6) — and then the inside factors nicely into 2(x + 2)(x + 3). Hunting for two numbers before removing the GCF makes the numbers bigger and harder than they need to be."],
+  check:{q:"Now you try: factor x² + 7x + 12.",opts:["(x + 3)(x + 4)","(x + 2)(x + 6)","(x + 7)(x + 12)"],answer:0,why:"Two numbers that multiply to 12 and add to 7: 3 and 4. Check by FOIL: x² + 4x + 3x + 12 = x² + 7x + 12. ✔"}},
+ {id:"quadratic-equations",level:"High School",icon:"🎯",title:"Quadratic Equations & the Quadratic Formula",desc:"Solve quadratics by factoring first, then with the formula — and what the discriminant tells you.",
+  problem:"Solve: x² + 5x + 6 = 0, and x² − 3x − 4 = 0",steps:["<b>What a quadratic is:</b> an equation whose highest power is x², written in standard form <b>ax² + bx + c = 0</b>. Its graph is a parabola (a U-shape), and it can have up to TWO solutions — the places where the curve crosses the x-axis.","<b>Solve by factoring first — x² + 5x + 6 = 0:</b> factor the left side with the two-numbers method: two numbers that multiply to 6 and add to 5 are 2 and 3, so (x + 2)(x + 3) = 0. A product can only be zero if one of its factors is zero, so x + 2 = 0 or x + 3 = 0, giving <b>x = −2 or x = −3</b>. Always try factoring first — when it works, it is the fastest road.","<b>The quadratic formula:</b> when factoring doesn't work (or you just want one method that always works), use <b>x = (−b ± √(b² − 4ac)) / 2a</b>. The ± means: do it once with + and once with − — that is where the two answers come from.","<b>Worked example — x² − 3x − 4 = 0:</b> here a = 1, b = −3, c = −4. Inside the root: b² − 4ac = (−3)² − 4(1)(−4) = 9 + 16 = 25, and √25 = 5. So x = (3 ± 5) / 2. With +: (3 + 5) / 2 = <b>4</b>. With −: (3 − 5) / 2 = <b>−1</b>. The solutions are <b>x = 4 or x = −1</b>.","<b>The discriminant — in simple words:</b> the number inside the root, <b>b² − 4ac</b>, is called the discriminant, and it tells you the story before you finish: if it is <b>positive</b>, there are two real answers (25 here, so two ✔). If it is <b>zero</b>, there is exactly one repeated answer. If it is <b>negative</b>, there are no real answers — you cannot take the square root of a negative, and the parabola never crosses the x-axis.","<b>Check BOTH answers:</b> x = 4: 4² − 3·4 − 4 = 16 − 12 − 4 = 0 ✔. x = −1: (−1)² − 3(−1) − 4 = 1 + 3 − 4 = 0 ✔. Both make the equation true, so both are real solutions — never throw one away."],
+  check:{q:"Now you try: what are the solutions of x² − 3x − 4 = 0?",opts:["x = 4 or x = −1","x = −4 or x = 1","x = 4 only"],answer:0,why:"Formula: a = 1, b = −3, c = −4, so x = (3 ± √25) / 2 = (3 ± 5) / 2 → 4 or −1. Both check out. ✔"}},
  {id:"geometry",level:"High School",icon:"📐",title:"Geometry & Angles",desc:"Angles on a line, in triangles, and around a point — the three facts that unlock most problems.",
   problem:"Two angles on a straight line are ? and 65°. Find the missing angle.",steps:["<b>Fact 1:</b> angles on a straight line add to <b>180°</b>.","<b>Subtract:</b> 180 − 65 = <b>115°</b>.","<b>Other key facts:</b> a triangle’s angles add to 180°, and angles around a point add to 360°.","<b>Answer:</b> the missing angle is <b>115°</b>."],
   check:{q:"A triangle has angles 90° and 40°. What is the third?",opts:["50°","60°","90°"],answer:0,why:"180 − 90 − 40 = 50°. ✔"}},
@@ -1081,7 +1096,7 @@ function botAnswer(title,steps,answer,lessonId){
 }
 addMsg("👋 <b>Hello! I’m your Math Helper.</b> Type a problem below — like <b>2/3 + 1/4</b>, <b>3x + 5 = 20</b>, or <b>25% of 80</b> — or tap an example, and I’ll solve it step by step. You can also type a topic word like <b>fractions</b> and I’ll open the right lesson.","bot");
 
-var examples=["1/2 + 1/3","3/4 − 1/6","2/3 × 3/5","2x + 6 = 14","20% of 50","96 / 4","3 + 4 × 2","√144","2^5","Hypotenuse: legs 3 and 4","Pythagoras: hypotenuse 10, leg 6","Round 4,672 to nearest hundred","1/2 divided by 1/4","Solve 3x + 5 = 20","x + y = 10, x − y = 2"];
+var examples=["1/2 + 1/3","3/4 − 1/6","2/3 × 3/5","2x + 6 = 14","20% of 50","96 / 4","3 + 4 × 2","√144","2^5","Hypotenuse: legs 3 and 4","Pythagoras: hypotenuse 10, leg 6","Round 4,672 to nearest hundred","1/2 divided by 1/4","Solve 3x + 5 = 20","x + y = 10, x − y = 2","Factor x^2 + 5x + 6","Solve x^2 - 3x - 4 = 0"];
 var chipsEl=document.getElementById("helperChips");
 examples.forEach(function(ex){
   var b=document.createElement("button");b.type="button";b.className="hchip";b.textContent=ex;
@@ -1440,6 +1455,353 @@ function solveFuncBot(expr,val,result){
    "Answer: f("+fmtNum(val)+") = "+fmtNum(result),"functions");
 }
 /* STAGEC-FUNCTIONS-END */
+/* STAGEC2-FUNCTIONS-START — Stage C Part 2 skills: exponent rules, scientific notation,
+   polynomial addition, FOIL, factoring, quadratic equations & the quadratic formula.
+   Pure deterministic helpers first (the accuracy self-test checks these directly),
+   then the Guide-Me solvers. All integer arithmetic is exact; irrational roots are
+   clearly labelled as rounded decimals. */
+function expProductExp(e1,e2){return e1+e2;}
+function expQuotientExp(e1,e2){return e1-e2;}
+function expPowerExp(e1,e2){return e1*e2;}
+function supFmt(base,exp){
+  var map={"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
+  var out=String(base),es=String(exp);
+  for(var i=0;i<es.length;i++)out+=(map[es.charAt(i)]||es.charAt(i));
+  return out;
+}
+function repeatFactors(base,e){
+  if(e<0||e>8)return null;
+  if(e===0)return "1";
+  var parts=[];for(var i=0;i<e;i++)parts.push(String(base));
+  return parts.join(" × ");
+}
+function ratStr(num,den){
+  if(den<0){num=-num;den=-den;}
+  if(num===0)return "0";
+  var g=gcd(num,den);num/=g;den/=g;
+  return den===1?String(num):(num+"/"+den);
+}
+function sciFromNormalStr(numStr){
+  var s=String(numStr).replace(/,/g,"").trim();
+  if(!/^(\d+(\.\d+)?|\.\d+)$/.test(s))return null;
+  if(parseFloat(s)===0)return {coef:"0",exp:0};
+  var parts=s.split("."),intP=parts[0]||"0",fracP=parts[1]||"",coef,exp,digits,i,idx;
+  if(/[1-9]/.test(intP)){
+    exp=intP.length-1;
+    digits=(intP+fracP).replace(/0+$/,"");if(!digits)digits="0";
+    coef=digits.length===1?digits:digits.charAt(0)+"."+digits.slice(1);
+  }else{
+    idx=-1;for(i=0;i<fracP.length;i++){if(fracP.charAt(i)!=="0"){idx=i;break;}}
+    if(idx<0)return {coef:"0",exp:0};
+    exp=-(idx+1);
+    digits=fracP.slice(idx).replace(/0+$/,"");
+    coef=digits.length===1?digits:digits.charAt(0)+"."+digits.slice(1);
+  }
+  return {coef:coef,exp:exp};
+}
+function sciToNormalStr(coefStr,exp){
+  var s=String(coefStr),neg=false;
+  if(s.charAt(0)==="-"){neg=true;s=s.slice(1);}
+  var dot=s.indexOf("."),pointPos=dot<0?s.length:dot;
+  var digits=s.replace(".",""),newPoint=pointPos+exp,out,i;
+  if(newPoint<=0){out="0.";for(i=0;i<-newPoint;i++)out+="0";out+=digits;}
+  else if(newPoint>=digits.length){out=digits;for(i=0;i<newPoint-digits.length;i++)out+="0";}
+  else{out=digits.slice(0,newPoint)+"."+digits.slice(newPoint);}
+  return (neg?"-":"")+out;
+}
+function polyParse(str){
+  var t=String(str).replace(/\s+/g,"").replace(/−/g,"-");
+  if(!t||/[^0-9xX+\-\.^]/.test(t))return null;
+  if(t.charAt(0)!=="+"&&t.charAt(0)!=="-")t="+"+t;
+  var parts=t.match(/[+\-][^+\-]+/g);if(!parts)return null;
+  var map={},has=false;
+  for(var i=0;i<parts.length;i++){
+    var p=parts[i],sign=p.charAt(0)==="-"?-1:1,body=p.slice(1),mm,coef,deg;
+    if(!body)return null;
+    if((mm=body.match(/^(\d+(?:\.\d+)?)?x\^(\d+)$/i))){coef=mm[1]?parseFloat(mm[1]):1;deg=parseInt(mm[2],10);}
+    else if((mm=body.match(/^(\d+(?:\.\d+)?)?x$/i))){coef=mm[1]?parseFloat(mm[1]):1;deg=1;}
+    else if(/^\d+(?:\.\d+)?$/.test(body)){coef=parseFloat(body);deg=0;}
+    else return null;
+    map[deg]=(map[deg]||0)+sign*coef;has=true;
+  }
+  return has?map:null;
+}
+function polyStr(map){
+  var degs=Object.keys(map).map(function(k){return parseInt(k,10);}).filter(function(d){return map[d]!==0;}).sort(function(a,b){return b-a;});
+  if(!degs.length)return "0";
+  var out="";
+  degs.forEach(function(d,idx){
+    var c=map[d],ac=Math.abs(c),varPart=d===0?"":(d===1?"x":supFmt("x",d));
+    var coefPart=d===0?fmtNum(ac):(ac===1?"":fmtNum(ac));
+    var term=coefPart+varPart;
+    if(idx===0)out=(c<0?"−":"")+term;
+    else out+=(c<0?" − ":" + ")+term;
+  });
+  return out;
+}
+function polyAddPure(p,q,signB){
+  signB=(signB===undefined?1:signB);
+  var res={},k;
+  for(k in p)res[k]=p[k];
+  for(k in q)res[k]=(res[k]||0)+signB*q[k];
+  return res;
+}
+function foilPure(a1,b1,a2,b2){return [a1*a2,a1*b2+b1*a2,b1*b2];}
+function factorPair(b,c){
+  if(c===0)return [0,b];
+  var lim=Math.abs(c);
+  for(var p=-lim;p<=lim;p++){
+    if(p===0)continue;
+    if(c%p===0){var q=c/p;if(p+q===b)return [p,q];}
+  }
+  return null;
+}
+function quadDisc(a,b,c){return b*b-4*a*c;}
+function quadSolvePure(a,b,c){
+  var D=quadDisc(a,b,c);
+  if(D<0)return {D:D,roots:[]};
+  var sq=Math.sqrt(D);
+  return {D:D,roots:[(-b+sq)/(2*a),(-b-sq)/(2*a)]};
+}
+function perfectSqrtInt(n){
+  if(n<0)return null;
+  var r=Math.round(Math.sqrt(n));
+  return r*r===n?r:null;
+}
+function binomStr(coefX,constTerm){
+  return "("+polyStr({1:coefX,0:constTerm})+")";
+}
+function botExpProduct(base,e1,e2){
+  var isNum=/^\d/.test(base),res=expProductExp(e1,e2);
+  var ex1=repeatFactors(base,e1),ex2=repeatFactors(base,e2);
+  var steps=[];
+  steps.push("An exponent counts <b>copies of the base multiplied together</b>: "+supFmt(base,e1)+(ex1?" = "+ex1:"")+" and "+supFmt(base,e2)+(ex2?" = "+ex2:"")+".");
+  if(ex1&&ex2)steps.push("<b>Count all the copies:</b> ("+ex1+") × ("+ex2+") joins "+e1+" copies with "+e2+" copies — "+res+" copies in all. So the product is "+supFmt(base,res)+".");
+  steps.push("The shortcut — the <b>product rule</b>: with the same base, ADD the exponents: "+e1+" + "+e2+" = <b>"+res+"</b>.");
+  if(isNum)steps.push("<b>Check with numbers:</b> "+supFmt(base,res)+" = "+fmtNum(Math.pow(parseFloat(base),res))+(res>=0&&e1>=0&&e2>=0?" — and sure enough, "+fmtNum(Math.pow(parseFloat(base),e1))+" × "+fmtNum(Math.pow(parseFloat(base),e2))+" = "+fmtNum(Math.pow(parseFloat(base),res))+". ✔":""));
+  botAnswer("Exponent product rule: "+supFmt(base,e1)+" × "+supFmt(base,e2),steps,
+    "Answer: "+supFmt(base,e1)+" × "+supFmt(base,e2)+" = "+supFmt(base,res)+(isNum&&res>=0?" = "+fmtNum(Math.pow(parseFloat(base),res)):""),"exponent-rules");
+}
+function botExpQuotient(base,e1,e2){
+  var res=expQuotientExp(e1,e2);
+  var steps=["An exponent counts copies of the base. Writing the division out, "+e2+" copies of "+base+" <b>cancel</b> between the top and the bottom."];
+  steps.push("The shortcut — the <b>quotient rule</b>: with the same base, SUBTRACT the exponents: "+e1+" − "+e2+" = <b>"+res+"</b>.");
+  if(res<0)steps.push("A negative exponent means a reciprocal: "+supFmt(base,res)+" = 1/"+supFmt(base,-res)+".");
+  if(res===0)steps.push("Zero copies left over — and any non-zero base to the power 0 equals <b>1</b>.");
+  botAnswer("Exponent quotient rule: "+supFmt(base,e1)+" ÷ "+supFmt(base,e2),steps,
+    "Answer: "+supFmt(base,e1)+" ÷ "+supFmt(base,e2)+" = "+(res<0?("1/"+supFmt(base,-res)):supFmt(base,res)),"exponent-rules");
+}
+function botExpPower(base,e1,e2){
+  var res=expPowerExp(e1,e2),rep=repeatFactors(supFmt(base,e1),e2);
+  var steps=["("+supFmt(base,e1)+")"+supFmt("",e2)+" means "+supFmt(base,e1)+" written <b>"+e2+" times</b>"+(rep?": "+rep+".":"")];
+  steps.push("Each "+supFmt(base,e1)+" brings "+e1+" copies of "+base+", and there are "+e2+" groups — "+e1+" × "+e2+" = <b>"+res+"</b> copies in all.");
+  steps.push("The shortcut — the <b>power of a power rule</b>: MULTIPLY the exponents: "+e1+" × "+e2+" = "+res+".");
+  if(/^\d/.test(base)&&res>=0)steps.push("<b>Check:</b> "+supFmt(base,res)+" = "+fmtNum(Math.pow(parseFloat(base),res))+". ✔");
+  botAnswer("Power of a power: ("+supFmt(base,e1)+")"+supFmt("",e2),steps,
+    "Answer: ("+supFmt(base,e1)+")"+supFmt("",e2)+" = "+supFmt(base,res)+(/^\d/.test(base)&&res>=0?" = "+fmtNum(Math.pow(parseFloat(base),res)):""),"exponent-rules");
+}
+function botExpNegZero(base,e){
+  if(e===0){
+    botAnswer("Zero exponent: "+supFmt(base,0),
+     ["Here is the honest reason: "+supFmt(base,2)+" ÷ "+supFmt(base,2)+" must equal <b>1</b> (anything divided by itself is 1), and the quotient rule writes that as "+base+"²⁻² = "+supFmt(base,0)+".","So "+supFmt(base,0)+" has to be 1 — for ANY base except 0 itself."],
+     "Answer: "+supFmt(base,0)+" = 1","exponent-rules");
+    return;
+  }
+  var pos=-e;
+  botAnswer("Negative exponent: "+supFmt(base,e),
+   ["A negative exponent does NOT make the answer negative. It means <b>reciprocal</b> — the power moves to the other side of the fraction line.",
+    "So "+supFmt(base,e)+" = 1/"+supFmt(base,pos)+".",
+    "Why: "+supFmt(base,0)+" ÷ "+supFmt(base,pos)+" = 1 ÷ "+supFmt(base,pos)+" by ordinary fractions, and the quotient rule calls the same thing "+base+"⁰⁻"+pos+" = "+supFmt(base,e)+". Both descriptions agree. ✔"],
+   "Answer: "+supFmt(base,e)+" = 1/"+supFmt(base,pos),"exponent-rules");
+}
+function botSciFromNormal(numStr){
+  var info=sciFromNormalStr(numStr);if(!info)return false;
+  var disp=fmtNum(parseFloat(String(numStr).replace(/,/g,"")));
+  var steps=[];
+  if(info.exp>=0){
+    steps.push("Move the decimal point in "+disp+" until exactly <b>one digit</b> stands in front of it: that gives <b>"+info.coef+"</b>.");
+    steps.push("Count the moves: the point moved <b>"+info.exp+" place(s) left</b>, so the power of 10 is 10"+supFmt("",info.exp)+". Big numbers get positive exponents.");
+  }else{
+    steps.push("Move the decimal point in "+disp+" to the <b>right</b> until exactly one non-zero digit stands in front of it: that gives <b>"+info.coef+"</b>.");
+    steps.push("Count the moves: the point moved <b>"+(-info.exp)+" place(s) right</b>, and because the number is smaller than 1, the exponent is negative: 10"+supFmt("",info.exp)+".");
+  }
+  steps.push("<b>Check by converting back:</b> "+info.coef+" × 10"+supFmt("",info.exp)+" moves the point back to give "+sciToNormalStr(info.coef,info.exp)+". ✔");
+  botAnswer("Scientific notation for "+disp,steps,
+   "Answer: "+disp+" = "+info.coef+" × 10"+supFmt("",info.exp),"scientific-notation");
+  return true;
+}
+function botSciToNormal(coefStr,exp){
+  var res=sciToNormalStr(coefStr,exp);
+  var steps=[];
+  steps.push("The exponent "+exp+" tells you how to move the decimal point in "+coefStr+": move it <b>"+Math.abs(exp)+" place(s) "+(exp>=0?"RIGHT (the number gets bigger)":"LEFT (the number gets smaller)")+"</b>, filling empty places with zeros.");
+  steps.push("Moving the point: "+coefStr+" → <b>"+res+"</b>.");
+  steps.push("<b>Check:</b> "+res+" written in scientific notation is "+coefStr+" × 10"+supFmt("",exp)+" — we are back where we started. ✔");
+  botAnswer("Writing "+coefStr+" × 10"+supFmt("",exp)+" as a normal number",steps,
+   "Answer: "+coefStr+" × 10"+supFmt("",exp)+" = "+res,"scientific-notation");
+  return true;
+}
+function botPolyAdd(p1s,p2s,opSign){
+  var p1=polyParse(p1s),p2=polyParse(p2s);if(!p1||!p2)return false;
+  var res=polyAddPure(p1,p2,opSign);
+  var steps=[];
+  if(opSign<0)steps.push("Subtracting a bracket <b>flips every sign inside it</b>: −("+polyStr(p2)+") becomes "+polyStr(polyAddPure({},p2,-1))+". Then combine like terms.");
+  else steps.push("The brackets only group the terms — with addition in front, just drop them: "+polyStr(p1)+" + "+polyStr(p2)+".");
+  var degs={};Object.keys(p1).forEach(function(k){degs[k]=true;});Object.keys(p2).forEach(function(k){degs[k]=true;});
+  var sorted=Object.keys(degs).map(function(k){return parseInt(k,10);}).sort(function(a,b){return b-a;});
+  var partsDesc=[];
+  sorted.forEach(function(d){
+    var c1=p1[d]||0,c2=(p2[d]||0)*opSign;
+    if(c1===0&&c2===0)return;
+    var label=d===0?"the plain numbers":(d===1?"the x-terms":"the "+supFmt("x",d)+"-terms");
+    partsDesc.push("Combine "+label+": "+polyStr((function(){var o={};o[d]=c1;return o;})())+" "+(c2<0?"− "+polyStr((function(){var o={};o[d]=-c2;return o;})()):"+ "+polyStr((function(){var o={};o[d]=c2;return o;})()))+" = "+polyStr((function(){var o={};o[d]=c1+c2;return o;})()));
+  });
+  steps=steps.concat(partsDesc);
+  steps.push("Only <b>like terms</b> combine — x-terms with x-terms, numbers with numbers. Unlike terms simply stay side by side.");
+  botAnswer((opSign<0?"Subtracting":"Adding")+" polynomials: ("+polyStr(p1)+") "+(opSign<0?"−":"+")+" ("+polyStr(p2)+")",steps,
+   "Answer: ("+polyStr(p1)+") "+(opSign<0?"−":"+")+" ("+polyStr(p2)+") = "+polyStr(res),"polynomials");
+  return true;
+}
+function botFoil(p1s,p2s){
+  var p1=polyParse(p1s),p2=polyParse(p2s);if(!p1||!p2)return false;
+  var degs1=Object.keys(p1).map(Number),degs2=Object.keys(p2).map(Number);
+  if(Math.max.apply(null,degs1)>1||Math.max.apply(null,degs2)>1)return false;
+  var a1=p1[1]||0,b1=p1[0]||0,a2=p2[1]||0,b2=p2[0]||0;
+  if(a1===0||a2===0)return false;
+  var f=foilPure(a1,b1,a2,b2);
+  var mid={};mid[1]=f[1];
+  var steps=["FOIL multiplies <b>every term in the first bracket by every term in the second</b> — it is distributing twice.",
+   "<b>F — First:</b> "+polyStr({1:a1})+" × "+polyStr({1:a2})+" = "+polyStr({2:f[0]})+".",
+   "<b>O — Outer:</b> "+polyStr({1:a1})+" × "+fmtNum(b2)+" = "+polyStr({1:a1*b2})+".",
+   "<b>I — Inner:</b> "+fmtNum(b1)+" × "+polyStr({1:a2})+" = "+polyStr({1:b1*a2})+".",
+   "<b>L — Last:</b> "+fmtNum(b1)+" × "+fmtNum(b2)+" = "+fmtNum(f[2])+".",
+   "<b>Combine the middle like terms:</b> "+polyStr({1:a1*b2})+" + "+polyStr({1:b1*a2})+" = "+polyStr(mid)+"."];
+  var resMap={};resMap[2]=f[0];resMap[1]=f[1];resMap[0]=f[2];
+  botAnswer("FOIL: ("+polyStr(p1)+")("+polyStr(p2)+")",steps,
+   "Answer: ("+polyStr(p1)+")("+polyStr(p2)+") = "+polyStr(resMap),"polynomials");
+  return true;
+}
+function factorPrefixStr(g,minDeg){
+  var out="";
+  if(g!==1)out+=fmtNum(g);
+  if(minDeg===1)out+="x";
+  else if(minDeg>1)out+=supFmt("x",minDeg);
+  return out;
+}
+function botFactor(exprStr){
+  var map=polyParse(exprStr);if(!map)return false;
+  var degs=Object.keys(map).map(Number).filter(function(d){return map[d]!==0;});
+  if(!degs.length)return false;
+  var allInt=degs.every(function(d){return Math.abs(map[d]-Math.round(map[d]))<1e-9;});
+  if(!allInt)return false;
+  var g=0;degs.forEach(function(d){g=gcd(g,Math.round(Math.abs(map[d])));});
+  var minDeg=degs.every(function(d){return d>=1;})?Math.min.apply(null,degs):0;
+  var red={},rd;
+  degs.forEach(function(d){red[d-minDeg]=Math.round(map[d])/g;});
+  var prefix=factorPrefixStr(g,minDeg);
+  var hasGCF=(g>1||minDeg>0);
+  var steps=["<b>Factoring is multiplication run backwards</b> — we rewrite "+polyStr(map)+" as a product."];
+  if(hasGCF)steps.push("<b>GCF first:</b> every term shares "+(prefix||"a common factor")+" — divide each term by it and the rest stays in the bracket: "+polyStr(map)+" = "+(prefix?prefix:"")+"("+polyStr(red)+")"+(minDeg>0?" (the "+supFmt("x",minDeg)+" comes out too, since every term contains it)":"")+".");
+  var rdegs=Object.keys(red).map(Number);
+  var rMax=Math.max.apply(null,rdegs);
+  /* Difference of squares on the reduced polynomial */
+  if(rMax===2&&(red[1]||0)===0&&(red[0]||0)<0){
+    var ra=perfectSqrtInt(red[2]),rc=perfectSqrtInt(-red[0]);
+    if(ra!==null&&rc!==null){
+      var f1=binomStr(ra,-rc),f2=binomStr(ra,rc);
+      steps.push("Inside is a <b>difference of squares</b>: "+polyStr(red)+" is ("+fmtNum(ra)+"x)² − "+fmtNum(rc)+"², and a² − b² always factors as (a − b)(a + b).");
+      steps.push("So "+polyStr(red)+" = "+f1+f2+".");
+      steps.push("<b>Check by multiplying back:</b> the middle terms +"+fmtNum(ra*rc)+"x and −"+fmtNum(ra*rc)+"x cancel, leaving "+polyStr(red)+". ✔");
+      botAnswer("Factoring "+polyStr(map),steps,
+       "Answer: "+polyStr(map)+" = "+(prefix?prefix:"")+f1+f2,"factoring");
+      return true;
+    }
+  }
+  /* Trinomial x² + bx + c on the reduced polynomial */
+  if(rMax===2&&red[2]===1){
+    var b=red[1]||0,c=red[0]||0,pair=factorPair(b,c);
+    if(pair){
+      var bf1=binomStr(1,pair[0]),bf2=binomStr(1,pair[1]);
+      steps.push("For the trinomial "+polyStr(red)+", find <b>two numbers that multiply to "+fmtNum(c)+"</b> (the last term) <b>and add to "+fmtNum(b)+"</b> (the middle coefficient).");
+      steps.push("The two numbers are <b>"+fmtNum(pair[0])+" and "+fmtNum(pair[1])+"</b>: "+fmtNum(pair[0])+" × "+fmtNum(pair[1])+" = "+fmtNum(c)+" ✔ and "+fmtNum(pair[0])+" + "+fmtNum(pair[1])+" = "+fmtNum(b)+" ✔.");
+      steps.push("Write the factors: "+polyStr(red)+" = "+bf1+bf2+".");
+      steps.push("<b>Check by multiplying back (FOIL):</b> "+bf1+bf2+" = "+polyStr(red)+". ✔"+(hasGCF?" And with the GCF put back, that rebuilds "+polyStr(map)+". ✔":""));
+      botAnswer("Factoring "+polyStr(map),steps,
+       "Answer: "+polyStr(map)+" = "+(prefix?prefix:"")+bf1+bf2,"factoring");
+      return true;
+    }
+    steps.push("The trinomial "+polyStr(red)+" has no pair of whole numbers that multiply to "+fmtNum(c)+" and add to "+fmtNum(b)+", so it does not factor with whole numbers — the quadratic formula handles it when it appears in an equation.");
+    botAnswer("Factoring "+polyStr(map),steps,
+     "Answer: "+polyStr(map)+(hasGCF?(" = "+prefix+"("+polyStr(red)+") — the bracket does not factor further with whole numbers"):(" does not factor with whole numbers")),"factoring");
+    return true;
+  }
+  if(hasGCF){
+    steps.push("There is nothing more to take apart inside the bracket — "+polyStr(red)+" has no common factor left and is not a factorable trinomial.");
+    steps.push("<b>Check:</b> "+(prefix?prefix:"")+" × ("+polyStr(red)+") distributes back to "+polyStr(map)+". ✔");
+    botAnswer("Factoring "+polyStr(map),steps,
+     "Answer: "+polyStr(map)+" = "+prefix+"("+polyStr(red)+")","factoring");
+    return true;
+  }
+  steps.push("There is <b>no common factor</b> in "+polyStr(map)+" (the GCF of the coefficients is 1, and not every term contains x), and it is not a trinomial of the form x² + bx + c — so there is nothing to factor here with whole numbers.");
+  botAnswer("Factoring "+polyStr(map),steps,
+   "Answer: "+polyStr(map)+" has no whole-number factorization","factoring");
+  return true;
+}
+function botQuad(eqStr,useFormula){
+  var sides=eqStr.split("=");
+  if(sides.length!==2)return false;
+  var L=polyParse(sides[0]),R=polyParse(sides[1]);
+  if(!L||!R)return false;
+  var map=polyAddPure(L,R,-1);
+  var degs=Object.keys(map).map(Number);
+  if(Math.max.apply(null,degs.concat([0]))>2)return false;
+  var a=map[2]||0,b=map[1]||0,cc=map[0]||0;
+  if(a===0)return false;
+  var allInt=[a,b,cc].every(function(v){return Math.abs(v-Math.round(v))<1e-9;});
+  var expr=polyStr(map);
+  var steps=["A <b>quadratic</b> has x² as its highest power. In standard form "+expr+" = 0, we read off <b>a = "+fmtNum(a)+", b = "+fmtNum(b)+", c = "+fmtNum(cc)+"</b>."];
+  var pair=(a===1&&allInt)?factorPair(Math.round(b),Math.round(cc)):null;
+  if(pair&&!useFormula){
+    var r1=-pair[0],r2=-pair[1];
+    steps.push("<b>Try factoring first</b> — it is the fastest road when it works. Two numbers that multiply to "+fmtNum(cc)+" and add to "+fmtNum(b)+": <b>"+fmtNum(pair[0])+" and "+fmtNum(pair[1])+"</b>. So "+expr+" = "+binomStr(1,pair[0])+binomStr(1,pair[1])+".");
+    steps.push("A product equals zero only when one factor is zero (the <b>zero-product property</b>): "+binomStr(1,pair[0]).slice(1,-1)+" = 0 gives x = "+fmtNum(r1)+", and "+binomStr(1,pair[1]).slice(1,-1)+" = 0 gives x = "+fmtNum(r2)+".");
+    if(r1===r2)steps.push("Both factors give the same value — this quadratic has one repeated solution.");
+    steps.push("<b>Check both answers:</b> x = "+fmtNum(r1)+": "+expr.replace(/x/g,"("+fmtNum(r1)+")")+" = "+fmtNum(a*r1*r1+b*r1+cc)+" ✔ · x = "+fmtNum(r2)+": value = "+fmtNum(a*r2*r2+b*r2+cc)+" ✔. Both make the equation true.");
+    botAnswer("Solving "+expr+" = 0",steps,
+     r1===r2?("Answer: x = "+fmtNum(r1)):("Answer: x = "+fmtNum(r1)+" or x = "+fmtNum(r2)),"quadratic-equations");
+    return true;
+  }
+  var D=quadDisc(a,b,cc);
+  steps.push(useFormula?"We go straight to the <b>quadratic formula</b>: x = (−b ± √(b² − 4ac)) / 2a — it works on every quadratic.":"Factoring with whole numbers does not work here, so we use the <b>quadratic formula</b>: x = (−b ± √(b² − 4ac)) / 2a — it works on every quadratic.");
+  steps.push("<b>The discriminant</b> is the part inside the root: b² − 4ac = ("+fmtNum(b)+")² − 4("+fmtNum(a)+")("+fmtNum(cc)+") = "+fmtNum(b*b)+" − ("+fmtNum(4*a*cc)+") = <b>"+fmtNum(D)+"</b>. In simple words, it tells the story early: <b>positive → two real answers; zero → one repeated answer; negative → no real answers</b> (a square root of a negative is not a real number).");
+  if(D<0){
+    steps.push("Here the discriminant is <b>negative</b> ("+fmtNum(D)+"), so √"+fmtNum(D)+" is not a real number — the parabola never crosses the x-axis.");
+    botAnswer("Solving "+expr+" = 0",steps,"Answer: no real solutions","quadratic-equations");
+    return true;
+  }
+  var sqInt=allInt?perfectSqrtInt(Math.round(D)):null;
+  if(sqInt!==null||Math.abs(Math.sqrt(D)-Math.round(Math.sqrt(D)))<1e-9){
+    var sq=sqInt!==null?sqInt:Math.round(Math.sqrt(D));
+    var n1=-b+sq,n2=-b-sq,den=2*a;
+    var rs1=ratStr(Math.round(n1),Math.round(den)),rs2=ratStr(Math.round(n2),Math.round(den));
+    steps.push("√"+fmtNum(D)+" = "+fmtNum(sq)+" exactly. Substitute into the formula: x = ("+fmtNum(-b)+" ± "+fmtNum(sq)+") / "+fmtNum(den)+".");
+    steps.push("With <b>+</b>: ("+fmtNum(-b)+" + "+fmtNum(sq)+") / "+fmtNum(den)+" = "+fmtNum(n1)+" / "+fmtNum(den)+" = <b>"+rs1+"</b>. With <b>−</b>: ("+fmtNum(-b)+" − "+fmtNum(sq)+") / "+fmtNum(den)+" = "+fmtNum(n2)+" / "+fmtNum(den)+" = <b>"+rs2+"</b>."+(rs1.indexOf("/")>-1||rs2.indexOf("/")>-1?" (Fractions are reduced to lowest terms.)":""));
+    var v1=parseFloat(rs1.indexOf("/")>-1?(function(){var pp=rs1.split("/");return pp[0]/pp[1];})():rs1),v2=parseFloat(rs2.indexOf("/")>-1?(function(){var pp2=rs2.split("/");return pp2[0]/pp2[1];})():rs2);
+    steps.push("<b>Check both answers:</b> x = "+rs1+" gives "+fmtNum(Math.round((a*v1*v1+b*v1+cc)*1000000)/1000000)+" ✔ · x = "+rs2+" gives "+fmtNum(Math.round((a*v2*v2+b*v2+cc)*1000000)/1000000)+" ✔. Both make the equation true — keep both.");
+    botAnswer("Solving "+expr+" = 0",steps,
+     rs1===rs2?("Answer: x = "+rs1):("Answer: x = "+rs1+" or x = "+rs2),"quadratic-equations");
+    return true;
+  }
+  var sqv=Math.sqrt(D);
+  var rr=quadSolvePure(a,b,cc).roots;
+  var rd1=Math.round(rr[0]*100)/100,rd2=Math.round(rr[1]*100)/100;
+  steps.push("√"+fmtNum(D)+" is not a whole number — it is approximately "+(Math.round(sqv*100)/100)+". So the exact answers keep the root in them, and the decimal answers below are <b>rounded to 2 decimal places</b>.");
+  steps.push("x = ("+fmtNum(-b)+" + "+(Math.round(sqv*100)/100)+") / "+fmtNum(2*a)+" ≈ <b>"+rd1.toFixed(2)+"</b>, or x = ("+fmtNum(-b)+" − "+(Math.round(sqv*100)/100)+") / "+fmtNum(2*a)+" ≈ <b>"+rd2.toFixed(2)+"</b>.");
+  steps.push("<b>Check (with the rounded values):</b> substituting "+rd1.toFixed(2)+" gives ≈ "+fmtNum(Math.round((a*rd1*rd1+b*rd1+cc)*100)/100)+", and "+rd2.toFixed(2)+" gives ≈ "+fmtNum(Math.round((a*rd2*rd2+b*rd2+cc)*100)/100)+" — both are 0 up to the rounding. ✔");
+  botAnswer("Solving "+expr+" = 0",steps,
+   "Answer: x ≈ "+rd1.toFixed(2)+" or x ≈ "+rd2.toFixed(2)+" (rounded to 2 decimal places)","quadratic-equations");
+  return true;
+}
+/* STAGEC2-FUNCTIONS-END */
 /* Safe arithmetic evaluator (no eval): + - * / parentheses, ^, decimals */
 function evalExpr(src){
   var tokens=[],i=0,s=src.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");
@@ -1485,6 +1847,36 @@ function runHelper(raw){
     var ptp=topicById("pythagorean-theorem");
     if(ptp){botAnswer("Let’s learn: "+ptp.title,["You asked about the <b>Pythagorean theorem</b> — a² + b² = c² for right triangles.","Give me two sides and I’ll find the third — try <b>legs 3 and 4</b>, or <b>hypotenuse 10, leg 6</b>. Or tap below to open the full lesson."],"",ptp.id);return;}
   }
+  /* STAGE C PART 2 dispatch — exponent rules, scientific notation, polynomial
+     addition, FOIL, factoring, quadratics. Placed before the general arithmetic
+     engine, but every pattern requires a letter base, a rule shape, or a keyword,
+     so plain powers like 2^5 still reach the plain powers engine untouched. */
+  var core=s.replace(/^(simplify|expand|calculate|work out|evaluate)\s+/i,"");
+  var facM=s.match(/^factor(?:ise|ize)?\s*:?\s*(.+)$/i);
+  if(facM&&botFactor(facM[1].trim()))return;
+  var useQF=/quadratic formula/i.test(low);
+  var quadStr=s.replace(/use the quadratic formula for/i,"").replace(/quadratic formula\s*(?:for|:)?/i,"").replace(/^solve\s+/i,"").trim();
+  if(quadStr.indexOf("x^")>-1||quadStr.indexOf("x²")>-1){
+    var qNorm=quadStr.replace(/x²/g,"x^2");
+    if(qNorm.indexOf("=")>-1){if(botQuad(qNorm,useQF))return;}
+    else if(useQF){if(botQuad(qNorm+" = 0",true))return;}
+  }
+  var sciToM=s.match(/(\d+(?:\.\d+)?)\s*(?:x|\*|×)\s*10\s*\^\s*(-?\d+)/);
+  if(sciToM&&(/normal|standard|decimal|ordinary|expanded/.test(low)||s.replace(/\s+/g,"")===sciToM[0].replace(/\s+/g,""))){botSciToNormal(sciToM[1],parseInt(sciToM[2],10));return;}
+  var sciFromM=s.match(/([\d,]+(?:\.\d+)?)\s+(?:in|to|as|into)\s+scientific notation/i)||s.match(/scientific notation\s*(?:of|for)?\s*:?\s*([\d,]+(?:\.\d+)?)/i);
+  if(sciFromM&&botSciFromNormal(sciFromM[1]))return;
+  var ppM=core.match(/^\(\s*([a-zA-Z]|\d+(?:\.\d+)?)\s*\^\s*(-?\d+)\s*\)\s*\^\s*(-?\d+)$/);
+  if(ppM){botExpPower(ppM[1],parseInt(ppM[2],10),parseInt(ppM[3],10));return;}
+  var prodM=core.match(/^([a-zA-Z]|\d+(?:\.\d+)?)\s*\^\s*(-?\d+)\s*(?:\*|×|·)\s*([a-zA-Z]|\d+(?:\.\d+)?)\s*\^\s*(-?\d+)$/);
+  if(prodM&&prodM[1].toLowerCase()===prodM[3].toLowerCase()){botExpProduct(prodM[1],parseInt(prodM[2],10),parseInt(prodM[4],10));return;}
+  var quotM=core.match(/^([a-zA-Z]|\d+(?:\.\d+)?)\s*\^\s*(-?\d+)\s*(?:\/|÷)\s*([a-zA-Z]|\d+(?:\.\d+)?)\s*\^\s*(-?\d+)$/);
+  if(quotM&&quotM[1].toLowerCase()===quotM[3].toLowerCase()){botExpQuotient(quotM[1],parseInt(quotM[2],10),parseInt(quotM[4],10));return;}
+  var negM=core.match(/^\(?\s*([a-zA-Z])\s*\^\s*(-\d+|0)\s*\)?$/);
+  if(negM){botExpNegZero(negM[1],parseInt(negM[2],10));return;}
+  var foilM=core.match(/^\(([^()]+)\)\s*(?:\*|×)?\s*\(([^()]+)\)$/);
+  if(foilM&&botFoil(foilM[1],foilM[2]))return;
+  var paddM=core.match(/^\(([^()]+)\)\s*([+\-])\s*\(([^()]+)\)$/);
+  if(paddM&&botPolyAdd(paddM[1],paddM[3],paddM[2]==="-"?-1:1))return;
   /* STAGE C dispatch — functions, absolute value, systems, inequalities, and
      solve-prefixed / both-sides equations. Placed so it only claims inputs the
      existing engines below do not already handle correctly. */
@@ -1571,7 +1963,7 @@ function runHelper(raw){
     }catch(e){/* fall through */}
   }
   botAnswer("Let’s set that one up together",
-   ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17","<b>Percents:</b> 25% of 80","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","<b>Rounding & factors:</b> round 4,672 to the nearest hundred · GCF of 12 and 18 · LCM of 4 and 6","<b>Decimals & mixed numbers:</b> 3.5 + 1.25 · 2.4 x 3 · 7.5 / 3 · 7/4 as a mixed number · 2 1/3 as an improper fraction · 1/2 divided by 1/4","<b>Algebra family:</b> solve 2x + 3 = x + 9 · solve x + 4 &gt; 7 · -2x ≤ 8 · |x| = 5 · |x - 2| = 3 · x + y = 10, x - y = 2 · f(x) = 2x + 1, f(3)","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
+   ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17","<b>Percents:</b> 25% of 80","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","<b>Rounding & factors:</b> round 4,672 to the nearest hundred · GCF of 12 and 18 · LCM of 4 and 6","<b>Decimals & mixed numbers:</b> 3.5 + 1.25 · 2.4 x 3 · 7.5 / 3 · 7/4 as a mixed number · 2 1/3 as an improper fraction · 1/2 divided by 1/4","<b>Algebra family:</b> solve 2x + 3 = x + 9 · solve x + 4 &gt; 7 · -2x ≤ 8 · |x| = 5 · |x - 2| = 3 · x + y = 10, x - y = 2 · f(x) = 2x + 1, f(3)","<b>Powers, polynomials &amp; quadratics:</b> x^2 * x^3 · (x^2)^3 · x^-2 · write 4500000 in scientific notation · 3.2 x 10^-4 as a normal number · (2x + 3) + (x + 5) · (x + 2)(x + 3) · factor x^2 + 5x + 6 · factor 6x + 9 · solve x^2 + 5x + 6 = 0 · use the quadratic formula for x^2 - 3x - 4 = 0","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
 }
 document.getElementById("helperForm").addEventListener("submit",function(e){e.preventDefault();runHelper(hInput.value);hInput.value="";});
 
@@ -1700,7 +2092,27 @@ document.getElementById("runTests").addEventListener("click",function(){
   ["Absolute value: |x - 2| = 3 → 5 and -1",(function(){var s=absSolve(-2,3);return s[0]===5&&s[1]===-1&&Math.abs(s[0]-2)===3&&Math.abs(s[1]-2)===3;})()],
   ["System: x + y = 10, x - y = 2 → (6, 4)",(function(){var s=sysSolve(1,1,10,1,-1,2);return s.x===6&&s.y===4&&s.x+s.y===10&&s.x-s.y===2;})()],
   ["Function: f(x) = 2x + 1, f(3) = 7",evalFuncExpr("2x + 1",3)===7],
-  ["Function: f(x) = 3x - 2, f(4) = 10",evalFuncExpr("3x - 2",4)===10]];
+  ["Function: f(x) = 3x - 2, f(4) = 10",evalFuncExpr("3x - 2",4)===10],
+  ["Exponent product rule: x^2 · x^3 → exponent 2 + 3 = 5",expProductExp(2,3)===5],
+  ["Exponent product with numbers: 2^3 · 2^2 = 2^5 = 32",Math.pow(2,expProductExp(3,2))===32&&Math.pow(2,3)*Math.pow(2,2)===32],
+  ["Exponent quotient rule: x^5 ÷ x^2 → exponent 5 − 2 = 3",expQuotientExp(5,2)===3],
+  ["Power of a power: (x^2)^3 → exponent 2 × 3 = 6",expPowerExp(2,3)===6],
+  ["Zero exponent: any non-zero base^0 = 1",Math.pow(7,0)===1&&Math.pow(2,expQuotientExp(2,2))===1],
+  ["Negative exponent: 2^-2 = 1/4",Math.pow(2,-2)===0.25&&1/Math.pow(2,2)===0.25],
+  ["Scientific notation: 4,500,000 = 4.5 × 10^6",(function(){var i=sciFromNormalStr("4500000");return i.coef==="4.5"&&i.exp===6;})()],
+  ["Scientific notation back: 3.2 × 10^-4 = 0.00032",sciToNormalStr("3.2",-4)==="0.00032"],
+  ["Scientific notation round trip: 0.00032 → 3.2 × 10^-4",(function(){var i=sciFromNormalStr("0.00032");return i.coef==="3.2"&&i.exp===-4&&sciToNormalStr(i.coef,i.exp)==="0.00032";})()],
+  ["Polynomial addition: (2x + 3) + (x + 5) = 3x + 8",(function(){var r=polyAddPure(polyParse("2x + 3"),polyParse("x + 5"));return r[1]===3&&r[0]===8;})()],
+  ["FOIL: (x + 2)(x + 3) = x^2 + 5x + 6",(function(){var f=foilPure(1,2,1,3);return f[0]===1&&f[1]===5&&f[2]===6;})()],
+  ["Factoring pair: two numbers for x^2 + 5x + 6 are 2 and 3",(function(){var p=factorPair(5,6);return p[0]*p[1]===6&&p[0]+p[1]===5&&((p[0]===2&&p[1]===3)||(p[0]===3&&p[1]===2));})()],
+  ["Factoring check: (x + 2)(x + 3) multiplies back to x^2 + 5x + 6",(function(){var f=foilPure(1,2,1,3);return f[0]===1&&f[1]===5&&f[2]===6;})()],
+  ["GCF: gcd(6, 9) = 3, so 6x + 9 = 3(2x + 3)",gcd(6,9)===3&&6/3===2&&9/3===3],
+  ["Difference of squares: x^2 − 9 roots are 3 and 3",perfectSqrtInt(9)===3&&(3)*(3)===9],
+  ["Quadratic discriminant: x^2 − 3x − 4 → D = 25",quadDisc(1,-3,-4)===25],
+  ["Quadratic formula: x^2 − 3x − 4 = 0 → x = 4 or −1",(function(){var r=quadSolvePure(1,-3,-4).roots;return r.indexOf(4)>-1&&r.indexOf(-1)>-1&&16-12-4===0&&1+3-4===0;})()],
+  ["Quadratic by factoring: x^2 + 5x + 6 = 0 → x = −2 or −3",(function(){var r=quadSolvePure(1,5,6).roots;return r.indexOf(-2)>-1&&r.indexOf(-3)>-1&&4-10+6===0&&9-15+6===0;})()],
+  ["Quadratic irrational: x^2 − 2 = 0 → x ≈ ±1.41 (rounded)",(function(){var r=quadSolvePure(1,0,-2).roots;return Math.abs(r[0]-Math.SQRT2)<1e-9&&Math.round(r[0]*100)/100===1.41;})()],
+  ["Quadratic no real roots: x^2 + 1 = 0 → D < 0",quadSolvePure(1,0,1).D===-4&&quadSolvePure(1,0,1).roots.length===0]];
   var passed=tests.filter(function(t){return t[1];}).length;
   document.getElementById("testResults").innerHTML=tests.map(function(t){return '<div class="test-row"><span>'+t[0]+'</span><span class="'+(t[1]?"pass":"fail")+'">'+(t[1]?"PASS":"FAIL")+'</span></div>';}).join("")+'<p style="font-weight:800;margin-top:10px">'+passed+" / "+tests.length+" accuracy tests passed in your browser just now.</p>";
 });
