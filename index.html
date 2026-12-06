@@ -248,6 +248,9 @@ footer button{background:none;border:none;color:var(--teal-dark);font-weight:600
 .lab-card h3{font-size:21px;margin-bottom:4px}.lab-card p{color:var(--muted);margin:0 0 12px;font-size:15px}
 .lab-card.wide{grid-column:1/-1}
 input[type=range]{width:100%;accent-color:var(--teal);height:36px}
+.drag-surface{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.drag-surface .drag-handle{cursor:grab}
+.drag-surface .drag-handle:active{cursor:grabbing}
 .frac-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
 .frac-cell{min-height:58px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:16px;color:var(--ink)}
 .frac-cell.on{background:var(--teal);color:#fff;border-color:var(--teal)}
@@ -473,7 +476,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <section style="padding-top:16px">
       <div class="assistant">
         <h2>What problem shall we solve together?</h2>
-        <p class="sub">I can do fraction math (including dividing fractions and mixed numbers), equations — including two-step and multi-step equations, inequalities, absolute value, systems of two equations, and evaluating functions like f(3) — plus exponent rules, scientific notation, polynomials and FOIL, factoring, quadratic equations and the quadratic formula, percents, division, multiplication, exponents, square roots, PEMDAS problems, rounding, GCF &amp; LCM, decimal operations, and the Pythagorean theorem (a² + b² = c²) — and I’ll show the steps, not just the answer.</p>
+        <p class="sub">I can do fraction math (including dividing fractions and mixed numbers), equations — including two-step and multi-step equations, inequalities, absolute value, systems of two equations, and evaluating functions like f(3) — plus exponent rules, scientific notation, polynomials and FOIL, factoring, quadratic equations and the quadratic formula, percents, division, multiplication, exponents, square roots, PEMDAS problems, rounding, GCF &amp; LCM, decimal operations, the Pythagorean theorem (a² + b² = c²), circles (circumference &amp; area), volume &amp; surface area of boxes, cubes and cylinders, and missing triangle angles — and I’ll show the steps, not just the answer.</p>
         <div class="helper-chips" id="helperChips"></div>
         <form class="helper-form" id="helperForm">
           <input id="helperInput" type="text" placeholder="Type a problem… e.g. 2/3 + 1/4  •  3x + 5 = 20  •  25% of 80" autocomplete="off" aria-label="Type a math problem">
@@ -514,15 +517,15 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 <section style="padding-top:16px"><div class="lab-grid">
 <div class="lab-card" id="fracLab"><h3>½ Fraction Builder</h3><p id="fracTask">Tap pieces to make 1/2 of 8.</p><div class="frac-grid" id="fracGrid"></div><div class="big-read" id="fracRead">0 / 8</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" id="fracCheck" type="button">Check my answer</button><button class="btn btn-ghost btn-sm" id="fracNew" type="button">New challenge</button></div><div class="feedback" id="fracFb" role="status"></div></div>
 
-<div class="lab-card"><h3>% Percent &amp; Money Slider</h3><p>Shopping math: slide the discount and see what you actually pay on an $80 jacket.</p><label style="font-weight:700">Discount: <span id="pctVal">25</span>%</label><input type="range" id="pctSlider" min="0" max="90" step="5" value="25" aria-label="Discount percent"><div class="big-read" id="pctRead">You save $20 · You pay $60</div><p style="text-align:center" id="pctSteps">25% = 0.25 · 0.25 × 80 = $20 off</p></div>
+<div class="lab-card"><h3>% Percent &amp; Money Slider</h3><p>Shopping math: slide the discount — or <b>drag the round handle on the bar itself</b> — and see what you actually pay on an $80 jacket.</p><label style="font-weight:700">Discount: <span id="pctVal">25</span>%</label><input type="range" id="pctSlider" min="0" max="90" step="5" value="25" aria-label="Discount percent"><svg id="pctSvg" class="drag-surface" viewBox="0 0 400 96" style="width:100%;display:block;margin-top:6px" role="img" aria-label="Draggable money bar: drag the handle to change the discount"><rect x="20" y="18" width="360" height="36" rx="10" fill="var(--surface2)" stroke="var(--line)" stroke-width="2"/><rect id="pctPayRect" x="20" y="18" width="270" height="36" rx="10" fill="#0E7C6B"/><rect id="pctSaveRect" x="290" y="18" width="90" height="36" rx="10" fill="#E9A820"/><circle id="pctHit" cx="290" cy="36" r="27" fill="transparent"/><circle id="pctHandle" class="drag-handle" cx="290" cy="36" r="19" fill="#E85D3F" stroke="#fff" stroke-width="3.5"/><text id="pctHandleT" x="290" y="41" text-anchor="middle" fill="#fff" font-weight="800" font-size="14" style="pointer-events:none">%</text><text x="20" y="78" font-size="13.5" font-weight="700" fill="currentColor">You pay</text><text x="380" y="78" text-anchor="end" font-size="13.5" font-weight="700" fill="currentColor">You save</text><text id="pctDragHint" x="200" y="78" text-anchor="middle" font-size="12.5" fill="currentColor" opacity=".65">↔ drag the handle</text></svg><div class="big-read" id="pctRead">You save $20 · You pay $60</div><p style="text-align:center" id="pctSteps">25% = 0.25 · 0.25 × 80 = $20 off</p></div>
 
-<div class="lab-card"><h3>Number Line Explorer</h3><p>Drag the marker. Negative numbers live left of zero — adding moves right, subtracting moves left.</p><label style="font-weight:700">Marker: <span id="nlVal">-3</span></label><input type="range" id="nlSlider" min="-10" max="10" step="1" value="-3" aria-label="Number line marker"><svg viewBox="0 0 400 54" style="width:100%" aria-hidden="true"><line x1="10" y1="28" x2="390" y2="28" stroke="currentColor" stroke-width="2"/><g id="nlTicks" font-size="11" fill="currentColor" text-anchor="middle"></g><circle id="nlDot" cx="143" cy="28" r="11" fill="#E85D3F"/><text id="nlDotT" x="143" y="32" text-anchor="middle" fill="#fff" font-weight="800" font-size="12">-3</text></svg><div class="big-read" id="nlRead">-3 + 7 = 4 — try it: start at -3, move 7 right</div></div>
+<div class="lab-card"><h3>Number Line Explorer</h3><p><b>Drag the big marker on the line itself</b> with your finger (the slider works too). Negative numbers live left of zero — adding moves right, subtracting moves left.</p><label style="font-weight:700">Marker: <span id="nlVal">-3</span></label><input type="range" id="nlSlider" min="-10" max="10" step="1" value="-3" aria-label="Number line marker"><svg id="nlSvg" class="drag-surface" viewBox="0 0 400 64" style="width:100%" role="img" aria-label="Draggable number line from -10 to 10"><line x1="10" y1="30" x2="390" y2="30" stroke="currentColor" stroke-width="2"/><g id="nlTicks" font-size="11" fill="currentColor" text-anchor="middle"></g><circle id="nlHit" cx="146" cy="30" r="27" fill="transparent"/><circle id="nlDot" class="drag-handle" cx="146" cy="30" r="18" fill="#E85D3F" stroke="#fff" stroke-width="3"/><text id="nlDotT" x="146" y="35" text-anchor="middle" fill="#fff" font-weight="800" font-size="13" style="pointer-events:none">-3</text></svg><div class="big-read" id="nlRead">-3 + 7 = 4 — try it: start at -3, move 7 right</div></div>
 
 <div class="lab-card"><h3>Drag &amp; Drop: Put in Order</h3><p>Drag each number into the boxes from smallest to largest — or tap a number, then tap a box (best on phones).</p><div class="chipdrag" id="dragChips"></div><div class="drop-row" id="dropRow"></div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" id="dragCheck" type="button">Check order</button><button class="btn btn-ghost btn-sm" id="dragNew" type="button">Shuffle new set</button></div><div class="feedback" id="dragFb" role="status"></div></div>
 
-<div class="lab-card wide"><h3>📈 Graph Explorer — y = mx + b</h3><p>Move the sliders and watch the line move. <b>m</b> is steepness, <b>b</b> is where it crosses the y-axis — the Desmos-style idea, in our own simple form.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="graph-controls"><div><label style="font-weight:700">Slope m: <span id="gmVal">2</span></label><input type="range" id="gmSlider" min="-3" max="3" step="1" value="2"></div><div><label style="font-weight:700">Start b: <span id="gbVal">1</span></label><input type="range" id="gbSlider" min="-5" max="5" step="1" value="1"></div></div><div class="big-read" id="gEq">y = 2x + 1</div><svg id="graphSvg" viewBox="0 0 400 260" style="width:100%;background:var(--surface2);border-radius:14px" role="img" aria-label="Interactive line graph"></svg></div>
+<div class="lab-card wide"><h3>📈 Graph Explorer — y = mx + b</h3><p><b>Drag right on the graph:</b> pull the teal <b>m</b> handle up or down to change the slope, drag the orange <b>b</b> handle (or the line itself) up or down to move the line — the sliders below move with you. <b>m</b> is steepness, <b>b</b> is where it crosses the y-axis.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="graph-controls"><div><label style="font-weight:700">Slope m: <span id="gmVal">2</span></label><input type="range" id="gmSlider" min="-3" max="3" step="1" value="2"></div><div><label style="font-weight:700">Start b: <span id="gbVal">1</span></label><input type="range" id="gbSlider" min="-5" max="5" step="1" value="1"></div></div><div class="big-read" id="gEq">y = 2x + 1</div><svg id="graphSvg" class="drag-surface" viewBox="0 0 400 260" style="width:100%;background:var(--surface2);border-radius:14px" role="img" aria-label="Interactive line graph — drag the m and b handles"></svg></div>
 
-<div class="lab-card wide"><h3>📐 Geometry Explorer — Rectangle Area</h3><p>Slide width and height. Area counts the squares inside; perimeter walks around the edge.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div><label style="font-weight:700">Width: <span id="gwVal">6</span></label><input type="range" id="gwSlider" min="2" max="10" step="1" value="6"></div><div><label style="font-weight:700">Height: <span id="ghVal">4</span></label><input type="range" id="ghSlider" min="2" max="8" step="1" value="4"></div></div><svg viewBox="0 0 400 180" style="width:100%" aria-hidden="true"><rect id="geoRect" x="70" y="25" width="240" height="130" rx="6" fill="#E6F4F0" stroke="#0E7C6B" stroke-width="3"/></svg><div class="big-read" id="geoRead">Area = 6 × 4 = 24 · Perimeter = 2×(6+4) = 20</div></div>
+<div class="lab-card wide"><h3>📐 Geometry Explorer — Rectangle Area</h3><p><b>Drag the orange corner of the rectangle</b> with your finger to resize it — or drag its right or bottom edge handles. The sliders below move with you. Area counts the squares inside; perimeter walks around the edge.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div><label style="font-weight:700">Width: <span id="gwVal">6</span></label><input type="range" id="gwSlider" min="2" max="10" step="1" value="6"></div><div><label style="font-weight:700">Height: <span id="ghVal">4</span></label><input type="range" id="ghSlider" min="2" max="8" step="1" value="4"></div></div><svg id="geoSvg" class="drag-surface" viewBox="0 0 400 300" style="width:100%" role="img" aria-label="Draggable rectangle — drag the corner handle to resize"></svg><div class="big-read" id="geoRead">Area = 6 × 4 = 24 · Perimeter = 2×(6+4) = 20</div></div>
 </div></section></div></div>
 
 <!-- ================= UNLIMITED PRACTICE ================= -->
@@ -669,13 +672,13 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 
       <div class="curr-domain">
         <h2>📐 4. Geometry</h2>
-        <p class="curr-count">2 topics live · 6 coming soon — tap a live topic to open its lesson.</p>
+        <p class="curr-count">5 topics live · 3 coming soon — tap a live topic to open its lesson.</p>
         <div class="curr-rows">
           <button class="topic-row" type="button" data-topic="geometry">Geometry &amp; Angles <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="pythagorean-theorem">The Pythagorean Theorem <span class="t-arr">→</span></button>
-          <div class="curr-soon">Circles — Circumference &amp; Area <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Volume &amp; Surface Area <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Triangle Types &amp; Angle Sums <span class="soon-badge">Coming soon</span></div>
+          <button class="topic-row" type="button" data-topic="circles">Circles — Circumference &amp; Area <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="volume-surface-area">Volume &amp; Surface Area <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="triangle-types">Triangle Types &amp; Angle Sums <span class="t-arr">→</span></button>
           <div class="curr-soon">Similar &amp; Congruent Figures <span class="soon-badge">Coming soon</span></div>
           <div class="curr-soon">Coordinate Geometry <span class="soon-badge">Coming soon</span></div>
           <div class="curr-soon">Transformations <span class="soon-badge">Coming soon</span></div>
@@ -866,6 +869,15 @@ var TOPICS=[
  {id:"pythagorean-theorem",level:"College Prep",icon:"📐",title:"The Pythagorean Theorem",desc:"Find a missing side of a right triangle with a² + b² = c² — the big geometry rule, step by step.",
   problem:"A right triangle has legs 3 and 4. Find the hypotenuse.",steps:["<b>What is a right triangle?</b> It is a triangle with one square corner — a <b>right angle (90°)</b>. The two sides that make that corner are the <b>legs</b>, called <b>a</b> and <b>b</b>. The side opposite the right angle is the <b>hypotenuse</b>, called <b>c</b> — it is always the longest side.","<b>The rule — the Pythagorean theorem:</b> <b>a² + b² = c²</b>. Square each leg, add the squares, and you get the hypotenuse squared.","<b>Worked example — legs 3 and 4:</b> the picture shows a square built on each side. The square on leg 3 has area 9, the square on leg 4 has area 16, and together they exactly make the square on the hypotenuse, area 25.<svg viewBox='0 0 300 240' style='width:100%;max-width:340px;height:auto;display:block;margin:12px auto' role='img' aria-label='Right triangle with legs 3 and 4 and hypotenuse 5, with a square on each side: 9 on the side of length 3, 16 on the side of length 4, and 25 on the hypotenuse'><polygon points='130,95 210,155 270,75 190,15' fill='#FDECE7' stroke='#1C2B3A' stroke-width='2'/><rect x='70' y='95' width='60' height='60' fill='#E6F4F0' stroke='#1C2B3A' stroke-width='2'/><rect x='130' y='155' width='80' height='80' fill='#FEF3D3' stroke='#1C2B3A' stroke-width='2'/><polygon points='130,95 130,155 210,155' fill='#FFFFFF' stroke='#1C2B3A' stroke-width='2.5'/><polyline points='130,143 142,143 142,155' fill='none' stroke='#1C2B3A' stroke-width='2'/><text x='92' y='130' text-anchor='middle' font-size='17' font-weight='800' fill='#1C2B3A'>9</text><text x='170' y='200' text-anchor='middle' font-size='17' font-weight='800' fill='#1C2B3A'>16</text><text x='205' y='82' text-anchor='middle' font-size='17' font-weight='800' fill='#1C2B3A'>25</text><text x='112' y='130' text-anchor='middle' font-size='15' font-weight='700' fill='#1C2B3A'>3</text><text x='170' y='148' text-anchor='middle' font-size='15' font-weight='700' fill='#1C2B3A'>4</text><text x='182' y='112' text-anchor='middle' font-size='15' font-weight='700' fill='#1C2B3A'>5</text></svg>Now the numbers: <b>3² + 4² = 5²</b>, and <b>9 + 16 = 25</b>. Then take the square root: √25 = <b>5</b>. The hypotenuse is <b>5</b>.","<b>Second example — finding a missing leg:</b> the hypotenuse is 10 and one leg is 6. Rearrange the rule: <b>b² = c² − a²</b>. So b² = 10² − 6² = 100 − 36 = <b>64</b>, and b = √64 = <b>8</b>. The other leg is <b>8</b>. (Check: 6² + 8² = 36 + 64 = 100 = 10². ✔)","<b>The common mistake:</b> adding the legs without squaring — 3 + 4 = 7 — is <b>wrong</b>. You must square first: 3² + 4² = 9 + 16 = 25, and only then take the square root. Squaring is the whole point of the theorem."],
   check:{q:"A right triangle has legs 6 and 8. What is the hypotenuse?",opts:["10","14","48"],answer:0,why:"6² + 8² = 36 + 64 = 100, and √100 = 10. ✔"}},
+ {id:"circles",level:"High School",icon:"⭕",title:"Circles — Circumference & Area",desc:"Radius vs diameter, what π really is, and the two circle formulas — C = 2πr and A = πr².",
+  problem:"A circle has radius 5. Find its circumference and its area.",steps:["<b>What a circle is — radius and diameter:</b> a circle is the set of points all the same distance from its centre. That distance — centre to edge — is the <b>radius (r)</b>. The distance straight across through the centre is the <b>diameter (d)</b>. The diameter is always exactly twice the radius: <b>d = 2r</b>, and <b>r = d ÷ 2</b>.<svg viewBox='0 0 300 210' style='width:100%;max-width:340px;height:auto;display:block;margin:12px auto' role='img' aria-label='Circle with radius and diameter labelled: radius from centre to edge, diameter straight across through the centre'><circle cx='150' cy='105' r='72' fill='#E6F4F0' stroke='#0E7C6B' stroke-width='3'/><line x1='78' y1='105' x2='222' y2='105' stroke='#E85D3F' stroke-width='3'/><line x1='150' y1='105' x2='150' y2='33' stroke='#1E3A5F' stroke-width='3.5'/><circle cx='150' cy='105' r='5.5' fill='#1C2B3A'/><text x='162' y='72' font-size='15' font-weight='800' fill='#1E3A5F'>radius r</text><text x='150' y='132' text-anchor='middle' font-size='15' font-weight='800' fill='#E85D3F'>diameter d = 2r</text><text x='150' y='198' text-anchor='middle' font-size='13' font-weight='700' fill='#1C2B3A'>centre</text></svg>","<b>What π (pi) really is — honestly:</b> π is the number you get when you divide ANY circle's circumference by its diameter. It is always the same for every circle. π ≈ <b>3.14</b> for everyday work, but π never actually ends and never settles into a repeating pattern — it goes 3.14159265… forever. That is why answers with π are often left as, say, 10π (exact), or written with ≈ when we use 3.14 to get a decimal.","<b>The two formulas:</b> <b>Circumference</b> (the distance around) is <b>C = 2πr</b>, which is the same as <b>C = πd</b> — pick whichever matches what you are given. <b>Area</b> (the flat space inside) is <b>A = πr²</b> — note: area always uses the RADIUS, squared.","<b>Worked example — radius r = 5:</b> Circumference: C = 2πr = 2 × π × 5 = 10π ≈ <b>31.4</b>. Area: A = πr² = π × 5² = π × 25 = 25π ≈ <b>78.5</b>. (Square units for area, plain units for circumference.)","<b>Second example — keep π symbolic when it is clean: r = 3.</b> Area: A = π × 3² = <b>9π</b> exactly — no need to multiply out unless a decimal is asked for (≈ 28.27). Circumference: C = 2π × 3 = <b>6π</b> (≈ 18.85). Leaving the answer as 9π or 6π is exact and perfectly finished.","<b>The classic mistake — using the diameter in the area formula:</b> if the diameter is 10, the radius is 5 — you must halve it FIRST. Putting 10 straight into A = πr² gives π × 100 = 100π, which is four times too big. Area wants r, never d. Circumference is the forgiving one — it has a form for both: C = 2πr or C = πd."],
+  check:{q:"A circle has radius 5. What is its circumference?",opts:["≈ 31.4","≈ 78.5","≈ 15.7"],answer:0,why:"C = 2πr = 2 × π × 5 = 10π ≈ 31.4. (78.5 is the AREA of this circle — the classic mix-up.) ✔"}},
+ {id:"volume-surface-area",level:"High School",icon:"📦",title:"Volume & Surface Area",desc:"Volume is filling, surface area is wrapping — boxes, cubes and cylinders, with squared vs cubed units.",
+  problem:"A box is 3 by 4 by 5. Find its volume and its surface area.",steps:["<b>Two different questions:</b> <b>Volume</b> asks how much a solid can HOLD — think <b>filling</b> it with water or packing cubes inside it. <b>Surface area</b> asks how much material it takes to COVER it — think <b>wrapping</b> it in paper. Same box, two completely different answers, so always ask: am I filling, or am I wrapping?","<b>Box (rectangular prism) formulas:</b> with length l, width w and height h — Volume: <b>V = l × w × h</b>. Surface area: <b>SA = 2(lw + lh + wh)</b>. Why the 2? A box has 6 faces in 3 matching pairs — front/back, left/right, top/bottom — so you add the three different faces and double.","<b>Worked example — box 3 × 4 × 5:</b> Volume: V = 3 × 4 × 5 = <b>60</b>. Surface area: the three faces are lw = 3 × 4 = 12, lh = 3 × 5 = 15, and wh = 4 × 5 = 20. Add them: 12 + 15 + 20 = 47. Double for the matching opposite faces: SA = 2 × 47 = <b>94</b>.","<b>The net idea — surface area unfolded:</b> imagine cutting the box along its edges and laying it flat. You get a flat pattern — its <b>net</b> — of 6 rectangles joined edge to edge, often in a cross shape: one rectangle in the middle, one on each side of it, and one extra flap. Surface area is simply the total area of that flat net. If you can picture the net, you will never forget a face.","<b>Cube and cylinder:</b> a <b>cube</b> is a box with every edge the same, s: V = s³ and SA = 6s² (six identical square faces). Example — s = 2: V = 2³ = <b>8</b>, SA = 6 × 4 = <b>24</b>. A <b>cylinder</b> (like a can) has volume <b>V = πr²h</b> — the area of its circular base, πr², times its height. Example — r = 2, h = 7: V = π × 2² × 7 = π × 4 × 7 = 28π ≈ <b>87.96</b>.","<b>Units — squared vs cubed, simply:</b> surface area covers a flat surface, so it is measured in <b>square units</b> (cm², in²) — you are counting flat squares. Volume fills space in three directions, so it is measured in <b>cubic units</b> (cm³, in³) — you are counting little cubes. If your volume answer ends in squared units, something has gone wrong."],
+  check:{q:"A box is 2 by 3 by 4. What is its volume?",opts:["24 cubic units","26 cubic units","9 cubic units"],answer:0,why:"V = l × w × h = 2 × 3 × 4 = 24, and volume is always in cubic units. ✔"}},
+ {id:"triangle-types",level:"High School",icon:"🔺",title:"Triangle Types & Angle Sums",desc:"Triangles by sides and by angles, why the angles always add to 180°, and finding a missing angle.",
+  problem:"A triangle has angles 50° and 60°. Find the third angle.",steps:["<b>Triangles by SIDES:</b> an <b>equilateral</b> triangle has 3 equal sides (and 3 equal angles, 60° each). An <b>isosceles</b> triangle has 2 equal sides (and the angles opposite them are equal). A <b>scalene</b> triangle has NO equal sides — every side and every angle is different.<svg viewBox='0 0 320 130' style='width:100%;max-width:360px;height:auto;display:block;margin:12px auto' role='img' aria-label='Three triangles by sides: equilateral with three equal sides, isosceles with two equal sides, scalene with no equal sides'><polygon points='55,15 20,95 90,95' fill='#E6F4F0' stroke='#1C2B3A' stroke-width='2.5'/><polygon points='160,15 125,95 195,95' fill='#FEF3D3' stroke='#1C2B3A' stroke-width='2.5'/><polygon points='255,25 225,95 305,95' fill='#FDECE7' stroke='#1C2B3A' stroke-width='2.5'/><text x='55' y='118' text-anchor='middle' font-size='13' font-weight='800' fill='#1C2B3A'>Equilateral</text><text x='160' y='118' text-anchor='middle' font-size='13' font-weight='800' fill='#1C2B3A'>Isosceles</text><text x='265' y='118' text-anchor='middle' font-size='13' font-weight='800' fill='#1C2B3A'>Scalene</text></svg>","<b>Triangles by ANGLES:</b> an <b>acute</b> triangle has all 3 angles less than 90°. A <b>right</b> triangle has exactly one 90° angle — look for the little square drawn in its corner. An <b>obtuse</b> triangle has one angle greater than 90°. A triangle is named both ways at once — for example, a right isosceles triangle.<svg viewBox='0 0 320 130' style='width:100%;max-width:360px;height:auto;display:block;margin:12px auto' role='img' aria-label='Three triangles by angles: acute with all angles under 90 degrees, right with a square corner marking 90 degrees, obtuse with one angle over 90 degrees'><polygon points='55,20 20,95 90,95' fill='#E6F4F0' stroke='#1C2B3A' stroke-width='2.5'/><polygon points='140,95 140,20 200,95' fill='#FEF3D3' stroke='#1C2B3A' stroke-width='2.5'/><polyline points='140,80 155,80 155,95' fill='none' stroke='#1C2B3A' stroke-width='2'/><polygon points='240,95 275,30 310,95' fill='#FDECE7' stroke='#1C2B3A' stroke-width='2.5'/><text x='55' y='118' text-anchor='middle' font-size='13' font-weight='800' fill='#1C2B3A'>Acute</text><text x='170' y='118' text-anchor='middle' font-size='13' font-weight='800' fill='#1C2B3A'>Right (90°)</text><text x='275' y='118' text-anchor='middle' font-size='13' font-weight='800' fill='#1C2B3A'>Obtuse</text></svg>","<b>The 180° rule — and why it is true (the torn-corners proof):</b> the three angles of ANY triangle always add to exactly <b>180°</b>. Here is a proof you can do with paper: draw any triangle, tear off its three corners, and place the three torn corners side by side, points together. They always fit together to make a perfectly <b>straight line</b> — and a straight line is 180°. No measuring, no special triangle: it works every time because the corners themselves rebuild 180°.","<b>Worked example — finding a missing angle:</b> the angles are 50° and 60°, and the third is unknown. Add what you know: 50 + 60 = 110. Subtract from 180: 180 − 110 = <b>70°</b>. The third angle is 70°. Check: 50 + 60 + 70 = 180 ✔.","<b>Second example — a right triangle:</b> one angle is 90° (the square corner) and another is 30°. Missing angle: 180 − 90 − 30 = <b>60°</b>. Useful shortcut: in a right triangle, the two smaller angles always add to 90°.","<b>Exterior angle — kept simple:</b> extend one side of a triangle and the angle formed outside is called an <b>exterior angle</b>. It always equals the sum of the two interior angles on the far side of the triangle (the two that are NOT next to it). Example: far angles 50° and 60° → exterior angle = 110°. It is really the 180° rule in disguise: 180 − 70 = 110 on the straight line, and 50 + 60 = 110 the other way — same answer."],
+  check:{q:"A triangle has angles 50° and 60°. What is the third angle?",opts:["70°","110°","50°"],answer:0,why:"Angles in a triangle add to 180°: 180 − 50 − 60 = 70°. ✔"}},
  {id:"graphing",level:"High School",icon:"📈",title:"Graphing Lines",desc:"y = mx + b finally explained: where the line starts, and how steep it climbs.",
   problem:"Graph: y = 2x + 1",steps:["<b>The +1 (b)</b> is where the line crosses the y-axis: start at <b>(0, 1)</b>.","<b>The 2 (m)</b> is the slope: go up 2, right 1, each step.","<b>Plot points:</b> (0,1), (1,3), (2,5) — then draw the line through them.","<b>Check:</b> at x = 2, y = 2×2 + 1 = 5. ✔ On the line!"],
   check:{q:"In y = 3x − 2, where does the line cross the y-axis?",opts:["3","−2","2"],answer:1,why:"The b value is −2, so it crosses at (0, −2). ✔"}},
@@ -1096,7 +1108,7 @@ function botAnswer(title,steps,answer,lessonId){
 }
 addMsg("👋 <b>Hello! I’m your Math Helper.</b> Type a problem below — like <b>2/3 + 1/4</b>, <b>3x + 5 = 20</b>, or <b>25% of 80</b> — or tap an example, and I’ll solve it step by step. You can also type a topic word like <b>fractions</b> and I’ll open the right lesson.","bot");
 
-var examples=["1/2 + 1/3","3/4 − 1/6","2/3 × 3/5","2x + 6 = 14","20% of 50","96 / 4","3 + 4 × 2","√144","2^5","Hypotenuse: legs 3 and 4","Pythagoras: hypotenuse 10, leg 6","Round 4,672 to nearest hundred","1/2 divided by 1/4","Solve 3x + 5 = 20","x + y = 10, x − y = 2","Factor x^2 + 5x + 6","Solve x^2 - 3x - 4 = 0"];
+var examples=["1/2 + 1/3","3/4 − 1/6","2/3 × 3/5","2x + 6 = 14","20% of 50","96 / 4","3 + 4 × 2","√144","2^5","Hypotenuse: legs 3 and 4","Pythagoras: hypotenuse 10, leg 6","Round 4,672 to nearest hundred","1/2 divided by 1/4","Solve 3x + 5 = 20","x + y = 10, x − y = 2","Factor x^2 + 5x + 6","Solve x^2 - 3x - 4 = 0","Area of a circle, radius 5","Volume of a box 3 by 4 by 5"];
 var chipsEl=document.getElementById("helperChips");
 examples.forEach(function(ex){
   var b=document.createElement("button");b.type="button";b.className="hchip";b.textContent=ex;
@@ -1802,6 +1814,87 @@ function botQuad(eqStr,useFormula){
   return true;
 }
 /* STAGEC2-FUNCTIONS-END */
+/* STAGED-FUNCTIONS-START — Stage D Part 1 skills: circles (circumference & area),
+   volume & surface area (box, cube, cylinder), and missing triangle angles.
+   Pure deterministic helpers first (the accuracy self-test checks these directly),
+   then the Guide-Me solvers. π uses 3.14159 internally; decimals shown to 2 places. */
+var PI_APPROX=3.14159;
+function circleCircumference(r){return 2*PI_APPROX*r;}
+function circleArea(r){return PI_APPROX*r*r;}
+function boxVolume(l,w,h){return l*w*h;}
+function boxSurfaceArea(l,w,h){return 2*(l*w+l*h+w*h);}
+function cubeVolume(s){return s*s*s;}
+function cubeSurfaceArea(s){return 6*s*s;}
+function cylinderVolume(r,h){return PI_APPROX*r*r*h;}
+function triangleThirdAngle(a,b){return 180-a-b;}
+function piAnswer(coef){
+  /* coef is the exact multiple of π, e.g. 10 for 10π. Returns "10π ≈ 31.42". */
+  var dec=Math.round(coef*PI_APPROX*100)/100;
+  var coefStr=fmtNum(Math.round(coef*1000000)/1000000);
+  return coefStr+"π ≈ "+dec.toFixed(2);
+}
+function solveCircleCircumference(r,fromD,dVal){
+  var coefC=2*r;
+  var steps=[];
+  if(fromD)steps.push("You were given the <b>diameter d = "+fmtNum(dVal)+"</b>. The radius is half of it: r = "+fmtNum(dVal)+" ÷ 2 = <b>"+fmtNum(r)+"</b>.");
+  steps.push("Circumference is the distance <b>around</b> the circle. Use <b>C = 2πr</b>"+(fromD?" — or directly, C = πd with the diameter":"")+".");
+  steps.push("Substitute r = "+fmtNum(r)+": C = 2 × π × "+fmtNum(r)+" = <b>"+fmtNum(coefC)+"π</b> exactly.");
+  steps.push("As a decimal, using π ≈ 3.14159: "+fmtNum(coefC)+" × 3.14159 ≈ <b>"+(Math.round(circleCircumference(r)*100)/100).toFixed(2)+"</b>.");
+  botAnswer("Circumference of a circle, radius "+fmtNum(r),steps,"Answer: C = "+piAnswer(coefC),"circles");
+}
+function solveCircleArea(r,fromD,dVal){
+  var coefA=r*r;
+  var steps=[];
+  if(fromD)steps.push("You were given the <b>diameter d = "+fmtNum(dVal)+"</b>. Area always uses the <b>radius</b>, so halve it first: r = "+fmtNum(dVal)+" ÷ 2 = <b>"+fmtNum(r)+"</b>. (Putting the diameter straight into the area formula is the classic mistake — it makes the answer four times too big.)");
+  steps.push("Area is the flat space <b>inside</b> the circle. Use <b>A = πr²</b> — radius only, squared.");
+  steps.push("Substitute r = "+fmtNum(r)+": A = π × "+fmtNum(r)+"² = π × "+fmtNum(coefA)+" = <b>"+fmtNum(coefA)+"π</b> exactly.");
+  steps.push("As a decimal, using π ≈ 3.14159: "+fmtNum(coefA)+" × 3.14159 ≈ <b>"+(Math.round(circleArea(r)*100)/100).toFixed(2)+"</b> square units.");
+  botAnswer("Area of a circle, radius "+fmtNum(r),steps,"Answer: A = "+piAnswer(coefA)+" (square units)","circles");
+}
+function solveBoxVolume(l,w,h){
+  botAnswer("Volume of a box "+fmtNum(l)+" by "+fmtNum(w)+" by "+fmtNum(h),
+   ["Volume means <b>filling</b> — how many cubic units fit inside. For a box: <b>V = l × w × h</b>.",
+    "Multiply in stages: "+fmtNum(l)+" × "+fmtNum(w)+" = "+fmtNum(l*w)+", then "+fmtNum(l*w)+" × "+fmtNum(h)+" = <b>"+fmtNum(boxVolume(l,w,h))+"</b>."],
+   "Answer: V = "+fmtNum(boxVolume(l,w,h))+" cubic units","volume-surface-area");
+}
+function solveBoxSurfaceArea(l,w,h){
+  var lw=l*w,lh=l*h,wh=w*h,sum=lw+lh+wh,sa=boxSurfaceArea(l,w,h);
+  botAnswer("Surface area of a box "+fmtNum(l)+" by "+fmtNum(w)+" by "+fmtNum(h),
+   ["Surface area means <b>wrapping</b> — the total area of all 6 faces. A box has 3 pairs of matching faces, so: <b>SA = 2(lw + lh + wh)</b>.",
+    "The three different faces: lw = "+fmtNum(l)+" × "+fmtNum(w)+" = <b>"+fmtNum(lw)+"</b>, lh = "+fmtNum(l)+" × "+fmtNum(h)+" = <b>"+fmtNum(lh)+"</b>, wh = "+fmtNum(w)+" × "+fmtNum(h)+" = <b>"+fmtNum(wh)+"</b>.",
+    "Add them: "+fmtNum(lw)+" + "+fmtNum(lh)+" + "+fmtNum(wh)+" = "+fmtNum(sum)+". Double for the matching opposite faces: 2 × "+fmtNum(sum)+" = <b>"+fmtNum(sa)+"</b>."],
+   "Answer: SA = "+fmtNum(sa)+" square units","volume-surface-area");
+}
+function solveCubeVolume(s){
+  botAnswer("Volume of a cube, side "+fmtNum(s),
+   ["A cube is a box with every edge equal, so <b>V = s³</b> — the side multiplied by itself three times.",
+    fmtNum(s)+" × "+fmtNum(s)+" × "+fmtNum(s)+" = <b>"+fmtNum(cubeVolume(s))+"</b>."],
+   "Answer: V = "+fmtNum(cubeVolume(s))+" cubic units","volume-surface-area");
+}
+function solveCylinderVolume(r,h){
+  var coef=r*r*h,dec=Math.round(cylinderVolume(r,h)*100)/100;
+  botAnswer("Volume of a cylinder, radius "+fmtNum(r)+", height "+fmtNum(h),
+   ["A cylinder's volume is the area of its circular base times its height: <b>V = πr²h</b>.",
+    "Base area: π × "+fmtNum(r)+"² = π × "+fmtNum(r*r)+" = "+fmtNum(r*r)+"π. Multiply by the height "+fmtNum(h)+": V = "+fmtNum(r*r)+"π × "+fmtNum(h)+" = <b>"+fmtNum(coef)+"π</b> exactly.",
+    "As a decimal, using π ≈ 3.14159: "+fmtNum(coef)+" × 3.14159 ≈ <b>"+dec.toFixed(2)+"</b>."],
+   "Answer: V = "+piAnswer(coef)+" (cubic units)","volume-surface-area");
+}
+function solveTriangleMissing(a,b){
+  if(a+b>=180){
+    botAnswer("Triangle angles — check the numbers",
+     ["The three angles of any triangle add to exactly <b>180°</b>, so the first two angles together must be <b>less</b> than 180°.","Here "+fmtNum(a)+"° + "+fmtNum(b)+"° = "+fmtNum(a+b)+"°, which leaves nothing for a third angle — this triangle cannot exist as written.","Check the numbers and try again — for example: <b>triangle angles 50 and 60</b>."],
+     "","triangle-types");
+    return;
+  }
+  var third=triangleThirdAngle(a,b);
+  botAnswer("Finding the missing triangle angle",
+   ["The three angles of <b>any</b> triangle add to exactly <b>180°</b> — tear the three corners off a paper triangle and they always line up into a straight line, which is 180°.",
+    "Add the angles you know: "+fmtNum(a)+"° + "+fmtNum(b)+"° = <b>"+fmtNum(a+b)+"°</b>.",
+    "Subtract from 180°: 180 − "+fmtNum(a+b)+" = <b>"+fmtNum(third)+"°</b>.",
+    "<b>Check:</b> "+fmtNum(a)+" + "+fmtNum(b)+" + "+fmtNum(third)+" = 180 ✔."],
+   "Answer: the third angle is "+fmtNum(third)+"°","triangle-types");
+}
+/* STAGED-FUNCTIONS-END */
 /* Safe arithmetic evaluator (no eval): + - * / parentheses, ^, decimals */
 function evalExpr(src){
   var tokens=[],i=0,s=src.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");
@@ -1847,6 +1940,56 @@ function runHelper(raw){
     var ptp=topicById("pythagorean-theorem");
     if(ptp){botAnswer("Let’s learn: "+ptp.title,["You asked about the <b>Pythagorean theorem</b> — a² + b² = c² for right triangles.","Give me two sides and I’ll find the third — try <b>legs 3 and 4</b>, or <b>hypotenuse 10, leg 6</b>. Or tap below to open the full lesson."],"",ptp.id);return;}
   }
+  /* STAGE D dispatch — circles, volume & surface area, missing triangle angles.
+     Every pattern requires a geometry keyword (circle / box / cube / cylinder /
+     triangle), so inputs the existing engines handle are never hijacked. */
+  (function(){
+    /* --- Triangle missing angle --- */
+    if(/triangle/.test(low)&&/\d/.test(low)){
+      var tNums=low.match(/\d+(?:\.\d+)?/g);
+      if(tNums&&tNums.length>=2){solveTriangleMissing(parseFloat(tNums[0]),parseFloat(tNums[1]));window.__stagedHandled=true;return;}
+    }
+    /* --- Circles: circumference / area from radius or diameter --- */
+    if(/circle|circumference/.test(low)){
+      var wantArea=/area/.test(low),wantCirc=/circumference|perimeter/.test(low);
+      var rM=low.match(/(?:radius|r)\s*(?:is|=|:)?\s*(\d+(?:\.\d+)?)/);
+      var dM=low.match(/(?:diameter|d)\s*(?:is|=|:)?\s*(\d+(?:\.\d+)?)/);
+      /* r=3 / d=10 shorthand: a bare "r 3" was caught above; also handle "r=3" where the generic radius regex already matched */
+      if(rM||dM){
+        var rr=dM?parseFloat(dM[1])/2:parseFloat(rM[1]);
+        var fromD=!!dM,dv=dM?parseFloat(dM[1]):null;
+        if(wantArea&&!wantCirc)solveCircleArea(rr,fromD,dv);
+        else if(wantCirc&&!wantArea)solveCircleCircumference(rr,fromD,dv);
+        else if(wantArea&&wantCirc){solveCircleCircumference(rr,fromD,dv);solveCircleArea(rr,fromD,dv);}
+        else{solveCircleCircumference(rr,fromD,dv);solveCircleArea(rr,fromD,dv);}
+        window.__stagedHandled=true;return;
+      }
+      /* "circumference 31.4 find radius" and other circle talk without r/d — fall through to lesson offer below */
+    }
+    /* --- Cylinder volume --- */
+    if(/cylinder/.test(low)&&/volume/.test(low)){
+      var crM=low.match(/(?:radius|r)\s*(?:is|=|:)?\s*(\d+(?:\.\d+)?)/);
+      var chM=low.match(/(?:height|h)\s*(?:is|=|:)?\s*(\d+(?:\.\d+)?)/);
+      if(crM&&chM){solveCylinderVolume(parseFloat(crM[1]),parseFloat(chM[1]));window.__stagedHandled=true;return;}
+      var cNums=low.match(/\d+(?:\.\d+)?/g);
+      if(cNums&&cNums.length>=2){solveCylinderVolume(parseFloat(cNums[0]),parseFloat(cNums[1]));window.__stagedHandled=true;return;}
+    }
+    /* --- Cube volume --- */
+    if(/cube/.test(low)&&/volume/.test(low)){
+      var cubeNums=low.match(/\d+(?:\.\d+)?/g);
+      if(cubeNums&&cubeNums.length>=1){solveCubeVolume(parseFloat(cubeNums[0]));window.__stagedHandled=true;return;}
+    }
+    /* --- Box volume / surface area --- */
+    if(/box|rectangular prism/.test(low)){
+      var bNums=low.match(/\d+(?:\.\d+)?/g);
+      if(bNums&&bNums.length>=3){
+        var bl=parseFloat(bNums[0]),bw=parseFloat(bNums[1]),bh=parseFloat(bNums[2]);
+        if(/surface area/.test(low)){solveBoxSurfaceArea(bl,bw,bh);window.__stagedHandled=true;return;}
+        if(/volume/.test(low)){solveBoxVolume(bl,bw,bh);window.__stagedHandled=true;return;}
+      }
+    }
+  })();
+  if(window.__stagedHandled){window.__stagedHandled=false;return;}
   /* STAGE C PART 2 dispatch — exponent rules, scientific notation, polynomial
      addition, FOIL, factoring, quadratics. Placed before the general arithmetic
      engine, but every pattern requires a letter base, a rule shape, or a keyword,
@@ -1963,7 +2106,7 @@ function runHelper(raw){
     }catch(e){/* fall through */}
   }
   botAnswer("Let’s set that one up together",
-   ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17","<b>Percents:</b> 25% of 80","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","<b>Rounding & factors:</b> round 4,672 to the nearest hundred · GCF of 12 and 18 · LCM of 4 and 6","<b>Decimals & mixed numbers:</b> 3.5 + 1.25 · 2.4 x 3 · 7.5 / 3 · 7/4 as a mixed number · 2 1/3 as an improper fraction · 1/2 divided by 1/4","<b>Algebra family:</b> solve 2x + 3 = x + 9 · solve x + 4 &gt; 7 · -2x ≤ 8 · |x| = 5 · |x - 2| = 3 · x + y = 10, x - y = 2 · f(x) = 2x + 1, f(3)","<b>Powers, polynomials &amp; quadratics:</b> x^2 * x^3 · (x^2)^3 · x^-2 · write 4500000 in scientific notation · 3.2 x 10^-4 as a normal number · (2x + 3) + (x + 5) · (x + 2)(x + 3) · factor x^2 + 5x + 6 · factor 6x + 9 · solve x^2 + 5x + 6 = 0 · use the quadratic formula for x^2 - 3x - 4 = 0","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
+   ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17","<b>Percents:</b> 25% of 80","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","<b>Rounding & factors:</b> round 4,672 to the nearest hundred · GCF of 12 and 18 · LCM of 4 and 6","<b>Decimals & mixed numbers:</b> 3.5 + 1.25 · 2.4 x 3 · 7.5 / 3 · 7/4 as a mixed number · 2 1/3 as an improper fraction · 1/2 divided by 1/4","<b>Algebra family:</b> solve 2x + 3 = x + 9 · solve x + 4 &gt; 7 · -2x ≤ 8 · |x| = 5 · |x - 2| = 3 · x + y = 10, x - y = 2 · f(x) = 2x + 1, f(3)","<b>Powers, polynomials &amp; quadratics:</b> x^2 * x^3 · (x^2)^3 · x^-2 · write 4500000 in scientific notation · 3.2 x 10^-4 as a normal number · (2x + 3) + (x + 5) · (x + 2)(x + 3) · factor x^2 + 5x + 6 · factor 6x + 9 · solve x^2 + 5x + 6 = 0 · use the quadratic formula for x^2 - 3x - 4 = 0","<b>Geometry:</b> circumference of a circle radius 5 · area of a circle with diameter 10 · circle r=3 area · volume of a box 3 by 4 by 5 · surface area of a box 3 4 5 · volume of a cylinder radius 2 height 7 · triangle angles 50 and 60 find the third","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
 }
 document.getElementById("helperForm").addEventListener("submit",function(e){e.preventDefault();runHelper(hInput.value);hInput.value="";});
 
@@ -2030,14 +2173,95 @@ safeInit("fracLab",function(){
   document.getElementById("fracCheck").addEventListener("click",function(){var T=targets[ti],need=T[2]*T[0]/T[1],ok=count()===need;recordAnswer(ok);document.getElementById("fracFb").textContent=ok?"Excellent! "+count()+"/"+T[2]+" equals "+T[0]+"/"+T[1]+" — same amount, smaller pieces. +10 XP":"Keep trying — "+T[0]+"/"+T[1]+" of "+T[2]+" means split "+T[2]+" into "+T[1]+" equal groups and take "+T[0]+" group(s): that's "+need+" pieces.";if(ok)P.badges.explorer=true,updateProgress();});
   document.getElementById("fracNew").addEventListener("click",function(){ti=(ti+1)%targets.length;draw();});
   draw();
-  var ps=document.getElementById("pctSlider");function pct(){var v=+ps.value;document.getElementById("pctVal").textContent=v;var save=Math.round(80*v/100*100)/100;document.getElementById("pctRead").textContent="You save $"+save+" · You pay $"+(80-save);document.getElementById("pctSteps").textContent=v+"% = "+(v/100)+" · "+(v/100)+" × 80 = $"+save+" off";}ps.addEventListener("input",pct);pct();
-  var ns=document.getElementById("nlSlider"),ticks=document.getElementById("nlTicks");var th="";for(var n=-10;n<=10;n++){var x=20+n*18+180-180; x=20+(n+10)*18; th+='<line x1="'+x+'" y1="22" x2="'+x+'" y2="34" stroke="currentColor"/><text x="'+x+'" y="50">'+n+'</text>';}ticks.innerHTML=th;
-  function nl(){var v=+ns.value;document.getElementById("nlVal").textContent=v;var x=20+(v+10)*18;var d=document.getElementById("nlDot"),t=document.getElementById("nlDotT");d.setAttribute("cx",x);t.setAttribute("x",x);t.textContent=v;document.getElementById("nlRead").textContent=v+" + 7 = "+(v+7)+" · "+v+" − 4 = "+(v-4)+" — watch the marker's home move on the line above.";}ns.addEventListener("input",nl);nl();
-  /* Graph */
-  function graph(){var m=+document.getElementById("gmSlider").value,b=+document.getElementById("gbSlider").value;document.getElementById("gmVal").textContent=m;document.getElementById("gbVal").textContent=b;document.getElementById("gEq").textContent="y = "+m+"x "+(b>=0?"+ "+b:"− "+Math.abs(b));var pts=[];for(var x=-5;x<=5;x++){var y=m*x+b;var sx=200+x*36,sy=130-y*18;pts.push(sx+","+sy);}var grid="";for(var g=-5;g<=5;g++){grid+='<line x1="'+(200+g*36)+'" y1="0" x2="'+(200+g*36)+'" y2="260" stroke="#ccc" stroke-width="1"/><line x1="0" y1="'+(130-g*18)+'" x2="400" y2="'+(130-g*18)+'" stroke="#ccc" stroke-width="1"/>';}document.getElementById("graphSvg").innerHTML=grid+'<line x1="200" y1="0" x2="200" y2="260" stroke="#888"/><line x1="0" y1="130" x2="400" y2="130" stroke="#888"/><polyline points="'+pts.join(" ")+'" fill="none" stroke="#0E7C6B" stroke-width="4" stroke-linecap="round"/><circle cx="200" cy="'+(130-b*18)+'" r="7" fill="#E85D3F"/>';}
-  document.getElementById("gmSlider").addEventListener("input",graph);document.getElementById("gbSlider").addEventListener("input",graph);graph();
-  function geo(){var w=+document.getElementById("gwSlider").value,h=+document.getElementById("ghSlider").value;document.getElementById("gwVal").textContent=w;document.getElementById("ghVal").textContent=h;var r=document.getElementById("geoRect");r.setAttribute("width",w*36);r.setAttribute("height",h*16);document.getElementById("geoRead").textContent="Area = "+w+" × "+h+" = "+(w*h)+" · Perimeter = 2×("+w+"+"+h+") = "+(2*(w+h));}
-  document.getElementById("gwSlider").addEventListener("input",geo);document.getElementById("ghSlider").addEventListener("input",geo);geo();
+  /* Pointer-drag helper: one finger / mouse / pen drags directly on a drawing.
+     Returns an object with bind(svg, onStart, onDrag) — onStart may return false to ignore. */
+  function svgPoint(svg,e,vbW,vbH){var r=svg.getBoundingClientRect();if(!r.width||!r.height)return {x:0,y:0};return {x:(e.clientX-r.left)/r.width*vbW,y:(e.clientY-r.top)/r.height*vbH};}
+  function bindDrag(svg,onStart,onDrag){
+    var activeId=null;
+    svg.addEventListener("pointerdown",function(e){
+      if(activeId!==null)return;
+      if(onStart(e)===false)return;
+      activeId=e.pointerId;
+      try{svg.setPointerCapture(e.pointerId);}catch(err){}
+      if(e.cancelable)e.preventDefault();
+    });
+    svg.addEventListener("pointermove",function(e){if(activeId!==null&&e.pointerId===activeId)onDrag(e);});
+    function endDrag(e){if(e.pointerId===activeId)activeId=null;}
+    svg.addEventListener("pointerup",endDrag);svg.addEventListener("pointercancel",endDrag);
+  }
+  function clampN(v,lo,hi){return Math.max(lo,Math.min(hi,v));}
+  var ps=document.getElementById("pctSlider");
+  function pct(){var v=+ps.value;document.getElementById("pctVal").textContent=v;var save=Math.round(80*v/100*100)/100;document.getElementById("pctRead").textContent="You save $"+save+" · You pay $"+(80-save);document.getElementById("pctSteps").textContent=v+"% = "+(v/100)+" · "+(v/100)+" × 80 = $"+save+" off";
+    var bx=20+(100-v)*3.6,pay=document.getElementById("pctPayRect"),sv=document.getElementById("pctSaveRect"),hd=document.getElementById("pctHandle"),ht=document.getElementById("pctHandleT"),hit=document.getElementById("pctHit");
+    if(pay){pay.setAttribute("width",Math.max(0,bx-20));} if(sv){sv.setAttribute("x",bx);sv.setAttribute("width",Math.max(0,380-bx));}
+    if(hd)hd.setAttribute("cx",bx); if(ht)ht.setAttribute("x",bx); if(hit)hit.setAttribute("cx",bx);}
+  ps.addEventListener("input",pct);pct();
+  var pctSvg=document.getElementById("pctSvg");
+  function pctFromPointer(e){var pt=svgPoint(pctSvg,e,400,96);var payFrac=clampN((pt.x-20)/360,0,1);var v=clampN(Math.round((1-payFrac)*100/5)*5,0,90);if(+ps.value!==v){ps.value=v;pct();}}
+  bindDrag(pctSvg,function(e){pctFromPointer(e);return true;},pctFromPointer);
+  var ns=document.getElementById("nlSlider"),ticks=document.getElementById("nlTicks");var th="";for(var n=-10;n<=10;n++){var x=20+(n+10)*18; th+='<line x1="'+x+'" y1="24" x2="'+x+'" y2="36" stroke="currentColor"/><text x="'+x+'" y="57">'+n+'</text>';}ticks.innerHTML=th;
+  function nl(){var v=+ns.value;document.getElementById("nlVal").textContent=v;var x=20+(v+10)*18;var d=document.getElementById("nlDot"),t=document.getElementById("nlDotT"),hit=document.getElementById("nlHit");d.setAttribute("cx",x);t.setAttribute("x",x);if(hit)hit.setAttribute("cx",x);t.textContent=v;document.getElementById("nlRead").textContent=v+" + 7 = "+(v+7)+" · "+v+" − 4 = "+(v-4)+" — drag the marker on the line itself to move its home.";}ns.addEventListener("input",nl);nl();
+  var nlSvg=document.getElementById("nlSvg");
+  function nlFromPointer(e){var pt=svgPoint(nlSvg,e,400,64);var v=clampN(Math.round((pt.x-20)/18-10),-10,10);if(+ns.value!==v){ns.value=v;nl();}}
+  bindDrag(nlSvg,function(e){nlFromPointer(e);return true;},nlFromPointer);
+  /* Graph — draggable: teal m handle changes slope, orange b handle / the line itself changes b */
+  var gmSlider=document.getElementById("gmSlider"),gbSlider=document.getElementById("gbSlider"),graphSvg=document.getElementById("graphSvg");
+  function graph(){var m=+gmSlider.value,b=+gbSlider.value;document.getElementById("gmVal").textContent=m;document.getElementById("gbVal").textContent=b;document.getElementById("gEq").textContent="y = "+m+"x "+(b>=0?"+ "+b:"− "+Math.abs(b));var pts=[];for(var x=-5;x<=5;x++){var y=m*x+b;var sx=200+x*36,sy=130-y*18;pts.push(sx+","+sy);}var grid="";for(var g=-5;g<=5;g++){grid+='<line x1="'+(200+g*36)+'" y1="0" x2="'+(200+g*36)+'" y2="260" stroke="#ccc" stroke-width="1"/><line x1="0" y1="'+(130-g*18)+'" x2="400" y2="'+(130-g*18)+'" stroke="#ccc" stroke-width="1"/>';}
+    var bY=130-b*18,mY=clampN(130-(2*m+b)*18,22,238);
+    graphSvg.innerHTML=grid+'<line x1="200" y1="0" x2="200" y2="260" stroke="#888"/><line x1="0" y1="130" x2="400" y2="130" stroke="#888"/>'
+    +'<polyline points="'+pts.join(" ")+'" fill="none" stroke="transparent" stroke-width="30" data-handle="line" style="pointer-events:stroke"/>'
+    +'<polyline points="'+pts.join(" ")+'" fill="none" stroke="#0E7C6B" stroke-width="4" stroke-linecap="round" style="pointer-events:none"/>'
+    +'<circle cx="200" cy="'+bY+'" r="27" fill="transparent" data-handle="b"/><circle cx="200" cy="'+bY+'" r="18" fill="#E85D3F" stroke="#fff" stroke-width="3" data-handle="b" class="drag-handle"/><text x="200" y="'+(bY+5)+'" text-anchor="middle" fill="#fff" font-weight="800" font-size="15" style="pointer-events:none">b</text>'
+    +'<circle cx="272" cy="'+mY+'" r="27" fill="transparent" data-handle="m"/><circle cx="272" cy="'+mY+'" r="18" fill="#0E7C6B" stroke="#fff" stroke-width="3" data-handle="m" class="drag-handle"/><text x="272" y="'+(mY+5)+'" text-anchor="middle" fill="#fff" font-weight="800" font-size="15" style="pointer-events:none">m</text>';}
+  gmSlider.addEventListener("input",graph);gbSlider.addEventListener("input",graph);graph();
+  var graphDrag={mode:null,startDataY:0,startB:0};
+  function graphDataY(e){var pt=svgPoint(graphSvg,e,400,260);return (130-pt.y)/18;}
+  function graphDragMove(e){
+    var dy=graphDataY(e),bCur=+gbSlider.value;
+    if(graphDrag.mode==="m"){var nm=clampN(Math.round((dy-bCur)/2),-3,3);if(+gmSlider.value!==nm){gmSlider.value=nm;graph();}}
+    else{var nb=graphDrag.mode==="b"?clampN(Math.round(dy),-5,5):clampN(Math.round(graphDrag.startB+(dy-graphDrag.startDataY)),-5,5);if(+gbSlider.value!==nb){gbSlider.value=nb;graph();}}
+  }
+  bindDrag(graphSvg,
+    function(e){
+      var h=e.target&&e.target.getAttribute?e.target.getAttribute("data-handle"):null;
+      graphDrag.mode=(h==="m"||h==="b")?h:"line";
+      graphDrag.startDataY=graphDataY(e);graphDrag.startB=+gbSlider.value;
+      if(graphDrag.mode!=="line")graphDragMove(e);
+      return true;
+    },
+    graphDragMove);
+  /* Geometry — draggable corner + edge handles, unit squares drawn and counted */
+  var gwSlider=document.getElementById("gwSlider"),ghSlider=document.getElementById("ghSlider"),geoSvg=document.getElementById("geoSvg");
+  var GEO_X=45,GEO_Y=28,CELL=28;
+  function geo(){var w=+gwSlider.value,h=+ghSlider.value;document.getElementById("gwVal").textContent=w;document.getElementById("ghVal").textContent=h;
+    var rw=w*CELL,rh=h*CELL,cx=GEO_X+rw,cy=GEO_Y+rh,i,lines="";
+    for(i=1;i<w;i++){var vx=GEO_X+i*CELL;lines+='<line x1="'+vx+'" y1="'+GEO_Y+'" x2="'+vx+'" y2="'+cy+'" stroke="#0E7C6B" stroke-width="1.5" opacity=".35"/>';}
+    for(i=1;i<h;i++){var hy=GEO_Y+i*CELL;lines+='<line x1="'+GEO_X+'" y1="'+hy+'" x2="'+cx+'" y2="'+hy+'" stroke="#0E7C6B" stroke-width="1.5" opacity=".35"/>';}
+    geoSvg.innerHTML='<rect x="'+GEO_X+'" y="'+GEO_Y+'" width="'+rw+'" height="'+rh+'" rx="4" fill="#E6F4F0"/>'+lines
+    +'<rect x="'+GEO_X+'" y="'+GEO_Y+'" width="'+rw+'" height="'+rh+'" rx="4" fill="none" stroke="#0E7C6B" stroke-width="3"/>'
+    +'<circle cx="'+cx+'" cy="'+(GEO_Y+rh/2)+'" r="27" fill="transparent" data-handle="right"/><circle cx="'+cx+'" cy="'+(GEO_Y+rh/2)+'" r="16" fill="#0E7C6B" stroke="#fff" stroke-width="3" data-handle="right" class="drag-handle"/><text x="'+cx+'" y="'+(GEO_Y+rh/2+5)+'" text-anchor="middle" fill="#fff" font-weight="800" font-size="14" style="pointer-events:none">↔</text>'
+    +'<circle cx="'+(GEO_X+rw/2)+'" cy="'+cy+'" r="27" fill="transparent" data-handle="bottom"/><circle cx="'+(GEO_X+rw/2)+'" cy="'+cy+'" r="16" fill="#0E7C6B" stroke="#fff" stroke-width="3" data-handle="bottom" class="drag-handle"/><text x="'+(GEO_X+rw/2)+'" y="'+(cy+5)+'" text-anchor="middle" fill="#fff" font-weight="800" font-size="14" style="pointer-events:none">↕</text>'
+    +'<circle cx="'+cx+'" cy="'+cy+'" r="28" fill="transparent" data-handle="corner"/><circle cx="'+cx+'" cy="'+cy+'" r="19" fill="#E85D3F" stroke="#fff" stroke-width="3.5" data-handle="corner" class="drag-handle"/><text x="'+cx+'" y="'+(cy+6)+'" text-anchor="middle" fill="#fff" font-weight="800" font-size="16" style="pointer-events:none">↘</text>';
+    document.getElementById("geoRead").textContent="Area = "+w+" × "+h+" = "+(w*h)+" squares · Perimeter = 2×("+w+"+"+h+") = "+(2*(w+h));}
+  gwSlider.addEventListener("input",geo);ghSlider.addEventListener("input",geo);geo();
+  var geoDrag={mode:null};
+  function geoDragMove(e){
+    var pt=svgPoint(geoSvg,e,400,300);
+    if(geoDrag.mode==="corner"||geoDrag.mode==="right"){var nw=clampN(Math.round((pt.x-GEO_X)/CELL),2,10);if(+gwSlider.value!==nw)gwSlider.value=nw;}
+    if(geoDrag.mode==="corner"||geoDrag.mode==="bottom"){var nh=clampN(Math.round((pt.y-GEO_Y)/CELL),2,8);if(+ghSlider.value!==nh)ghSlider.value=nh;}
+    geo();
+  }
+  bindDrag(geoSvg,
+    function(e){
+      var h=e.target&&e.target.getAttribute?e.target.getAttribute("data-handle"):null;
+      if(h==="corner"||h==="right"||h==="bottom"){geoDrag.mode=h;return true;}
+      var pt=svgPoint(geoSvg,e,400,300),w=+gwSlider.value,hh=+ghSlider.value,cx=GEO_X+w*CELL,cy=GEO_Y+hh*CELL;
+      var nearCorner=Math.abs(pt.x-cx)<=38&&Math.abs(pt.y-cy)<=38;
+      var inside=pt.x>=GEO_X-6&&pt.x<=cx+6&&pt.y>=GEO_Y-6&&pt.y<=cy+6;
+      if(nearCorner||inside){geoDrag.mode="corner";geoDragMove(e);return true;}
+      return false;
+    },
+    geoDragMove);
   /* Drag & drop ordering */
   var dragVals=[],placed=[],selectedChip=null;
   function newDrag(){dragVals=[3, -2, 0.5, 7, -5].sort(function(){return Math.random()-.5;});placed=[null,null,null,null,null];var chips=document.getElementById("dragChips");chips.innerHTML="";dragVals.forEach(function(v){var c=document.createElement("button");c.type="button";c.className="drag-chip";c.textContent=v;c.draggable=true;c.addEventListener("dragstart",function(e){e.dataTransfer.setData("text/plain",String(v));});c.addEventListener("click",function(){selectedChip=v;document.getElementById("dragFb").textContent="Selected "+v+" — now tap a box below.";});chips.appendChild(c);});drawSlots();}
@@ -2112,7 +2336,19 @@ document.getElementById("runTests").addEventListener("click",function(){
   ["Quadratic formula: x^2 − 3x − 4 = 0 → x = 4 or −1",(function(){var r=quadSolvePure(1,-3,-4).roots;return r.indexOf(4)>-1&&r.indexOf(-1)>-1&&16-12-4===0&&1+3-4===0;})()],
   ["Quadratic by factoring: x^2 + 5x + 6 = 0 → x = −2 or −3",(function(){var r=quadSolvePure(1,5,6).roots;return r.indexOf(-2)>-1&&r.indexOf(-3)>-1&&4-10+6===0&&9-15+6===0;})()],
   ["Quadratic irrational: x^2 − 2 = 0 → x ≈ ±1.41 (rounded)",(function(){var r=quadSolvePure(1,0,-2).roots;return Math.abs(r[0]-Math.SQRT2)<1e-9&&Math.round(r[0]*100)/100===1.41;})()],
-  ["Quadratic no real roots: x^2 + 1 = 0 → D < 0",quadSolvePure(1,0,1).D===-4&&quadSolvePure(1,0,1).roots.length===0]];
+  ["Quadratic no real roots: x^2 + 1 = 0 → D < 0",quadSolvePure(1,0,1).D===-4&&quadSolvePure(1,0,1).roots.length===0],
+  ["Circle circumference: r = 5 → 10π ≈ 31.42",Math.abs(circleCircumference(5)-31.4159)<1e-9&&(Math.round(circleCircumference(5)*100)/100).toFixed(2)==="31.42"],
+  ["Circle area: r = 5 → 25π ≈ 78.54",Math.abs(circleArea(5)-78.53975)<1e-9&&(Math.round(circleArea(5)*100)/100).toFixed(2)==="78.54"],
+  ["Circle area from diameter: d = 10 → r = 5 → 25π ≈ 78.54",Math.abs(circleArea(10/2)-circleArea(5))<1e-9],
+  ["Circle area symbolic: r = 3 → 9π ≈ 28.27",Math.abs(circleArea(3)-28.27431)<1e-9&&(Math.round(circleArea(3)*100)/100).toFixed(2)==="28.27"],
+  ["Circle circumference: r = 3 → 6π ≈ 18.85",(Math.round(circleCircumference(3)*100)/100).toFixed(2)==="18.85"],
+  ["Box volume: 3 × 4 × 5 = 60",boxVolume(3,4,5)===60],
+  ["Box surface area: 3 × 4 × 5 → 2(12 + 15 + 20) = 94",boxSurfaceArea(3,4,5)===94],
+  ["Cube volume: side 2 → 8",cubeVolume(2)===8],
+  ["Cube surface area: side 2 → 24",cubeSurfaceArea(2)===24],
+  ["Cylinder volume: r = 2, h = 7 → 28π ≈ 87.96",Math.abs(cylinderVolume(2,7)-87.96452)<1e-9&&(Math.round(cylinderVolume(2,7)*100)/100).toFixed(2)==="87.96"],
+  ["Triangle missing angle: 50° + 60° → 70°",triangleThirdAngle(50,60)===70&&50+60+triangleThirdAngle(50,60)===180],
+  ["Triangle missing angle: 90° + 30° → 60°",triangleThirdAngle(90,30)===60&&90+30+triangleThirdAngle(90,30)===180]];
   var passed=tests.filter(function(t){return t[1];}).length;
   document.getElementById("testResults").innerHTML=tests.map(function(t){return '<div class="test-row"><span>'+t[0]+'</span><span class="'+(t[1]?"pass":"fail")+'">'+(t[1]?"PASS":"FAIL")+'</span></div>';}).join("")+'<p style="font-weight:800;margin-top:10px">'+passed+" / "+tests.length+" accuracy tests passed in your browser just now.</p>";
 });
