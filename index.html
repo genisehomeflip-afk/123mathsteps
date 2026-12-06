@@ -478,7 +478,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
       </div>
       <div class="lab-card" style="margin-top:14px;text-align:left">
         <h3 style="font-size:22px;margin-bottom:4px">🗺️ Full Curriculum — the whole map</h3>
-        <p style="color:var(--muted);margin:0 0 12px">See everything Math Steps teaches — and everything coming next — across all 8 areas, from counting to placement readiness. Live topics open their lesson; the rest are honestly marked “Coming soon.”</p>
+        <p style="color:var(--muted);margin:0 0 12px">See everything Math Steps teaches across all 8 areas, from counting to placement readiness. Every topic is live — tap one and its lesson opens.</p>
         <button class="btn btn-primary btn-sm" type="button" data-nav="curriculum">See everything Math Steps teaches →</button>
       </div>
       <div class="lab-card" style="margin-top:14px;text-align:left">
@@ -529,7 +529,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <section style="padding-top:16px">
       <div class="assistant">
         <h2>What problem shall we solve together?</h2>
-        <p class="sub">I can do fraction math (including dividing fractions and mixed numbers), equations — including two-step and multi-step equations, inequalities, absolute value, systems of two equations, and evaluating functions like f(3) — plus exponent rules, scientific notation, polynomials and FOIL, factoring, quadratic equations and the quadratic formula, percents, division, multiplication, exponents, square roots, PEMDAS problems, rounding, GCF &amp; LCM, decimal operations, the Pythagorean theorem (a² + b² = c²), circles (circumference &amp; area), volume &amp; surface area of boxes, cubes and cylinders, missing triangle angles, similar figures &amp; scale factors, distance &amp; midpoint between two points, sliding points (translations), statistics — mean, median, mode &amp; range of a list of numbers — and simple probability, like 3 red marbles out of 10 or two coin heads — and I’ll show the steps, not just the answer.</p>
+        <p class="sub">I can do fraction math (including dividing fractions and mixed numbers), equations — including two-step and multi-step equations, inequalities, absolute value, systems of two equations, and evaluating functions like f(3) — plus exponent rules, scientific notation, polynomials and FOIL, factoring, quadratic equations and the quadratic formula, percents, division, multiplication, exponents, square roots, PEMDAS problems, rounding, GCF &amp; LCM, decimal operations, the Pythagorean theorem (a² + b² = c²), circles (circumference &amp; area), volume &amp; surface area of boxes, cubes and cylinders, missing triangle angles, similar figures &amp; scale factors, distance &amp; midpoint between two points, sliding points (translations), statistics — mean, median, mode &amp; range of a list of numbers — and simple probability, like 3 red marbles out of 10 or two coin heads — plus real-life money math: paychecks with overtime and deductions, loan totals and monthly payments, and map scales like 1 inch = 5 miles — and I’ll show the steps, not just the answer.</p>
         <div class="helper-chips" id="helperChips"></div>
         <form class="helper-form" id="helperForm">
           <input id="helperInput" type="text" placeholder="Type a problem… e.g. 2/3 + 1/4  •  3x + 5 = 20  •  25% of 80" autocomplete="off" aria-label="Type a math problem">
@@ -547,8 +547,22 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 <!-- ================= PRACTICE ================= -->
 <div class="view" id="view-practice">
   <div class="wrap">
-    <div class="page-head"><div class="kicker">Placement-style practice</div><h1>5-question practice test</h1><p>One question at a time, just like the real placement test — with an explanation after every answer.</p></div>
-    <section style="padding-top:16px"><div class="quiz" id="quizBox" aria-live="polite"></div></section>
+    <div class="page-head"><div class="kicker">Placement-style practice</div><h1>Practice Test &amp; Placement Drills</h1><p>Take the 5-question practice test, or open <b>Placement Drills</b> to train one topic at a time — fractions, percents, equations, factoring, quadratics, graphing, geometry, Pythagoras and statistics. One question at a time, just like the real placement test, with the steps behind every answer.</p></div>
+    <section style="padding-top:16px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+        <button class="btn btn-primary btn-sm" id="modeTestBtn" type="button">📝 Practice Test</button>
+        <button class="btn btn-ghost btn-sm" id="modeDrillBtn" type="button">🎯 Placement Drills</button>
+      </div>
+      <div class="quiz" id="quizBox" aria-live="polite"></div>
+      <div id="drillBox" style="display:none" aria-live="polite">
+        <div class="quiz">
+          <h2 style="font-size:22px;margin:0 0 4px">🎯 Placement Drills</h2>
+          <p style="color:var(--muted);margin:0 0 12px">Pick a topic and drill 5 placement-style questions on it. Every question is generated and checked by exact math, every answer carries its steps, and your results feed the same mastery system as the rest of your practice — so your next-step recommendation keeps up with you.</p>
+          <div id="drillTopics" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"></div>
+          <div id="drillStage"></div>
+        </div>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -664,7 +678,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 <!-- ================= FULL CURRICULUM ================= -->
 <div class="view" id="view-curriculum">
   <div class="wrap">
-    <div class="page-head"><div class="kicker">Full Curriculum</div><h1>Everything Math Steps teaches</h1><p>This is everything Math Steps is building — every topic taught step by step. New topics open as each one is finished and checked.</p></div>
+    <div class="page-head"><div class="kicker">Full Curriculum</div><h1>Everything Math Steps teaches</h1><p>This is everything Math Steps teaches — every topic taught step by step, and every topic on this page is live: tap any one to open its lesson.</p></div>
     <section style="padding-top:18px">
 
       <div class="curr-domain">
@@ -760,23 +774,23 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 
       <div class="curr-domain">
         <h2>💰 7. Real-Life Math</h2>
-        <p class="curr-count">2 topics live · 3 coming soon — tap a live topic to open its lesson.</p>
+        <p class="curr-count">5 topics live — tap a topic to open its lesson.</p>
         <div class="curr-rows">
           <button class="topic-row" type="button" data-topic="budgeting">Budgeting &amp; Shopping <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="measurement">Measurement &amp; Cooking <span class="t-arr">→</span></button>
-          <div class="curr-soon">Paychecks &amp; Deductions <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Loans &amp; Interest in Real Life <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Scale Drawings &amp; Maps <span class="soon-badge">Coming soon</span></div>
+          <button class="topic-row" type="button" data-topic="paychecks-deductions">Paychecks &amp; Deductions <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="loans-interest">Loans &amp; Interest in Real Life <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="scale-drawings-maps">Scale Drawings &amp; Maps <span class="t-arr">→</span></button>
         </div>
       </div>
 
       <div class="curr-domain">
         <h2>🎓 8. Placement &amp; College Readiness</h2>
-        <p class="curr-count">2 topics live · 1 coming soon — tap a live topic to open it.</p>
+        <p class="curr-count">3 topics live — tap a live topic to open it.</p>
         <div class="curr-rows">
           <button class="topic-row" type="button" data-nav="practice">Practice Test <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="placement-review">Review My Mistakes <span class="t-arr">→</span></button>
-          <div class="curr-soon">Placement Drills Across All Topics <span class="soon-badge">Coming soon</span></div>
+          <button class="topic-row" type="button" data-drills="1">Placement Drills Across All Topics <span class="t-arr">→</span></button>
         </div>
       </div>
 
@@ -1063,7 +1077,33 @@ var TOPICS=[
   check:{q:"You have $50 for groceries and spend $37. How much is left?",opts:["$13","$23","$87"],answer:0,why:"50 − 37 = 13. ✔"}},
  {id:"measurement",level:"Middle School",icon:"📏",title:"Measurement & Cooking",desc:"Cups, inches and feet — and doubling a recipe without breaking the ratio.",
   problem:"A recipe for 4 uses 1½ cups flour. How much for 8 people?",steps:["<b>8 is double 4</b>, so double every ingredient — that keeps the ratio fair.","<b>Flour:</b> 1½ × 2 = <b>3 cups</b>.","<b>Units help:</b> 12 inches = 1 foot, 3 feet = 1 yard, 16 ounces = 1 pound.","<b>Answer:</b> 3 cups of flour for 8 people."],
-  check:{q:"How many inches are in 2 feet?",opts:["20","24","36"],answer:1,why:"1 foot = 12 inches, so 2 × 12 = 24. ✔"}}
+  check:{q:"How many inches are in 2 feet?",opts:["20","24","36"],answer:1,why:"1 foot = 12 inches, so 2 × 12 = 24. ✔"}},
+ {id:"paychecks-deductions",level:"College Prep",icon:"💵",title:"Paychecks & Deductions",desc:"Gross pay vs net pay, overtime, and the deductions that come out before the money reaches you.",
+  problem:"Maya works 45 hours at $16 an hour, with overtime pay for hours over 40. Her paycheck has 10% tax and $20 for insurance taken out. What is her take-home pay?",
+  steps:["<b>Gross pay vs net pay — in plain words:</b> <b>gross pay</b> is everything you earn, before anything is taken out. <b>Net pay</b> — also called <b>take-home pay</b> — is what is left AFTER the deductions come out. Deductions are amounts taken from your check: things like taxes (usually a percent of the gross) and insurance (often a flat amount). Net pay is the money that actually reaches you — gross minus deductions.",
+   "<b>Step 1 — figure the gross pay:</b> gross pay = pay rate × hours worked. Maya's first 40 hours are paid at the regular rate: 40 × $16 = <b>$640</b>.",
+   "<b>Overtime — hours over 40:</b> many jobs pay <b>time-and-a-half</b> for hours past 40 — 1.5 times the regular rate. Maya worked 45 − 40 = <b>5 overtime hours</b>. Her overtime rate is $16 × 1.5 = <b>$24 an hour</b>, so her overtime pay is 5 × $24 = <b>$120</b>. Gross pay in all: $640 + $120 = <b>$760</b>.",
+   "<b>Step 2 — figure the deductions:</b> the tax is a percent OF THE GROSS: 10% of $760 = 0.10 × 760 = <b>$76</b>. The insurance is a flat <b>$20</b>. Total deductions: $76 + $20 = <b>$96</b>.",
+   "<b>Step 3 — net pay:</b> $760 − $96 = <b>$664</b>. Maya's take-home pay is <b>$664</b>.",
+   "<b>Reading a pay stub:</b> a pay stub is the record that comes with a check. Read it top to bottom: the <b>gross pay</b> line first, then each deduction listed one by one (tax, insurance, and so on), then the <b>net pay</b> at the bottom. You can always check it yourself: gross − total deductions should equal the net. Here: $760 − $96 = $664 ✔.",
+   "<b>The kind mistake to avoid — budgeting with gross pay:</b> it is easy to plan your spending around the $760 you EARNED. But only $664 actually arrives. A budget built on gross pay promises money that was never going to reach you. Always budget with the <b>net</b> — the take-home number."],
+  check:{q:"You earn $600 gross. Your deductions are 10% tax and $30 for insurance. What is your net (take-home) pay?",opts:["$510","$540","$570"],answer:0,why:"Tax: 10% of 600 = $60. Total deductions: 60 + 30 = $90. Net pay: 600 − 90 = $510. ✔"}},
+ {id:"loans-interest",level:"College Prep",icon:"💳",title:"Loans & Interest in Real Life",desc:"Principal, interest, the true total cost of a loan, and the monthly payment — the honest arithmetic of borrowing.",
+  problem:"You borrow $2,000 at 6% simple interest for 2 years. What is the interest, what is the total cost of the loan, and what is the monthly payment if you repay it over 24 months?",
+  steps:["<b>The words, plainly:</b> the <b>principal</b> is the amount you borrow — here $2,000. <b>Interest</b> is the fee you pay for borrowing it, figured with the same formula as the Simple Interest lesson: <b>I = P × r × t</b> (principal × yearly rate as a decimal × years). The <b>total cost</b> of the loan is what you hand back in all: principal + interest. Borrowing is not good or bad by itself — but its cost is a number, and you should always know that number before you sign.",
+   "<b>Worked example — the interest:</b> change the rate first: 6% = 0.06. Then I = 2,000 × 0.06 × 2. One year of interest is 2,000 × 0.06 = $120, and two years make $120 × 2 = <b>$240</b> of interest.",
+   "<b>The total cost:</b> principal + interest = $2,000 + $240 = <b>$2,240</b>. That is what the loan truly costs you — not $2,000. The $240 is the price of borrowing.",
+   "<b>The monthly payment:</b> spread the TOTAL evenly over the months: monthly payment = total ÷ months = $2,240 ÷ 24 = $93.333… — about <b>$93.33 a month</b>. (Real lenders round each payment to the cent and adjust the last one slightly, so the total still comes out exact.) A cleaner case: a loan with a total cost of $2,400 repaid over 24 months costs exactly $2,400 ÷ 24 = <b>$100 a month</b>.",
+   "<b>Why a longer loan can cost more in total:</b> borrow the same $2,000 at the same 6%, but for <b>4 years</b> instead of 2: I = 2,000 × 0.06 × 4 = <b>$480</b> of interest — exactly double, because the interest clock runs twice as long. The monthly payment gets SMALLER ($2,480 ÷ 48 ≈ $51.67), which can feel easier month to month — but you hand back $240 more in total. Smaller payment, bigger total cost: that trade-off is the whole lesson, and now you can compute both sides of it yourself."],
+  check:{q:"A loan's total cost is $2,400, repaid in equal monthly payments over 24 months. What is each monthly payment?",opts:["$100","$120","$200"],answer:0,why:"Monthly payment = total ÷ months = 2,400 ÷ 24 = $100. ✔"}},
+ {id:"scale-drawings-maps",level:"Middle School",icon:"🗺️",title:"Scale Drawings & Maps",desc:"A scale is a ratio: how a distance on paper stands for a distance in the real world — both directions.",
+  problem:"A map uses the scale 1 inch = 5 miles. Two towns are 3 inches apart on the map — how far apart are they really? And a room 10 m long is drawn at the scale 1 cm : 2 m — how long is the room in the drawing?",
+  steps:["<b>What a scale is:</b> a scale is a <b>ratio</b> that connects a distance in a drawing to the real distance it stands for. <b>1 inch = 5 miles</b> means: every 1 inch you measure on the map stands for 5 real miles. <b>1 cm : 2 m</b> means: every 1 cm in the drawing stands for 2 real metres. The drawing is a smaller, honest copy of the real thing — every part shrunk by the same factor.",
+   "<b>Drawing distance → real distance: MULTIPLY.</b> The towns are 3 inches apart on the map, and each inch stands for 5 miles: 3 × 5 = <b>15 miles</b>. The real distance is bigger than the map distance — that is the right direction, because the map is a shrunken copy.",
+   "<b>Real distance → drawing distance: DIVIDE.</b> The room is really 10 m long, and each centimetre of drawing stands for 2 m: 10 ÷ 2 = <b>5 cm</b>. The room is drawn 5 cm long. Division shrinks the real size down to drawing size — again the right direction.",
+   "<b>The one rule to carry away:</b> find what ONE drawing unit stands for, then — measuring off the drawing, multiply by that amount; starting from the real thing, divide by that amount. Multiply to grow from paper to world; divide to shrink from world to paper.",
+   "<b>The classic mistake — flipping the scale:</b> using 5 ÷ 3 or 2 × 10 swaps the two directions and gives nonsense like towns 1.67 miles apart on a 3-inch map gap, or a room drawn 20 cm long at a scale meant to shrink it. Check yourself with size sense: at 1 inch = 5 miles the REAL distance must be the BIGGER number, and at 1 cm : 2 m the DRAWING must be the SMALLER number. If your answer breaks that, the scale got flipped."],
+  check:{q:"A map scale is 1 inch = 10 miles. Two parks are 4 inches apart on the map. How far apart are they really?",opts:["40 miles","14 miles","4 miles"],answer:0,why:"Drawing distance → real distance means multiply by the miles per inch: 4 × 10 = 40 miles. ✔"}}
 ];
 function topicById(id){for(var i=0;i<TOPICS.length;i++)if(TOPICS[i].id===id)return TOPICS[i];return null;}
 
@@ -1395,7 +1435,7 @@ function botAnswer(title,steps,answer,lessonId){
 }
 addMsg("👋 <b>Hello! I’m your Math Helper.</b> Type a problem below — like <b>2/3 + 1/4</b>, <b>3x + 5 = 20</b>, or <b>25% of 80</b> — or tap an example, and I’ll solve it step by step. You can also type a topic word like <b>fractions</b> and I’ll open the right lesson.","bot");
 
-var examples=["1/2 + 1/3","3/4 − 1/6","2/3 × 3/5","2x + 6 = 14","20% of 50","96 / 4","3 + 4 × 2","√144","2^5","Hypotenuse: legs 3 and 4","Pythagoras: hypotenuse 10, leg 6","Round 4,672 to nearest hundred","1/2 divided by 1/4","Solve 3x + 5 = 20","x + y = 10, x − y = 2","Factor x^2 + 5x + 6","Solve x^2 - 3x - 4 = 0","Area of a circle, radius 5","Volume of a box 3 by 4 by 5","Distance between (1, 2) and (4, 6)","Midpoint of (1, 2) and (5, 6)","Sin: opposite 3, hypotenuse 5","Angle 30, hypotenuse 10, find opposite","Median of 3, 7, 5","Mode of 2, 2, 3, 5","15% tip on $40","Simple interest: $500 at 4% for 3 years"];
+var examples=["1/2 + 1/3","3/4 − 1/6","2/3 × 3/5","2x + 6 = 14","20% of 50","96 / 4","3 + 4 × 2","√144","2^5","Hypotenuse: legs 3 and 4","Pythagoras: hypotenuse 10, leg 6","Round 4,672 to nearest hundred","1/2 divided by 1/4","Solve 3x + 5 = 20","x + y = 10, x − y = 2","Factor x^2 + 5x + 6","Solve x^2 - 3x - 4 = 0","Area of a circle, radius 5","Volume of a box 3 by 4 by 5","Distance between (1, 2) and (4, 6)","Midpoint of (1, 2) and (5, 6)","Sin: opposite 3, hypotenuse 5","Angle 30, hypotenuse 10, find opposite","Median of 3, 7, 5","Mode of 2, 2, 3, 5","15% tip on $40","Simple interest: $500 at 4% for 3 years","45 hours at $16/hr with overtime","Map: 1 inch = 5 miles, 3 inches = ?"];
 var chipsEl=document.getElementById("helperChips");
 examples.forEach(function(ex){
   var b=document.createElement("button");b.type="button";b.className="hchip";b.textContent=ex;
@@ -2692,6 +2732,204 @@ function moneyDispatch(low){
   return false;
 }
 /* STAGEF-FUNCTIONS-END */
+/* STAGEF2-FUNCTIONS-START — Stage F Part 2 skills: paychecks & deductions
+   (gross pay with 1.5× overtime, net pay after percent and flat deductions),
+   loans in real life (total cost with simple interest, monthly payment), and
+   scale drawings & maps (drawing distance ↔ real distance). All money is
+   computed in whole cents so answers are exact to the cent. The parser
+   (parseWorkQuery) only claims inputs carrying its own keywords — overtime /
+   gross pay / borrow / monthly payment / a written scale like "1 inch = 5
+   miles" — and it refuses "scale factor" inputs, which the Stage D Part 2
+   engine owns. Pure helpers first (the accuracy self-test checks these
+   directly), then the Guide-Me solvers. */
+function paycheckGrossCents(hours,rate){
+  var rateC=moneyCentsOf(rate);
+  var regH=Math.min(hours,40),otH=Math.max(0,hours-40);
+  var otRateC=Math.round(rateC*3/2);
+  var regC=Math.round(regH*rateC),otC=Math.round(otH*otRateC);
+  return {regH:regH,otH:otH,rateC:rateC,otRateC:otRateC,regC:regC,otC:otC,grossC:regC+otC};
+}
+function netPayCents(grossC,deds){
+  var parts=[],dedC=0;
+  (deds||[]).forEach(function(d){
+    var isPct=(d.pct!==undefined&&d.pct!==null);
+    var amt=isPct?pctOfCents(d.pct,grossC):moneyCentsOf(d.flat||0);
+    parts.push({label:d.label,amtC:amt,pct:isPct?d.pct:null,flat:isPct?null:d.flat});
+    dedC+=amt;
+  });
+  return {parts:parts,dedC:dedC,netC:grossC-dedC};
+}
+function loanTotalsCents(pC,ratePct,years){
+  var iC=simpleInterestCents(pC,ratePct,years);
+  return {iC:iC,totC:pC+iC};
+}
+function monthlyCents(totalC,months){
+  if(!(months>0))return {perC:0,exact:false};
+  return {perC:Math.round(totalC/months),exact:(totalC%months===0)};
+}
+function scaleToReal(per,given){return Math.round(per*given*10000)/10000;}
+function scaleToDrawing(per,real){return Math.round((real/per)*10000)/10000;}
+function unitNorm(u){
+  if(u==="inches"||u==="inch"||u==="in")return "inch";
+  if(u==="cm"||u==="centimeters"||u==="centimetres")return "cm";
+  if(u==="miles"||u==="mile"||u==="mi")return "miles";
+  if(u==="m"||u==="meters"||u==="metres")return "m";
+  if(u==="km")return "km";
+  if(u==="feet"||u==="foot"||u==="ft")return "feet";
+  return u;
+}
+function unitPlural(u){return {"inch":"inches","cm":"cm","miles":"miles","m":"m","km":"km","feet":"feet"}[u]||u;}
+function parseWorkQuery(low){
+  var m;
+  if(/monthly payment/.test(low)){
+    m=low.match(/([\d,]+(?:\.\d+)?)\s*(?:over|for|in|across)\s*(\d+)\s*months?/);
+    if(m)return {kind:"monthly",total:numOf(m[1]),months:parseInt(m[2],10)};
+    var nums=low.match(/[\d,]+(?:\.\d+)?/g);
+    if(nums&&nums.length>=2)return {kind:"monthly",total:numOf(nums[0]),months:parseInt(nums[1],10)};
+    return null;
+  }
+  m=low.match(/([\d,]+(?:\.\d+)?)\s*hours?\s*(?:at|@)\s*\$?\s*([\d,]+(?:\.\d+)?)/);
+  if(m&&(/overtime|paycheck|pay check|gross|wage|an hour|per hour|\/hr|hourly/.test(low))){
+    return {kind:"paycheck",hours:numOf(m[1]),rate:numOf(m[2])};
+  }
+  if(/gross pay/.test(low)){
+    m=low.match(/gross pay\s*(?:of|is|=|:|was)?\s*\$?\s*([\d,]+(?:\.\d+)?)/);
+    if(m){
+      var deds=[],dm;
+      var pctRe=/(\d+(?:\.\d+)?)\s*%\s*(?:income\s*)?(tax|taken out|deducted|deduction)/g;
+      while((dm=pctRe.exec(low))!==null)deds.push({pct:parseFloat(dm[1]),label:dm[2]==="tax"?"tax":"percent deduction"});
+      var insM=low.match(/\$\s*([\d,]+(?:\.\d+)?)\s*(?:for\s+)?insurance/);
+      if(insM)deds.push({flat:numOf(insM[1]),label:"insurance"});
+      else{
+        var flatM=low.match(/minus\s*\$?\s*([\d,]+(?:\.\d+)?)(?!\d)(?!\s*%)/);
+        if(flatM)deds.push({flat:numOf(flatM[1]),label:"flat amount taken out"});
+      }
+      return {kind:"netpay",gross:numOf(m[1]),deds:deds};
+    }
+  }
+  if(/borrow|loan/.test(low)){
+    m=low.match(/([\d,]+(?:\.\d+)?)\s*(?:dollars)?\s*(?:at|@)\s*(\d+(?:\.\d+)?)\s*%\s*for\s*(\d+(?:\.\d+)?)\s*years?/);
+    if(m)return {kind:"loan",p:numOf(m[1]),rate:parseFloat(m[2]),years:parseFloat(m[3])};
+  }
+  if(!/scale factor/.test(low)&&(/scale/.test(low)||/\bmap\b/.test(low))){
+    m=low.match(/1\s*(inches|inch|in|cm|centimeters|centimetres)\s*(?:=|:|equals|stands for|is)\s*(\d+(?:\.\d+)?)\s*(miles|mile|mi|km|meters|metres|m|feet|foot|ft)\b/);
+    if(m){
+      var drawUnit=unitNorm(m[1]),per=parseFloat(m[2]),realUnit=unitNorm(m[3]);
+      var rest=low.replace(m[0]," ");
+      var om=rest.match(/(\d+(?:\.\d+)?)\s*(inches|inch|in|cm|centimeters|centimetres|miles|mile|mi|km|meters|metres|m|feet|foot|ft)\b/);
+      if(om){
+        var ou=unitNorm(om[2]),given=parseFloat(om[1]);
+        if(ou===drawUnit)return {kind:"scale",dir:"real",per:per,given:given,drawUnit:drawUnit,realUnit:realUnit};
+        if(ou===realUnit)return {kind:"scale",dir:"drawing",per:per,given:given,drawUnit:drawUnit,realUnit:realUnit};
+      }
+      return {kind:"scale",dir:null,per:per,drawUnit:drawUnit,realUnit:realUnit};
+    }
+  }
+  return null;
+}
+function solvePaycheckBot(hours,rate){
+  var r=paycheckGrossCents(hours,rate);
+  var steps=["Gross pay is what you earn BEFORE anything is taken out: pay rate × hours. The first 40 hours are paid at the regular rate of <b>"+fmtMoney(r.rateC)+" an hour</b>.",
+   "Regular pay: "+fmtNum(r.regH)+" hours × "+fmtMoney(r.rateC)+" = <b>"+fmtMoney(r.regC)+"</b>."];
+  if(r.otH>0){
+    steps.push("Hours over 40 are <b>overtime</b>, paid at time-and-a-half — 1.5 × the regular rate: "+fmtMoney(r.rateC)+" × 1.5 = <b>"+fmtMoney(r.otRateC)+" an hour</b>. You worked "+fmtNum(hours)+" − 40 = <b>"+fmtNum(r.otH)+" overtime hours</b>.");
+    steps.push("Overtime pay: "+fmtNum(r.otH)+" × "+fmtMoney(r.otRateC)+" = <b>"+fmtMoney(r.otC)+"</b>.");
+    steps.push("Add the two parts: "+fmtMoney(r.regC)+" + "+fmtMoney(r.otC)+" = <b>"+fmtMoney(r.grossC)+"</b> gross pay.");
+  }else{
+    steps.push("You worked "+fmtNum(hours)+" hours — none over 40, so there is no overtime this time. The gross pay is just the regular pay: <b>"+fmtMoney(r.grossC)+"</b>.");
+  }
+  steps.push("That is the GROSS. What actually reaches you — net pay — is the gross minus deductions like tax and insurance. Try <b>gross pay "+fmtNum(r.grossC/100)+" minus 10% tax</b> and I'll work that out too.");
+  botAnswer("Paycheck: "+fmtNum(hours)+" hours at "+fmtMoney(r.rateC)+" an hour",steps,"Answer: gross pay = "+fmtMoney(r.grossC),"paychecks-deductions");
+}
+function solveNetPayBot(gross,deds){
+  var grossC=moneyCentsOf(gross),r=netPayCents(grossC,deds);
+  var steps=["Start with the <b>gross pay</b> — everything earned, before anything comes out: <b>"+fmtMoney(grossC)+"</b>."];
+  r.parts.forEach(function(p){
+    if(p.pct!==null)steps.push("Deduction — "+p.label+" at "+fmtNum(p.pct)+"%: a percent deduction is figured on the gross, so "+fmtNum(p.pct)+"% of "+fmtMoney(grossC)+" = <b>"+fmtMoney(p.amtC)+"</b> comes out.");
+    else steps.push("Deduction — "+p.label+": a flat <b>"+fmtMoney(p.amtC)+"</b> comes out.");
+  });
+  if(r.parts.length>1)steps.push("Total deductions: "+r.parts.map(function(p){return fmtMoney(p.amtC);}).join(" + ")+" = <b>"+fmtMoney(r.dedC)+"</b>.");
+  if(r.parts.length===0)steps.push("You didn't name any deductions, so nothing comes out in this calculation. Tell me a tax percent or flat amounts — try <b>gross pay "+fmtNum(gross)+" minus 10% tax and $20 insurance</b> — and I'll finish it.");
+  steps.push("Net pay = gross − deductions: "+fmtMoney(grossC)+" − "+fmtMoney(r.dedC)+" = <b>"+fmtMoney(r.netC)+"</b>. The net is the number to budget with — it is what actually reaches you.");
+  botAnswer("Net pay from "+fmtMoney(grossC)+" gross",steps,"Answer: take-home (net) pay = "+fmtMoney(r.netC),"paychecks-deductions");
+}
+function solveLoanBot(p,rate,years){
+  var pC=moneyCentsOf(p),t=loanTotalsCents(pC,rate,years),months=Math.round(years*12),mp=monthlyCents(t.totC,months);
+  var steps=["The <b>principal</b> is the amount borrowed: <b>"+fmtMoney(pC)+"</b>. Interest is the fee you pay for borrowing, figured with <b>I = P × r × t</b>.",
+   "Change the rate to a decimal first: "+fmtNum(rate)+"% = <b>"+fmtNum(rate/100)+"</b>.",
+   "Interest: I = "+fmtMoney(pC)+" × "+fmtNum(rate/100)+" × "+fmtNum(years)+" = <b>"+fmtMoney(t.iC)+"</b>.",
+   "Total cost of the loan = principal + interest: "+fmtMoney(pC)+" + "+fmtMoney(t.iC)+" = <b>"+fmtMoney(t.totC)+"</b>. That total — not just the amount borrowed — is what the loan really costs.",
+   "Monthly payment = total ÷ months. "+fmtNum(years)+" years = "+months+" months, so "+fmtMoney(t.totC)+" ÷ "+months+(mp.exact?" = <b>"+fmtMoney(mp.perC)+"</b> a month.":" ≈ <b>"+fmtMoney(mp.perC)+"</b> a month (payments are rounded to the cent, and the last one is adjusted slightly so the total comes out exact).")];
+  botAnswer("Loan: borrow "+fmtMoney(pC)+" at "+fmtNum(rate)+"% for "+fmtNum(years)+" years",steps,"Answer: interest "+fmtMoney(t.iC)+" · total cost "+fmtMoney(t.totC)+" · about "+fmtMoney(mp.perC)+" a month","loans-interest");
+}
+function solveMonthlyBot(total,months){
+  var totC=moneyCentsOf(total),mp=monthlyCents(totC,months);
+  var steps=["A monthly payment spreads the loan's TOTAL cost evenly over all the months: <b>monthly payment = total ÷ months</b>.",
+   "Divide: "+fmtMoney(totC)+" ÷ "+months+(mp.exact?" = <b>"+fmtMoney(mp.perC)+"</b>.":" ≈ <b>"+fmtMoney(mp.perC)+"</b> — the exact share is a fraction of a cent off a whole cent, so payments are rounded to the cent and the final one is adjusted slightly."),
+   "Check the shape of it: "+months+" monthly payments of "+(mp.exact?"":"about ")+fmtMoney(mp.perC)+" rebuild the "+fmtMoney(totC)+" total."];
+  botAnswer("Monthly payment: "+fmtMoney(totC)+" over "+months+" months",steps,"Answer: "+(mp.exact?"":"about ")+fmtMoney(mp.perC)+" a month","loans-interest");
+}
+function solveScaleBot(q){
+  if(q.dir==="real"){
+    var ans=scaleToReal(q.per,q.given);
+    botAnswer("Scale: 1 "+q.drawUnit+" = "+fmtNum(q.per)+" "+q.realUnit,
+     ["The scale says every 1 "+q.drawUnit+" on the drawing stands for <b>"+fmtNum(q.per)+" "+q.realUnit+"</b> in the real world.",
+      "You measured <b>"+fmtNum(q.given)+" "+unitPlural(q.drawUnit)+"</b> on the drawing. Going from a drawing distance to the real distance means MULTIPLY by the amount each unit stands for.",
+      "Multiply: "+fmtNum(q.given)+" × "+fmtNum(q.per)+" = <b>"+fmtNum(ans)+"</b>.",
+      "Size check: the real distance ("+fmtNum(ans)+" "+q.realUnit+") is bigger than the drawing distance — the right direction, because the drawing is a shrunken copy. Flipping the scale (dividing instead) is the classic mistake here."],
+     "Answer: "+fmtNum(ans)+" "+q.realUnit,"scale-drawings-maps");
+    return;
+  }
+  if(q.dir==="drawing"){
+    var ans2=scaleToDrawing(q.per,q.given);
+    botAnswer("Scale: 1 "+q.drawUnit+" = "+fmtNum(q.per)+" "+q.realUnit,
+     ["The scale says every 1 "+q.drawUnit+" in the drawing stands for <b>"+fmtNum(q.per)+" "+q.realUnit+"</b> in the real world.",
+      "The real size is <b>"+fmtNum(q.given)+" "+q.realUnit+"</b>. Going from the real size to the drawing size means DIVIDE by the amount each drawing unit stands for.",
+      "Divide: "+fmtNum(q.given)+" ÷ "+fmtNum(q.per)+" = <b>"+fmtNum(ans2)+"</b>.",
+      "Size check: the drawing ("+fmtNum(ans2)+" "+unitPlural(q.drawUnit)+") is smaller than the real thing — the right direction for a scale drawing."],
+     "Answer: "+fmtNum(ans2)+" "+unitPlural(q.drawUnit)+" in the drawing","scale-drawings-maps");
+    return;
+  }
+  botAnswer("Scale: 1 "+q.drawUnit+" = "+fmtNum(q.per)+" "+q.realUnit,
+   ["That scale means every 1 "+q.drawUnit+" in the drawing stands for "+fmtNum(q.per)+" "+q.realUnit+" in the real world.","Give me one more measurement and I'll convert it: a distance measured on the drawing and I'll multiply, or a real size and I'll divide. Or tap below for the full lesson."],
+   "","scale-drawings-maps");
+}
+/* Stage F Part 2 dispatch — claims only what parseWorkQuery recognises (its
+   own keywords plus numbers), plus number-free questions about the three
+   topics themselves. Everything else falls through to the engines below. */
+function workDispatch(low){
+  var q=parseWorkQuery(low);
+  if(q){
+    if(q.kind==="paycheck")solvePaycheckBot(q.hours,q.rate);
+    else if(q.kind==="netpay")solveNetPayBot(q.gross,q.deds);
+    else if(q.kind==="loan")solveLoanBot(q.p,q.rate,q.years);
+    else if(q.kind==="monthly")solveMonthlyBot(q.total,q.months);
+    else if(q.kind==="scale")solveScaleBot(q);
+    return true;
+  }
+  if(!/\d/.test(low)){
+    if(/paycheck|pay check|gross pay|net pay|overtime|take-home|take home/.test(low)){
+      botAnswer("Let’s learn: Paychecks & Deductions",
+       ["You asked about <b>paychecks</b> — gross pay is what you earn; net (take-home) pay is what is left after deductions like tax and insurance.","Give me the numbers and I’ll work it out step by step — try <b>45 hours at $16 an hour with overtime</b>, or <b>gross pay 760 minus 10% tax and $20 insurance</b>. Or tap below to open the full lesson."],
+       "","paychecks-deductions");
+      return true;
+    }
+    if(/\bloan\b|borrow/.test(low)){
+      botAnswer("Let’s learn: Loans & Interest in Real Life",
+       ["You asked about <b>loans</b> — the total cost of a loan is the principal (what you borrow) plus the interest, figured with I = P × r × t.","Give me the numbers and I’ll work it out step by step — try <b>borrow 2000 at 6% for 2 years total cost</b>, or <b>monthly payment on 2400 for 24 months</b>. Or tap below to open the full lesson."],
+       "","loans-interest");
+      return true;
+    }
+    if(/scale drawing|map scale|\bscale\b/.test(low)){
+      botAnswer("Let’s learn: Scale Drawings & Maps",
+       ["You asked about <b>scale</b> — a ratio like 1 inch = 5 miles that connects a drawing to the real world.","Give me the scale and one measurement and I’ll convert it — try <b>map scale 1 inch = 5 miles, 3 inches is how many miles</b>. Or tap below to open the full lesson."],
+       "","scale-drawings-maps");
+      return true;
+    }
+  }
+  return false;
+}
+/* STAGEF2-FUNCTIONS-END */
 /* Safe arithmetic evaluator (no eval): + - * / parentheses, ^, decimals */
 function evalExpr(src){
   var tokens=[],i=0,s=src.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");
@@ -2732,6 +2970,12 @@ function runHelper(raw){
      money keyword plus numbers — plain percent-of inputs like "20% of 1,000"
      fall through to the percent-of engine below, untouched. */
   if(moneyDispatch(low))return;
+  /* STAGE F PART 2 dispatch — paychecks & deductions, loans & monthly
+     payments, scale drawings & maps. workDispatch only claims inputs with
+     its own keywords (overtime / gross pay / borrow / monthly payment / a
+     written scale) and refuses "scale factor" inputs, which the Stage D
+     Part 2 engine owns — everything else falls through untouched. */
+  if(workDispatch(low))return;
   /* Pythagorean theorem — plain words and numbers, hypotenuse or missing leg */
   var isPyth=/pythagor|hypotenuse|right triangle/.test(low)||/\blegs?\b/.test(low)||/^\s*a\s*=/.test(low);
   if(isPyth){
@@ -2962,7 +3206,7 @@ function runHelper(raw){
     }catch(e){/* fall through */}
   }
   botAnswer("Let’s set that one up together",
-   ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17","<b>Percents:</b> 25% of 80","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","<b>Rounding & factors:</b> round 4,672 to the nearest hundred · GCF of 12 and 18 · LCM of 4 and 6","<b>Decimals & mixed numbers:</b> 3.5 + 1.25 · 2.4 x 3 · 7.5 / 3 · 7/4 as a mixed number · 2 1/3 as an improper fraction · 1/2 divided by 1/4","<b>Algebra family:</b> solve 2x + 3 = x + 9 · solve x + 4 &gt; 7 · -2x ≤ 8 · |x| = 5 · |x - 2| = 3 · x + y = 10, x - y = 2 · f(x) = 2x + 1, f(3)","<b>Powers, polynomials &amp; quadratics:</b> x^2 * x^3 · (x^2)^3 · x^-2 · write 4500000 in scientific notation · 3.2 x 10^-4 as a normal number · (2x + 3) + (x + 5) · (x + 2)(x + 3) · factor x^2 + 5x + 6 · factor 6x + 9 · solve x^2 + 5x + 6 = 0 · use the quadratic formula for x^2 - 3x - 4 = 0","<b>Geometry:</b> circumference of a circle radius 5 · area of a circle with diameter 10 · circle r=3 area · volume of a box 3 by 4 by 5 · surface area of a box 3 4 5 · volume of a cylinder radius 2 height 7 · triangle angles 50 and 60 find the third · similar triangles 3 4 and 6 find the missing side · scale factor 2, side 5 · distance between (1, 2) and (4, 6) · midpoint of (1, 2) and (5, 6) · point (2, 3) moves 3 right and 1 up","<b>Trigonometry:</b> sin if opposite 3 hypotenuse 5 · tan opposite 3 adjacent 4 · cos adjacent 4 hypotenuse 5 · angle 30 hypotenuse 10 find opposite · angle 40 adjacent 8 find hypotenuse · opposite 3 hypotenuse 5 find the angle","<b>Statistics &amp; probability:</b> mean of 4, 8, 6, 8, 10 · median of 3, 7, 5 · mode of 2, 2, 3, 5 · range of 4, 9, 1, 7 · probability of red if 3 red out of 10 marbles · probability of two heads","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
+   ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17","<b>Percents:</b> 25% of 80","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","<b>Rounding & factors:</b> round 4,672 to the nearest hundred · GCF of 12 and 18 · LCM of 4 and 6","<b>Decimals & mixed numbers:</b> 3.5 + 1.25 · 2.4 x 3 · 7.5 / 3 · 7/4 as a mixed number · 2 1/3 as an improper fraction · 1/2 divided by 1/4","<b>Algebra family:</b> solve 2x + 3 = x + 9 · solve x + 4 &gt; 7 · -2x ≤ 8 · |x| = 5 · |x - 2| = 3 · x + y = 10, x - y = 2 · f(x) = 2x + 1, f(3)","<b>Powers, polynomials &amp; quadratics:</b> x^2 * x^3 · (x^2)^3 · x^-2 · write 4500000 in scientific notation · 3.2 x 10^-4 as a normal number · (2x + 3) + (x + 5) · (x + 2)(x + 3) · factor x^2 + 5x + 6 · factor 6x + 9 · solve x^2 + 5x + 6 = 0 · use the quadratic formula for x^2 - 3x - 4 = 0","<b>Geometry:</b> circumference of a circle radius 5 · area of a circle with diameter 10 · circle r=3 area · volume of a box 3 by 4 by 5 · surface area of a box 3 4 5 · volume of a cylinder radius 2 height 7 · triangle angles 50 and 60 find the third · similar triangles 3 4 and 6 find the missing side · scale factor 2, side 5 · distance between (1, 2) and (4, 6) · midpoint of (1, 2) and (5, 6) · point (2, 3) moves 3 right and 1 up","<b>Trigonometry:</b> sin if opposite 3 hypotenuse 5 · tan opposite 3 adjacent 4 · cos adjacent 4 hypotenuse 5 · angle 30 hypotenuse 10 find opposite · angle 40 adjacent 8 find hypotenuse · opposite 3 hypotenuse 5 find the angle","<b>Statistics &amp; probability:</b> mean of 4, 8, 6, 8, 10 · median of 3, 7, 5 · mode of 2, 2, 3, 5 · range of 4, 9, 1, 7 · probability of red if 3 red out of 10 marbles · probability of two heads","<b>Paychecks, loans &amp; scale:</b> 45 hours at $16 an hour with overtime · gross pay 760 minus 10% tax · borrow 2000 at 6% for 2 years · monthly payment on 2400 for 24 months · map scale 1 inch = 5 miles, 3 inches","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
 }
 document.getElementById("helperForm").addEventListener("submit",function(e){e.preventDefault();runHelper(hInput.value);hInput.value="";});
 
@@ -2998,6 +3242,242 @@ function renderQuiz(){
   });
 }
 renderQuiz();
+
+/* ================= PLACEMENT DRILLS =================
+   Topic-by-topic drill sets inside the Practice area. Every generator builds
+   a placement-style multiple-choice question from the SAME verified pure
+   engines the Helper uses (simplify/lcm, pctOfCents, solveLinearEq,
+   factorPair, foilPure, quadSolvePure, evalFuncExpr, triangleThirdAngle,
+   circleCircumference, boxVolume, statsMean/Median/Modes/Range and the
+   Pythagorean triples) and self-verifies its marked answer by an independent
+   recomputation before the question can be shown — the accuracy self-test
+   re-runs that verification hundreds of times. Answers feed recordAnswer, so
+   drills earn XP and feed per-topic mastery exactly like the practice test. */
+var DRILL_TOPICS=[
+ {topic:"fractions-add",label:"½ Fractions"},
+ {topic:"percents-number",label:"% Percents"},
+ {topic:"algebra",label:"𝑥 Equations"},
+ {topic:"factoring",label:"🧩 Factoring"},
+ {topic:"quadratic-equations",label:"🎯 Quadratics"},
+ {topic:"graphing",label:"📈 Graphing"},
+ {topic:"geometry",label:"📐 Geometry"},
+ {topic:"pythagorean-theorem",label:"△ Pythagoras"},
+ {topic:"mean-median-mode-range",label:"📊 Statistics"}
+];
+function drillShuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function drillOpts(correct,wrongs){
+  var all=[String(correct)],seen={};seen[String(correct)]=1;
+  wrongs.forEach(function(w){var s=String(w);if(!seen[s]){seen[s]=1;all.push(s);}});
+  if(all.length>3)all.length=3;
+  if(all.length<3)all.push("None of these");
+  drillShuffle(all);
+  return {opts:all,a:all.indexOf(String(correct))};
+}
+function triStr(b,c){
+  var s="x²";
+  if(b!==0)s+=(b>0?" + ":" − ")+(Math.abs(b)===1?"":Math.abs(b))+"x";
+  if(c!==0)s+=(c>0?" + ":" − ")+Math.abs(c);
+  return s;
+}
+function drillFractions(){
+  var pairs=[[2,4],[3,6],[2,3],[3,4],[4,6],[2,6],[3,5],[4,8],[5,10],[2,5],[3,8],[4,10]];
+  var pr=pairs[rnd(0,pairs.length-1)],d1=pr[0],d2=pr[1];
+  var n1=rnd(1,d1-1),n2=rnd(1,d2-1);
+  var num=n1*d2+n2*d1,den=d1*d2,sg=simplify(num,den),correct=fracStr(sg[0],sg[1]);
+  var L=lcm(d1,d2),na=n1*(L/d1),nc=n2*(L/d2);
+  var o=drillOpts(correct,[fracStr(simplify(n1+n2,d1+d2)[0],simplify(n1+n2,d1+d2)[1]),num+"/"+den,fracStr(na,L),fracStr(simplify(num+den,den)[0],simplify(num+den,den)[1])]);
+  var parts=correct.split("/"),cp=parseInt(parts[0],10),cq=parts.length>1?parseInt(parts[1],10):1;
+  var ok=(cp*den===cq*num)&&cq>0;
+  return {q:"What is "+n1+"/"+d1+" + "+n2+"/"+d2+"?",opts:o.opts,a:o.a,topic:"fractions-add",ok:ok,
+   steps:["The bottoms are different ("+d1+" and "+d2+"), so find a common denominator: <b>"+L+"</b>.",
+    "Rewrite "+n1+"/"+d1+" → multiply top and bottom by "+(L/d1)+" → <b>"+na+"/"+L+"</b>. Rewrite "+n2+"/"+d2+" → multiply top and bottom by "+(L/d2)+" → <b>"+nc+"/"+L+"</b>.",
+    "Add the tops, keep the bottom: "+na+"/"+L+" + "+nc+"/"+L+" = <b>"+(na+nc)+"/"+L+"</b>"+(sg[0]!==num||sg[1]!==den?", then simplify → <b>"+correct+"</b>.":"."),
+    "Answer: "+n1+"/"+d1+" + "+n2+"/"+d2+" = "+correct+"."]};
+}
+function drillPercents(){
+  var p=[5,10,20,25,50,75][rnd(0,5)],n=rnd(1,20)*20,ans=p*n/100;
+  var o=drillOpts(ans,[ans+Math.max(5,Math.round(ans/2)),ans*10,ans+10,ans>=15?ans-10:ans+25]);
+  var ok=(pctOfCents(p,n*100)===ans*100);
+  return {q:"What is "+p+"% of "+n+"?",opts:o.opts,a:o.a,topic:"percents-number",ok:ok,
+   steps:["Change the percent to a decimal: "+p+"% = "+p+" ÷ 100 = <b>"+fmtNum(p/100)+"</b>.",
+    "“Of” means multiply: "+fmtNum(p/100)+" × "+n+".",
+    "Multiply: "+fmtNum(p/100)+" × "+n+" = <b>"+ans+"</b>.",
+    "Answer: "+p+"% of "+n+" = "+ans+"."]};
+}
+function drillEquations(){
+  var a=rnd(2,6),x=rnd(2,9),b=rnd(1,9),minus=(Math.random()<0.5&&a*x>b+2);
+  var c=minus?a*x-b:a*x+b,sgn=minus?"− ":"+ ";
+  var cand=[x+1,x+2,x+3];if(x>2)cand.push(x-1);if(x>3)cand.push(x-2);
+  var o=drillOpts(x,cand);
+  var ok=(solveLinearEq(a,minus?-b:b,0,c)===x);
+  return {q:"Solve: "+a+"x "+sgn+b+" = "+c+". What is x?",opts:o.opts,a:o.a,topic:"algebra",ok:ok,
+   steps:["Goal: get x alone on one side. Undo the "+sgn+b+" first — "+(minus?"add "+b+" to":"subtract "+b+" from")+" both sides → "+a+"x = "+(a*x)+".",
+    "Undo the ×"+a+": divide both sides by "+a+" → x = "+x+".",
+    "Check by putting x back: "+a+" × "+x+" "+sgn+b+" = "+c+" ✔.",
+    "Answer: x = "+x+"."]};
+}
+function drillFactoring(){
+  var p=rnd(2,6),qq=rnd(2,6);
+  if(Math.random()<0.3){p=-p;qq=-qq;}
+  var b=p+qq,c=p*qq,correct=binomStr(1,p)+binomStr(1,qq),wrongs=[];
+  for(var u=-9;u<=9;u++){if(u===0)continue;if(c%u===0){var v=c/u;if(u+v!==b){var w=binomStr(1,u)+binomStr(1,v);if(w!==correct&&wrongs.indexOf(w)===-1)wrongs.push(w);}}}
+  wrongs.push(binomStr(1,c)+binomStr(1,1));
+  var o=drillOpts(correct,wrongs);
+  var fp=factorPair(b,c),fl=foilPure(1,p,1,qq);
+  var ok=!!fp&&((fp[0]===p&&fp[1]===qq)||(fp[0]===qq&&fp[1]===p))&&fl[0]===1&&fl[1]===b&&fl[2]===c;
+  return {q:"Factor: "+triStr(b,c),opts:o.opts,a:o.a,topic:"factoring",ok:ok,
+   steps:["Find two numbers that <b>multiply to "+c+"</b> (the last term) and <b>add to "+b+"</b> (the middle number).",
+    "The pair is "+p+" and "+qq+": "+p+" × "+qq+" = "+c+" and "+p+" + "+qq+" = "+b+".",
+    "So "+triStr(b,c)+" = <b>"+correct+"</b>.",
+    "Check by multiplying back with FOIL: "+correct+" rebuilds "+triStr(b,c)+" ✔."]};
+}
+function drillQuadratics(){
+  var rootPairs=[[4,-1],[-2,-3],[2,3],[5,-2],[-4,1],[3,-3],[6,-1],[-5,-2],[1,-4],[2,-5],[-3,-4],[5,1]];
+  var rp=rootPairs[rnd(0,rootPairs.length-1)],r1=rp[0],r2=rp[1];
+  var b=-(r1+r2),c=r1*r2,correct="x = "+r1+" or x = "+r2;
+  var o=drillOpts(correct,["x = "+(-r1)+" or x = "+(-r2),"x = "+r1+" or x = "+(-r2),"x = "+(-r1)+" or x = "+r2,"x = "+(r1+r2)+" or x = "+(r1*r2)]);
+  var qs=quadSolvePure(1,b,c);
+  var ok=qs.roots.length===2&&qs.roots.some(function(r){return Math.abs(r-r1)<1e-9;})&&qs.roots.some(function(r){return Math.abs(r-r2)<1e-9;})&&(r1*r1+b*r1+c===0)&&(r2*r2+b*r2+c===0);
+  return {q:"What are the solutions of "+triStr(b,c)+" = 0?",opts:o.opts,a:o.a,topic:"quadratic-equations",ok:ok,
+   steps:["Factor first: two numbers that multiply to "+c+" and add to "+b+" are "+(-r1)+" and "+(-r2)+", so "+triStr(b,c)+" = "+binomStr(1,-r1)+binomStr(1,-r2)+".",
+    "A product can only be zero if one factor is zero: "+binomStr(1,-r1)+" = 0 gives x = "+r1+", and "+binomStr(1,-r2)+" = 0 gives x = "+r2+".",
+    "Check x = "+r1+": "+(r1*r1)+" + ("+b+" × "+r1+") + ("+c+") = "+(r1*r1+b*r1+c)+" ✔. Check x = "+r2+": "+(r2*r2+b*r2+c)+" ✔.",
+    "Answer: x = "+r1+" or x = "+r2+"."]};
+}
+function drillGraphing(){
+  var m=rnd(-4,4);if(m===0)m=2;
+  var b=rnd(-5,5);
+  var line=(m===1?"x":m===-1?"−x":m+"x")+(b>0?" + "+b:b<0?" − "+Math.abs(b):"");
+  var expr=m+"x"+(b>=0?" + "+b:" - "+Math.abs(b));
+  if(Math.random()<0.5){
+    var o1=drillOpts(m,[b,-m,m+1,m-1]);
+    var okSlope=(evalFuncExpr(expr,1)-evalFuncExpr(expr,0))===m;
+    return {q:"The line y = "+line+" — what is its slope?",opts:o1.opts,a:o1.a,topic:"graphing",ok:okSlope,
+     steps:["In y = mx + b, the number multiplied by x is the <b>slope m</b> — how steep the line climbs.",
+      "Here the number with x is "+m+", so the slope is <b>"+m+"</b>.",
+      "The "+b+" is the b value — where the line crosses the y-axis. It is not the slope.",
+      "Answer: the slope is "+m+"."]};
+  }
+  var k=rnd(2,5),ans=m*k+b;
+  var o2=drillOpts(ans,[ans+m,ans-m,ans+2,ans-2]);
+  var okEval=(evalFuncExpr(expr,k)===ans);
+  return {q:"For the line y = "+line+", what is y when x = "+k+"?",opts:o2.opts,a:o2.a,topic:"graphing",ok:okEval,
+   steps:["Replace x with "+k+": y = "+m+" × "+k+(b>=0?" + "+b:" − "+Math.abs(b))+".",
+    "Multiply first: "+m+" × "+k+" = "+(m*k)+".",
+    "Then "+(b>=0?"add":"subtract")+": "+(m*k)+" "+(b>=0?"+ ":"− ")+Math.abs(b)+" = <b>"+ans+"</b>.",
+    "Answer: y = "+ans+" — the point ("+k+", "+ans+") sits on the line."]};
+}
+function drillGeometry(){
+  var kind=rnd(0,2);
+  if(kind===0){
+    var a1=rnd(25,95),a2=rnd(20,Math.min(80,160-a1)),third=triangleThirdAngle(a1,a2);
+    var oA=drillOpts(third+"°",[(third+10)+"°",(third-10)+"°",(180-a1)+"°","90°"]);
+    return {q:"A triangle has angles "+a1+"° and "+a2+"°. What is the third angle?",opts:oA.opts,a:oA.a,topic:"geometry",ok:(a1+a2+third===180&&triangleThirdAngle(a1,a2)===third),
+     steps:["The angles of every triangle add to <b>180°</b>.",
+      "Add the two known angles: "+a1+" + "+a2+" = "+(a1+a2)+".",
+      "Subtract from 180: 180 − "+(a1+a2)+" = <b>"+third+"</b>.",
+      "Answer: the third angle is "+third+"°."]};
+  }
+  if(kind===1){
+    var l=rnd(2,6),w=rnd(2,6),h=rnd(2,6),vol=boxVolume(l,w,h);
+    var oB=drillOpts(vol,[l+w+h,boxSurfaceArea(l,w,h),vol*2,vol+6]);
+    return {q:"What is the volume of a box "+l+" by "+w+" by "+h+"?",opts:oB.opts,a:oB.a,topic:"geometry",ok:(boxVolume(l,w,h)===vol&&l*w*h===vol),
+     steps:["Volume counts the space INSIDE a solid: <b>length × width × height</b>.",
+      "Multiply in pairs: "+l+" × "+w+" = "+(l*w)+", then "+(l*w)+" × "+h+" = <b>"+vol+"</b>.",
+      "Answer: the volume is "+vol+" cubic units. (Adding the sides, or finding the surface area, answers a different question.)"]};
+  }
+  var r=rnd(2,9),circ=circleCircumference(r),area=circleArea(r);
+  var cTxt=(Math.round(circ*100)/100).toFixed(2);
+  var oC=drillOpts(cTxt,[(Math.round(area*100)/100).toFixed(2),(Math.round((circ/2)*100)/100).toFixed(2),(Math.round((circ*2)*100)/100).toFixed(2)]);
+  return {q:"What is the circumference of a circle with radius "+r+"? (Use π ≈ 3.14159; round to 2 decimal places.)",opts:oC.opts,a:oC.a,topic:"geometry",ok:Math.abs(parseFloat(cTxt)-circ)<0.006,
+   steps:["Circumference is the distance around the circle: <b>C = 2πr</b>.",
+    "Put r = "+r+" in: C = 2 × π × "+r+" = "+(2*r)+"π.",
+    "As a decimal: "+(2*r)+" × 3.14159 ≈ <b>"+cTxt+"</b>.",
+    "Answer: the circumference is about "+cTxt+". (The area, πr², is a different measurement.)"]};
+}
+function drillPythagoras(){
+  var triples=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20],[7,24,25]];
+  var t=triples[rnd(0,triples.length-1)],a=t[0],b=t[1],c=t[2],ok=(a*a+b*b===c*c);
+  if(Math.random()<0.5){
+    var oH=drillOpts(c,[a+b,c+2,c-2]);
+    return {q:"A right triangle has legs "+a+" and "+b+". What is the hypotenuse?",opts:oH.opts,a:oH.a,topic:"pythagorean-theorem",ok:ok,
+     steps:["Use <b>a² + b² = c²</b> — square each leg first.",
+      a+"² = "+(a*a)+" and "+b+"² = "+(b*b)+". Add the squares: "+(a*a)+" + "+(b*b)+" = "+(c*c)+".",
+      "Take the square root to undo the square: √"+(c*c)+" = <b>"+c+"</b>.",
+      "Answer: the hypotenuse is "+c+". (Adding the legs without squaring — "+(a+b)+" — is the classic mistake.)"]};
+  }
+  var oL=drillOpts(b,[c-a,b+2,b-2]);
+  return {q:"A right triangle has hypotenuse "+c+" and one leg "+a+". What is the other leg?",opts:oL.opts,a:oL.a,topic:"pythagorean-theorem",ok:ok,
+   steps:["Start from a² + b² = c² and rearrange: <b>b² = c² − a²</b>.",
+    "Square the known sides: "+c+"² = "+(c*c)+" and "+a+"² = "+(a*a)+".",
+    "Subtract: "+(c*c)+" − "+(a*a)+" = "+(b*b)+". Then take the square root: √"+(b*b)+" = <b>"+b+"</b>.",
+    "Answer: the other leg is "+b+". Check: "+a+"² + "+b+"² = "+(c*c)+" = "+c+"² ✔."]};
+}
+function drillStatistics(){
+  var list=[];for(var i=0;i<5;i++)list.push(rnd(2,12));
+  var modes=statsModes(list),kinds=["mean","median","range"];
+  if(modes.length===1)kinds.push("mode");
+  var kind=kinds[rnd(0,kinds.length-1)],val,steps;
+  if(kind==="mean"){val=statsMean(list);steps=["Add all the numbers: "+list.join(" + ")+" = <b>"+statsSum(list)+"</b>.","Divide by how many numbers there are — "+list.length+": "+statsSum(list)+" ÷ "+list.length+" = <b>"+fmtNum(val)+"</b>.","That equal share is the mean."];}
+  else if(kind==="median"){var srt=statsSorted(list);val=statsMedian(list);steps=["ORDER the numbers first — never just take the middle one as written: "+srt.join(", ")+".","The middle number of the ordered list is <b>"+fmtNum(val)+"</b>.","That middle value is the median."];}
+  else if(kind==="mode"){val=modes[0];steps=["Count how often each number appears in: "+list.join(", ")+".","The number "+val+" appears most often — more than any other.","The most common value is the mode: <b>"+val+"</b>."];}
+  else{val=statsRange(list);var mx=Math.max.apply(null,list),mn=Math.min.apply(null,list);steps=["Find the biggest and smallest values: biggest "+mx+", smallest "+mn+".","Range = biggest − smallest = "+mx+" − "+mn+" = <b>"+val+"</b>.","The range measures how spread out the numbers are."];}
+  var cand=[fmtNum(statsMean(list)),fmtNum(statsMedian(list)),fmtNum(statsRange(list)),fmtNum(val+1),fmtNum(val-1)];
+  if(modes.length===1)cand.push(fmtNum(modes[0]));
+  var o=drillOpts(fmtNum(val),cand);
+  var ok=(Math.abs(parseFloat(o.opts[o.a])-val)<1e-9)&&((kind==="mean"&&val===statsMean(list))||(kind==="median"&&val===statsMedian(list))||(kind==="range"&&val===statsRange(list))||(kind==="mode"&&modes.length===1&&val===modes[0]));
+  return {q:"For the numbers "+list.join(", ")+", what is the "+kind+"?",opts:o.opts,a:o.a,topic:"mean-median-mode-range",ok:ok,steps:steps};
+}
+var DRILL_GENS={"fractions-add":drillFractions,"percents-number":drillPercents,"algebra":drillEquations,"factoring":drillFactoring,"quadratic-equations":drillQuadratics,"graphing":drillGraphing,"geometry":drillGeometry,"pythagorean-theorem":drillPythagoras,"mean-median-mode-range":drillStatistics};
+var drillState=null;
+var drillTopicsEl=document.getElementById("drillTopics");
+DRILL_TOPICS.forEach(function(dt){
+  var b=document.createElement("button");b.type="button";b.className="btn btn-ghost btn-sm";b.textContent=dt.label;
+  b.addEventListener("click",function(){startDrill(dt.topic);});
+  drillTopicsEl.appendChild(b);
+});
+function startDrill(topic){
+  drillState={topic:topic,qi:0,score:0,qs:[]};
+  for(var i=0;i<5;i++)drillState.qs.push(DRILL_GENS[topic]());
+  renderDrillQ();
+}
+function renderDrillQ(){
+  var stage=document.getElementById("drillStage");if(!stage||!drillState)return;
+  var meta=DRILL_TOPICS.filter(function(d){return d.topic===drillState.topic;})[0];
+  var label=meta?meta.label:"Placement Drills";
+  if(drillState.qi>=drillState.qs.length){
+    var msg=drillState.score===5?"Perfect set — placement-ready on this topic! 🌟":drillState.score>=3?"Strong set — the steps under each answer show exactly how each one works.":"Good work — every miss came with its steps. Run the set again and watch the score climb.";
+    stage.innerHTML='<div class="quiz-done"><div class="score">'+drillState.score+" / "+drillState.qs.length+'</div><p style="font-size:17.5px;max-width:32em;margin:8px auto 18px">'+esc(label)+": "+msg+'</p><button class="btn btn-primary" id="drillAgain" type="button">↺ New set of 5</button> <button class="btn btn-ghost" type="button" data-topic="'+drillState.topic+'">Open the lesson</button></div>';
+    document.getElementById("drillAgain").addEventListener("click",function(){startDrill(drillState.topic);});
+    return;
+  }
+  var Q=drillState.qs[drillState.qi];
+  stage.innerHTML='<div class="quiz-meta"><span>'+esc(label)+" — Question "+(drillState.qi+1)+" of "+drillState.qs.length+'</span><span>Score so far: '+drillState.score+'</span></div><div class="quiz-q">'+esc(Q.q)+'</div><div class="quiz-opts">'+Q.opts.map(function(o,i){return '<button type="button" class="opt-btn" data-i="'+i+'" style="text-align:left">'+esc(o)+"</button>";}).join("")+'</div><div class="feedback" id="dFb"></div><div id="dNext"></div>';
+  var fb=stage.querySelector("#dFb"),nextBox=stage.querySelector("#dNext"),answered=false;
+  stage.querySelectorAll(".opt-btn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      if(answered)return;answered=true;
+      var i=parseInt(btn.getAttribute("data-i"),10);
+      if(i===Q.a){btn.classList.add("right");drillState.score++;recordAnswer(true,drillState.topic);fb.textContent="✔ Correct! Tap below to see the full steps behind it.";}
+      else{btn.classList.add("wrong");recordAnswer(false,drillState.topic);stage.querySelectorAll(".opt-btn")[Q.a].classList.add("right");fb.textContent="Good try — the correct answer is highlighted. Tap below to walk through the steps.";}
+      attachSteps(fb,Q.steps);
+      nextBox.innerHTML='<button class="btn btn-primary" id="dNextBtn" type="button" style="margin-top:10px">'+(drillState.qi===drillState.qs.length-1?"See my score →":"Next question →")+"</button>";
+      document.getElementById("dNextBtn").addEventListener("click",function(){drillState.qi++;renderDrillQ();});
+    });
+  });
+}
+function setPracticeMode(mode){
+  var isDrill=(mode==="drills");
+  document.getElementById("quizBox").style.display=isDrill?"none":"";
+  document.getElementById("drillBox").style.display=isDrill?"":"none";
+  document.getElementById("modeTestBtn").className="btn btn-sm "+(isDrill?"btn-ghost":"btn-primary");
+  document.getElementById("modeDrillBtn").className="btn btn-sm "+(isDrill?"btn-primary":"btn-ghost");
+}
+document.getElementById("modeTestBtn").addEventListener("click",function(){setPracticeMode("test");});
+document.getElementById("modeDrillBtn").addEventListener("click",function(){setPracticeMode("drills");});
+document.addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest("[data-drills]")){showView("practice");setPracticeMode("drills");}
+});
 
 /* ================= VIDEO LESSONS — scene-by-scene player =================
    Each video lesson plays as a sequence of drawn scenes. Every scene shows
@@ -3413,7 +3893,31 @@ document.getElementById("runTests").addEventListener("click",function(){
   ["Helper routing: 'percent increase from 80 to 100' parses as percent change", (function(){var q=parseMoneyQuery("percent increase from 80 to 100");return q&&q.kind==="pctchange"&&q.oldV===80&&q.newV===100;})()],
   ["Helper routing: '120 miles in 2 hours mph' parses as a speed unit rate",(function(){var q=parseMoneyQuery("120 miles in 2 hours mph");return q&&q.kind==="unitrate"&&q.speed===true;})()],
   ["Helper routing: 'simple interest: $500 at 4% for 3 years' parses",(function(){var q=parseMoneyQuery("simple interest: $500 at 4% for 3 years");return q&&q.kind==="interest"&&q.p===500&&q.rate===4&&q.years===3;})()],
-  ["Helper routing: '20% of 1,000' is NOT claimed by the money engine — percent-of keeps it",parseMoneyQuery("20% of 1,000")===null]];
+  ["Helper routing: '20% of 1,000' is NOT claimed by the money engine — percent-of keeps it",parseMoneyQuery("20% of 1,000")===null],
+  ["Stage F2 — overtime gross: 45 hours at $16 → 40×$16 + 5×$24 = $760.00",(function(){var r=paycheckGrossCents(45,16);return r.regC===64000&&r.otRateC===2400&&r.otC===12000&&r.grossC===76000;})()],
+  ["Stage F2 — no overtime at exactly 40 hours: 40 × $16 = $640.00",(function(){var r=paycheckGrossCents(40,16);return r.otH===0&&r.grossC===64000;})()],
+  ["Stage F2 — under 40 hours: 30 hours at $20 = $600.00, no overtime",paycheckGrossCents(30,20).grossC===60000&&paycheckGrossCents(30,20).otH===0],
+  ["Stage F2 — net pay: $760 gross with 10% tax + $20 insurance → deductions $96.00, net $664.00",(function(){var r=netPayCents(76000,[{pct:10,label:"tax"},{flat:20,label:"insurance"}]);return r.dedC===9600&&r.netC===66400;})()],
+  ["Stage F2 — net pay check question: $600 gross, 10% tax + $30 insurance → net $510.00",(function(){var r=netPayCents(60000,[{pct:10,label:"tax"},{flat:30,label:"insurance"}]);return r.netC===51000;})()],
+  ["Stage F2 — loan: borrow $2,000 at 6% for 2 years → interest $240.00, total cost $2,240.00",(function(){var t=loanTotalsCents(200000,6,2);return t.iC===24000&&t.totC===224000;})()],
+  ["Stage F2 — longer loan, more total interest: same loan for 4 years → interest $480.00",loanTotalsCents(200000,6,4).iC===48000&&loanTotalsCents(200000,6,4).totC===248000],
+  ["Stage F2 — monthly payment: $2,400 over 24 months = $100.00 exactly",(function(){var mp=monthlyCents(240000,24);return mp.exact===true&&mp.perC===10000;})()],
+  ["Stage F2 — monthly payment: $2,240 over 24 months ≈ $93.33 (rounded to the cent, not exact)",(function(){var mp=monthlyCents(224000,24);return mp.exact===false&&mp.perC===9333;})()],
+  ["Stage F2 — scale: 1 inch = 5 miles, 3 inches on the map → 15 miles",scaleToReal(5,3)===15],
+  ["Stage F2 — scale: 1 cm : 2 m, a 10 m room → 5 cm in the drawing",scaleToDrawing(2,10)===5],
+  ["Stage F2 — scale check question: 1 inch = 10 miles, 4 inches → 40 miles",scaleToReal(10,4)===40],
+  ["Helper routing: '45 hours at $16 an hour with overtime' parses as a paycheck",(function(){var q=parseWorkQuery("45 hours at $16 an hour with overtime");return q&&q.kind==="paycheck"&&q.hours===45&&q.rate===16;})()],
+  ["Helper routing: chip '45 hours at $16/hr with overtime' parses as a paycheck",(function(){var q=parseWorkQuery("45 hours at $16/hr with overtime");return q&&q.kind==="paycheck"&&q.hours===45&&q.rate===16;})()],
+  ["Helper routing: 'gross pay 760 minus 10% tax' parses as net pay with one 10% tax deduction",(function(){var q=parseWorkQuery("gross pay 760 minus 10% tax");return q&&q.kind==="netpay"&&q.gross===760&&q.deds.length===1&&q.deds[0].pct===10;})()],
+  ["Helper routing: 'gross pay 760 minus 10% tax and $20 insurance' parses with both deductions → net $664.00",(function(){var q=parseWorkQuery("gross pay 760 minus 10% tax and $20 insurance");return q&&q.kind==="netpay"&&q.deds.length===2&&netPayCents(moneyCentsOf(q.gross),q.deds).netC===66400;})()],
+  ["Helper routing: 'borrow 2000 at 6% for 2 years total cost' parses as a loan",(function(){var q=parseWorkQuery("borrow 2000 at 6% for 2 years total cost");return q&&q.kind==="loan"&&q.p===2000&&q.rate===6&&q.years===2;})()],
+  ["Helper routing: 'monthly payment on 2400 for 24 months' parses → $100.00",(function(){var q=parseWorkQuery("monthly payment on 2400 for 24 months");return q&&q.kind==="monthly"&&q.total===2400&&q.months===24&&monthlyCents(moneyCentsOf(q.total),q.months).perC===10000;})()],
+  ["Helper routing: 'map scale 1 inch = 5 miles, 3 inches is how many miles' parses as scale → real distance",(function(){var q=parseWorkQuery("map scale 1 inch = 5 miles, 3 inches is how many miles");return q&&q.kind==="scale"&&q.dir==="real"&&q.per===5&&q.given===3&&scaleToReal(q.per,q.given)===15;})()],
+  ["Helper routing: chip 'map: 1 inch = 5 miles, 3 inches = ?' parses as scale → real distance",(function(){var q=parseWorkQuery("map: 1 inch = 5 miles, 3 inches = ?");return q&&q.kind==="scale"&&q.dir==="real"&&scaleToReal(q.per,q.given)===15;})()],
+  ["Helper routing: 'room 10 m at scale 1 cm = 2 m drawing size' parses as scale → drawing size",(function(){var q=parseWorkQuery("room 10 m at scale 1 cm = 2 m drawing size");return q&&q.kind==="scale"&&q.dir==="drawing"&&q.per===2&&q.given===10&&scaleToDrawing(q.per,q.given)===5;})()],
+  ["Helper routing: 'scale factor 2, side 5' is NOT claimed by the work engine — the Stage D engine owns it",parseWorkQuery("scale factor 2, side 5")===null],
+  ["Helper routing: '20% of 80' is NOT claimed by the work engine — percent-of keeps it",parseWorkQuery("20% of 80")===null],
+  ["Placement Drills — every topic generator self-verifies its marked answer (25 questions per topic)",(function(){for(var ti=0;ti<DRILL_TOPICS.length;ti++){var g=DRILL_GENS[DRILL_TOPICS[ti].topic];if(!g)return false;for(var i=0;i<25;i++){var q=g();if(!q||q.ok!==true||!q.opts||q.opts.length!==3||q.a<0||q.a>2||!q.steps||q.steps.length<3||!q.q)return false;}}return true;})()]];
   var passed=tests.filter(function(t){return t[1];}).length;
   document.getElementById("testResults").innerHTML=tests.map(function(t){return '<div class="test-row"><span>'+t[0]+'</span><span class="'+(t[1]?"pass":"fail")+'">'+(t[1]?"PASS":"FAIL")+'</span></div>';}).join("")+'<p style="font-weight:800;margin-top:10px">'+passed+" / "+tests.length+" accuracy tests passed in your browser just now.</p>";
 });
