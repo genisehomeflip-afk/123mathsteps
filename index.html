@@ -163,6 +163,9 @@ section{padding:40px 0}
 ol.steps{margin:14px 0 18px;padding-left:22px}
 ol.steps li{margin:10px 0;font-size:17px}
 ol.steps li b{color:var(--teal-dark)}
+.steps-box{margin-top:2px}
+.steps-box ol.steps{margin:8px 0 4px}
+.steps-box ol.steps li{font-size:16px;margin:7px 0}
 .check-box{background:var(--surface2);border-radius:16px;padding:18px;margin-top:16px}
 .check-box p.q{font-weight:700;margin:0 0 12px}
 .opt-row{display:flex;gap:10px;flex-wrap:wrap}
@@ -171,6 +174,26 @@ ol.steps li b{color:var(--teal-dark)}
 .opt-btn.wrong{border-color:var(--bad);background:#FDECEA;color:#7B241C}
 @media (prefers-color-scheme: dark){ .opt-btn.right{background:#173D36;color:#7FE3CC} .opt-btn.wrong{background:#40201C;color:#FFB3A7} }
 .feedback{margin-top:12px;font-weight:600;min-height:26px}
+.calc-open{position:fixed;right:14px;bottom:14px;z-index:70;background:var(--teal);color:#fff;border:none;border-radius:999px;padding:12px 20px;font-size:16px;font-weight:800;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;min-height:48px}
+.calc-open:active{transform:scale(.97)}
+.calc-panel{position:fixed;right:12px;bottom:74px;z-index:75;width:302px;max-width:calc(100vw - 24px);background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.35);padding:12px;display:none}
+.calc-panel.open{display:block}
+.calc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 10px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.calc-title{font-weight:800;font-size:17px}
+.calc-head-btns{display:flex;gap:6px}
+.calc-hbtn{background:var(--surface2);border:1px solid var(--line);color:var(--ink);border-radius:10px;min-width:44px;min-height:40px;padding:6px 10px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer}
+.calc-hist{min-height:20px;text-align:right;color:var(--muted);font-size:14px;font-weight:600;padding:0 4px}
+.calc-disp{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:30px;font-weight:800;text-align:right;min-height:62px;overflow-x:auto;white-space:nowrap}
+.calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.calc-key{background:var(--surface2);border:1px solid var(--line);color:var(--ink);border-radius:12px;min-height:48px;font-size:19px;font-weight:700;font-family:inherit;cursor:pointer}
+.calc-key:active{transform:scale(.96)}
+.calc-key.op{background:var(--teal);color:#fff;border-color:var(--teal)}
+.calc-key.eq{background:#E85D3F;color:#fff;border-color:#E85D3F}
+.calc-key.wide{grid-column:span 2}
+.calc-panel.big{width:392px}
+.calc-panel.big .calc-disp{font-size:38px;min-height:76px}
+.calc-panel.big .calc-key{min-height:62px;font-size:23px;border-radius:14px}
+@media (max-width:560px){.calc-panel{left:12px;right:12px;width:auto}.calc-panel.big{width:auto}}
 .next-lessons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
 
 /* Helper / Assistant */
@@ -687,10 +710,10 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 
       <div class="curr-domain">
         <h2>△ 5. Trigonometry (First Steps)</h2>
-        <p class="curr-count">On the way — every topic here is coming soon.</p>
+        <p class="curr-count">2 topics live — tap a topic to open its lesson.</p>
         <div class="curr-rows">
-          <div class="curr-soon">Sine, Cosine &amp; Tangent <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Finding a Missing Side or Angle <span class="soon-badge">Coming soon</span></div>
+          <button class="topic-row" type="button" data-topic="trig-ratios">Sine, Cosine &amp; Tangent <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="trig-missing-side-angle">Finding a Missing Side or Angle <span class="t-arr">→</span></button>
         </div>
       </div>
 
@@ -760,6 +783,20 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <span><button type="button" data-nav="home">Home</button> · <button type="button" data-nav="lessons">Lessons</button> · <button type="button" data-nav="helper">Math Helper</button> · <button type="button" data-nav="notebook">Notebook</button></span>
   </div>
 </footer>
+
+<button id="calcOpenBtn" class="calc-open" type="button" aria-label="Open the calculator">🧮 Calculator</button>
+<div id="calcPanel" class="calc-panel" role="dialog" aria-label="Calculator">
+  <div class="calc-head" id="calcHead">
+    <span class="calc-title">🧮 Calculator</span>
+    <span class="calc-head-btns">
+      <button id="calcSize" class="calc-hbtn" type="button" aria-label="Switch calculator size">⤢ Big</button>
+      <button id="calcClose" class="calc-hbtn" type="button" aria-label="Close calculator">✕</button>
+    </span>
+  </div>
+  <div class="calc-hist" id="calcHist"></div>
+  <div class="calc-disp" id="calcDisp" aria-live="polite">0</div>
+  <div class="calc-keys" id="calcKeys"></div>
+</div>
 
 <script>
 (function(){
@@ -887,6 +924,12 @@ var TOPICS=[
  {id:"transformations",level:"High School",icon:"🔄",title:"Transformations",desc:"The four ways a figure can move — slide, flip, turn, and grow or shrink — and what each move keeps the same.",
   problem:"Point (2, 3) slides 3 right and 1 up. Where does it land?",steps:["<b>A transformation is a move:</b> you take a figure and move it by a rule, and every point of the figure follows the same rule. There are four basic moves, and each has a plain name and a formal name.","<b>The four moves:</b> a <b>slide</b> (translation) pushes the figure in a straight line — every point moves the same distance in the same direction. A <b>flip</b> (reflection) mirrors the figure over a line, like a reflection in water. A <b>turn</b> (rotation) spins the figure around a fixed point, like a hand on a clock. A <b>grow/shrink</b> (dilation) makes the figure bigger or smaller from a centre point, keeping its shape.<svg viewBox='0 0 340 118' style='width:100%;max-width:380px;height:auto;display:block;margin:12px auto' role='img' aria-label='Four small before and after pictures: a triangle sliding right, flipping over a dashed mirror line, turning, and growing bigger'><polygon points='8,72 8,44 32,72' fill='#DCE9E4' stroke='#8AA79B' stroke-width='2'/><polygon points='46,72 46,44 70,72' fill='#E6F4F0' stroke='#0E7C6B' stroke-width='2.5'/><text x='39' y='102' text-anchor='middle' font-size='12.5' font-weight='800' fill='#1C2B3A'>Slide</text><polygon points='92,72 92,44 116,72' fill='#DCE9E4' stroke='#8AA79B' stroke-width='2'/><line x1='128' y1='30' x2='128' y2='80' stroke='#E85D3F' stroke-width='2' stroke-dasharray='4 3'/><polygon points='164,72 164,44 140,72' fill='#FEF3D3' stroke='#1C2B3A' stroke-width='2.5'/><text x='128' y='102' text-anchor='middle' font-size='12.5' font-weight='800' fill='#1C2B3A'>Flip</text><polygon points='182,72 182,44 206,72' fill='#DCE9E4' stroke='#8AA79B' stroke-width='2'/><polygon points='224,44 252,44 252,72' fill='#FDECE7' stroke='#1C2B3A' stroke-width='2.5'/><text x='217' y='102' text-anchor='middle' font-size='12.5' font-weight='800' fill='#1C2B3A'>Turn</text><polygon points='266,72 266,54 284,72' fill='#DCE9E4' stroke='#8AA79B' stroke-width='2'/><polygon points='296,72 296,30 330,72' fill='#E6F4F0' stroke='#0E7C6B' stroke-width='2.5'/><text x='298' y='102' text-anchor='middle' font-size='12.5' font-weight='800' fill='#1C2B3A'>Grow / Shrink</text></svg>","<b>Slides in coordinates — the rule:</b> sliding changes the point's numbers in a simple way: <b>right adds to x, left subtracts from x; up adds to y, down subtracts from y</b>. Nothing else about the point changes.","<b>Worked example:</b> point (2, 3) slides <b>3 right</b> and <b>1 up</b>. Right adds to x: 2 + 3 = 5. Up adds to y: 3 + 1 = 4. The point lands at <b>(5, 4)</b>. Every point of a whole figure slides by these same amounts, so the figure arrives un-stretched and un-turned — just somewhere new.","<b>What stays the same in each move:</b> slide, flip and turn are <b>rigid</b> moves — the figure's <b>size and shape both stay exactly the same</b>, so the before and after figures are <b>congruent</b>. (A flip does reverse left and right — the mirror image cannot be slid on top of the original — but its size and shape are untouched.) A dilation is different: the <b>shape</b> stays the same but the <b>size</b> changes, so before and after are <b>similar</b>, not congruent — a dilation is exactly the scale-factor move from the Similar &amp; Congruent lesson.","<b>Second example:</b> point (5, 4) slides <b>2 left</b> and <b>3 down</b>. Left subtracts from x: 5 − 2 = 3. Down subtracts from y: 4 − 3 = 1. It lands at <b>(3, 1)</b>. Same rule, other directions."],
   check:{q:"Point (1, 2) slides 4 right and 3 up. Where does it land?",opts:["(5, 5)","(4, 3)","(5, 2)"],answer:0,why:"Right adds to x: 1 + 4 = 5. Up adds to y: 2 + 3 = 5. It lands at (5, 5). ✔"}},
+ {id:"trig-ratios",level:"High School",icon:"△",title:"Sine, Cosine & Tangent",desc:"The three trigonometry ratios in a right triangle — SOH-CAH-TOA, naming the sides from your angle's point of view.",
+  problem:"In a right triangle, the side opposite your angle is 3, the side next to it is 4, and the hypotenuse is 5. Find sin, cos and tan of your angle.",steps:["<b>What trigonometry is:</b> in a <b>right triangle</b> (one square corner, 90°), each sharp angle has three <b>ratios</b> — ways of comparing two sides by dividing one by the other. Those three ratios have names: <b>sine</b> (sin), <b>cosine</b> (cos) and <b>tangent</b> (tan). They depend only on the angle, never on how big the triangle is drawn — a small triangle and a huge one with the same angle share the same ratios.","<b>First, name the sides — from YOUR angle's point of view:</b> pick one sharp angle and stand where it stands. The <b>hypotenuse</b> is the side opposite the right angle — always the longest side, and its name never changes. The <b>opposite</b> side is the side directly across from your angle — it does not touch it. The <b>adjacent</b> side is the side that touches your angle but is NOT the hypotenuse ('adjacent' means 'next to').<svg viewBox='0 0 330 225' style='width:100%;max-width:340px;height:auto;display:block;margin:12px auto' role='img' aria-label='Right triangle seen from the marked angle: opposite side 3, adjacent side 4, hypotenuse 5'><polygon points='55,180 255,180 255,30' fill='#E6F4F0' stroke='#1C2B3A' stroke-width='2.5'/><polygon points='55,180 95,180 95,150' fill='#F6C453' opacity='0.55'/><polyline points='243,180 243,168 255,168' fill='none' stroke='#1C2B3A' stroke-width='2'/><text x='68' y='173' font-size='15' font-weight='800' fill='#1C2B3A'>θ</text><text x='263' y='110' font-size='14' font-weight='800' fill='#1C2B3A'>opposite = 3</text><text x='155' y='203' text-anchor='middle' font-size='14' font-weight='800' fill='#1C2B3A'>adjacent = 4</text><text x='148' y='92' text-anchor='middle' font-size='14' font-weight='800' fill='#0E7C6B'>hypotenuse = 5</text></svg>In this picture, from angle θ: opposite = 3, adjacent = 4, hypotenuse = 5.","<b>SOH-CAH-TOA — the memory sentence:</b> say it 'soh-cah-toa'. One sentence holds all three ratios: <b>S</b>ome <b>O</b>ld <b>H</b>orses — <b>C</b>an <b>A</b>lways <b>H</b>ear — <b>T</b>heir <b>O</b>wners <b>A</b>pproaching. Read the first letters: <b>SOH</b>: <b>S</b>in = <b>O</b>pposite ÷ <b>H</b>ypotenuse. <b>CAH</b>: <b>C</b>os = <b>A</b>djacent ÷ <b>H</b>ypotenuse. <b>TOA</b>: <b>T</b>an = <b>O</b>pposite ÷ <b>A</b>djacent.","<b>Worked example — the 3-4-5 triangle:</b> sin θ = opposite ÷ hypotenuse = 3 ÷ 5 = <b>3/5 = 0.6</b>. cos θ = adjacent ÷ hypotenuse = 4 ÷ 5 = <b>4/5 = 0.8</b>. tan θ = opposite ÷ adjacent = 3 ÷ 4 = <b>3/4 = 0.75</b>. Three divisions, three ratios — that is the whole machine.","<b>The classic mistake — using the WRONG angle's opposite side:</b> 'opposite' and 'adjacent' are not fixed labels glued to the triangle — they belong to the angle you picked. Walk to the OTHER sharp angle (at the top of the picture) and the sides swap jobs: from up there, the side of length 4 is now the opposite side, and the 3 is adjacent. So before you divide anything, ask: 'Which angle am I standing at?' — then name the sides from there.","<b>Second example — the same triangle from the top angle:</b> call the top angle φ. From φ: opposite = 4, adjacent = 3, hypotenuse = 5 (the hypotenuse never changes). So sin φ = 4/5 = <b>0.8</b>, cos φ = 3/5 = <b>0.6</b>, tan φ = 4/3 ≈ <b>1.33</b>. Notice sin and cos swapped — exactly because the point of view swapped."],
+  check:{q:"In a right triangle, from your angle the opposite side is 6 and the hypotenuse is 10. What is sin of your angle?",opts:["0.6","0.8","1.5"],answer:0,why:"SOH: sin = opposite ÷ hypotenuse = 6 ÷ 10 = 0.6. ✔"}},
+ {id:"trig-missing-side-angle",level:"High School",icon:"📐",title:"Finding a Missing Side or Angle",desc:"Choose the ratio that uses the side you know and the side you want — then find a missing side, or a missing angle with the inverse buttons.",
+  problem:"A right triangle has angle 30° and hypotenuse 10. Find the opposite side. Then: a triangle has opposite 3 and hypotenuse 5 — find its angle.",steps:["<b>The choosing rule — the whole skill in one sentence:</b> pick the ratio that uses <b>the side you KNOW and the side you WANT</b> — and no other side. Opposite and hypotenuse in play? That's <b>sin</b> (SOH). Adjacent and hypotenuse? <b>Cos</b> (CAH). Opposite and adjacent? <b>Tan</b> (TOA). If a ratio mentions a side you neither know nor want, it is the wrong tool — put it back.","<b>Finding a SIDE — worked example:</b> the angle is 30°, the hypotenuse is 10, and we want the opposite side.<svg viewBox='0 0 300 190' style='width:100%;max-width:340px;height:auto;display:block;margin:12px auto' role='img' aria-label='Right triangle with angle 30 degrees and hypotenuse 10, opposite side unknown'><polygon points='45,155 215,155 215,65' fill='#E6F4F0' stroke='#1C2B3A' stroke-width='2.5'/><polygon points='45,155 80,155 80,136' fill='#F6C453' opacity='0.55'/><polyline points='203,155 203,143 215,143' fill='none' stroke='#1C2B3A' stroke-width='2'/><text x='58' y='148' font-size='13.5' font-weight='800' fill='#1C2B3A'>30°</text><text x='223' y='115' font-size='14' font-weight='800' fill='#1C2B3A'>opposite = ?</text><text x='122' y='93' text-anchor='middle' font-size='14' font-weight='800' fill='#0E7C6B'>hypotenuse = 10</text><text x='130' y='177' text-anchor='middle' font-size='13' font-weight='700' fill='#1C2B3A'>adjacent</text></svg>Known: hypotenuse. Wanted: opposite. So use sin: sin 30° = opposite ÷ 10. Rearrange — multiply both sides by 10: opposite = 10 × sin 30°. And sin 30° is exactly 0.5, so opposite = 10 × 0.5 = <b>5</b>.","<b>Second example — the wanted side on the BOTTOM:</b> the angle is 40°, the adjacent side is 8, and we want the hypotenuse. Cos uses adjacent and hypotenuse: cos 40° = 8 ÷ hypotenuse. The wanted side sits underneath, so this time DIVIDE: hypotenuse = 8 ÷ cos 40° ≈ 8 ÷ 0.766 ≈ <b>10.44</b>. Same choosing rule — just watch which side of the division your unknown lands on.","<b>Finding an ANGLE — the inverse buttons:</b> when you know two SIDES and want the angle, first work out the ratio, then undo it. The undo buttons are <b>sin⁻¹, cos⁻¹ and tan⁻¹</b> — on most calculators you press SHIFT (or 2nd) and then sin, cos or tan. They turn a ratio back into the angle it came from.<svg viewBox='0 0 300 200' style='width:100%;max-width:340px;height:auto;display:block;margin:12px auto' role='img' aria-label='Right triangle with opposite 3, adjacent 4, hypotenuse 5 and the angle unknown'><polygon points='45,165 205,165 205,45' fill='#FEF3D3' stroke='#1C2B3A' stroke-width='2.5'/><polygon points='45,165 82,165 82,137' fill='#F6C453' opacity='0.55'/><polyline points='193,165 193,153 205,153' fill='none' stroke='#1C2B3A' stroke-width='2'/><text x='60' y='158' font-size='15' font-weight='800' fill='#1C2B3A'>?</text><text x='213' y='110' font-size='14' font-weight='800' fill='#1C2B3A'>opposite = 3</text><text x='125' y='188' text-anchor='middle' font-size='14' font-weight='800' fill='#1C2B3A'>adjacent = 4</text><text x='118' y='88' text-anchor='middle' font-size='14' font-weight='800' fill='#0E7C6B'>hypotenuse = 5</text></svg>Example: opposite = 3, hypotenuse = 5. The ratio is sin θ = 3 ÷ 5 = 0.6. Now press the inverse: θ = sin⁻¹(0.6) ≈ <b>36.87°</b>.","<b>How to write trig answers:</b> trig answers rarely come out whole, so write them as decimals with the <b>≈</b> sign (it means 'approximately') rounded to <b>2 decimal places</b> — like 10.44 or 36.87°. The ≈ is honest: the true value keeps going past the digits you wrote. When an answer IS exact — like the 5 above — no ≈ is needed.","<b>The common mistake — pressing sin when you need sin⁻¹:</b> sin(0.6) and sin⁻¹(0.6) are opposite journeys. sin takes an ANGLE and gives a RATIO; sin⁻¹ takes a RATIO and gives back the ANGLE. If the unknown is an angle, you always travel the inverse road. (And if your calculator ever gives a wild answer like 0.64 for an angle, it is probably set to radians — switch it to degrees.)"],
+  check:{q:"The angle is 30° and the hypotenuse is 10. Which setup finds the opposite side?",opts:["opposite = 10 × sin 30°","opposite = 10 ÷ sin 30°","opposite = 10 × cos 30°"],answer:0,why:"Sin uses opposite and hypotenuse: sin 30° = opposite ÷ 10, so opposite = 10 × sin 30° = 10 × 0.5 = 5. ✔"}},
  {id:"graphing",level:"High School",icon:"📈",title:"Graphing Lines",desc:"y = mx + b finally explained: where the line starts, and how steep it climbs.",
   problem:"Graph: y = 2x + 1",steps:["<b>The +1 (b)</b> is where the line crosses the y-axis: start at <b>(0, 1)</b>.","<b>The 2 (m)</b> is the slope: go up 2, right 1, each step.","<b>Plot points:</b> (0,1), (1,3), (2,5) — then draw the line through them.","<b>Check:</b> at x = 2, y = 2×2 + 1 = 5. ✔ On the line!"],
   check:{q:"In y = 3x − 2, where does the line cross the y-axis?",opts:["3","−2","2"],answer:1,why:"The b value is −2, so it crosses at (0, −2). ✔"}},
@@ -1055,8 +1098,9 @@ function openLesson(id){
   d.querySelectorAll(".opt-btn").forEach(function(btn){
     btn.addEventListener("click",function(){
       var oi=parseInt(btn.getAttribute("data-oi"),10);
-      if(oi===L.check.answer){btn.classList.add("right");fb.textContent=L.check.why;if(!btn.dataset.counted){btn.dataset.counted="1";recordAnswer(true);}}
-      else{btn.classList.add("wrong");fb.textContent="Not quite — that's a useful mistake. Re-read the step that does this part, then try another answer. You've got this.";if(!btn.dataset.counted){btn.dataset.counted="1";recordAnswer(false);}}
+      var checkSteps=splitWhy(L.check.why);checkSteps.push("Answer: "+L.check.opts[L.check.answer]+".");
+      if(oi===L.check.answer){btn.classList.add("right");fb.textContent="✔ Correct — well done! Tap below to see the full steps behind it.";attachSteps(fb,checkSteps);if(!btn.dataset.counted){btn.dataset.counted="1";recordAnswer(true);}}
+      else{btn.classList.add("wrong");fb.textContent="Not quite — that's a useful mistake. Tap below and walk through the steps, then try another answer. You've got this.";attachSteps(fb,checkSteps);if(!btn.dataset.counted){btn.dataset.counted="1";recordAnswer(false);}}
     });
   });
   d.querySelector("#ldHelper").addEventListener("click",function(){showView("helper");});
@@ -1102,6 +1146,53 @@ function bringIntoView(el){
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   try{el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});}catch(e){el.scrollIntoView();}
 }
+/* ================= SHOW-ME-THE-STEPS — on every check, everywhere =================
+   The rule: any question a student answers — right OR wrong — first shows a kind
+   result line, then offers the FULL steps behind a tappable button that expands
+   in place (and collapses on a second tap). Steps are generated from the same
+   numbers that made each question, so every explanation is guaranteed true. */
+function attachSteps(container,steps){
+  if(!container||!steps||!steps.length)return;
+  var wrap=document.createElement("div");
+  var btn=document.createElement("button");btn.type="button";btn.className="btn btn-ghost btn-sm";btn.textContent="Show me the steps →";btn.style.marginTop="8px";btn.setAttribute("aria-expanded","false");
+  var box=document.createElement("div");box.className="steps-box";box.style.display="none";
+  box.innerHTML='<ol class="steps">'+steps.map(function(s){return "<li>"+s+"</li>";}).join("")+"</ol>";
+  wrap.appendChild(btn);wrap.appendChild(box);container.appendChild(wrap);
+  btn.addEventListener("click",function(){
+    var open=box.style.display!=="none";
+    box.style.display=open?"none":"";
+    btn.textContent=open?"Show me the steps →":"Hide the steps";
+    btn.setAttribute("aria-expanded",String(!open));
+    if(!open)bringIntoView(box);
+  });
+}
+function splitWhy(why){
+  var clean=String(why||"").replace(/✔/g,"").trim();
+  if(!clean)return [];
+  return clean.split(/\. +/).map(function(p){return p.trim();}).filter(function(p){return p.length>0;}).map(function(p){return /[.!?…]$/.test(p)?p:p+".";});
+}
+function addStepsArr(a,b){
+  var steps=[],bT=Math.floor(b/10)*10,bO=b%10;
+  if(bT>0&&bO>0){steps.push("Split "+b+" into tens and ones: "+b+" = "+bT+" + "+bO+".");steps.push("Add the tens part first: "+a+" + "+bT+" = "+(a+bT)+".");steps.push("Add the ones part: "+(a+bT)+" + "+bO+" = "+(a+b)+".");}
+  else if(bO===0&&bT>0){steps.push("Add the tens: "+a+" + "+b+" = "+(a+b)+".");}
+  else{steps.push("Start at "+a+" and count on "+b+": you land on "+(a+b)+".");}
+  steps.push("So "+a+" + "+b+" = "+(a+b)+".");
+  return steps;
+}
+function subStepsArr(a,b){
+  var steps=[],bT=Math.floor(b/10)*10,bO=b%10;
+  if(bT>0&&bO>0){steps.push("Split "+b+" into tens and ones: "+b+" = "+bT+" + "+bO+".");steps.push("Take the tens away first: "+a+" − "+bT+" = "+(a-bT)+".");steps.push("Take the ones away: "+(a-bT)+" − "+bO+" = "+(a-b)+".");}
+  else if(bO===0&&bT>0){steps.push("Take the tens away: "+a+" − "+b+" = "+(a-b)+".");}
+  else{steps.push("Count back "+b+" from "+a+": you land on "+(a-b)+".");}
+  steps.push("Check by adding back: "+(a-b)+" + "+b+" = "+a+" ✔.");
+  return steps;
+}
+function mulStepsArr(a,b){
+  var steps=[];
+  if(b<4){var parts=[];for(var i=0;i<b;i++)parts.push(a);steps.push(a+" × "+b+" means "+b+" groups of "+a+".");steps.push("Add them: "+parts.join(" + ")+" = "+(a*b)+".");}
+  else{var x=Math.floor(b/2),y=b-x;steps.push("Split "+b+" into two friendlier parts: "+b+" = "+x+" + "+y+".");steps.push(a+" × "+x+" = "+(a*x)+".");steps.push(a+" × "+y+" = "+(a*y)+".");steps.push("Add the parts: "+(a*x)+" + "+(a*y)+" = "+(a*b)+".");}
+  return steps;
+}
 function botAnswer(title,steps,answer,lessonId){
   var full="<b>"+esc(title)+"</b><ol>"+steps.map(function(s){return "<li>"+s+"</li>";}).join("")+"</ol>";
   if(answer)full+='<div class="ans">'+esc(answer)+"</div>";
@@ -1117,7 +1208,7 @@ function botAnswer(title,steps,answer,lessonId){
 }
 addMsg("👋 <b>Hello! I’m your Math Helper.</b> Type a problem below — like <b>2/3 + 1/4</b>, <b>3x + 5 = 20</b>, or <b>25% of 80</b> — or tap an example, and I’ll solve it step by step. You can also type a topic word like <b>fractions</b> and I’ll open the right lesson.","bot");
 
-var examples=["1/2 + 1/3","3/4 − 1/6","2/3 × 3/5","2x + 6 = 14","20% of 50","96 / 4","3 + 4 × 2","√144","2^5","Hypotenuse: legs 3 and 4","Pythagoras: hypotenuse 10, leg 6","Round 4,672 to nearest hundred","1/2 divided by 1/4","Solve 3x + 5 = 20","x + y = 10, x − y = 2","Factor x^2 + 5x + 6","Solve x^2 - 3x - 4 = 0","Area of a circle, radius 5","Volume of a box 3 by 4 by 5","Distance between (1, 2) and (4, 6)","Midpoint of (1, 2) and (5, 6)"];
+var examples=["1/2 + 1/3","3/4 − 1/6","2/3 × 3/5","2x + 6 = 14","20% of 50","96 / 4","3 + 4 × 2","√144","2^5","Hypotenuse: legs 3 and 4","Pythagoras: hypotenuse 10, leg 6","Round 4,672 to nearest hundred","1/2 divided by 1/4","Solve 3x + 5 = 20","x + y = 10, x − y = 2","Factor x^2 + 5x + 6","Solve x^2 - 3x - 4 = 0","Area of a circle, radius 5","Volume of a box 3 by 4 by 5","Distance between (1, 2) and (4, 6)","Midpoint of (1, 2) and (5, 6)","Sin: opposite 3, hypotenuse 5","Angle 30, hypotenuse 10, find opposite"];
 var chipsEl=document.getElementById("helperChips");
 examples.forEach(function(ex){
   var b=document.createElement("button");b.type="button";b.className="hchip";b.textContent=ex;
@@ -1973,6 +2064,151 @@ function solveTranslate(x,y,dx,dy){
   botAnswer("Sliding the point "+ptStr(x,y),steps,"Answer: the point lands at "+ptStr(tp[0],tp[1]),"transformations");
 }
 /* STAGED2-FUNCTIONS-END */
+/* STAGEE-FUNCTIONS-START — Stage E Part 1 skills: trigonometry first steps.
+   The three ratios (SOH-CAH-TOA), finding a missing side from a known angle,
+   and finding a missing angle with the inverse buttons. Pure deterministic
+   helpers first (the accuracy self-test checks these directly), then the
+   Guide-Me solvers and the dispatcher. All trig is computed honestly with
+   Math.sin / Math.cos / Math.tan on degrees converted to radians; inexact
+   answers are shown with ≈ rounded to 2 decimal places. */
+function deg2rad(d){return d*Math.PI/180;}
+function rad2deg(r){return r*180/Math.PI;}
+function trigSin(deg){return Math.sin(deg2rad(deg));}
+function trigCos(deg){return Math.cos(deg2rad(deg));}
+function trigTan(deg){return Math.tan(deg2rad(deg));}
+function invSinDeg(x){return rad2deg(Math.asin(x));}
+function invCosDeg(x){return rad2deg(Math.acos(x));}
+function invTanDeg(x){return rad2deg(Math.atan(x));}
+function trigRatioVal(num,den){return num/den;}
+var TRIG_INFO={
+ sin:{syll:"SOH",num:"opposite",den:"hypotenuse"},
+ cos:{syll:"CAH",num:"adjacent",den:"hypotenuse"},
+ tan:{syll:"TOA",num:"opposite",den:"adjacent"}
+};
+function trigPairRatioName(sideA,sideB){
+  var pair=[sideA,sideB].sort().join("+");
+  if(pair==="hypotenuse+opposite")return "sin";
+  if(pair==="adjacent+hypotenuse")return "cos";
+  return "tan";
+}
+function trigNumeratorSide(ratioName){return ratioName==="cos"?"adjacent":"opposite";}
+function trigFn(ratioName,deg){return ratioName==="sin"?trigSin(deg):ratioName==="cos"?trigCos(deg):trigTan(deg);}
+function trigInvFn(ratioName,x){return ratioName==="sin"?invSinDeg(x):ratioName==="cos"?invCosDeg(x):invTanDeg(x);}
+function trigSideValue(deg,knownSide,knownVal,wantSide){
+  var rn=trigPairRatioName(knownSide,wantSide),rv=trigFn(rn,deg);
+  return wantSide===trigNumeratorSide(rn)?knownVal*rv:knownVal/rv;
+}
+function trigAngleValue(name1,val1,name2,val2){
+  var rn=trigPairRatioName(name1,name2),numSide=trigNumeratorSide(rn);
+  var numVal=name1===numSide?val1:val2,denVal=name1===numSide?val2:val1;
+  return trigInvFn(rn,numVal/denVal);
+}
+function fmt2(x){return (Math.round(x*100)/100).toFixed(2);}
+function trigDisp(v){
+  var r=Math.round(v*10000)/10000;
+  return {text:fmtNum(r),exact:Math.abs(v-r)<1e-9};
+}
+function ratioAnswerText(numVal,denVal){
+  var val=trigRatioVal(numVal,denVal),frac=null;
+  if(Math.abs(numVal-Math.round(numVal))<1e-9&&Math.abs(denVal-Math.round(denVal))<1e-9){
+    var sg=simplify(Math.round(numVal),Math.round(denVal));
+    frac=fracStr(sg[0],sg[1]);
+  }
+  var clean=Math.abs(val*10000-Math.round(val*10000))<1e-6;
+  return {frac:frac,dec:clean?fmtNum(val):fmt2(val),clean:clean};
+}
+function solveTrigRatio(kind,numVal,denVal){
+  var info=TRIG_INFO[kind];
+  if((kind==="sin"||kind==="cos")&&numVal>denVal){
+    botAnswer("Trigonometry — check the sides",
+     ["The <b>hypotenuse is always the longest side</b> of a right triangle, so the "+info.num+" ("+fmtNum(numVal)+") can never be longer than the hypotenuse ("+fmtNum(denVal)+").","A "+kind+" ratio bigger than 1 is impossible — check the numbers and try again, for example: <b>sin if opposite 3 hypotenuse 5</b>."],
+     "","trig-ratios");
+    return;
+  }
+  var ra=ratioAnswerText(numVal,denVal);
+  botAnswer("Trigonometry — "+kind+" from "+info.num+" "+fmtNum(numVal)+", "+info.den+" "+fmtNum(denVal),
+   ["Stand at the angle θ and name the sides from ITS point of view. <b>"+info.syll+"</b>: "+kind+" θ = "+info.num+" ÷ "+info.den+" — the ratio built from the "+info.num+" side and the "+info.den+".",
+    "Substitute your sides: "+kind+" θ = "+fmtNum(numVal)+" ÷ "+fmtNum(denVal)+".",
+    ra.clean?("Divide: "+fmtNum(numVal)+" ÷ "+fmtNum(denVal)+" = <b>"+ra.dec+"</b>"+(ra.frac?". The fraction "+ra.frac+" and the decimal "+ra.dec+" are the same ratio, written two ways.":".")):("Divide: "+fmtNum(numVal)+" ÷ "+fmtNum(denVal)+" ≈ <b>"+ra.dec+"</b> — rounded to 2 decimal places; the exact ratio is the fraction "+(ra.frac||fmtNum(numVal)+"/"+fmtNum(denVal))+".")],
+   "Answer: "+kind+" θ = "+(ra.frac?ra.frac+" ":"")+(ra.clean?"= ":"≈ ")+ra.dec,"trig-ratios");
+}
+function solveTrigSide(deg,knownSide,knownVal,wantSide){
+  var rn=trigPairRatioName(knownSide,wantSide),info=TRIG_INFO[rn];
+  var numSide=trigNumeratorSide(rn),denSide=rn==="tan"?"adjacent":"hypotenuse";
+  var rv=trigFn(rn,deg),td=trigDisp(rv);
+  var res=trigSideValue(deg,knownSide,knownVal,wantSide);
+  var resClean=Math.abs(res-Math.round(res))<1e-9,wantIsNum=wantSide===numSide;
+  var numPart=numSide===wantSide?wantSide:fmtNum(knownVal),denPart=denSide===wantSide?wantSide:fmtNum(knownVal);
+  botAnswer("Trigonometry — find the "+wantSide,
+   ["You know the <b>angle ("+fmtNum(deg)+"°)</b> and the <b>"+knownSide+" ("+fmtNum(knownVal)+")</b>, and you want the <b>"+wantSide+"</b>. Pick the ratio that uses exactly the side you know and the side you want: <b>"+rn+"</b> — "+info.syll+": "+rn+" = "+numSide+" ÷ "+denSide+". The third side plays no part here.",
+    "Write it with your numbers: <b>"+rn+" "+fmtNum(deg)+"° = "+numPart+" ÷ "+denPart+"</b>.",
+    wantIsNum?("The wanted side is on TOP, so multiply both sides by "+fmtNum(knownVal)+": <b>"+wantSide+" = "+fmtNum(knownVal)+" × "+rn+" "+fmtNum(deg)+"°</b>."):("The wanted side is on the BOTTOM of the ratio, so flip the equation around and divide: <b>"+wantSide+" = "+fmtNum(knownVal)+" ÷ "+rn+" "+fmtNum(deg)+"°</b>. (Multiplying here is the classic slip — check which side of the division your unknown sits on.)"),
+    rn+" "+fmtNum(deg)+"° "+(td.exact?"=":"≈")+" "+td.text+", so "+wantSide+" = "+fmtNum(knownVal)+(wantIsNum?" × ":" ÷ ")+td.text+(resClean?" = <b>"+fmtNum(Math.round(res))+"</b>.":" ≈ <b>"+fmt2(res)+"</b> (rounded to 2 decimal places).")],
+   "Answer: the "+wantSide+(resClean?" = "+fmtNum(Math.round(res)):" ≈ "+fmt2(res)),"trig-missing-side-angle");
+}
+function solveTrigAngle(name1,val1,name2,val2){
+  var rn=trigPairRatioName(name1,name2),info=TRIG_INFO[rn],numSide=trigNumeratorSide(rn);
+  var numVal=name1===numSide?val1:val2,denVal=name1===numSide?val2:val1,denSide=name1===numSide?name2:name1;
+  if((rn==="sin"||rn==="cos")&&numVal>denVal){
+    botAnswer("Trigonometry — check the sides",
+     ["The <b>hypotenuse is always the longest side</b> of a right triangle, so the "+numSide+" ("+fmtNum(numVal)+") can never be longer than the hypotenuse ("+fmtNum(denVal)+").","That would make the "+rn+" ratio bigger than 1, which no real angle has — check the numbers and try again, for example: <b>opposite 3 hypotenuse 5 find the angle</b>."],
+     "","trig-missing-side-angle");
+    return;
+  }
+  var ratio=trigRatioVal(numVal,denVal),td=trigDisp(ratio),ang=trigAngleValue(name1,val1,name2,val2);
+  botAnswer("Trigonometry — find the angle",
+   ["You know two sides — the <b>"+name1+" ("+fmtNum(val1)+")</b> and the <b>"+name2+" ("+fmtNum(val2)+")</b> — but no angle. The ratio built from exactly those two sides is <b>"+rn+"</b> ("+info.syll+": "+rn+" θ = "+numSide+" ÷ "+denSide+").",
+    "First work out the ratio: "+rn+" θ = "+fmtNum(numVal)+" ÷ "+fmtNum(denVal)+" "+(td.exact?"=":"≈")+" <b>"+td.text+"</b>.",
+    "A ratio is not an angle yet. To undo "+rn+" and turn the ratio back into an angle, use the <b>inverse button</b>, "+rn+"⁻¹ — on most calculators that is SHIFT (or 2nd) and then "+rn+": θ = "+rn+"⁻¹("+td.text+").",
+    "That gives θ ≈ <b>"+fmt2(ang)+"°</b> (rounded to 2 decimal places)."],
+   "Answer: the angle θ ≈ "+fmt2(ang)+"°","trig-missing-side-angle");
+}
+function solveTrigOfAngle(kind,deg){
+  var v=trigFn(kind,deg),td=trigDisp(v);
+  botAnswer("Trigonometry — "+kind+" of "+fmtNum(deg)+"°",
+   ["A trig ratio belongs to an ANGLE: "+kind+" "+fmtNum(deg)+"° is the ratio of the sides in any right triangle that has a "+fmtNum(deg)+"° angle — big or small, the ratio is the same.",
+    "Working in degrees: "+kind+" "+fmtNum(deg)+"° "+(td.exact?"=":"≈")+" <b>"+td.text+"</b>"+(td.exact?".":" (rounded — the calculator keeps more digits than we write).")+(kind==="sin"&&Math.abs(deg-30)<1e-9?" Worth remembering: sin 30° is exactly ½.":"")],
+   "Answer: "+kind+" "+fmtNum(deg)+"° "+(td.exact?"=":"≈ ")+td.text,"trig-ratios");
+}
+/* Stage E dispatch — claims only inputs carrying a trig word (sin/cos/tan),
+   a named triangle side (opposite / adjacent / hypotenuse), or an explicit
+   "find the angle / find the opposite…" request, so plain Pythagoras questions
+   ("legs 3 and 4", "hypotenuse 10, leg 6") still route to Pythagoras below. */
+function trigDispatch(low){
+  var oppM=low.match(/opposite(?:\s*side)?\s*(?:is|=|:)?\s*(\d+(?:\.\d+)?)/);
+  var adjM=low.match(/adjacent(?:\s*side)?\s*(?:is|=|:)?\s*(\d+(?:\.\d+)?)/);
+  var hypM=low.match(/hypotenuse\s*(?:is|=|:)?\s*(\d+(?:\.\d+)?)/);
+  var angM=low.match(/angle\s*(?:is|=|:)?\s*(\d+(?:\.\d+)?)/)||low.match(/(\d+(?:\.\d+)?)\s*(?:°|degrees?\b)/);
+  var kind=null;
+  if(/\bsine?\b/.test(low))kind="sin";
+  else if(/\bcos(?:ine)?\b/.test(low))kind="cos";
+  else if(/\btan(?:gent)?\b/.test(low))kind="tan";
+  var sides=[];
+  if(oppM)sides.push(["opposite",parseFloat(oppM[1])]);
+  if(adjM)sides.push(["adjacent",parseFloat(adjM[1])]);
+  if(hypM)sides.push(["hypotenuse",parseFloat(hypM[1])]);
+  var wantAngle=/find\s+(?:the\s+)?angle|what\s+is\s+the\s+angle|angle\s*\?/.test(low);
+  var wantM=low.match(/find\s+(?:the\s+)?(opposite|adjacent|hypotenuse)/);
+  if(wantAngle&&sides.length>=2){solveTrigAngle(sides[0][0],sides[0][1],sides[1][0],sides[1][1]);return true;}
+  if(angM&&wantM&&sides.length===1){solveTrigSide(parseFloat(angM[1]),sides[0][0],sides[0][1],wantM[1]);return true;}
+  if(kind){
+    var info=TRIG_INFO[kind],numS=null,denS=null;
+    sides.forEach(function(sd){if(sd[0]===info.num)numS=sd;if(sd[0]===info.den)denS=sd;});
+    if(numS&&denS){solveTrigRatio(kind,numS[1],denS[1]);return true;}
+    if(sides.length===0){
+      var bareM=angM||low.match(/\b(?:sine?|cos(?:ine)?|tan(?:gent)?)\s*(?:of\s*)?(\d+(?:\.\d+)?)/);
+      if(bareM){solveTrigOfAngle(kind,parseFloat(bareM[1]));return true;}
+      if(!/\d/.test(low)){
+        botAnswer("Let’s learn: Sine, Cosine & Tangent",
+         ["You asked about <b>"+kind+"</b> — one of the three trigonometry ratios in SOH-CAH-TOA.","Give me the two sides it uses and I’ll work it out step by step — try <b>sin if opposite 3 hypotenuse 5</b>. Or tap below to open the full lesson."],
+         "","trig-ratios");
+        return true;
+      }
+    }
+  }
+  return false;
+}
+/* STAGEE-FUNCTIONS-END */
 /* Safe arithmetic evaluator (no eval): + - * / parentheses, ^, decimals */
 function evalExpr(src){
   var tokens=[],i=0,s=src.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");
@@ -1998,6 +2234,11 @@ function runHelper(raw){
   addMsg(esc(original),"user");
   var s=original.replace(/\s+/g," ").replace(/−/g,"-");
   var m,low=s.toLowerCase();
+  /* STAGE E dispatch — trigonometry (ratios, missing side, missing angle).
+     Runs first, but trigDispatch only claims inputs with a trig word, a named
+     side, or an explicit find request — plain Pythagoras questions fall
+     through to the Pythagorean engine untouched. */
+  if(trigDispatch(low))return;
   /* Pythagorean theorem — plain words and numbers, hypotenuse or missing leg */
   var isPyth=/pythagor|hypotenuse|right triangle/.test(low)||/\blegs?\b/.test(low)||/^\s*a\s*=/.test(low);
   if(isPyth){
@@ -2191,7 +2432,7 @@ function runHelper(raw){
     }
   }
   /* Topic words → open lesson suggestion */
-  var topicWords=[["fraction","fractions-add"],["count","counting"],["multiply","multiplication"],["times table","multiplication"],["money","money-time"],["time","money-time"],["clock","money-time"],["division","long-division"],["divide","long-division"],["negative","negative-numbers"],["ratio","ratios"],["proportion","ratios"],["percent","percents-number"],["decimal","decimals-percents"],["equation","first-equations"],["algebra","algebra"],["angle","geometry"],["geometry","geometry"],["graph","graphing"],["exponent","exponents"],["root","exponents"],["pemdas","pemdas"],["order of operations","pemdas"],["word problem","word-problems"],["similar","similar-congruent-figures"],["congruent","similar-congruent-figures"],["midpoint","coordinate-geometry"],["coordinate","coordinate-geometry"],["distance","coordinate-geometry"],["transformation","transformations"],["translation","transformations"],["reflection","transformations"],["rotation","transformations"],["dilation","transformations"]];
+  var topicWords=[["fraction","fractions-add"],["count","counting"],["multiply","multiplication"],["times table","multiplication"],["money","money-time"],["time","money-time"],["clock","money-time"],["division","long-division"],["divide","long-division"],["negative","negative-numbers"],["ratio","ratios"],["proportion","ratios"],["percent","percents-number"],["decimal","decimals-percents"],["equation","first-equations"],["algebra","algebra"],["angle","geometry"],["geometry","geometry"],["graph","graphing"],["exponent","exponents"],["root","exponents"],["pemdas","pemdas"],["order of operations","pemdas"],["word problem","word-problems"],["similar","similar-congruent-figures"],["congruent","similar-congruent-figures"],["midpoint","coordinate-geometry"],["coordinate","coordinate-geometry"],["distance","coordinate-geometry"],["transformation","transformations"],["translation","transformations"],["reflection","transformations"],["rotation","transformations"],["dilation","transformations"],["trigonometry","trig-ratios"],["sohcahtoa","trig-ratios"]];
   if(!/[0-9]/.test(s)){
     for(var ti=0;ti<topicWords.length;ti++){if(low.indexOf(topicWords[ti][0])>-1){var tp=topicById(topicWords[ti][1]);botAnswer("Let’s learn: "+tp.title,["You asked about <b>"+esc(topicWords[ti][0])+"</b> — that’s a full lesson on Math Steps.","Tap below to open it: teaching first, then worked steps, then a check question."],"",tp.id);return;}}
   }
@@ -2228,7 +2469,7 @@ function runHelper(raw){
     }catch(e){/* fall through */}
   }
   botAnswer("Let’s set that one up together",
-   ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17","<b>Percents:</b> 25% of 80","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","<b>Rounding & factors:</b> round 4,672 to the nearest hundred · GCF of 12 and 18 · LCM of 4 and 6","<b>Decimals & mixed numbers:</b> 3.5 + 1.25 · 2.4 x 3 · 7.5 / 3 · 7/4 as a mixed number · 2 1/3 as an improper fraction · 1/2 divided by 1/4","<b>Algebra family:</b> solve 2x + 3 = x + 9 · solve x + 4 &gt; 7 · -2x ≤ 8 · |x| = 5 · |x - 2| = 3 · x + y = 10, x - y = 2 · f(x) = 2x + 1, f(3)","<b>Powers, polynomials &amp; quadratics:</b> x^2 * x^3 · (x^2)^3 · x^-2 · write 4500000 in scientific notation · 3.2 x 10^-4 as a normal number · (2x + 3) + (x + 5) · (x + 2)(x + 3) · factor x^2 + 5x + 6 · factor 6x + 9 · solve x^2 + 5x + 6 = 0 · use the quadratic formula for x^2 - 3x - 4 = 0","<b>Geometry:</b> circumference of a circle radius 5 · area of a circle with diameter 10 · circle r=3 area · volume of a box 3 by 4 by 5 · surface area of a box 3 4 5 · volume of a cylinder radius 2 height 7 · triangle angles 50 and 60 find the third · similar triangles 3 4 and 6 find the missing side · scale factor 2, side 5 · distance between (1, 2) and (4, 6) · midpoint of (1, 2) and (5, 6) · point (2, 3) moves 3 right and 1 up","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
+   ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17","<b>Percents:</b> 25% of 80","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","<b>Rounding & factors:</b> round 4,672 to the nearest hundred · GCF of 12 and 18 · LCM of 4 and 6","<b>Decimals & mixed numbers:</b> 3.5 + 1.25 · 2.4 x 3 · 7.5 / 3 · 7/4 as a mixed number · 2 1/3 as an improper fraction · 1/2 divided by 1/4","<b>Algebra family:</b> solve 2x + 3 = x + 9 · solve x + 4 &gt; 7 · -2x ≤ 8 · |x| = 5 · |x - 2| = 3 · x + y = 10, x - y = 2 · f(x) = 2x + 1, f(3)","<b>Powers, polynomials &amp; quadratics:</b> x^2 * x^3 · (x^2)^3 · x^-2 · write 4500000 in scientific notation · 3.2 x 10^-4 as a normal number · (2x + 3) + (x + 5) · (x + 2)(x + 3) · factor x^2 + 5x + 6 · factor 6x + 9 · solve x^2 + 5x + 6 = 0 · use the quadratic formula for x^2 - 3x - 4 = 0","<b>Geometry:</b> circumference of a circle radius 5 · area of a circle with diameter 10 · circle r=3 area · volume of a box 3 by 4 by 5 · surface area of a box 3 4 5 · volume of a cylinder radius 2 height 7 · triangle angles 50 and 60 find the third · similar triangles 3 4 and 6 find the missing side · scale factor 2, side 5 · distance between (1, 2) and (4, 6) · midpoint of (1, 2) and (5, 6) · point (2, 3) moves 3 right and 1 up","<b>Trigonometry:</b> sin if opposite 3 hypotenuse 5 · tan opposite 3 adjacent 4 · cos adjacent 4 hypotenuse 5 · angle 30 hypotenuse 10 find opposite · angle 40 adjacent 8 find hypotenuse · opposite 3 hypotenuse 5 find the angle","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
 }
 document.getElementById("helperForm").addEventListener("submit",function(e){e.preventDefault();runHelper(hInput.value);hInput.value="";});
 
@@ -2255,8 +2496,9 @@ function renderQuiz(){
     btn.addEventListener("click",function(){
       if(answered)return;answered=true;
       var i=parseInt(btn.getAttribute("data-i"),10);
-      if(i===Q.a){btn.classList.add("right");score++;recordAnswer(true);fb.textContent="✔ Correct! "+Q.why;}
-      else{btn.classList.add("wrong");recordAnswer(false);quizBox.querySelectorAll(".opt-btn")[Q.a].classList.add("right");fb.textContent="The correct answer is highlighted. "+Q.why;}
+      var qSteps=splitWhy(Q.why);qSteps.push("Answer: "+Q.opts[Q.a]+".");
+      if(i===Q.a){btn.classList.add("right");score++;recordAnswer(true);fb.textContent="✔ Correct! Tap below to see the full steps behind it.";attachSteps(fb,qSteps);}
+      else{btn.classList.add("wrong");recordAnswer(false);quizBox.querySelectorAll(".opt-btn")[Q.a].classList.add("right");fb.textContent="Good try — the correct answer is highlighted. Tap below to walk through the steps.";attachSteps(fb,qSteps);}
       nextBox.innerHTML='<button class="btn btn-primary" id="qNextBtn" type="button" style="margin-top:10px">'+(qi===quiz.length-1?"See my score →":"Next question →")+"</button>";
       document.getElementById("qNextBtn").addEventListener("click",function(){qi++;renderQuiz();});
     });
@@ -2287,12 +2529,23 @@ showVideo(0);
 safeInit("fracLab",function(){
   var targets=[[1,2,8],[3,4,12],[1,4,8],[2,3,12],[5,6,12]],ti=0,sel={};
   function draw(){var T=targets[ti],grid=document.getElementById("fracGrid");grid.innerHTML="";sel={};
+    document.getElementById("fracFb").textContent="";
     document.getElementById("fracTask").textContent="Tap pieces to make "+T[0]+"/"+T[1]+" of "+T[2]+".";
     for(var i=0;i<T[2];i++){(function(idx){var b=document.createElement("button");b.type="button";b.className="frac-cell";b.textContent=idx+1;b.setAttribute("aria-pressed","false");b.addEventListener("click",function(){sel[idx]=!sel[idx];b.classList.toggle("on",!!sel[idx]);b.setAttribute("aria-pressed",String(!!sel[idx]));upd();document.getElementById("fracFb").textContent="";});grid.appendChild(b);})(i);}
     upd();}
   function count(){return Object.keys(sel).filter(function(k){return sel[k];}).length;}
   function upd(){document.getElementById("fracRead").textContent=count()+" / "+targets[ti][2];}
-  document.getElementById("fracCheck").addEventListener("click",function(){var T=targets[ti],need=T[2]*T[0]/T[1],ok=count()===need;recordAnswer(ok);document.getElementById("fracFb").textContent=ok?"Excellent! "+count()+"/"+T[2]+" equals "+T[0]+"/"+T[1]+" — same amount, smaller pieces. +10 XP":"Keep trying — "+T[0]+"/"+T[1]+" of "+T[2]+" means split "+T[2]+" into "+T[1]+" equal groups and take "+T[0]+" group(s): that's "+need+" pieces.";if(ok)P.badges.explorer=true,updateProgress();});
+  document.getElementById("fracCheck").addEventListener("click",function(){var T=targets[ti],need=T[2]*T[0]/T[1],ok=count()===need,fbEl=document.getElementById("fracFb");recordAnswer(ok);
+    var per=T[2]/T[1],steps=[];
+    if(!ok)steps.push("You tapped "+count()+" piece"+(count()===1?"":"s")+" — that's "+count()+"/"+T[2]+". Let's build the right amount together, step by step.");
+    steps.push("The bottom number "+T[1]+" says: split the "+T[2]+" pieces into "+T[1]+" equal groups.");
+    steps.push("Each group has "+T[2]+" ÷ "+T[1]+" = "+per+" pieces.");
+    steps.push("The top number "+T[0]+" says: take "+T[0]+" group"+(T[0]===1?"":"s")+".");
+    steps.push("So tap "+T[0]+" × "+per+" = "+need+" pieces.");
+    steps.push("That makes "+need+"/"+T[2]+" — and "+need+"/"+T[2]+" is the same amount as "+T[0]+"/"+T[1]+".");
+    fbEl.textContent=ok?"Excellent! "+count()+"/"+T[2]+" equals "+T[0]+"/"+T[1]+" — same amount, smaller pieces. +10 XP":"Keep trying — tap below to walk through the steps, then tap the pieces again.";
+    attachSteps(fbEl,steps);
+    if(ok)P.badges.explorer=true,updateProgress();});
   document.getElementById("fracNew").addEventListener("click",function(){ti=(ti+1)%targets.length;draw();});
   draw();
   /* Pointer-drag helper: one finger / mouse / pen drags directly on a drawing.
@@ -2389,7 +2642,16 @@ safeInit("fracLab",function(){
   function newDrag(){dragVals=[3, -2, 0.5, 7, -5].sort(function(){return Math.random()-.5;});placed=[null,null,null,null,null];var chips=document.getElementById("dragChips");chips.innerHTML="";dragVals.forEach(function(v){var c=document.createElement("button");c.type="button";c.className="drag-chip";c.textContent=v;c.draggable=true;c.addEventListener("dragstart",function(e){e.dataTransfer.setData("text/plain",String(v));});c.addEventListener("click",function(){selectedChip=v;document.getElementById("dragFb").textContent="Selected "+v+" — now tap a box below.";});chips.appendChild(c);});drawSlots();}
   function drawSlots(){var row=document.getElementById("dropRow");row.innerHTML="";placed.forEach(function(v,i){var s=document.createElement("div");s.className="drop-slot";s.textContent=v===null?"?":v;s.addEventListener("click",function(){if(selectedChip!==null){placed[i]=selectedChip;selectedChip=null;drawSlots();}});s.addEventListener("dragover",function(e){e.preventDefault();});s.addEventListener("drop",function(e){e.preventDefault();placed[i]=parseFloat(e.dataTransfer.getData("text/plain"));drawSlots();});row.appendChild(s);});}
   document.getElementById("dragNew").addEventListener("click",newDrag);
-  document.getElementById("dragCheck").addEventListener("click",function(){var sorted=[-5,-2,0.5,3,7],ok=placed.every(function(v,i){return v===sorted[i];});recordAnswer(ok);document.getElementById("dragFb").textContent=ok?"Perfect order — smallest to largest! +10 XP":"Not yet. Hint: negatives are smallest, and 0.5 sits between 0 and 3. Empty or wrong boxes: check each one.";if(ok)P.badges.explorer=true,updateProgress();});
+  document.getElementById("dragCheck").addEventListener("click",function(){var sorted=[-5,-2,0.5,3,7],ok=placed.every(function(v,i){return v===sorted[i];}),fbEl=document.getElementById("dragFb");recordAnswer(ok);
+    var negs=sorted.filter(function(v){return v<0;}),mids=sorted.filter(function(v){return v>=0&&v<1;}),pos=sorted.filter(function(v){return v>=1;});
+    var steps=["Line the numbers up from SMALLEST to LARGEST."];
+    if(negs.length)steps.push("Negatives come first — the further below zero a number is, the smaller it is: "+negs.join(", ")+".");
+    if(mids.length)steps.push("Next come numbers between 0 and 1: "+mids.join(", ")+".");
+    if(pos.length)steps.push("Then the positives, smallest first: "+pos.join(", ")+".");
+    steps.push("Full order: "+sorted.join(", ")+".");
+    fbEl.textContent=ok?"Perfect order — smallest to largest! +10 XP":"Not yet — tap below to walk through the steps, then fix the boxes and check again.";
+    attachSteps(fbEl,steps);
+    if(ok)P.badges.explorer=true,updateProgress();});
   newDrag();
 });
 
@@ -2398,21 +2660,21 @@ var UP={cur:null,answered:false};
 function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
 function genQ(){
   var L=P.level,types=L===1?["add","mul","fracSame"]:L===2?["fracDiff","percent","decimal","neg"]:["equation","percent2","fracDiff","word"];
-  var type=types[rnd(0,types.length-1)],q="",ans=0,hint="",why="";
-  if(type==="add"){var a=rnd(12,89),b=rnd(11,68);q="What is "+a+" + "+b+"?";ans=a+b;hint="Add the ones first, carry if you pass 9, then add the tens.";why=a+" + "+b+" = "+ans+" — ones first, then tens.";}
-  else if(type==="mul"){var a2=rnd(3,9),b2=rnd(3,9);q="What is "+a2+" × "+b2+"?";ans=a2*b2;hint="Skip-count by "+a2+", "+b2+" times — or split "+b2+" into parts you know.";why=a2+" × "+b2+" = "+ans+".";}
-  else if(type==="fracSame"){var d2=rnd(4,9),n1=rnd(1,3),n2=rnd(1,3);q="What is "+n1+"/"+d2+" + "+n2+"/"+d2+"? Give a decimal? No — type as fraction like "+(n1+n2)+"/"+d2;ans=(n1+n2)+"/"+d2;hint="Bottoms already match — add only the tops.";why="Tops: "+n1+" + "+n2+" = "+(n1+n2)+", bottom stays "+d2+" → "+ans+".";return {q:q,ans:ans,hint:hint,why:why,frac:true};}
-  else if(type==="fracDiff"){q="What is 1/2 + 1/4? Type as a fraction (e.g. 3/4)";ans="3/4";hint="Find a common denominator first — both 2 and 4 divide into 4.";why="1/2 = 2/4, so 2/4 + 1/4 = 3/4.";return {q:q,ans:ans,hint:hint,why:why,frac:true};}
-  else if(type==="percent"){var p2=[10,20,25,50][rnd(0,3)],n=rnd(4,20)*10;q="What is "+p2+"% of "+n+"?";ans=p2*n/100;hint="Change the percent to a decimal ("+p2+"% = "+(p2/100)+"), then multiply.";why=p2+"% of "+n+" = "+(p2/100)+" × "+n+" = "+ans+".";}
-  else if(type==="percent2"){var price=rnd(4,12)*10,disc=[10,20,25,30][rnd(0,3)];q="A $"+price+" item is "+disc+"% off. What is the sale price (before tax)?";ans=price-price*disc/100;hint="Find the discount first, then subtract it from $"+price+".";why="Discount = $"+(price*disc/100)+", so you pay "+price+" − "+(price*disc/100)+" = $"+ans+".";}
-  else if(type==="decimal"){var d3=rnd(2,9);q="Write 1/"+d3+" is hard — instead: what is 3/5 as a decimal?";if(d3){q="What is 3/5 as a decimal?";}ans=0.6;hint="Divide the top by the bottom: 3 ÷ 5.";why="3 ÷ 5 = 0.6.";}
-  else if(type==="neg"){var a3=rnd(-8,3),b3=rnd(2,9);q="What is "+a3+" + "+b3+"?";ans=a3+b3;hint="Start at "+a3+" on the number line and move "+b3+" steps right.";why="From "+a3+", moving "+b3+" right lands on "+ans+".";}
-  else if(type==="equation"){var a4=rnd(2,6),x=rnd(2,9),b4=rnd(1,9);q="Solve: "+a4+"x + "+b4+" = "+(a4*x+b4)+". What is x?";ans=x;hint="Undo in reverse: subtract "+b4+" from both sides first, then divide by "+a4+".";why="Subtract "+b4+" → "+a4+"x = "+(a4*x)+". Divide by "+a4+" → x = "+x+". Check: "+a4+"×"+x+" + "+b4+" = "+(a4*x+b4)+" ✔";}
-  else{var tot=rnd(30,90),sp=rnd(10,tot-10);q="Sam has $"+tot+" and spends $"+sp+" on books. How much is left?";ans=tot-sp;hint="This is subtraction: start amount minus what was spent.";why=tot+" − "+sp+" = "+ans+".";}
-  return {q:q,ans:ans,hint:hint,why:why,frac:false};
+  var type=types[rnd(0,types.length-1)],q="",ans=0,hint="",why="",steps=[];
+  if(type==="add"){var a=rnd(12,89),b=rnd(11,68);q="What is "+a+" + "+b+"?";ans=a+b;hint="Add the ones first, carry if you pass 9, then add the tens.";why=a+" + "+b+" = "+ans+" — ones first, then tens.";steps=addStepsArr(a,b);}
+  else if(type==="mul"){var a2=rnd(3,9),b2=rnd(3,9);q="What is "+a2+" × "+b2+"?";ans=a2*b2;hint="Skip-count by "+a2+", "+b2+" times — or split "+b2+" into parts you know.";why=a2+" × "+b2+" = "+ans+".";steps=mulStepsArr(a2,b2);}
+  else if(type==="fracSame"){var d2=rnd(4,9),n1=rnd(1,3),n2=rnd(1,3);q="What is "+n1+"/"+d2+" + "+n2+"/"+d2+"? Give a decimal? No — type as fraction like "+(n1+n2)+"/"+d2;ans=(n1+n2)+"/"+d2;hint="Bottoms already match — add only the tops.";why="Tops: "+n1+" + "+n2+" = "+(n1+n2)+", bottom stays "+d2+" → "+ans+".";steps=["The bottoms already match — both are "+d2+" — so the pieces are the same size and we can add.","Add only the tops: "+n1+" + "+n2+" = "+(n1+n2)+".","The bottom stays "+d2+" — it names the size of the pieces, and adding pieces doesn't change their size.","Answer: "+(n1+n2)+"/"+d2+"."];return {q:q,ans:ans,hint:hint,why:why,steps:steps,frac:true};}
+  else if(type==="fracDiff"){q="What is 1/2 + 1/4? Type as a fraction (e.g. 3/4)";ans="3/4";hint="Find a common denominator first — both 2 and 4 divide into 4.";why="1/2 = 2/4, so 2/4 + 1/4 = 3/4.";steps=["The bottoms are different (2 and 4), so the pieces are different sizes — we can't add yet.","Find a common denominator: 4. Both 2 and 4 divide into 4.","Rewrite 1/2 as quarters: multiply top and bottom by 2 → 2/4. Same amount, smaller pieces.","Now the bottoms match: 2/4 + 1/4. Add the tops: 2 + 1 = 3.","Answer: 3/4."];return {q:q,ans:ans,hint:hint,why:why,steps:steps,frac:true};}
+  else if(type==="percent"){var p2=[10,20,25,50][rnd(0,3)],n=rnd(4,20)*10;q="What is "+p2+"% of "+n+"?";ans=p2*n/100;hint="Change the percent to a decimal ("+p2+"% = "+(p2/100)+"), then multiply.";why=p2+"% of "+n+" = "+(p2/100)+" × "+n+" = "+ans+".";steps=["Change the percent to a decimal: "+p2+"% = "+p2+" ÷ 100 = "+(p2/100)+".","“Of” in math means multiply: "+(p2/100)+" × "+n+".","Multiply: "+(p2/100)+" × "+n+" = "+ans+".","Answer: "+p2+"% of "+n+" = "+ans+"."];}
+  else if(type==="percent2"){var price=rnd(4,12)*10,disc=[10,20,25,30][rnd(0,3)];q="A $"+price+" item is "+disc+"% off. What is the sale price (before tax)?";ans=price-price*disc/100;hint="Find the discount first, then subtract it from $"+price+".";why="Discount = $"+(price*disc/100)+", so you pay "+price+" − "+(price*disc/100)+" = $"+ans+".";steps=["Find the discount first: "+disc+"% of $"+price+" = "+(disc/100)+" × "+price+" = $"+(price*disc/100)+" off.","Subtract the discount from the full price: $"+price+" − $"+(price*disc/100)+" = $"+ans+".","Answer: the sale price is $"+ans+" (before tax)."];}
+  else if(type==="decimal"){var d3=rnd(2,9);q="Write 1/"+d3+" is hard — instead: what is 3/5 as a decimal?";if(d3){q="What is 3/5 as a decimal?";}ans=0.6;hint="Divide the top by the bottom: 3 ÷ 5.";why="3 ÷ 5 = 0.6.";steps=["A fraction IS a division: 3/5 means 3 ÷ 5.","Divide: how many 5s fit in 3.0? Exactly 0.6 — six tenths.","Answer: 3/5 = 0.6."];}
+  else if(type==="neg"){var a3=rnd(-8,3),b3=rnd(2,9);q="What is "+a3+" + "+b3+"?";ans=a3+b3;hint="Start at "+a3+" on the number line and move "+b3+" steps right.";why="From "+a3+", moving "+b3+" right lands on "+ans+".";steps=["Start at "+a3+" on the number line.","We are ADDING a positive number ("+b3+"), so we move to the RIGHT — adding always moves right when the number added is positive.","Move "+b3+" steps right from "+a3+": you land on "+ans+".","Answer: "+a3+" + "+b3+" = "+ans+"."];}
+  else if(type==="equation"){var a4=rnd(2,6),x=rnd(2,9),b4=rnd(1,9);q="Solve: "+a4+"x + "+b4+" = "+(a4*x+b4)+". What is x?";ans=x;hint="Undo in reverse: subtract "+b4+" from both sides first, then divide by "+a4+".";why="Subtract "+b4+" → "+a4+"x = "+(a4*x)+". Divide by "+a4+" → x = "+x+". Check: "+a4+"×"+x+" + "+b4+" = "+(a4*x+b4)+" ✔";steps=["Goal: get x alone on one side. Undo the last thing done to x first — the + "+b4+".","Subtract "+b4+" from BOTH sides: "+a4+"x + "+b4+" − "+b4+" = "+(a4*x+b4)+" − "+b4+", so "+a4+"x = "+(a4*x)+".","Undo the × "+a4+": divide both sides by "+a4+" → x = "+(a4*x)+" ÷ "+a4+" = "+x+".","Check by putting x back: "+a4+" × "+x+" + "+b4+" = "+(a4*x+b4)+" ✔ — it matches the question, so x = "+x+" is right."];}
+  else{var tot=rnd(30,90),sp=rnd(10,tot-10);q="Sam has $"+tot+" and spends $"+sp+" on books. How much is left?";ans=tot-sp;hint="This is subtraction: start amount minus what was spent.";why=tot+" − "+sp+" = "+ans+".";steps=["What do we know? Sam starts with $"+tot+" and spends $"+sp+" on books.","Spending makes the amount go DOWN — this is a subtraction.","Subtract: "+tot+" − "+sp+" = "+ans+".","Answer: $"+ans+" left."];}
+  return {q:q,ans:ans,hint:hint,why:why,steps:steps,frac:false};
 }
 function newUP(){UP.cur=genQ();UP.answered=false;document.getElementById("upMeta").textContent="Level "+P.level+" · Adaptive — level moves with your accuracy, not your speed";document.getElementById("upScore").textContent=P.correct+" correct · Streak "+P.streak;document.getElementById("upQ").textContent=UP.cur.q;document.getElementById("upFb").textContent="";document.getElementById("upBody").innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="upInput" type="text" inputmode="text" placeholder="Your answer" style="flex:1;min-width:160px;min-height:52px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:17px;font-family:inherit;background:var(--bg);color:var(--ink)" aria-label="Your answer"><button class="btn btn-primary" id="upCheck" type="button">Check</button></div>';document.getElementById("upHint").style.display="";document.getElementById("upNext").style.display="none";document.getElementById("upCheck").addEventListener("click",checkUP);document.getElementById("upInput").addEventListener("keydown",function(e){if(e.key==="Enter")checkUP();});saveProgress();}
-function checkUP(){if(!UP.cur||UP.answered)return;var raw=document.getElementById("upInput").value.trim();if(!raw)return;var ok;if(UP.cur.frac){ok=raw.replace(/\s/g,"")===String(UP.cur.ans);}else{ok=Math.abs(parseFloat(raw.replace("$",""))-UP.cur.ans)<0.011;}UP.answered=true;recordAnswer(ok);document.getElementById("upFb").textContent=ok?"✔ Correct! "+UP.cur.why+" +10 XP":"Good try — here's why: "+UP.cur.why+" Try the next one; your level adjusts so practice stays at the right challenge.";document.getElementById("upScore").textContent=P.correct+" correct · Streak "+P.streak;document.getElementById("upNext").style.display="";document.getElementById("upHint").style.display="none";}
+function checkUP(){if(!UP.cur||UP.answered)return;var raw=document.getElementById("upInput").value.trim();if(!raw)return;var ok;if(UP.cur.frac){ok=raw.replace(/\s/g,"")===String(UP.cur.ans);}else{ok=Math.abs(parseFloat(raw.replace("$",""))-UP.cur.ans)<0.011;}UP.answered=true;recordAnswer(ok);var upFbEl=document.getElementById("upFb");upFbEl.textContent=ok?"✔ Correct! +10 XP — tap below to see every step behind it.":"Good try — tap below to walk through every step, then try the next one. Your level adjusts so practice stays at the right challenge.";attachSteps(upFbEl,(UP.cur.steps&&UP.cur.steps.length)?UP.cur.steps:splitWhy(UP.cur.why));document.getElementById("upScore").textContent=P.correct+" correct · Streak "+P.streak;document.getElementById("upNext").style.display="";document.getElementById("upHint").style.display="none";}
 document.getElementById("upStart").addEventListener("click",newUP);
 document.getElementById("upNext").addEventListener("click",newUP);
 document.getElementById("upHint").addEventListener("click",function(){if(UP.cur)document.getElementById("upFb").textContent="💡 Hint: "+UP.cur.hint;});
@@ -2481,7 +2743,14 @@ document.getElementById("runTests").addEventListener("click",function(){
   ["Midpoint: (1, 2) and (5, 6) → (3, 4)",(function(){var mp=pointMidpoint(1,2,5,6);return mp[0]===3&&mp[1]===4&&(1+5)/2===3&&(2+6)/2===4;})()],
   ["Midpoint: (0, 0) and (3, 5) → (1.5, 2.5)",(function(){var mp=pointMidpoint(0,0,3,5);return mp[0]===1.5&&mp[1]===2.5;})()],
   ["Translation: (2, 3) + 3 right, 1 up → (5, 4)",(function(){var tp=translatePoint(2,3,3,1);return tp[0]===5&&tp[1]===4;})()],
-  ["Translation: (5, 4) + 2 left, 3 down → (3, 1)",(function(){var tp=translatePoint(5,4,-2,-3);return tp[0]===3&&tp[1]===1;})()]];
+  ["Translation: (5, 4) + 2 left, 3 down → (3, 1)",(function(){var tp=translatePoint(5,4,-2,-3);return tp[0]===3&&tp[1]===1;})()],
+  ["Trig ratio: sin from opposite 3, hypotenuse 5 = 3/5 = 0.6",trigRatioVal(3,5)===0.6&&3/5===0.6],
+  ["Trig ratio: cos from adjacent 4, hypotenuse 5 = 4/5 = 0.8",trigRatioVal(4,5)===0.8],
+  ["Trig ratio: tan from opposite 3, adjacent 4 = 3/4 = 0.75",trigRatioVal(3,4)===0.75],
+  ["Trig exact values: sin 30° = 0.5 and tan 45° = 1",Math.abs(trigSin(30)-0.5)<1e-9&&Math.abs(trigTan(45)-1)<1e-9],
+  ["Trig missing side: opposite = 10 × sin 30° = 5",Math.abs(trigSideValue(30,"hypotenuse",10,"opposite")-5)<1e-9],
+  ["Trig missing side: hypotenuse = 8 ÷ cos 40° ≈ 10.44",(Math.round(trigSideValue(40,"adjacent",8,"hypotenuse")*100)/100)===10.44],
+  ["Trig missing angle: opposite 3, hypotenuse 5 → sin⁻¹(0.6) ≈ 36.87°",(Math.round(trigAngleValue("opposite",3,"hypotenuse",5)*100)/100)===36.87&&Math.abs(trigSin(trigAngleValue("opposite",3,"hypotenuse",5))-0.6)<1e-9]];
   var passed=tests.filter(function(t){return t[1];}).length;
   document.getElementById("testResults").innerHTML=tests.map(function(t){return '<div class="test-row"><span>'+t[0]+'</span><span class="'+(t[1]?"pass":"fail")+'">'+(t[1]?"PASS":"FAIL")+'</span></div>';}).join("")+'<p style="font-weight:800;margin-top:10px">'+passed+" / "+tests.length+" accuracy tests passed in your browser just now.</p>";
 });
@@ -2585,7 +2854,8 @@ safeInit("sprintCard",function(){
         if(S.answered||!S.cur)return;S.answered=true;
         var ok=c===S.cur.ans;
         if(ok){btn.classList.add("right");S.score++;S.streak++;fb.textContent="✔ Correct! "+S.cur.text.replace(" = ?","")+" = "+S.cur.ans+". +10 XP"+(S.streak>=3?" — "+S.streak+" in a row, you're flying!":"");}
-        else{btn.classList.add("wrong");S.streak=0;chEl.querySelectorAll(".game-choice").forEach(function(x){if(parseInt(x.textContent,10)===S.cur.ans)x.classList.add("right");});fb.textContent="Good try — the answer is "+S.cur.ans+". "+(S.cur.op==="×"?"Tip: skip-count or split one number into parts you know.":S.cur.op==="-"?"Tip: count up from the smaller number to check.":"Tip: add the tens first, then the ones.")+" No worries — the next one is yours.";}
+        else{btn.classList.add("wrong");S.streak=0;chEl.querySelectorAll(".game-choice").forEach(function(x){if(parseInt(x.textContent,10)===S.cur.ans)x.classList.add("right");});fb.textContent="Good try — the answer is "+S.cur.ans+". Tap below to see the steps. No worries — the next one is yours.";}
+        attachSteps(fb,S.cur.op==="+"?addStepsArr(S.cur.a,S.cur.b):S.cur.op==="-"?subStepsArr(S.cur.a,S.cur.b):mulStepsArr(S.cur.a,S.cur.b));
         try{recordAnswer(ok);}catch(e){}
         S.qNum++;updMeta();
         if(S.qNum>=10){setTimeout(function(){finishRound();},900);}else{nextBtn.style.display="";}
@@ -2609,20 +2879,33 @@ safeInit("fracMatchCard",function(){
   var grid=document.getElementById("matchGrid"),fb=document.getElementById("matchFb"),meta=document.getElementById("matchMeta"),triesEl=document.getElementById("matchTries");
   var M={first:null,lock:false,found:0,tries:0};
   function barHTML(n,d){var s="";for(var i=0;i<d;i++){s+='<span style="background:'+(i<n?"var(--teal)":"transparent")+'"></span>';}return '<span class="match-bar" aria-hidden="true">'+s+"</span>";}
+  function simpStep(f){
+    var g=gcd(f[0],f[1]),s=simplify(f[0],f[1]);
+    return g===1?("Look at "+f[0]+"/"+f[1]+": it is already in simplest form — it stays "+fracStr(s[0],s[1])+"."):("Simplify "+f[0]+"/"+f[1]+": divide top and bottom by "+g+" → "+fracStr(s[0],s[1])+".");
+  }
+  function matchSteps(f1,f2){
+    if(f1[0]===f2[0]&&f1[1]===f2[1])return ["Both cards are worth "+f1[0]+"/"+f1[1]+" — one shows it as a filled bar ("+f1[0]+" of "+f1[1]+" parts filled), the other writes it as a fraction.","Same top, same bottom — exactly the same amount. That's the match."];
+    var s1=simplify(f1[0],f1[1]);
+    return [simpStep(f1),simpStep(f2),"Both are worth "+fracStr(s1[0],s1[1])+" — the same amount wearing different numbers. That's why they match."];
+  }
+  function missSteps(f1,f2){
+    var s1=simplify(f1[0],f1[1]),s2=simplify(f2[0],f2[1]);
+    return [simpStep(f1),simpStep(f2),"But "+fracStr(s1[0],s1[1])+" and "+fracStr(s2[0],s2[1])+" are different amounts — so these two are not a pair.","The partner for "+f1[0]+"/"+f1[1]+" must also be worth "+fracStr(s1[0],s1[1])+" — look for a card that simplifies to that."];
+  }
   function newMatch(){
     M={first:null,lock:false,found:0,tries:0};
     var pairs=[
-      {id:0,cards:[{label:"1/2",html:"1/2"},{label:"2/4",html:"2/4"}]},
-      {id:1,cards:[{label:"1/4",html:"1/4"},{label:"2/8",html:"2/8"}]},
-      {id:2,cards:[{label:"3/4 — picture bar",html:barHTML(3,4)+'<span style="font-size:13px">3 of 4 filled</span>'},{label:"3/4",html:"3/4"}]},
-      {id:3,cards:[{label:"1/3 — picture bar",html:barHTML(1,3)+'<span style="font-size:13px">1 of 3 filled</span>'},{label:"2/6",html:"2/6"}]}
+      {id:0,cards:[{label:"1/2",html:"1/2",frac:[1,2]},{label:"2/4",html:"2/4",frac:[2,4]}]},
+      {id:1,cards:[{label:"1/4",html:"1/4",frac:[1,4]},{label:"2/8",html:"2/8",frac:[2,8]}]},
+      {id:2,cards:[{label:"3/4 — picture bar",html:barHTML(3,4)+'<span style="font-size:13px">3 of 4 filled</span>',frac:[3,4]},{label:"3/4",html:"3/4",frac:[3,4]}]},
+      {id:3,cards:[{label:"1/3 — picture bar",html:barHTML(1,3)+'<span style="font-size:13px">1 of 3 filled</span>',frac:[1,3]},{label:"2/6",html:"2/6",frac:[2,6]}]}
     ];
     var cards=[];
-    pairs.forEach(function(p){p.cards.forEach(function(c){cards.push({pair:p.id,html:c.html,label:c.label});});});
+    pairs.forEach(function(p){p.cards.forEach(function(c){cards.push({pair:p.id,html:c.html,label:c.label,frac:c.frac});});});
     shuffleArr(cards);
     grid.innerHTML="";
     cards.forEach(function(card){
-      var b=document.createElement("button");b.type="button";b.className="match-card";b.innerHTML=card.html;b.setAttribute("aria-label",card.label);b.dataset.pair=card.pair;
+      var b=document.createElement("button");b.type="button";b.className="match-card";b.innerHTML=card.html;b.setAttribute("aria-label",card.label);b.dataset.pair=card.pair;b.dataset.fn=card.frac[0];b.dataset.fd=card.frac[1];
       b.addEventListener("click",function(){
         if(M.lock||b.classList.contains("matched"))return;
         if(M.first===b)return;
@@ -2630,13 +2913,16 @@ safeInit("fracMatchCard",function(){
         if(!M.first){M.first=b;fb.textContent="Good — now tap the card that means the same amount.";return;}
         M.tries++;triesEl.textContent="Tries: "+M.tries;
         var first=M.first;M.first=null;
+        var f1=[parseInt(first.dataset.fn,10),parseInt(first.dataset.fd,10)],f2=[parseInt(b.dataset.fn,10),parseInt(b.dataset.fd,10)];
         if(first.dataset.pair===b.dataset.pair){
           first.classList.remove("sel");b.classList.remove("sel");first.classList.add("matched");b.classList.add("matched");
           M.found++;meta.textContent="Pairs found: "+M.found+" of 4";
           try{recordAnswer(true);}catch(e){}
           fb.textContent=M.found>=4?"🎉 All 4 pairs matched — brilliant! Fractions that look different can be worth exactly the same. +10 XP each pair. Tap “New game” to play again.":"✔ That's a match — same amount, different look! +10 XP. "+(4-M.found)+" pair(s) to go.";
+          attachSteps(fb,matchSteps(f1,f2));
         }else{
-          M.lock=true;fb.textContent="Not the same amount — good try! Look at the bar or think: can both fractions simplify to the same thing? They'll flip back — try another pair.";
+          M.lock=true;fb.textContent="Not the same amount — good try! Tap below to see why, then try another pair.";
+          attachSteps(fb,missSteps(f1,f2));
           try{recordAnswer(false);}catch(e){}
           setTimeout(function(){first.classList.remove("sel");b.classList.remove("sel");M.lock=false;},850);
         }
@@ -2669,15 +2955,21 @@ safeInit("targetCard",function(){
         if(b.classList.contains("done"))return;
         if(T.first===b){b.classList.remove("sel");T.first=null;T.firstVal=null;fb.textContent="Tap a number, then tap its partner.";return;}
         if(!T.first){T.first=b;T.firstVal=v;b.classList.add("sel");fb.textContent=v+" selected — now tap the number that makes "+T.target+" with it. ("+T.target+" − "+v+" = "+(T.target-v)+")";return;}
-        var sum=T.firstVal+v;
+        var sum=T.firstVal+v,fv=T.firstVal;
         if(sum===T.target){
           var first=T.first;first.classList.add("done");first.classList.remove("sel");b.classList.add("done");
           T.first=null;T.firstVal=null;T.found++;pairsEl.textContent="Pairs found: "+T.found+" of "+T.totalPairs;
           try{recordAnswer(true);}catch(e){}
           if(T.found>=T.totalPairs){T.rounds++;roundsEl.textContent="Boards cleared: "+T.rounds;fb.textContent="🎉 Board cleared! Every pair made "+T.target+". +10 XP each pair. A fresh board is coming…";setTimeout(newBoard,1200);}
-          else fb.textContent="✔ "+(sum-v)+" + "+v+" = "+T.target+" — perfect pair! +10 XP. "+(T.totalPairs-T.found)+" pair(s) left on this board.";
+          else fb.textContent="✔ "+fv+" + "+v+" = "+T.target+" — perfect pair! +10 XP. "+(T.totalPairs-T.found)+" pair(s) left on this board.";
+          attachSteps(fb,addStepsArr(fv,v));
         }else{
-          fb.textContent="That makes "+sum+", not "+T.target+" — close thinking! Remember you need "+(T.target-T.firstVal)+" to go with "+T.firstVal+". Try a different partner.";
+          fb.textContent="That makes "+sum+", not "+T.target+" — close thinking! Tap below to see the steps, then try a different partner.";
+          var tSteps=addStepsArr(fv,v);
+          tSteps.push("That makes "+sum+" — but the target is "+T.target+".");
+          tSteps.push("To go with "+fv+", you need "+T.target+" − "+fv+" = "+(T.target-fv)+".");
+          tSteps.push("Look for the tile that says "+(T.target-fv)+".");
+          attachSteps(fb,tSteps);
           try{recordAnswer(false);}catch(e){}
           T.first.classList.remove("sel");T.first=null;T.firstVal=null;b.classList.remove("sel");
         }
@@ -2688,6 +2980,109 @@ safeInit("targetCard",function(){
   }
   document.getElementById("targetNew").addEventListener("click",newBoard);
   newBoard();
+});
+/* ================= CALCULATOR — everywhere, as a side panel =================
+   A floating panel available on every view. It never navigates or reloads:
+   opening, using and closing it leaves the student's place — lesson, scroll,
+   Helper question, Notebook — untouched. All arithmetic runs through
+   evalExpr, the site's verified PEMDAS evaluator, after √ and % are rewritten
+   into plain operations it already handles. No raw eval of typed input. */
+safeInit("calcPanel",function(){
+  var panel=document.getElementById("calcPanel"),disp=document.getElementById("calcDisp"),hist=document.getElementById("calcHist"),keysBox=document.getElementById("calcKeys"),head=document.getElementById("calcHead");
+  var expr="",justEvaluated=false;
+  var LAYOUT=["C","⌫","(",")","√","x²","%","÷","7","8","9","×","4","5","6","−","1","2","3","+","0",".","="];
+  LAYOUT.forEach(function(k){
+    var b=document.createElement("button");b.type="button";
+    b.className="calc-key"+(k==="0"?" wide":"")+(k==="="?" eq":("÷×−+".indexOf(k)>-1?" op":""));
+    b.textContent=k;b.dataset.k=k;
+    b.setAttribute("aria-label",k==="⌫"?"Backspace":k==="C"?"Clear":k==="x²"?"Square":k);
+    b.addEventListener("click",function(){press(k);});
+    keysBox.appendChild(b);
+  });
+  function render(){disp.textContent=expr||"0";}
+  function press(k){
+    if(k==="C"){expr="";justEvaluated=false;hist.textContent="";render();return;}
+    if(k==="⌫"){expr=expr.slice(0,-1);justEvaluated=false;render();return;}
+    if(k==="="){equals();return;}
+    /* Right after =, a digit starts a NEW entry; an operator continues from the answer. */
+    if(justEvaluated&&(/^[0-9.]$/.test(k)||k==="("||k==="√"))expr="";
+    justEvaluated=false;
+    if(k==="√"){expr+="√(";render();return;}
+    if(k==="x²"){expr+="^2";render();return;}
+    expr+=k;render();
+  }
+  function equals(){
+    if(!expr)return;
+    var shown=expr;
+    try{
+      var e=expr.replace(/−/g,"-").replace(/×/g,"*").replace(/÷/g,"/");
+      e=e.replace(/(\d+(?:\.\d+)?)%/g,"($1/100)");
+      var guard=0;
+      while(e.indexOf("√")>-1){
+        if(++guard>20)throw new Error("root");
+        var e2=e.replace(/√\(([^()]*)\)/g,function(_,inner){var v=evalExpr(inner);if(v<0)throw new Error("negroot");return "("+Math.sqrt(v)+")";});
+        if(e2===e)e2=e.replace(/√(\d+(?:\.\d+)?)/g,function(_,num){return "("+Math.sqrt(parseFloat(num))+")";});
+        if(e2===e)throw new Error("root");
+        e=e2;
+      }
+      if(!/^[0-9+\-\*\/\^\(\)\. ]+$/.test(e))throw new Error("chars");
+      var v=evalExpr(e);
+      if(typeof v!=="number"||isNaN(v)||!isFinite(v))throw new Error("div0");
+      hist.textContent=shown+" =";
+      expr=String(Math.round(v*100000000)/100000000);
+      justEvaluated=true;
+      render();
+    }catch(err){
+      hist.textContent=shown+" =";
+      expr="";justEvaluated=false;
+      disp.textContent="Check that one — try again";
+    }
+  }
+  function openCalc(){panel.classList.add("open");}
+  function closeCalc(){panel.classList.remove("open");}
+  document.getElementById("calcOpenBtn").addEventListener("click",function(){if(panel.classList.contains("open"))closeCalc();else openCalc();});
+  document.getElementById("calcClose").addEventListener("click",closeCalc);
+  var sizeBtn=document.getElementById("calcSize");
+  sizeBtn.addEventListener("click",function(){panel.classList.toggle("big");sizeBtn.textContent=panel.classList.contains("big")?"⤡ Small":"⤢ Big";});
+  /* Drag by the header — pointer events, so mouse, pen and touch all work.
+     The header buttons are excluded so Size and ✕ stay tappable. */
+  var drag=null;
+  head.addEventListener("pointerdown",function(e){
+    if(e.target&&e.target.closest&&e.target.closest("button"))return;
+    var r=panel.getBoundingClientRect();
+    drag={dx:e.clientX-r.left,dy:e.clientY-r.top};
+    panel.style.left=r.left+"px";panel.style.top=r.top+"px";panel.style.right="auto";panel.style.bottom="auto";
+    try{head.setPointerCapture(e.pointerId);}catch(err){}
+    if(e.cancelable)e.preventDefault();
+  });
+  head.addEventListener("pointermove",function(e){
+    if(!drag)return;
+    var w=panel.offsetWidth||302,h=panel.offsetHeight||420;
+    var nx=Math.max(4,Math.min((window.innerWidth||360)-w-4,e.clientX-drag.dx));
+    var ny=Math.max(4,Math.min((window.innerHeight||640)-h-4,e.clientY-drag.dy));
+    panel.style.left=nx+"px";panel.style.top=ny+"px";
+  });
+  function endDrag(){drag=null;}
+  head.addEventListener("pointerup",endDrag);head.addEventListener("pointercancel",endDrag);
+  /* Desktop keyboard — only while the panel is open, and never while the
+     student is typing in a field (Helper, Notebook, practice answers). */
+  document.addEventListener("keydown",function(e){
+    if(!panel.classList.contains("open"))return;
+    var t=e.target,tag=t&&t.tagName;
+    if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;
+    var k=e.key;
+    if(/^[0-9.]$/.test(k)){press(k);e.preventDefault();}
+    else if(k==="+"){press("+");e.preventDefault();}
+    else if(k==="-"){press("−");e.preventDefault();}
+    else if(k==="*"){press("×");e.preventDefault();}
+    else if(k==="/"){press("÷");e.preventDefault();}
+    else if(k==="%"){press("%");e.preventDefault();}
+    else if(k==="("||k===")"){press(k);e.preventDefault();}
+    else if(k==="Enter"||k==="="){press("=");e.preventDefault();}
+    else if(k==="Backspace"){press("⌫");e.preventDefault();}
+    else if(k==="Escape"){closeCalc();}
+  });
+  render();
 });
 /* Resume an unfinished Unlimited Practice question saved on this device */
 if(LOADED.up&&!LOADED.up.answered){
