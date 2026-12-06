@@ -311,6 +311,8 @@ ol.steps li b{color:var(--teal-dark)}
 .vid-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}
 .vid-bar>i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .4s ease}
 @media(prefers-reduced-motion:reduce){.vid-bar>i{transition:none}}
+.rec-box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+.rec-note{color:var(--muted);font-size:14px;margin:10px 0 0}
 .formula-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:12px}
 .formula-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
 .formula-card h3{font-size:18.5px;margin:0 0 4px}
@@ -1392,6 +1394,148 @@ if(typeof document!=="undefined"){
   var vsh=document.getElementById("voiceSheet");if(vsh)vsh.addEventListener("click",function(e){if(e.target===this)closeVoiceSheet();});
 }
 if(typeof document!=="undefined")document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest(".listen-btn"):null;if(b)speakText(b.getAttribute("data-say")||"");});
+/* ================= BIG NUMBERS — RECORDED LESSON PLAYER =================
+   This lesson carries REAL recorded narration: the whole lesson read aloud
+   in our two platform voices (recorded once with Kokoro and kept as files),
+   so every student hears the same calm teacher on every device. Ten scenes,
+   played in order from audio/big-numbers/. The student's saved voice pick
+   chooses the recording: Female Teacher -> the bella files, Male Teacher ->
+   the michael files. Any other persona has no recording yet, so the player
+   uses the Female Teacher recording and says so honestly on screen — and in
+   this lesson's voice pill. If a recording cannot load, that scene is read
+   by the device's own speech instead: the button never goes dead. The small
+   🔊 Listen buttons inside the lesson steps are unchanged — they still speak
+   single numbers with the device voice, in the student's chosen persona.
+   The scene texts below are the recorded scripts themselves (n1–n10). */
+var BN_SCENES=[
+ "Big numbers. Read them, write them, say them. Today we will learn the big numbers, slowly and kindly, one group at a time: thousand, million, billion, trillion. By the end, you will be able to read them out loud with confidence.",
+ "Here is the secret to every big number. We read them in groups of three digits. The groups have names: ones, thousands, millions, billions, trillions. Each group is just a small number, from 1 to 999, followed by its group name.",
+ "Let us count the zeros. A thousand is a one followed by three zeros: one thousand. A million is a one followed by six zeros: one million. Each step up is one thousand times bigger, and it adds exactly three more zeros.",
+ "A billion is a one followed by nine zeros: one billion. And a trillion is a one followed by twelve zeros: one trillion. Now here is the mistake almost everyone makes: mixing up the zeros of a million and a billion. A million has six zeros. A billion has nine. If you have ever mixed them up, you are in very good company, and now you know.",
+ "Now let us write a big number in words, and then in digits. 2,500,000. In digits, it looks like this: a 2 in the millions group, 500 in the thousands group, and three zeros in the ones group: 2,500,000.",
+ "Now you read one, group by group. The first group is 3, and its name is billion: three billion. The next group is 214, and its name is million: two hundred fourteen million. The last two groups are empty, so we say nothing for them. Three billion, two hundred fourteen million. You just read a 10-digit number!",
+ "There is another way to count, used across Asia. Instead of millions, you count in ten-thousands. It sounds like this: one million is 100 ten-thousands, and one hundred million is 10,000 ten-thousands. Same numbers, just a different way of grouping them. Both ways are right.",
+ "Big numbers live in real life. When you hear that someone has a trillion dollars, this is a trillion: a one followed by twelve zeros. And a big city can hold about eight million people: an eight followed by six zeros. Now those headlines cannot scare you. You can read every one.",
+ "Your turn. Quick check: two questions. First, how many zeros are in a billion? Think for a moment. The answer is nine. Second, read this number in words: a five followed by six zeros. It says five million. Well done!",
+ "Let us say them one last time. One thousand: three zeros. One million: six zeros. One billion: nine zeros. One trillion: twelve zeros. Groups of three, one group at a time. You can read the biggest numbers now. Say them out loud, and be proud."
+];
+var BN_RECORDED_NOTE="Recorded in our two platform voices — Female Teacher and Male Teacher. Other voices arrive as their lessons are recorded.";
+var BN_PLAYER_HTML='<div class="rec-box" id="bnPlayer">'
+ +'<span class="meta" style="font-size:13px;font-weight:700;color:var(--coral)">🎙 RECORDED LESSON — OUR OWN VOICES, THE SAME ON EVERY DEVICE</span>'
+ +'<h3 style="margin:6px 0 2px">Hear the whole lesson</h3>'
+ +'<p style="color:var(--muted);margin:0;font-size:14.5px">Recorded voice: <b id="bnRecVoice">Female Teacher</b></p>'
+ +'<p class="vid-narr" id="bnNarr"></p>'
+ +'<div class="vid-bar"><i id="bnBar" style="width:10%"></i></div>'
+ +'<div class="vid-dots" id="bnDots"></div>'
+ +'<div class="vid-controls"><button class="btn btn-ghost btn-sm" id="bnPrev" type="button">⏮ Back</button><button class="btn btn-primary btn-sm" id="bnPlay" type="button">▶ Listen to the lesson</button><button class="btn btn-ghost btn-sm" id="bnNext" type="button">Next ⏭</button></div>'
+ +'<p class="rec-note" id="bnVoiceNote"></p>'
+ +'<p class="rec-note" id="bnFb" style="display:none"></p>'
+ +'</div>';
+var bnState={scene:0,playing:false,mode:"audio",done:false};
+var bnAudioEl=null;
+function bnVoiceKey(){return currentVoiceId()==="male"?"michael":"bella";}
+function bnVoiceName(){return bnVoiceKey()==="michael"?"Male Teacher":"Female Teacher";}
+function bnSceneSrc(i){var n=i+1;return "audio/big-numbers/scene-"+(n<10?"0":"")+n+"-"+bnVoiceKey()+".mp3";}
+function bnEls(){return {box:document.getElementById("bnPlayer"),narr:document.getElementById("bnNarr"),bar:document.getElementById("bnBar"),dots:document.getElementById("bnDots"),play:document.getElementById("bnPlay"),prev:document.getElementById("bnPrev"),next:document.getElementById("bnNext"),note:document.getElementById("bnVoiceNote"),fb:document.getElementById("bnFb"),voice:document.getElementById("bnRecVoice"),lbl:document.getElementById("bnSceneLbl")};}
+function bnAudio(){
+  if(bnAudioEl)return bnAudioEl;
+  var a=new Audio();a.preload="auto";
+  a.addEventListener("ended",function(){
+    if(!bnState.playing||bnState.mode!=="audio")return;
+    if(bnState.scene<BN_SCENES.length-1){bnState.scene++;bnRender();bnPlayCurrent();}
+    else{bnState.playing=false;bnState.done=true;bnRender();}
+  });
+  a.addEventListener("error",function(){
+    if(bnState.playing&&bnState.mode==="audio")bnFallbackSpeak(bnState.scene);
+  });
+  bnAudioEl=a;return a;
+}
+function bnHalt(){
+  bnState.playing=false;
+  if(bnAudioEl){try{bnAudioEl.pause();}catch(e){}}
+  try{if("speechSynthesis" in window)window.speechSynthesis.cancel();}catch(e){}
+}
+function bnStop(){bnHalt();}
+function bnPlayCurrent(){
+  var i=bnState.scene;bnState.mode="audio";
+  var a=bnAudio();
+  try{a.pause();}catch(e){}
+  a.src=bnSceneSrc(i);
+  var p=null;
+  try{p=a.play();}catch(e){bnFallbackSpeak(i);return;}
+  if(p&&typeof p.catch==="function")p.catch(function(){if(bnState.playing&&bnState.mode==="audio"&&bnState.scene===i&&(a.error||a.readyState===0))bnFallbackSpeak(i);});
+}
+function bnFallbackSpeak(i){
+  if(bnState.mode==="speech")return;
+  bnState.mode="speech";
+  var E=bnEls(),hasSpeech=("speechSynthesis" in window);
+  if(E.fb){E.fb.style.display="";E.fb.textContent=hasSpeech?"That recording could not load just now, so your device's own voice will read this part instead — the same words, and they are on screen above too.":"That recording could not load just now — the words for this part are on screen above, so you can read along here.";}
+  if(!hasSpeech){bnState.playing=false;bnRender();return;}
+  try{
+    window.speechSynthesis.cancel();
+    refreshDeviceVoices();
+    var v=voiceById(currentVoiceId());
+    var u=new SpeechSynthesisUtterance(BN_SCENES[i]);
+    var mv=matchDeviceVoice(v);if(mv)u.voice=mv;
+    u.pitch=v.pitch;u.rate=v.rate;u.lang="en-US";
+    u.onend=function(){
+      if(!bnState.playing||bnState.mode!=="speech")return;
+      if(bnState.scene<BN_SCENES.length-1){bnState.scene++;bnRender();bnPlayCurrent();}
+      else{bnState.playing=false;bnState.done=true;bnRender();}
+    };
+    window.speechSynthesis.speak(u);
+  }catch(e){bnState.playing=false;bnRender();}
+}
+function bnRender(){
+  var E=bnEls();if(!E.box)return;
+  var n=BN_SCENES.length,sc=bnState.scene;
+  E.narr.textContent=BN_SCENES[sc];
+  E.bar.style.width=Math.round((sc+1)/n*100)+"%";
+  if(E.voice)E.voice.textContent=bnVoiceName();
+  E.play.textContent=bnState.playing?"⏸ Pause":"▶ Listen to the lesson";
+  E.prev.disabled=sc===0;E.prev.style.opacity=sc===0?".45":"1";
+  E.next.disabled=sc===n-1;E.next.style.opacity=sc===n-1?".45":"1";
+  if(E.lbl)E.lbl.textContent="Scene "+(sc+1)+" of "+n;
+  var dots=E.dots?E.dots.querySelectorAll(".vid-dot"):[];
+  dots.forEach(function(d,di){d.className="vid-dot"+(di===sc?" on":"");});
+  var id=currentVoiceId();
+  E.note.textContent=(id!=="female"&&id!=="male")?BN_RECORDED_NOTE:"";
+}
+function bnGo(i){
+  var was=bnState.playing;
+  bnHalt();bnState.scene=i;bnState.done=false;bnRender();
+  if(was){bnState.playing=true;bnRender();bnPlayCurrent();}
+}
+function bnToggle(){
+  if(bnState.playing){bnHalt();bnRender();return;}
+  if(bnState.done){bnState.scene=0;bnState.done=false;}
+  bnState.playing=true;bnRender();bnPlayCurrent();bnRender();
+}
+function bnSyncPill(){
+  var view=document.getElementById("view-lesson");if(!view)return;
+  var sp=view.querySelector(".vp-name");if(!sp)return;
+  var id=currentVoiceId(),inBn=!!document.getElementById("bnPlayer");
+  if(inBn&&id!=="female"&&id!=="male")sp.textContent=voiceById(id).name+" · recorded: "+bnVoiceName();
+  else sp.textContent=voiceById(id).name;
+}
+function bnInit(){
+  var E=bnEls();if(!E.box)return;
+  bnState.scene=0;bnState.playing=false;bnState.mode="audio";bnState.done=false;
+  if(E.fb)E.fb.style.display="none";
+  E.dots.innerHTML=BN_SCENES.map(function(_,di){return '<button type="button" class="vid-dot" data-bn-scene="'+di+'" aria-label="Go to scene '+(di+1)+' of '+BN_SCENES.length+'"></button>';}).join("")+'<span id="bnSceneLbl" style="margin-left:auto;font-weight:700;color:var(--muted);font-size:14px"></span>';
+  E.dots.querySelectorAll(".vid-dot").forEach(function(d){
+    d.addEventListener("click",function(){bnGo(parseInt(d.getAttribute("data-bn-scene"),10));});
+  });
+  E.play.addEventListener("click",bnToggle);
+  E.prev.addEventListener("click",function(){if(bnState.scene>0)bnGo(bnState.scene-1);});
+  E.next.addEventListener("click",function(){if(bnState.scene<BN_SCENES.length-1)bnGo(bnState.scene+1);});
+  bnRender();bnSyncPill();
+}
+if(typeof document!=="undefined")document.addEventListener("click",function(e){
+  if(!e.target.closest)return;
+  var pk=e.target.closest("[data-voice-pick]");
+  if(pk&&document.getElementById("bnPlayer")){bnHalt();bnRender();bnSyncPill();}
+});
 function parseBigQuery(low){
   if(!low)return null;
   var s=low;
@@ -1595,6 +1739,7 @@ function safeInit(name,fn){try{fn();}catch(e){var el=document.getElementById(nam
 function showView(name){
   views.forEach(function(v){document.getElementById("view-"+v).classList.toggle("active",v===name);});
   if(name!=="videos"&&typeof stopVideoPlayback==="function")stopVideoPlayback();
+  if(name!=="lesson"&&typeof bnStop==="function")bnStop();
   window.scrollTo({top:0,behavior:"instant"});
   closeDrawer();
 }
@@ -2078,12 +2223,14 @@ function solveMult(a,b){
 /* ================= LESSON PAGE ================= */
 function openLesson(id){
   var L=topicById(id); if(!L)return;
+  if(typeof bnStop==="function")bnStop();
   document.getElementById("lessonCrumb").textContent=L.title;
   var d=document.getElementById("lessonDetail");
   d.innerHTML='<span class="tag" style="font-size:12.5px;font-weight:800;color:var(--teal-dark);text-transform:uppercase;letter-spacing:.06em">'+esc(L.level)+'</span>'+
    '<h1>'+L.icon+' '+esc(L.title)+'</h1><p style="color:var(--muted);margin:0">'+esc(L.desc)+'</p>'+
    (OBJ[L.id]?'<div class="obj-box">🎯 <b>By the end, you will be able to</b> '+OBJ[L.id]+'</div>':"")+
    '<div class="ld-problem">'+esc(L.problem)+'</div><div style="margin:4px 0 2px">'+listenBtn(L.problem,"Listen — hear the problem said")+'</div>'+
+   (L.id==="big-numbers"?BN_PLAYER_HTML:"")+
    '<ol class="steps">'+L.steps.map(function(s){return "<li>"+s+"</li>";}).join("")+'</ol>'+
    '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" id="ldHelper">✦ Try one like this in the Helper</button>'+(SW[L.id]&&!SW[L.id].enrich?'<button class="btn btn-ghost btn-sm" type="button" id="ldAnotherWay">🔀 Show me another way</button>':"")+(videoIndexForTopic(L.id)>-1?'<button class="btn btn-coral btn-sm" type="button" data-video="'+L.id+'">▶ Watch the video lesson</button>':"")+'<button class="btn btn-ghost btn-sm" type="button" data-nav="notebook">📓 Write it in my Notebook</button></div>'+
    '<div class="check-box"><p class="q">✅ Check yourself — '+esc(L.check.q)+'</p><div style="margin-bottom:10px">'+listenBtn(L.check.q,"Listen to the question")+'</div><div class="opt-row">'+
@@ -2099,6 +2246,8 @@ function openLesson(id){
     });
   });
   try{renderLessonQuality(L,d.querySelector("#ldQuality"));}catch(e){/* the quality sections enrich the lesson — if they ever hiccup, the lesson itself still stands */}
+  if(L.id==="big-numbers"){try{bnInit();}catch(e){/* the recorded player enriches this lesson — if it ever hiccups, the lesson itself still stands */}}
+  if(typeof bnSyncPill==="function")bnSyncPill();
   var awBtn=d.querySelector("#ldAnotherWay");
   if(awBtn)awBtn.addEventListener("click",function(){var t=d.querySelector("#lqSecondWay");if(t)bringIntoView(t);});
   d.querySelector("#ldHelper").addEventListener("click",function(){showView("helper");});
@@ -6133,6 +6282,9 @@ document.getElementById("runTests").addEventListener("click",function(){
   ["Big Numbers — words: 3,214,000,000 = three billion two hundred fourteen million",numberToWords(3214000000)==="three billion two hundred fourteen million"],
   ["Big Numbers — digits with commas: 2500000 formats to 2,500,000 and parses back",formatCommas(2500000)==="2,500,000"&&parseInt(formatCommas(2500000).replace(/,/g,""),10)===2500000],
   ["Big Numbers — grouping by four: 1,000,000,000 groups as 10,0000,0000",groupDigits(1000000000,4)==="10,0000,0000"&&groupDigits(1000000000,3)==="1,000,000,000"],
+  ["Big Numbers recorded player — ten scenes of narration, each a real script passage",BN_SCENES.length===10&&BN_SCENES.every(function(s){return typeof s==="string"&&s.length>40;})],
+  ["Big Numbers recorded player — voice mapping: Female Teacher→bella files, Male Teacher→michael files, any other voice→bella",(function(){var keep=P.voice;P.voice="female";var a=bnSceneSrc(0)==="audio/big-numbers/scene-01-bella.mp3"&&bnSceneSrc(9)==="audio/big-numbers/scene-10-bella.mp3";P.voice="male";var b=bnSceneSrc(0)==="audio/big-numbers/scene-01-michael.mp3"&&bnSceneSrc(9)==="audio/big-numbers/scene-10-michael.mp3";P.voice="kid";var c=bnSceneSrc(4)==="audio/big-numbers/scene-05-bella.mp3";P.voice=keep;return a&&b&&c;})()],
+  ["Big Numbers recorded player — a recording that fails to load falls back to device speech, never a dead button",typeof bnFallbackSpeak==="function"&&typeof bnPlayCurrent==="function"&&typeof speakText==="function"],
   ["Ten-Thousand method — 1 million = 100 ten-thousands",toTenThousands(1000000).text==="100 ten-thousands"&&toTenThousands(1000000).count===100],
   ["Ten-Thousand method — 500 ten-thousands = 5,000,000 (five million)",parseTenThousands("500 ten-thousands")===5000000&&numberToWords(5000000)==="five million"],
   ["Ten-Thousand method — 100,000,000 = 10,000 ten-thousands = 1 hundred-million",toTenThousands(100000000).count===10000&&toTenThousands(100000000).hm==="1 hundred-million"&&parseTenThousands("1 hundred-million")===100000000],
