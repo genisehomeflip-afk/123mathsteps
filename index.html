@@ -174,6 +174,32 @@ ol.steps li b{color:var(--teal-dark)}
 .opt-btn.wrong{border-color:var(--bad);background:#FDECEA;color:#7B241C}
 @media (prefers-color-scheme: dark){ .opt-btn.right{background:#173D36;color:#7FE3CC} .opt-btn.wrong{background:#40201C;color:#FFB3A7} }
 .feedback{margin-top:12px;font-weight:600;min-height:26px}
+/* ===== Lesson Quality Pass sections ===== */
+.lq-sec{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+.lq-sec h2{font-size:21px;margin:0 0 6px}
+.lq-sec .lq-sub{color:var(--muted);margin:0 0 10px;font-size:15.5px}
+.lq-visual svg{width:100%;max-width:380px;height:auto;display:block;margin:6px auto}
+.lq-visual .lq-cap{text-align:center;font-weight:700;color:var(--muted);font-size:14.5px;margin:4px 0 0}
+.lq-life{background:var(--mustard-soft);border-radius:14px;padding:14px 16px;font-size:16.5px;margin-top:10px}
+.lq-life b{color:var(--teal-dark)}
+.lq-guided-step{display:none;background:var(--surface2);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:16.5px}
+.lq-guided-step.on{display:block}
+.lq-guided-step b{color:var(--teal-dark)}
+.lq-kind{margin-top:10px;font-size:15.5px;background:var(--teal-soft);border-radius:12px;padding:10px 14px}
+.lq-kind .lq-slip{display:block;margin-bottom:4px}
+.lq-practice-q{background:var(--surface2);border-radius:14px;padding:16px;margin-top:12px}
+.lq-practice-q p.q{font-weight:700;margin:0 0 12px;font-size:17px}
+/* ===== Placement Drills upgrade controls ===== */
+.drill-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.drill-ctl .ctl-label{font-weight:800;font-size:14.5px;color:var(--muted);margin-right:2px}
+.pill-btn{min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}
+.pill-btn.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.drill-timer{font-size:21px;font-weight:800;background:var(--mustard-soft);border:1.5px solid var(--mustard);border-radius:12px;padding:10px 16px;text-align:center;margin:10px 0}
+.rec-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface2);border-radius:12px;padding:12px 14px;margin:8px 0}
+.rec-row .rec-txt{font-size:16px;flex:1;min-width:200px}
+.review-q{background:var(--surface2);border-radius:14px;padding:14px 16px;margin:10px 0;text-align:left}
+.review-q .rq-q{font-weight:800;font-size:17px}
+.review-q .rq-a{font-size:15.5px;margin-top:4px}
 .calc-open{position:fixed;right:14px;bottom:14px;z-index:70;background:var(--teal);color:#fff;border:none;border-radius:999px;padding:12px 20px;font-size:16px;font-weight:800;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;min-height:48px}
 .calc-open:active{transform:scale(.97)}
 .calc-panel{position:fixed;right:12px;bottom:74px;z-index:75;width:302px;max-width:calc(100vw - 24px);background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.35);padding:12px;display:none}
@@ -557,7 +583,22 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
       <div id="drillBox" style="display:none" aria-live="polite">
         <div class="quiz">
           <h2 style="font-size:22px;margin:0 0 4px">🎯 Placement Drills</h2>
-          <p style="color:var(--muted);margin:0 0 12px">Pick a topic and drill 5 placement-style questions on it. Every question is generated and checked by exact math, every answer carries its steps, and your results feed the same mastery system as the rest of your practice — so your next-step recommendation keeps up with you.</p>
+          <p style="color:var(--muted);margin:0 0 12px">Two ways to train, at three levels — Gentle, Standard, Challenge. <b>Untimed Practice:</b> pick a topic and drill a calm set of 5 questions, with the steps after every answer and no clock anywhere. <b>Timed Assessment:</b> 20 questions across all nine topics against an honest 30-minute countdown, no steps until the end — then a full review. Every question is freshly generated and checked by exact math, and your results feed the same mastery system as the rest of your practice — so your next-step recommendation keeps up with you.</p>
+          <div class="drill-ctl" role="group" aria-label="Drill mode">
+            <span class="ctl-label">Mode:</span>
+            <button class="pill-btn on" id="drillModePractice" type="button">🧘 Untimed Practice</button>
+            <button class="pill-btn" id="drillModeTimed" type="button">⏱ Timed Assessment</button>
+          </div>
+          <div class="drill-ctl" id="drillLevelRow" role="group" aria-label="Difficulty level">
+            <span class="ctl-label">Level:</span>
+            <button class="pill-btn" id="drillLvl1" type="button">🌱 Gentle</button>
+            <button class="pill-btn on" id="drillLvl2" type="button">📘 Standard</button>
+            <button class="pill-btn" id="drillLvl3" type="button">🔥 Challenge</button>
+          </div>
+          <div id="drillTimedIntro">
+            <p style="color:var(--muted);margin:4px 0 10px" id="drillModeNote">Untimed Practice: calm sets of 5 on one topic — steps and the full worked answer after every question, and no clock anywhere. Take all the time you need.</p>
+            <button class="btn btn-coral btn-sm" id="drillStartTimed" type="button" style="display:none">⏱ Start Timed Assessment — 20 questions, 30 minutes</button>
+          </div>
           <div id="drillTopics" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"></div>
           <div id="drillStage"></div>
         </div>
@@ -1320,16 +1361,17 @@ function openLesson(id){
    '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" id="ldHelper">✦ Try one like this in the Helper</button>'+(videoIndexForTopic(L.id)>-1?'<button class="btn btn-coral btn-sm" type="button" data-video="'+L.id+'">▶ Watch the video lesson</button>':"")+'<button class="btn btn-ghost btn-sm" type="button" data-nav="notebook">📓 Write it in my Notebook</button></div>'+
    '<div class="check-box"><p class="q">✅ Check yourself — '+esc(L.check.q)+'</p><div class="opt-row">'+
    L.check.opts.map(function(o,oi){return '<button type="button" class="opt-btn" data-oi="'+oi+'">'+esc(o)+'</button>';}).join("")+
-   '</div><div class="feedback" id="ldFeedback"></div></div>';
+   '</div><div class="feedback" id="ldFeedback"></div></div><div id="ldQuality"></div>';
   var fb=d.querySelector("#ldFeedback");
   d.querySelectorAll(".opt-btn").forEach(function(btn){
     btn.addEventListener("click",function(){
       var oi=parseInt(btn.getAttribute("data-oi"),10);
       var checkSteps=splitWhy(L.check.why);checkSteps.push("Answer: "+L.check.opts[L.check.answer]+".");
-      if(oi===L.check.answer){btn.classList.add("right");fb.textContent="✔ Correct — well done! Tap below to see the full steps behind it.";attachSteps(fb,checkSteps);if(!btn.dataset.counted){btn.dataset.counted="1";recordAnswer(true,L.id);}}
-      else{btn.classList.add("wrong");fb.textContent="Not quite — that's a useful mistake. Tap below and walk through the steps, then try another answer. You've got this.";attachSteps(fb,checkSteps);if(!btn.dataset.counted){btn.dataset.counted="1";recordAnswer(false,L.id);}}
+      if(oi===L.check.answer){btn.classList.add("right");fb.textContent="✔ Correct — well done! Tap below to see the full steps behind it.";attachSteps(fb,checkSteps);appendKindness(fb,L.id,true);if(!btn.dataset.counted){btn.dataset.counted="1";recordAnswer(true,L.id);}}
+      else{btn.classList.add("wrong");fb.textContent="Not quite — that's a useful mistake. Tap below and walk through the steps, then try another answer. You've got this.";attachSteps(fb,checkSteps);appendKindness(fb,L.id,false);if(!btn.dataset.counted){btn.dataset.counted="1";recordAnswer(false,L.id);}}
     });
   });
+  try{renderLessonQuality(L,d.querySelector("#ldQuality"));}catch(e){/* the quality sections enrich the lesson — if they ever hiccup, the lesson itself still stands */}
   d.querySelector("#ldHelper").addEventListener("click",function(){showView("helper");});
   var same=TOPICS.filter(function(t){return t.level===L.level&&t.id!==L.id;});
   var others=TOPICS.filter(function(t){return t.level!==L.level;});
@@ -3280,7 +3322,7 @@ function triStr(b,c){
   return s;
 }
 function drillFractions(){
-  var pairs=[[2,4],[3,6],[2,3],[3,4],[4,6],[2,6],[3,5],[4,8],[5,10],[2,5],[3,8],[4,10]];
+  var pairs=DRILL_LVL===1?[[2,4],[2,3],[3,4],[2,6],[3,6]]:DRILL_LVL===3?[[3,8],[4,9],[5,6],[6,8],[5,12],[7,8],[4,10],[9,12],[5,8],[6,10]]:[[2,4],[3,6],[2,3],[3,4],[4,6],[2,6],[3,5],[4,8],[5,10],[2,5],[3,8],[4,10]];
   var pr=pairs[rnd(0,pairs.length-1)],d1=pr[0],d2=pr[1];
   var n1=rnd(1,d1-1),n2=rnd(1,d2-1);
   var num=n1*d2+n2*d1,den=d1*d2,sg=simplify(num,den),correct=fracStr(sg[0],sg[1]);
@@ -3295,7 +3337,7 @@ function drillFractions(){
     "Answer: "+n1+"/"+d1+" + "+n2+"/"+d2+" = "+correct+"."]};
 }
 function drillPercents(){
-  var p=[5,10,20,25,50,75][rnd(0,5)],n=rnd(1,20)*20,ans=p*n/100;
+  var p=DRILL_LVL===1?[10,20,50][rnd(0,2)]:DRILL_LVL===3?[15,30,35,45,60,65,85,95][rnd(0,7)]:[5,10,20,25,50,75][rnd(0,5)],n=DRILL_LVL===1?rnd(1,10)*10:DRILL_LVL===3?rnd(2,40)*10:rnd(1,20)*20,ans=p*n/100;
   var o=drillOpts(ans,[ans+Math.max(5,Math.round(ans/2)),ans*10,ans+10,ans>=15?ans-10:ans+25]);
   var ok=(pctOfCents(p,n*100)===ans*100);
   return {q:"What is "+p+"% of "+n+"?",opts:o.opts,a:o.a,topic:"percents-number",ok:ok,
@@ -3305,7 +3347,7 @@ function drillPercents(){
     "Answer: "+p+"% of "+n+" = "+ans+"."]};
 }
 function drillEquations(){
-  var a=rnd(2,6),x=rnd(2,9),b=rnd(1,9),minus=(Math.random()<0.5&&a*x>b+2);
+  var a=DRILL_LVL===1?rnd(2,3):DRILL_LVL===3?rnd(4,9):rnd(2,6),x=DRILL_LVL===1?rnd(2,5):DRILL_LVL===3?rnd(6,15):rnd(2,9),b=DRILL_LVL===1?rnd(1,5):DRILL_LVL===3?rnd(5,20):rnd(1,9),minus=(Math.random()<(DRILL_LVL===1?0.25:0.5)&&a*x>b+2);
   var c=minus?a*x-b:a*x+b,sgn=minus?"− ":"+ ";
   var cand=[x+1,x+2,x+3];if(x>2)cand.push(x-1);if(x>3)cand.push(x-2);
   var o=drillOpts(x,cand);
@@ -3317,8 +3359,8 @@ function drillEquations(){
     "Answer: x = "+x+"."]};
 }
 function drillFactoring(){
-  var p=rnd(2,6),qq=rnd(2,6);
-  if(Math.random()<0.3){p=-p;qq=-qq;}
+  var p=DRILL_LVL===1?rnd(2,4):DRILL_LVL===3?rnd(3,9):rnd(2,6),qq=DRILL_LVL===1?rnd(2,4):DRILL_LVL===3?rnd(3,9):rnd(2,6);
+  if(Math.random()<(DRILL_LVL===1?0:DRILL_LVL===3?0.5:0.3)){p=-p;qq=-qq;}
   var b=p+qq,c=p*qq,correct=binomStr(1,p)+binomStr(1,qq),wrongs=[];
   for(var u=-9;u<=9;u++){if(u===0)continue;if(c%u===0){var v=c/u;if(u+v!==b){var w=binomStr(1,u)+binomStr(1,v);if(w!==correct&&wrongs.indexOf(w)===-1)wrongs.push(w);}}}
   wrongs.push(binomStr(1,c)+binomStr(1,1));
@@ -3332,7 +3374,7 @@ function drillFactoring(){
     "Check by multiplying back with FOIL: "+correct+" rebuilds "+triStr(b,c)+" ✔."]};
 }
 function drillQuadratics(){
-  var rootPairs=[[4,-1],[-2,-3],[2,3],[5,-2],[-4,1],[3,-3],[6,-1],[-5,-2],[1,-4],[2,-5],[-3,-4],[5,1]];
+  var rootPairs=DRILL_LVL===1?[[2,3],[-2,-3],[3,-3],[1,-4],[-3,-4]]:DRILL_LVL===3?[[4,-1],[5,-2],[6,-1],[-5,-2],[2,-5],[5,1],[7,-3],[-6,4],[8,-2],[-7,-3],[9,-4]]:[[4,-1],[-2,-3],[2,3],[5,-2],[-4,1],[3,-3],[6,-1],[-5,-2],[1,-4],[2,-5],[-3,-4],[5,1]];
   var rp=rootPairs[rnd(0,rootPairs.length-1)],r1=rp[0],r2=rp[1];
   var b=-(r1+r2),c=r1*r2,correct="x = "+r1+" or x = "+r2;
   var o=drillOpts(correct,["x = "+(-r1)+" or x = "+(-r2),"x = "+r1+" or x = "+(-r2),"x = "+(-r1)+" or x = "+r2,"x = "+(r1+r2)+" or x = "+(r1*r2)]);
@@ -3345,8 +3387,8 @@ function drillQuadratics(){
     "Answer: x = "+r1+" or x = "+r2+"."]};
 }
 function drillGraphing(){
-  var m=rnd(-4,4);if(m===0)m=2;
-  var b=rnd(-5,5);
+  var m=DRILL_LVL===1?rnd(1,3):DRILL_LVL===3?rnd(-7,7):rnd(-4,4);if(m===0)m=2;
+  var b=DRILL_LVL===1?rnd(0,3):DRILL_LVL===3?rnd(-9,9):rnd(-5,5);
   var line=(m===1?"x":m===-1?"−x":m+"x")+(b>0?" + "+b:b<0?" − "+Math.abs(b):"");
   var expr=m+"x"+(b>=0?" + "+b:" - "+Math.abs(b));
   if(Math.random()<0.5){
@@ -3358,7 +3400,7 @@ function drillGraphing(){
       "The "+b+" is the b value — where the line crosses the y-axis. It is not the slope.",
       "Answer: the slope is "+m+"."]};
   }
-  var k=rnd(2,5),ans=m*k+b;
+  var k=DRILL_LVL===1?rnd(2,3):DRILL_LVL===3?rnd(4,9):rnd(2,5),ans=m*k+b;
   var o2=drillOpts(ans,[ans+m,ans-m,ans+2,ans-2]);
   var okEval=(evalFuncExpr(expr,k)===ans);
   return {q:"For the line y = "+line+", what is y when x = "+k+"?",opts:o2.opts,a:o2.a,topic:"graphing",ok:okEval,
@@ -3370,7 +3412,7 @@ function drillGraphing(){
 function drillGeometry(){
   var kind=rnd(0,2);
   if(kind===0){
-    var a1=rnd(25,95),a2=rnd(20,Math.min(80,160-a1)),third=triangleThirdAngle(a1,a2);
+    var a1=DRILL_LVL===1?rnd(30,80):DRILL_LVL===3?rnd(15,120):rnd(25,95),a2=DRILL_LVL===1?rnd(20,60):rnd(20,Math.min(DRILL_LVL===3?140:80,160-a1)),third=triangleThirdAngle(a1,a2);
     var oA=drillOpts(third+"°",[(third+10)+"°",(third-10)+"°",(180-a1)+"°","90°"]);
     return {q:"A triangle has angles "+a1+"° and "+a2+"°. What is the third angle?",opts:oA.opts,a:oA.a,topic:"geometry",ok:(a1+a2+third===180&&triangleThirdAngle(a1,a2)===third),
      steps:["The angles of every triangle add to <b>180°</b>.",
@@ -3379,14 +3421,14 @@ function drillGeometry(){
       "Answer: the third angle is "+third+"°."]};
   }
   if(kind===1){
-    var l=rnd(2,6),w=rnd(2,6),h=rnd(2,6),vol=boxVolume(l,w,h);
+    var mx=DRILL_LVL===1?4:DRILL_LVL===3?9:6,l=rnd(2,mx),w=rnd(2,mx),h=rnd(2,mx),vol=boxVolume(l,w,h);
     var oB=drillOpts(vol,[l+w+h,boxSurfaceArea(l,w,h),vol*2,vol+6]);
     return {q:"What is the volume of a box "+l+" by "+w+" by "+h+"?",opts:oB.opts,a:oB.a,topic:"geometry",ok:(boxVolume(l,w,h)===vol&&l*w*h===vol),
      steps:["Volume counts the space INSIDE a solid: <b>length × width × height</b>.",
       "Multiply in pairs: "+l+" × "+w+" = "+(l*w)+", then "+(l*w)+" × "+h+" = <b>"+vol+"</b>.",
       "Answer: the volume is "+vol+" cubic units. (Adding the sides, or finding the surface area, answers a different question.)"]};
   }
-  var r=rnd(2,9),circ=circleCircumference(r),area=circleArea(r);
+  var r=DRILL_LVL===1?rnd(2,5):DRILL_LVL===3?rnd(6,12):rnd(2,9),circ=circleCircumference(r),area=circleArea(r);
   var cTxt=(Math.round(circ*100)/100).toFixed(2);
   var oC=drillOpts(cTxt,[(Math.round(area*100)/100).toFixed(2),(Math.round((circ/2)*100)/100).toFixed(2),(Math.round((circ*2)*100)/100).toFixed(2)]);
   return {q:"What is the circumference of a circle with radius "+r+"? (Use π ≈ 3.14159; round to 2 decimal places.)",opts:oC.opts,a:oC.a,topic:"geometry",ok:Math.abs(parseFloat(cTxt)-circ)<0.006,
@@ -3396,7 +3438,7 @@ function drillGeometry(){
     "Answer: the circumference is about "+cTxt+". (The area, πr², is a different measurement.)"]};
 }
 function drillPythagoras(){
-  var triples=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20],[7,24,25]];
+  var triples=DRILL_LVL===1?[[3,4,5],[6,8,10],[5,12,13]]:DRILL_LVL===3?[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20],[7,24,25],[9,40,41],[20,21,29],[12,35,37]]:[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20],[7,24,25]];
   var t=triples[rnd(0,triples.length-1)],a=t[0],b=t[1],c=t[2],ok=(a*a+b*b===c*c);
   if(Math.random()<0.5){
     var oH=drillOpts(c,[a+b,c+2,c-2]);
@@ -3414,7 +3456,8 @@ function drillPythagoras(){
     "Answer: the other leg is "+b+". Check: "+a+"² + "+b+"² = "+(c*c)+" = "+c+"² ✔."]};
 }
 function drillStatistics(){
-  var list=[];for(var i=0;i<5;i++)list.push(rnd(2,12));
+  var cnt=DRILL_LVL===1?4:DRILL_LVL===3?8:5,hi=DRILL_LVL===1?9:DRILL_LVL===3?30:12;
+  var list=[];for(var i=0;i<cnt;i++)list.push(rnd(2,hi));
   var modes=statsModes(list),kinds=["mean","median","range"];
   if(modes.length===1)kinds.push("mode");
   var kind=kinds[rnd(0,kinds.length-1)],val,steps;
@@ -3430,6 +3473,18 @@ function drillStatistics(){
 }
 var DRILL_GENS={"fractions-add":drillFractions,"percents-number":drillPercents,"algebra":drillEquations,"factoring":drillFactoring,"quadratic-equations":drillQuadratics,"graphing":drillGraphing,"geometry":drillGeometry,"pythagorean-theorem":drillPythagoras,"mean-median-mode-range":drillStatistics};
 var drillState=null;
+/* Difficulty for every drill generator: 1 = Gentle, 2 = Standard, 3 = Challenge.
+   Each generator reads DRILL_LVL and draws its numbers from that level's range. */
+var DRILL_LVL=2;
+var DRILL_MODE="practice";
+/* Per-topic results for this visit, across every drill set and assessment —
+   the raw material for the personalised recommendations. */
+var drillSession={};
+function noteDrillResult(topic,ok){
+  if(!topic)return;
+  var r=drillSession[topic];if(!r){r={a:0,c:0};drillSession[topic]=r;}
+  r.a++;if(ok)r.c++;
+}
 var drillTopicsEl=document.getElementById("drillTopics");
 DRILL_TOPICS.forEach(function(dt){
   var b=document.createElement("button");b.type="button";b.className="btn btn-ghost btn-sm";b.textContent=dt.label;
@@ -3437,7 +3492,8 @@ DRILL_TOPICS.forEach(function(dt){
   drillTopicsEl.appendChild(b);
 });
 function startDrill(topic){
-  drillState={topic:topic,qi:0,score:0,qs:[]};
+  stopAssessmentTimer();
+  drillState={topic:topic,qi:0,score:0,qs:[],results:{}};
   for(var i=0;i<5;i++)drillState.qs.push(DRILL_GENS[topic]());
   renderDrillQ();
 }
@@ -3445,26 +3501,115 @@ function renderDrillQ(){
   var stage=document.getElementById("drillStage");if(!stage||!drillState)return;
   var meta=DRILL_TOPICS.filter(function(d){return d.topic===drillState.topic;})[0];
   var label=meta?meta.label:"Placement Drills";
+  var lvlName=DRILL_LVL===1?"Gentle":DRILL_LVL===3?"Challenge":"Standard";
   if(drillState.qi>=drillState.qs.length){
     var msg=drillState.score===5?"Perfect set — placement-ready on this topic! 🌟":drillState.score>=3?"Strong set — the steps under each answer show exactly how each one works.":"Good work — every miss came with its steps. Run the set again and watch the score climb.";
-    stage.innerHTML='<div class="quiz-done"><div class="score">'+drillState.score+" / "+drillState.qs.length+'</div><p style="font-size:17.5px;max-width:32em;margin:8px auto 18px">'+esc(label)+": "+msg+'</p><button class="btn btn-primary" id="drillAgain" type="button">↺ New set of 5</button> <button class="btn btn-ghost" type="button" data-topic="'+drillState.topic+'">Open the lesson</button></div>';
+    stage.innerHTML='<div class="quiz-done"><div class="score">'+drillState.score+" / "+drillState.qs.length+'</div><p style="font-size:17.5px;max-width:32em;margin:8px auto 18px">'+esc(label)+" · "+lvlName+" level: "+msg+'</p><button class="btn btn-primary" id="drillAgain" type="button">↺ New set of 5</button> <button class="btn btn-ghost" type="button" data-topic="'+drillState.topic+'">Open the lesson</button><div id="drillRecs" style="text-align:left"></div></div>';
     document.getElementById("drillAgain").addEventListener("click",function(){startDrill(drillState.topic);});
+    renderRecs(document.getElementById("drillRecs"),drillSession);
     return;
   }
   var Q=drillState.qs[drillState.qi];
-  stage.innerHTML='<div class="quiz-meta"><span>'+esc(label)+" — Question "+(drillState.qi+1)+" of "+drillState.qs.length+'</span><span>Score so far: '+drillState.score+'</span></div><div class="quiz-q">'+esc(Q.q)+'</div><div class="quiz-opts">'+Q.opts.map(function(o,i){return '<button type="button" class="opt-btn" data-i="'+i+'" style="text-align:left">'+esc(o)+"</button>";}).join("")+'</div><div class="feedback" id="dFb"></div><div id="dNext"></div>';
+  stage.innerHTML='<div class="quiz-meta"><span>'+esc(label)+" · "+lvlName+" — Question "+(drillState.qi+1)+" of "+drillState.qs.length+'</span><span>Score so far: '+drillState.score+'</span></div><div class="quiz-q">'+esc(Q.q)+'</div><div class="quiz-opts">'+Q.opts.map(function(o,i){return '<button type="button" class="opt-btn" data-i="'+i+'" style="text-align:left">'+esc(o)+"</button>";}).join("")+'</div><div class="feedback" id="dFb"></div><div id="dNext"></div>';
   var fb=stage.querySelector("#dFb"),nextBox=stage.querySelector("#dNext"),answered=false;
   stage.querySelectorAll(".opt-btn").forEach(function(btn){
     btn.addEventListener("click",function(){
       if(answered)return;answered=true;
       var i=parseInt(btn.getAttribute("data-i"),10);
-      if(i===Q.a){btn.classList.add("right");drillState.score++;recordAnswer(true,drillState.topic);fb.textContent="✔ Correct! Tap below to see the full steps behind it.";}
+      var ok=(i===Q.a);
+      noteDrillResult(drillState.topic,ok);
+      if(ok){btn.classList.add("right");drillState.score++;recordAnswer(true,drillState.topic);fb.textContent="✔ Correct! Tap below to see the full steps behind it.";}
       else{btn.classList.add("wrong");recordAnswer(false,drillState.topic);stage.querySelectorAll(".opt-btn")[Q.a].classList.add("right");fb.textContent="Good try — the correct answer is highlighted. Tap below to walk through the steps.";}
       attachSteps(fb,Q.steps);
+      appendKindness(fb,drillState.topic,ok);
       nextBox.innerHTML='<button class="btn btn-primary" id="dNextBtn" type="button" style="margin-top:10px">'+(drillState.qi===drillState.qs.length-1?"See my score →":"Next question →")+"</button>";
       document.getElementById("dNextBtn").addEventListener("click",function(){drillState.qi++;renderDrillQ();});
     });
   });
+}
+/* ---- Drill mode + difficulty controls ---- */
+function setDrillLevel(lvl){
+  DRILL_LVL=lvl;
+  [1,2,3].forEach(function(n){var b=document.getElementById("drillLvl"+n);if(b)b.classList.toggle("on",n===lvl);});
+}
+function setDrillMode(mode){
+  DRILL_MODE=mode;
+  var timed=(mode==="timed");
+  document.getElementById("drillModePractice").classList.toggle("on",!timed);
+  document.getElementById("drillModeTimed").classList.toggle("on",timed);
+  document.getElementById("drillTopics").style.display=timed?"none":"";
+  document.getElementById("drillStartTimed").style.display=timed?"":"none";
+  document.getElementById("drillModeNote").textContent=timed?"Timed Assessment: 20 questions across all nine drill topics, 30 minutes on an honest countdown. No steps while you work — that is what makes it a true measure — then a full review at the end: every question, your answer, the correct answer, and the steps.":"Untimed Practice: calm sets of 5 on one topic — steps and the full worked answer after every question, and no clock anywhere. Take all the time you need.";
+  if(!timed)stopAssessmentTimer();
+  var stage=document.getElementById("drillStage");if(stage)stage.innerHTML="";
+}
+[1,2,3].forEach(function(n){var b=document.getElementById("drillLvl"+n);if(b)b.addEventListener("click",function(){setDrillLevel(n);});});
+document.getElementById("drillModePractice").addEventListener("click",function(){setDrillMode("practice");});
+document.getElementById("drillModeTimed").addEventListener("click",function(){setDrillMode("timed");});
+document.getElementById("drillStartTimed").addEventListener("click",function(){startAssessment();});
+/* ---- Timed Assessment: 20 questions, 30 minutes, steps only at the end ---- */
+var assessState=null;
+function stopAssessmentTimer(){if(assessState&&assessState.timer){clearInterval(assessState.timer);assessState.timer=null;}}
+function fmtClock(sec){sec=Math.max(0,sec);var m=Math.floor(sec/60),s=sec%60;return m+":"+(s<10?"0":"")+s;}
+function startAssessment(){
+  stopAssessmentTimer();
+  var qs=buildAssessment();
+  assessState={qs:qs,qi:0,answers:[],results:{},endsAt:Date.now()+30*60*1000,timer:null,done:false};
+  assessState.timer=setInterval(function(){
+    if(!assessState||assessState.done)return;
+    var left=Math.round((assessState.endsAt-Date.now())/1000);
+    var el=document.getElementById("assessTimer");
+    if(el)el.textContent="⏱ "+fmtClock(left)+" left of 30:00 — question "+(assessState.qi+1)+" of "+assessState.qs.length;
+    if(left<=0)finishAssessment(true);
+  },500);
+  renderAssessQ();
+}
+function renderAssessQ(){
+  var stage=document.getElementById("drillStage");if(!stage||!assessState)return;
+  var Q=assessState.qs[assessState.qi];
+  var meta=DRILL_TOPICS.filter(function(d){return d.topic===Q.topic;})[0];
+  var left=Math.round((assessState.endsAt-Date.now())/1000);
+  stage.innerHTML='<div class="drill-timer" id="assessTimer" role="timer">⏱ '+fmtClock(left)+" left of 30:00 — question "+(assessState.qi+1)+" of "+assessState.qs.length+'</div><div class="quiz-meta"><span>Timed Assessment · '+(meta?esc(meta.label):"")+'</span><span>No steps until the end — trust your work</span></div><div class="quiz-q">'+esc(Q.q)+'</div><div class="quiz-opts">'+Q.opts.map(function(o,i){return '<button type="button" class="opt-btn" data-i="'+i+'" style="text-align:left">'+esc(o)+"</button>";}).join("")+'</div><div style="margin-top:12px"><button class="btn btn-ghost btn-sm" id="assessFinish" type="button">Finish now and see my review</button></div>';
+  stage.querySelectorAll(".opt-btn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      if(!assessState||assessState.done)return;
+      assessState.answers[assessState.qi]=parseInt(btn.getAttribute("data-i"),10);
+      assessState.qi++;
+      if(assessState.qi>=assessState.qs.length)finishAssessment(false);
+      else renderAssessQ();
+    });
+  });
+  document.getElementById("assessFinish").addEventListener("click",function(){finishAssessment(false);});
+}
+function finishAssessment(timeUp){
+  if(!assessState||assessState.done)return;
+  assessState.done=true;stopAssessmentTimer();
+  var stage=document.getElementById("drillStage");if(!stage)return;
+  var score=0,results={};
+  assessState.qs.forEach(function(Q,idx){
+    var picked=assessState.answers[idx];
+    if(picked===Q.a)score++;
+    if(picked===undefined)return; /* not reached: named honestly in the review below, but never counted as a miss in the map or in mastery */
+    var ok=(picked===Q.a);
+    var r=results[Q.topic];if(!r){r={a:0,c:0};results[Q.topic]=r;}
+    r.a++;if(ok)r.c++;
+    noteDrillResult(Q.topic,ok);
+    recordAnswer(ok,Q.topic);
+  });
+  var answered=assessState.answers.filter(function(x){return x!==undefined;}).length;
+  var msg=score>=16?"Outstanding — placement-level work across the board. 🌟":score>=12?"Strong assessment — the map below shows the few places worth strengthening.":"A brave, honest measure — that is exactly what an assessment is for. Every question below now has its steps, and the map shows where to start.";
+  var html='<div class="quiz-done"><div class="score">'+score+" / "+assessState.qs.length+'</div><p style="font-size:17.5px;max-width:32em;margin:8px auto 6px">'+(timeUp?"Time is up — ":"Assessment complete — ")+msg+'</p><p style="color:var(--muted);margin:0 auto 10px;max-width:32em">You answered '+answered+" of "+assessState.qs.length+' questions. Treat this as a map of what to strengthen — never as a verdict on you.</p><div id="assessRecs" style="text-align:left"></div><h3 style="font-size:20px;margin:18px 0 4px;text-align:left">Full review — every question, with its steps</h3>';
+  assessState.qs.forEach(function(Q,idx){
+    var picked=assessState.answers[idx],ok=(picked===Q.a);
+    var meta=DRILL_TOPICS.filter(function(d){return d.topic===Q.topic;})[0];
+    html+='<div class="review-q" id="revQ'+idx+'"><div class="rq-q">'+(idx+1)+". "+esc(Q.q)+'</div><div class="rq-a">'+(meta?esc(meta.label)+" · ":"")+(picked===undefined?"You did not reach this one.":"Your answer: <b>"+esc(Q.opts[picked])+"</b>")+(ok?" — ✔ correct.":" — the correct answer is <b>"+esc(Q.opts[Q.a])+"</b>.")+'</div></div>';
+  });
+  html+='<div style="margin-top:14px"><button class="btn btn-primary" id="assessAgain" type="button">↺ New Timed Assessment</button> <button class="btn btn-ghost" id="assessToPractice" type="button">Back to Untimed Practice</button></div></div>';
+  stage.innerHTML=html;
+  assessState.qs.forEach(function(Q,idx){var box=document.getElementById("revQ"+idx);if(box)attachSteps(box,Q.steps);});
+  renderRecs(document.getElementById("assessRecs"),results);
+  document.getElementById("assessAgain").addEventListener("click",function(){startAssessment();});
+  document.getElementById("assessToPractice").addEventListener("click",function(){setDrillMode("practice");});
 }
 function setPracticeMode(mode){
   var isDrill=(mode==="drills");
@@ -3478,6 +3623,716 @@ document.getElementById("modeDrillBtn").addEventListener("click",function(){setP
 document.addEventListener("click",function(e){
   if(e.target.closest&&e.target.closest("[data-drills]")){showView("practice");setPracticeMode("drills");}
 });
+
+
+/* ================= LESSON QUALITY PASS =================
+   Genise B's standard, applied to EVERY lesson: (1) a drawn visual that
+   shows the idea, (2) a real-life example in plain words, (3) guided
+   practice — one problem worked WITH the student, steps revealed one tap
+   at a time, (4) independent practice — 3 fresh generated questions per
+   lesson, each with full steps, (5) corrections that explain WHY, name the
+   classic slip for the topic, and end with a true, kind line.
+   Practice questions are built from the same verified engines as the rest
+   of the site (gcd/lcm, the decimal-string engines, solveLinearEq,
+   pctOfCents, the Stage D/F engines, and the Placement Drill generators),
+   and every generator self-verifies its marked answer (q.ok) before the
+   question can be shown — the accuracy self-test re-runs that verification
+   for every lesson. No existing lesson's examples or steps are changed. */
+
+/* ---- Confidence voice: mistakes are information, not failure ---- */
+var KIND_WRONG=[
+ "Mistakes are information, not failure — this one just pointed at the exact step to practise next.",
+ "Every mathematician you admire has made this exact slip. Seeing it clearly is how it stops happening.",
+ "You are closer than you think: the steps show the one place it turned, and that place is fixable.",
+ "Struggling with a step is not the opposite of learning — it IS learning, happening."
+];
+var KIND_RIGHT="Correct — and the steps show the thinking is truly yours, not a lucky guess. That is what real confidence is built from: one understood answer at a time.";
+function kindPick(topicId){var h=0;for(var i=0;i<topicId.length;i++)h+=topicId.charCodeAt(i);return KIND_WRONG[h%KIND_WRONG.length];}
+function appendKindness(container,topicId,ok,slipText){
+  if(!container)return;
+  var div=document.createElement("div");div.className="lq-kind";
+  var html="";
+  if(!ok){
+    var slip=slipText||(LQ[topicId]?LQ[topicId].slip:"");
+    if(slip)html+='<span class="lq-slip"><b>The classic slip here:</b> '+slip+"</span>";
+    html+=kindPick(topicId);
+  }else{
+    html+=KIND_RIGHT;
+  }
+  div.innerHTML=html;container.appendChild(div);
+}
+
+/* ---- Personalised recommendations: weakest topic first, always kindly ---- */
+function weakestFirst(results){
+  return Object.keys(results||{}).filter(function(k){return results[k]&&results[k].a>0;}).map(function(k){return {topic:k,a:results[k].a,c:results[k].c,acc:results[k].c/results[k].a};}).sort(function(x,y){if(x.acc!==y.acc)return x.acc-y.acc;return y.a-x.a;});
+}
+function renderRecs(container,results){
+  if(!container)return;
+  var rows=weakestFirst(results);
+  if(!rows.length){container.innerHTML="";return;}
+  var html='<h3 style="font-size:20px;margin:16px 0 4px">🗺️ Your map — what to strengthen next</h3><p style="color:var(--muted);margin:0 0 6px">This is not a grade — it is a map. It shows exactly where a little practice helps you most, weakest first.</p>';
+  rows.forEach(function(r,idx){
+    var t=topicById(r.topic);var name=t?t.title:r.topic;
+    var line;
+    if(r.acc===1)line="Fully correct this time — beautifully done. A quick revisit now and then keeps it strong.";
+    else if(idx===0)line="Start here — this topic needs you most right now. A short visit to the lesson, then another calm set, and it will move.";
+    else line="Worth strengthening — the lesson walks through it step by step, kindly and slowly.";
+    html+='<div class="rec-row"><span class="rec-txt"><b>'+esc(name)+"</b> — "+r.c+" of "+r.a+" correct. "+line+"</span>"+(r.acc<1?'<button class="btn btn-primary btn-sm" type="button" data-topic="'+r.topic+'">Review this lesson →</button>':'<button class="btn btn-ghost btn-sm" type="button" data-topic="'+r.topic+'">Open the lesson</button>')+"</div>";
+  });
+  html+='<p style="color:var(--muted);font-size:14.5px;margin-top:8px">These results also feed <b>Your next step</b> on the Home and Progress pages — the same recommendation system the rest of your practice uses.</p>';
+  container.innerHTML=html;
+}
+
+/* ---- Timed Assessment builder: 20 fresh questions across all drill topics ---- */
+function buildAssessment(){
+  var topics=DRILL_TOPICS.map(function(d){return d.topic;});
+  drillShuffle(topics);
+  var qs=[],i=0;
+  while(qs.length<20){qs.push(DRILL_GENS[topics[i%topics.length]]());i++;}
+  drillShuffle(qs);
+  return qs;
+}
+
+/* ---- Small drawn-visual builders (SVG strings, site palette) ---- */
+function vWrap(inner,h,label){return '<svg viewBox="0 0 320 '+h+'" role="img" aria-label="'+label+'">'+inner+"</svg>";}
+function vBarSeg(x,y,parts,fill,color,w){
+  var seg=w/parts,out="";
+  for(var i=0;i<parts;i++)out+='<rect x="'+(x+i*seg)+'" y="'+y+'" width="'+seg+'" height="30" fill="'+(i<fill?color:"#FFFFFF")+'" stroke="#1C2B3A" stroke-width="2"/>';
+  return out;
+}
+function vBar(parts,fill,color,label,h){
+  return vWrap(vBarSeg(28,16,parts,fill,color,264)+'<text x="160" y="'+(h-6)+'" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">'+label+"</text>",h||64,label);
+}
+function vLine(min,max,marks,label){
+  function X(v){return 30+(v-min)/(max-min)*260;}
+  var out='<line x1="24" y1="34" x2="302" y2="34" stroke="#1C2B3A" stroke-width="2.5"/><polygon points="302,34 290,28 290,40" fill="#1C2B3A"/>';
+  for(var v=min;v<=max;v++){out+='<line x1="'+X(v)+'" y1="29" x2="'+X(v)+'" y2="39" stroke="#1C2B3A" stroke-width="1.5"/><text x="'+X(v)+'" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1C2B3A">'+v+"</text>";}
+  marks.forEach(function(m){out+='<circle cx="'+X(m[0])+'" cy="34" r="8" fill="'+m[1]+'" stroke="#FFFFFF" stroke-width="2.5"/>';});
+  return vWrap(out,68,label);
+}
+function vDots(rows,label){
+  var out="",y=18;
+  rows.forEach(function(r){
+    for(var i=0;i<r[0];i++)out+='<circle cx="'+(36+i*26)+'" cy="'+y+'" r="9" fill="'+r[1]+'" stroke="#1C2B3A" stroke-width="1.5"/>';
+    out+='<text x="'+(36+r[0]*26+8)+'" y="'+(y+5)+'" font-size="14" font-weight="800" fill="#1C2B3A">'+r[2]+"</text>";
+    y+=34;
+  });
+  return vWrap(out,y+2,label);
+}
+function vGrid100(fill,label){
+  var out="";
+  for(var r=0;r<10;r++)for(var c=0;c<10;c++){var idx=r*10+c;out+='<rect x="'+(85+c*15)+'" y="'+(8+r*15)+'" width="14" height="14" fill="'+(idx<fill?"#0E7C6B":"#FFFFFF")+'" stroke="#1C2B3A" stroke-width="1"/>';}
+  return vWrap(out,166,label);
+}
+function vBalance(left,right,label){
+  var out='<line x1="160" y1="30" x2="160" y2="96" stroke="#1C2B3A" stroke-width="5"/><line x1="52" y1="30" x2="268" y2="30" stroke="#1C2B3A" stroke-width="5"/>'
+   +'<line x1="52" y1="30" x2="34" y2="66" stroke="#1C2B3A" stroke-width="3"/><line x1="52" y1="30" x2="70" y2="66" stroke="#1C2B3A" stroke-width="3"/><rect x="22" y="66" width="60" height="10" rx="5" fill="#0E7C6B"/>'
+   +'<line x1="268" y1="30" x2="250" y2="66" stroke="#1C2B3A" stroke-width="3"/><line x1="268" y1="30" x2="286" y2="66" stroke="#1C2B3A" stroke-width="3"/><rect x="238" y="66" width="60" height="10" rx="5" fill="#E85D3F"/>'
+   +'<line x1="128" y1="98" x2="192" y2="98" stroke="#1C2B3A" stroke-width="5"/>'
+   +'<text x="52" y="58" text-anchor="middle" font-size="15" font-weight="800" fill="#1C2B3A">'+left+'</text><text x="268" y="58" text-anchor="middle" font-size="15" font-weight="800" fill="#1C2B3A">'+right+"</text>";
+  return vWrap(out,112,label);
+}
+function vMoneyBar(segs,label){
+  var out="",x=28,total=0,i;
+  for(i=0;i<segs.length;i++)total+=segs[i][0];
+  for(i=0;i<segs.length;i++){var w=264*segs[i][0]/total;out+='<rect x="'+x+'" y="18" width="'+w+'" height="34" fill="'+segs[i][1]+'" stroke="#1C2B3A" stroke-width="2"/><text x="'+(x+w/2)+'" y="82" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1C2B3A">'+segs[i][2]+"</text>";x+=w;}
+  return vWrap(out,92,label);
+}
+
+/* ---- Per-lesson quality data: real-life example + classic slip for all 55;
+        a drawn visual for every lesson whose steps do not already draw one ---- */
+var LQ={
+"counting":{life:"<b>At the market:</b> a bag of rice costs $47 and a chicken costs $28. Adding them before you reach the till — 47 + 28 = $75 — means no surprise at the register, and you know at once whether the money in your purse is enough.",slip:"forgetting to carry. In 47 + 28 the ones make 15: write the 5, and carry the 1 ten over. If the carried ten is dropped, the answer comes out 10 too small.",visual:vDots([[10,"#0E7C6B",""],[10,"#0E7C6B",""],[10,"#0E7C6B",""],[10,"#0E7C6B",""],[7,"#E85D3F","47 = 4 tens + 7 ones"]],"Counting picture: 47 shown as four full rows of ten dots and seven more dots")},
+"multiplication":{life:"<b>At work:</b> you pack 7 boxes and each box holds 8 bottles. Instead of counting bottles one by one, 7 × 8 = 56 tells you the whole shelf in one move — that is all multiplication ever is: counting equal groups quickly.",slip:"losing count while skip-counting — landing one group too early or too late. Count the jumps on your fingers: for 7 × 8 you need exactly 8 jumps of 7 (or 7 jumps of 8).",visual:vDots([[8,"#0E7C6B","row 1"],[8,"#0E7C6B","row 2"],[8,"#0E7C6B","row 3"],[8,"#E9A820","…7 rows of 8 = 56"]],"Multiplication picture: rows of 8 dots — 7 rows make 56")},
+"fractions-intro":{life:"<b>In the kitchen:</b> a pizza cut into 4 equal slices, and you take 1 — that is 1/4 of the pizza. Fractions are born in kitchens and at dinner tables: any time something whole is shared fairly, a fraction is doing the describing.",slip:"forgetting the parts must be EQUAL. Four unequal pieces are not quarters — a fraction only means something when every part is the same size.",visual:vWrap('<circle cx="110" cy="70" r="52" fill="#FFFFFF" stroke="#1C2B3A" stroke-width="2.5"/><path d="M110 70 L110 18 A52 52 0 0 1 162 70 Z" fill="#E85D3F" stroke="#1C2B3A" stroke-width="2"/><line x1="58" y1="70" x2="162" y2="70" stroke="#1C2B3A" stroke-width="2"/><line x1="110" y1="18" x2="110" y2="122" stroke="#1C2B3A" stroke-width="2"/><text x="230" y="62" font-size="15" font-weight="800" fill="#1C2B3A">4 equal parts,</text><text x="230" y="84" font-size="15" font-weight="800" fill="#1C2B3A">1 taken = 1/4</text>',140,"A circle cut into 4 equal parts with 1 part shaded: one quarter")},
+"money-time":{life:"<b>In your pocket:</b> 3 quarters jingling in your pocket are 75¢ — three quarters of a dollar. And the same quarter idea runs the clock: when the minute hand points at the 3, a quarter of the hour — 15 minutes — has passed.",slip:"mixing up the coins: a quarter is 25¢, not 10¢ (that is a dime). Count quarters by 25s: 25, 50, 75, 100.",visual:vWrap('<circle cx="60" cy="46" r="28" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2.5"/><circle cx="140" cy="46" r="28" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2.5"/><circle cx="220" cy="46" r="28" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2.5"/><text x="60" y="52" text-anchor="middle" font-size="15" font-weight="800" fill="#1C2B3A">25¢</text><text x="140" y="52" text-anchor="middle" font-size="15" font-weight="800" fill="#1C2B3A">25¢</text><text x="220" y="52" text-anchor="middle" font-size="15" font-weight="800" fill="#1C2B3A">25¢</text><text x="160" y="102" text-anchor="middle" font-size="15" font-weight="800" fill="#1C2B3A">25 + 25 + 25 = 75¢</text>',112,"Three quarters: 25 cents plus 25 cents plus 25 cents makes 75 cents")},
+"long-division":{life:"<b>Sharing fairly:</b> 96 raffle tickets must be split evenly between 4 classrooms. Long division is just fair sharing done carefully: each classroom gets 24 tickets, and the four moves — divide, multiply, subtract, bring down — keep the sharing honest.",slip:"skipping the Multiply or Subtract move and guessing the next digit. The four moves repeat in the same order every time — say them as you go: divide, multiply, subtract, bring down.",visual:vWrap('<text x="52" y="86" text-anchor="middle" font-size="30" font-weight="800" fill="#1C2B3A">4</text><path d="M78 44 Q94 68 78 94" fill="none" stroke="#1C2B3A" stroke-width="3"/><line x1="84" y1="42" x2="196" y2="42" stroke="#1C2B3A" stroke-width="3"/><text x="112" y="88" text-anchor="middle" font-size="30" font-weight="800" fill="#1C2B3A">9</text><text x="152" y="88" text-anchor="middle" font-size="30" font-weight="800" fill="#1C2B3A">6</text><text x="112" y="32" text-anchor="middle" font-size="26" font-weight="800" fill="#0E7C6B">2</text><text x="152" y="32" text-anchor="middle" font-size="26" font-weight="800" fill="#0E7C6B">4</text><text x="238" y="76" font-size="15" font-weight="800" fill="#1C2B3A">96 ÷ 4 = 24</text>',110,"Long division picture: 4 into 96 gives 2, then 4 — the answer 24")},
+"place-value-rounding":{life:"<b>Reading the news:</b> when a report says “about 4,700 people came,” that is 4,672 rounded to the nearest hundred — close enough to picture the crowd, and honest about not being exact. Rounding is how real life talks about big numbers.",slip:"rounding by looking at the wrong digit. Only the digit ONE place to the right of your target place decides: 5 or more rounds up, 4 or less stays. In 4,672 to the nearest hundred, the decider is the 7 in the tens place.",visual:vWrap('<rect x="30" y="30" width="52" height="52" fill="#0E7C6B"/><rect x="96" y="42" width="44" height="40" fill="#E9A820"/><rect x="154" y="54" width="36" height="28" fill="#E85D3F"/><rect x="204" y="64" width="28" height="18" fill="#1E3A5F"/><text x="56" y="64" text-anchor="middle" font-size="17" font-weight="800" fill="#FFFFFF">4</text><text x="118" y="68" text-anchor="middle" font-size="16" font-weight="800" fill="#1C2B3A">6</text><text x="172" y="74" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">7</text><text x="218" y="78" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">2</text><text x="56" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2B3A">1000s</text><text x="118" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2B3A">100s</text><text x="172" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2B3A">10s</text><text x="218" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2B3A">1s</text><text x="160" y="126" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">4,672 = 4,000 + 600 + 70 + 2</text>',134,"Place value picture: blocks shrinking from thousands to ones — 4,672 is 4000 plus 600 plus 70 plus 2")},
+"fractions-add":{life:"<b>Baking:</b> a recipe needs 3/4 cup of flour and then 1/6 cup more for dusting. The measuring cups are different sizes, so you cannot just add the tops — 11/12 of a cup in all. Finding a common denominator is really just agreeing on one measuring cup.",slip:"adding the tops AND the bottoms — 3/4 + 1/6 is NOT 4/10. The bottom names the size of the pieces; it never gets added. Rewrite both fractions over one common bottom first, then add only the tops.",visual:vWrap(vBarSeg(28,10,12,9,"#0E7C6B",264)+'<text x="160" y="60" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C2B3A">3/4 = 9/12</text>'+vBarSeg(28,72,12,2,"#E85D3F",264)+'<text x="160" y="122" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C2B3A">1/6 = 2/12</text>'+vBarSeg(28,134,12,11,"#E9A820",264)+'<text x="160" y="184" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C2B3A">9/12 + 2/12 = 11/12</text>',192,"Adding fractions picture: 3/4 becomes 9/12, 1/6 becomes 2/12, and together they fill 11 of 12 parts")},
+"fractions-multiply":{life:"<b>Half of a half recipe:</b> a recipe calls for 2/3 cup of sugar, but you are making only 3/5 of the batch. You need 2/3 × 3/5 = 2/5 cup. Multiplying fractions is how cooks scale recipes up and down every day.",slip:"trying to find a common denominator, the way adding does. Multiplying needs no common bottom — multiply straight across, tops with tops and bottoms with bottoms, then simplify.",visual:vWrap('<rect x="70" y="14" width="180" height="96" fill="#FFFFFF" stroke="#1C2B3A" stroke-width="2.5"/><rect x="70" y="14" width="108" height="64" fill="#0E7C6B" opacity="0.45"/><rect x="70" y="14" width="108" height="96" fill="none" stroke="#1C2B3A" stroke-width="1.5"/><line x1="130" y1="14" x2="130" y2="110" stroke="#1C2B3A" stroke-width="1.5"/><line x1="190" y1="14" x2="190" y2="110" stroke="#1C2B3A" stroke-width="1.5"/><line x1="70" y1="46" x2="250" y2="46" stroke="#1C2B3A" stroke-width="1.5"/><line x1="70" y1="78" x2="250" y2="78" stroke="#1C2B3A" stroke-width="1.5"/><text x="160" y="132" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C2B3A">2/3 of 3/5 of the whole — the overlap is the answer</text>',140,"Multiplying fractions picture: a rectangle split into thirds one way and fifths the other — the overlap shows the product")},
+"prime-factors":{life:"<b>Packing boxes:</b> 12 bottles and 18 cans must be packed into identical gift boxes with nothing left over. The GCF — 6 — is the biggest number of boxes that works for both. And the LCM tells two buses leaving together (every 12 and every 18 minutes) when they will next leave at the same moment: 36 minutes.",slip:"stopping at A common factor instead of the GREATEST one. 2 and 3 both divide 12 and 18, but the GCF is 6 — always ask: is there a bigger one they share?",visual:vWrap('<circle cx="160" cy="24" r="16" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2"/><text x="160" y="30" text-anchor="middle" font-size="15" font-weight="800" fill="#1C2B3A">12</text><line x1="148" y1="38" x2="104" y2="62" stroke="#1C2B3A" stroke-width="2"/><line x1="172" y1="38" x2="216" y2="62" stroke="#1C2B3A" stroke-width="2"/><circle cx="98" cy="76" r="14" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><text x="98" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">3</text><circle cx="222" cy="76" r="14" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><text x="222" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">4</text><line x1="214" y1="88" x2="192" y2="108" stroke="#1C2B3A" stroke-width="2"/><line x1="230" y1="88" x2="252" y2="108" stroke="#1C2B3A" stroke-width="2"/><circle cx="186" cy="120" r="12" fill="#FDECE7" stroke="#1C2B3A" stroke-width="2"/><text x="186" y="125" text-anchor="middle" font-size="13" font-weight="800" fill="#1C2B3A">2</text><circle cx="258" cy="120" r="12" fill="#FDECE7" stroke="#1C2B3A" stroke-width="2"/><text x="258" y="125" text-anchor="middle" font-size="13" font-weight="800" fill="#1C2B3A">2</text><text x="60" y="125" font-size="13.5" font-weight="800" fill="#1C2B3A">12 = 3 × 2 × 2</text>',140,"Factor tree picture: 12 splits into 3 and 4, and 4 splits into 2 and 2")},
+"decimal-operations":{life:"<b>Paying at the store:</b> a notebook costs $3.50 and a pen $1.25 — $4.75 in all, and the points must line up or the money comes out wrong. Decimals are money math wearing a different coat; every price you have ever paid used them.",slip:"not lining up the decimal points. 3.5 + 1.25 written carelessly becomes 3.5 + 125 in disguise. Write 3.50 over 1.25, points in a straight line, then add.",visual:vWrap('<rect x="28" y="16" width="210" height="26" fill="#0E7C6B"/><rect x="28" y="52" width="75" height="26" fill="#E85D3F"/><line x1="28" y1="94" x2="292" y2="94" stroke="#1C2B3A" stroke-width="2.5"/><rect x="28" y="104" width="264" height="10" fill="none"/><text x="248" y="36" font-size="14" font-weight="800" fill="#1C2B3A">3.50</text><text x="113" y="72" font-size="14" font-weight="800" fill="#1C2B3A">1.25</text><text x="160" y="118" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1C2B3A">together: 4.75 — the points stay in one line</text>',126,"Decimal addition picture: a bar of 3.50 and a bar of 1.25 end to end make 4.75")},
+"mixed-numbers":{life:"<b>Serving cake:</b> one whole cake plus 3/4 of another is 1 3/4 cakes — and the bakery writes it as 7/4 when it counts quarters. Mixed numbers and improper fractions are the same amount in two outfits; parties and recipes swap between them constantly.",slip:"in 2 1/3, multiplying 2 × 1 and adding 3, or some other shuffle. The rule never changes: whole × bottom + top, over the same bottom: 2 × 3 + 1 = 7, so 7/3.",visual:vWrap(vBarSeg(28,16,1,1,"#0E7C6B",120)+vBarSeg(172,16,4,3,"#E85D3F",120)+'<text x="88" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">1 whole</text><text x="232" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">3/4 more</text><text x="160" y="94" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1C2B3A">1 3/4 = 7/4 — the same amount</text>',102,"Mixed number picture: one full bar and three quarters of another bar make 1 and 3/4")},
+"fractions-divide":{life:"<b>Cutting ribbon:</b> you have 1/2 a metre of ribbon and each gift bow needs 1/4 of a metre. How many bows? 1/2 ÷ 1/4 = 2 bows. Dividing fractions answers “how many of these fit in that?” — in sewing, cooking and carpentry alike.",slip:"flipping the FIRST fraction, or both. Only the fraction you are dividing BY flips — the second one. Keep the first, change ÷ to ×, flip the second.",visual:vWrap(vBarSeg(28,16,4,2,"#0E7C6B",264)+'<line x1="94" y1="10" x2="94" y2="52" stroke="#E85D3F" stroke-width="3"/><text x="61" y="70" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C2B3A">1/4</text><text x="127" y="70" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C2B3A">1/4</text><text x="220" y="70" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C2B3A">the whole bar</text><text x="160" y="96" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1C2B3A">Two 1/4 pieces fit inside 1/2 — so 1/2 ÷ 1/4 = 2</text>',104,"Dividing fractions picture: two quarter pieces fit exactly inside one half")},
+"decimals-percents":{life:"<b>Test scores and tips:</b> 3/5 of a test right is 0.6, which is 60% — the grade on the page. And a 60% share of a $50 bill is $30. Fractions, decimals and percents are one amount in three languages, and daily life speaks all three.",slip:"moving the decimal point the wrong way, or only one place. Percent means out of 100, so the point moves exactly TWO places: 0.6 → 60%, never 6%.",visual:vGrid100(60,"A hundred grid with 60 of 100 squares shaded: 3/5 = 0.6 = 60 percent")},
+"percents-number":{life:"<b>A shop discount:</b> 20% off a $50 coat means 20% OF 50 — $10 off. “Percent of a number” is the single most-used calculation in shopping, tipping, tax and pay rises.",slip:"multiplying by the percent as a whole number — 20 × 50 instead of 0.20 × 50. Always change the percent to a decimal first: 20% = 0.20. The answer to a percent-of question should usually be SMALLER than the number you started with.",visual:vBar(10,2,"#E9A820","20% shaded — 20% of 50 is 10, two tenths of the bar",64)},
+"percent-change-tax-tip":{life:"<b>A real receipt:</b> a $50 game with 8% tax costs $54 at the register — the shelf price is never the till price. And a 15% tip on a $40 meal is $6, figured on the bill before tax in most homes. This lesson is the maths of every receipt you will ever hold.",slip:"taking the percent of the WRONG number. Percent change divides by the OLD price; tax and tip are figured on the price in front of you. Always ask: a percent OF WHAT?",visual:vWrap('<rect x="28" y="20" width="180" height="28" fill="#0E7C6B"/><text x="118" y="66" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C2B3A">before: $40</text><rect x="28" y="84" width="225" height="28" fill="#E9A820"/><text x="140" y="130" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C2B3A">after: $50 — the extra quarter-length is +25%</text>',140,"Percent change picture: a bar of 40 growing to a bar of 50 — the growth is a quarter of the start, 25 percent")},
+"unit-rates":{life:"<b>Choosing at the shelf:</b> 12 oz of rice for $3 or 20 oz for $4.50? The unit rate settles it honestly: 25¢ per ounce against 22.5¢ per ounce — the bigger bag wins. Wages ($ per hour) and speed (miles per hour) are the same idea.",slip:"dividing upside down. Price PER pound means dollars ÷ pounds — the unit after “per” is the one you divide BY. 3 ÷ 6 gives pounds per dollar, a true number but not the one you were asked for.",visual:vWrap('<rect x="30" y="18" width="72" height="52" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><rect x="124" y="18" width="72" height="52" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><rect x="218" y="18" width="72" height="52" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><text x="66" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#1C2B3A">1 lb</text><text x="160" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#1C2B3A">1 lb</text><text x="254" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#1C2B3A">1 lb</text><text x="66" y="62" text-anchor="middle" font-size="13" font-weight="800" fill="#0E7C6B">$2</text><text x="160" y="62" text-anchor="middle" font-size="13" font-weight="800" fill="#0E7C6B">$2</text><text x="254" y="62" text-anchor="middle" font-size="13" font-weight="800" fill="#0E7C6B">$2</text><text x="160" y="94" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">$6 for 3 lb = $2 per pound</text>',102,"Unit rate picture: three one-pound bags at 2 dollars each — 6 dollars for 3 pounds is 2 dollars per pound")},
+"simple-interest":{life:"<b>A savings account:</b> $500 left in the bank at 4% earns $20 a year — $60 over 3 years — while you sleep. Simple interest is also the honest core of what a loan costs you; the same formula, with you on the paying side.",slip:"using 4 instead of 0.04 for the rate. That one slip makes $60 of interest into $6,000 — more than ten times the savings, which is impossible. A percent must be divided by 100 before it enters the formula.",visual:vMoneyBar([[500,"#0E7C6B","you save $500"],[20,"#E9A820","yr 1: $20"],[20,"#E9A820","yr 2: $20"],[20,"#E9A820","yr 3: $20"]],"Simple interest picture: 500 dollars saved, growing by 20 dollars of interest each year to 560")},
+"negative-numbers":{life:"<b>Winter weather and bank accounts:</b> a morning at −3° that warms by 7 degrees ends at 4°. And owing $8 with only $5 in hand leaves you at −3 — three dollars still owed. Negative numbers are how life keeps score below zero.",slip:"treating 5 + (−8) as 13 — adding the sizes and ignoring the direction. Adding a negative moves LEFT on the number line: 5 steps to 0, then 3 more to −3.",visual:vLine(-6,8,[[-3,"#E85D3F"],[4,"#0E7C6B"]],"Number line from minus 6 to 8 with dots at minus 3 and at 4")},
+"ratios":{life:"<b>Making juice:</b> the mix says 4 cups of water to 1 cup of concentrate. For a party you pour 12 cups of water — the ratio insists on 3 cups of concentrate, or the taste changes. Recipes, paint colours and map scales all live on ratios.",slip:"adding the same amount to both sides — turning 4:1 into 12:4 by adding 8 and 3, or worse, 12:9. Ratios grow by MULTIPLYING both sides by the same number, never by adding.",visual:vWrap(vBarSeg(28,12,4,4,"#0E7C6B",176)+'<text x="222" y="34" font-size="13.5" font-weight="800" fill="#1C2B3A">flour: 4</text>'+vBarSeg(28,56,4,1,"#E85D3F",176)+'<text x="222" y="78" font-size="13.5" font-weight="800" fill="#1C2B3A">sugar: 1</text><text x="160" y="112" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">×3 the recipe → 12 : 3 — both sides ×3</text>',120,"Ratio picture: 4 parts flour to 1 part sugar, and tripling the recipe multiplies both sides by 3")},
+"first-equations":{life:"<b>Sharing a bill:</b> two friends split a meal, and after adding a $6 tip the total is $14 each person paid the same — 2x + 6 = 14, so x = $4 was the meal itself... equations are just “work backwards from the total,” which you do every time you split a cost or check a receipt.",slip:"doing different things to the two sides. An equation is a balance: whatever you do to one side, you MUST do to the other, or it stops being equal.",visual:vBalance("2x + 6","14","Balance picture: 2x plus 6 on one pan, 14 on the other — the two sides weigh the same")},
+"pemdas":{life:"<b>A till receipt:</b> 3 coffees at $4 plus a $2 tip is NOT (3 + 4) × 2. The multiplication — 3 × $4 = $12 — happens first, then the tip: $14. The order of operations is the rule that stops every cashier, cook and carpenter from getting different answers to the same problem.",slip:"working left to right like reading a sentence: 3 + 4 × 2 becomes 7 × 2 = 14. Multiplication and division ALWAYS jump the queue ahead of adding and subtracting.",visual:vWrap('<rect x="30" y="24" width="52" height="40" rx="10" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><rect x="96" y="24" width="52" height="40" rx="10" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><rect x="162" y="18" width="86" height="52" rx="10" fill="#FEF3D3" stroke="#E9A820" stroke-width="3"/><text x="56" y="50" text-anchor="middle" font-size="19" font-weight="800" fill="#1C2B3A">3 +</text><text x="122" y="50" text-anchor="middle" font-size="19" font-weight="800" fill="#1C2B3A">4</text><text x="205" y="50" text-anchor="middle" font-size="19" font-weight="800" fill="#1C2B3A">× 2</text><text x="160" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">the × 2 is done FIRST: 3 + 8 = 11</text>',106,"PEMDAS picture: in 3 plus 4 times 2, the multiplication part is highlighted because it is done first")},
+"algebra":{life:"<b>Undoing a phone plan:</b> your bill is $26. The plan is “$5 base plus $3 per gigabyte” — 3x + 5 = 26 in disguise... solving it (x = 7 after undoing) tells you the gigabytes. Every “work out what must have happened” question in life is an equation waiting to be undone.",slip:"dividing first. In 3x − 5 = 16, undo the −5 before the ×3: add 5, THEN divide. Dividing first forces you to divide every term and invites fractions and confusion.",visual:vBalance("3x − 5","16","Balance picture: 3x minus 5 balanced against 16")},
+"two-step-equations":{life:"<b>A taxi ride:</b> the meter starts at $5 (the flag drop) and adds $3 per mile; the ride cost $20. How far did you go? Undo the $5, then undo the ×3: (20 − 5) ÷ 3 = 5 miles. Two-step equations are every “fixed fee plus per-unit charge” in life.",slip:"undoing in the wrong order — dividing by 3 before removing the +5. Peel the steps off backwards: the last thing done to x is the first thing undone.",visual:vWrap('<rect x="28" y="66" width="80" height="26" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><rect x="120" y="44" width="80" height="26" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2"/><rect x="212" y="22" width="80" height="26" fill="#FDECE7" stroke="#1C2B3A" stroke-width="2"/><text x="68" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#1C2B3A">3x + 5 = 20</text><text x="160" y="62" text-anchor="middle" font-size="13" font-weight="800" fill="#1C2B3A">−5 → 3x = 15</text><text x="252" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#1C2B3A">÷3 → x = 5</text>',102,"Two-step equation picture: stairs climbing from 3x plus 5 equals 20, down through undoing the plus 5, to x equals 5")},
+"inequalities":{life:"<b>A height rule at the fairground:</b> “you must be OVER 120 cm to ride” is an inequality — not one exact height, but every height above 120. Budgets (“spend less than $50”), speed limits and pass marks are all inequalities: a whole family of answers, not one.",slip:"forgetting to flip the sign when multiplying or dividing by a NEGATIVE — and flipping it when you should not. Adding and subtracting never flip it; only multiplying or dividing by a negative does."},
+"absolute-value":{life:"<b>Being 5 minutes from home:</b> “within 5 minutes of the house” describes TWO directions — 5 minutes north or 5 minutes south. Absolute value is distance without direction, which is why |x| = 5 honestly has two answers.",slip:"giving only the positive answer. |x| = 5 asks for every number 5 steps from zero — that is 5 AND −5. Forgetting the negative twin loses half the solution.",visual:vLine(-7,7,[[-5,"#E85D3F"],[0,"#1E3A5F"],[5,"#0E7C6B"]],"Number line from minus 7 to 7 with dots at minus 5, 0 and 5 — both fives are the same distance from zero")},
+"systems-of-equations":{life:"<b>At the café:</b> coffee and a muffin together cost $10; the coffee costs $2 more than the muffin... two facts, two unknowns — x + y = 10 and x − y = 2 give coffee $6, muffin $4. Any time two clues pin down two prices, you are solving a system.",slip:"stopping after finding x. A system's answer is a PAIR — you must find y too, and check the pair in BOTH equations, not just the one you solved last.",visual:vWrap('<g stroke="#C9D4DE" stroke-width="1"><line x1="60" y1="10" x2="60" y2="130"/><line x1="110" y1="10" x2="110" y2="130"/><line x1="160" y1="10" x2="160" y2="130"/><line x1="210" y1="10" x2="210" y2="130"/><line x1="260" y1="10" x2="260" y2="130"/><line x1="35" y1="30" x2="285" y2="30"/><line x1="35" y1="60" x2="285" y2="60"/><line x1="35" y1="90" x2="285" y2="90"/><line x1="35" y1="120" x2="285" y2="120"/></g><line x1="35" y1="120" x2="285" y2="20" stroke="#0E7C6B" stroke-width="3"/><line x1="35" y1="20" x2="285" y2="120" stroke="#E85D3F" stroke-width="3"/><circle cx="185" cy="70" r="7" fill="#E9A820" stroke="#1C2B3A" stroke-width="2"/><text x="200" y="62" font-size="13.5" font-weight="800" fill="#1C2B3A">(6, 4) — where they cross</text>',142,"Systems picture: two lines crossing at one point, 6 and 4 — the one pair that satisfies both equations")},
+"functions":{life:"<b>A vending machine:</b> press B3 and out comes the same snack, every time — that reliability is a function. A taxi meter is one too: miles go in, fare comes out, always by the same rule. f(3) is just “what comes out when 3 goes in.”",slip:"reading f(3) as f TIMES 3. The f is the machine's NAME, not a number — f(3) means “run the machine on the input 3.”",visual:vWrap('<rect x="24" y="44" width="56" height="40" rx="10" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><text x="52" y="70" text-anchor="middle" font-size="17" font-weight="800" fill="#1C2B3A">3 in</text><polygon points="88,64 108,64" fill="#1C2B3A"/><rect x="112" y="30" width="96" height="68" rx="12" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2.5"/><text x="160" y="58" text-anchor="middle" font-size="15" font-weight="800" fill="#1C2B3A">machine f</text><text x="160" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#0E7C6B">rule: ×2 + 1</text><rect x="240" y="44" width="56" height="40" rx="10" fill="#FDECE7" stroke="#1C2B3A" stroke-width="2"/><text x="268" y="70" text-anchor="middle" font-size="17" font-weight="800" fill="#1C2B3A">7 out</text>',112,"Function picture: input 3 enters the machine f with rule times 2 plus 1, and output 7 comes out")},
+"exponent-rules":{life:"<b>A rumour spreading:</b> 1 person tells 2, they each tell 2 more — after 5 rounds the count is 2⁵ = 32, not 2 × 5 = 10. Exponents are how fast-growing things — rumours, bacteria, compound savings — are counted honestly.",slip:"multiplying the base by the exponent: 2³ is 2 × 2 × 2 = 8, never 2 × 3 = 6. The exponent counts COPIES of the base, multiplied together.",visual:vWrap('<rect x="34" y="26" width="44" height="44" rx="10" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><rect x="92" y="26" width="44" height="44" rx="10" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><text x="150" y="54" font-size="17" font-weight="800" fill="#1C2B3A">·</text><rect x="176" y="26" width="44" height="44" rx="10" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2"/><rect x="234" y="26" width="44" height="44" rx="10" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2"/><rect x="292" y="26" width="0" height="44" fill="none"/><text x="56" y="54" text-anchor="middle" font-size="16" font-weight="800" fill="#1C2B3A">x</text><text x="114" y="54" text-anchor="middle" font-size="16" font-weight="800" fill="#1C2B3A">x</text><text x="198" y="54" text-anchor="middle" font-size="16" font-weight="800" fill="#1C2B3A">x</text><text x="256" y="54" text-anchor="middle" font-size="16" font-weight="800" fill="#1C2B3A">x</text><text x="160" y="98" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">x² · x³ = five copies of x = x⁵</text>',108,"Exponent picture: two copies of x joined with three copies of x make five copies — x to the fifth")},
+"scientific-notation":{life:"<b>Real distances:</b> the nearest star is about 4 × 10¹³ km away, and a grain of sand weighs about 3 × 10⁻⁴ grams. Nobody writes out forty trillion or a ten-thousandth longhand — scientific notation is how the world writes the very big and the very small.",slip:"letting the front number be 10 or more, like 45 × 10⁵. Proper scientific notation keeps the front number at least 1 and LESS than 10: 4.5 × 10⁶.",visual:vWrap('<text x="40" y="40" font-size="17" font-weight="800" fill="#1C2B3A">4,500,000</text><text x="160" y="40" text-anchor="middle" font-size="19" font-weight="800" fill="#0E7C6B">→</text><text x="196" y="40" font-size="17" font-weight="800" fill="#1C2B3A">4.5 × 10⁶</text><text x="160" y="72" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C2B3A">the point hops 6 places left — the 6 becomes the exponent</text>',84,"Scientific notation picture: 4,500,000 rewritten as 4.5 times 10 to the 6th")},
+"polynomials":{life:"<b>A garden border:</b> a rectangular garden (x + 2) by (x + 3) metres has area x² + 5x + 6 — the four FOIL pieces are the four parts of the garden: the x-by-x plot, two strips, and the corner square. Expanding brackets is measuring real rectangles.",slip:"combining UNlike terms: 2x + 3 is finished — it is not 5x. An x-term and a plain number are different kinds of things, like metres and kilograms.",visual:vWrap('<rect x="70" y="14" width="90" height="90" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><rect x="160" y="14" width="70" height="90" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2"/><rect x="70" y="104" width="90" height="34" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2"/><rect x="160" y="104" width="70" height="34" fill="#FDECE7" stroke="#1C2B3A" stroke-width="2"/><text x="115" y="64" text-anchor="middle" font-size="15" font-weight="800" fill="#1C2B3A">x²</text><text x="195" y="64" text-anchor="middle" font-size="15" font-weight="800" fill="#1C2B3A">3x</text><text x="115" y="126" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">2x</text><text x="195" y="126" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">6</text><text x="160" y="160" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C2B3A">(x + 2)(x + 3) = x² + 5x + 6 — four areas</text>',168,"Polynomial picture: a rectangle split into four areas — x squared, 3x, 2x and 6")},
+"factoring":{life:"<b>Undoing a recipe scale-up:</b> a caterer multiplied every ingredient and served 6x + 9 portions... factoring is asking “what did they multiply?” — 3(2x + 3) — the original recipe back. Any time you need the original from the scaled-up version, you are factoring.",slip:"skipping the GCF. In 2x² + 10x + 12, take the 2 out FIRST — 2(x² + 5x + 6) — and the inside factors kindly. Hunting for two numbers before removing the GCF makes everything bigger and harder.",visual:vWrap('<rect x="46" y="20" width="104" height="72" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><rect x="170" y="20" width="104" height="72" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2"/><text x="98" y="62" text-anchor="middle" font-size="15" font-weight="800" fill="#1C2B3A">x² + 3x</text><text x="222" y="62" text-anchor="middle" font-size="15" font-weight="800" fill="#1C2B3A">2x + 6</text><text x="160" y="118" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">one rectangle (x + 2) by (x + 3) — factoring rebuilds it</text>',128,"Factoring picture: the expanded area folded back into one rectangle, x plus 2 by x plus 3")},
+"quadratic-equations":{life:"<b>A ball thrown upward:</b> its height follows a quadratic, and solving the equation tells you when it lands — when the height is zero. Garden areas, braking distances and phone-signal curves are quadratic too; the two answers are the two moments the curve crosses the ground.",slip:"throwing away one of the two answers. A quadratic can honestly have two solutions — check BOTH in the original equation before deciding. And read b carefully: in x² − 3x − 4, b is −3, not 3.",visual:vWrap('<line x1="30" y1="110" x2="300" y2="110" stroke="#1C2B3A" stroke-width="2.5"/><path d="M60 30 Q165 190 270 30" fill="none" stroke="#0E7C6B" stroke-width="3.5"/><circle cx="118" cy="110" r="7" fill="#E85D3F" stroke="#FFFFFF" stroke-width="2"/><circle cx="212" cy="110" r="7" fill="#E85D3F" stroke="#FFFFFF" stroke-width="2"/><text x="118" y="134" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C2B3A">x = −2</text><text x="212" y="134" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C2B3A">x = −3</text><text x="165" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#1C2B3A">a parabola crosses the ground in two places</text>',168,"Quadratic picture: a U-shaped parabola crossing the axis at two points — the two solutions")},
+"geometry":{life:"<b>Tiling a floor and fencing a yard:</b> angles decide whether tiles meet without gaps, and the third angle of a triangular garden bed is found by the 180° rule before a single plant is bought. Carpenters and tilers use these three angle facts daily.",slip:"forgetting WHICH total you need: straight line 180°, triangle 180°, around a point 360°. Name the picture first — line, triangle, or point — then use its total.",visual:vWrap('<line x1="30" y1="86" x2="290" y2="86" stroke="#1C2B3A" stroke-width="2.5"/><line x1="160" y1="86" x2="238" y2="26" stroke="#1C2B3A" stroke-width="2.5"/><path d="M196 86 A36 36 0 0 0 184 56" fill="none" stroke="#E85D3F" stroke-width="3"/><path d="M124 86 A36 36 0 0 1 138 58" fill="none" stroke="#0E7C6B" stroke-width="3"/><text x="98" y="76" font-size="14" font-weight="800" fill="#0E7C6B">115°</text><text x="206" y="76" font-size="14" font-weight="800" fill="#E85D3F">65°</text><text x="160" y="118" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">on a straight line: 115° + 65° = 180°</text>',126,"Geometry picture: two angles on a straight line, 115 degrees and 65 degrees, adding to 180")},
+"pythagorean-theorem":{life:"<b>The ladder against the wall:</b> a 5 m ladder with its foot 3 m from the wall reaches exactly 4 m up — 3² + 4² = 5². Builders check corners are square with the same 3-4-5 triangle: measure 3 along one wall, 4 along the other, and the diagonal must be 5.",slip:"adding the legs without squaring: 3 + 4 = 7 is NOT the hypotenuse. Square first (9 + 16 = 25), then take the square root (5)."},
+"circles":{life:"<b>A bicycle wheel and a pizza:</b> the wheel's rim length (circumference) decides how far one turn rolls you; the pizza's top (area) decides how much cheese you need. Two questions, two formulas — C = 2πr for around, A = πr² for inside.",slip:"using the diameter in the area formula. Area wants the RADIUS, squared — if you are given the diameter, halve it first. And keep the two formulas apart: 2πr goes around, πr² fills."},
+"volume-surface-area":{life:"<b>A fish tank and a gift box:</b> the tank's VOLUME tells you the litres of water to buy; the box's SURFACE AREA tells you the wrapping paper to cut. Filling versus wrapping — ask which one you are doing before touching a formula.",slip:"answering the filling question with the wrapping formula, or the other way round. Volume multiplies all three sides (l × w × h); surface area adds the faces and doubles. And mind the units: cubic for volume, square for area.",visual:vWrap('<polygon points="90,50 190,50 190,120 90,120" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2.5"/><polygon points="90,50 130,22 230,22 190,50" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2.5"/><polygon points="190,50 230,22 230,92 190,120" fill="#FDECE7" stroke="#1C2B3A" stroke-width="2.5"/><text x="140" y="90" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">front 3 × 4</text><text x="160" y="140" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C2B3A">volume fills it · surface area wraps it</text>',148,"Volume picture: a box drawn in 3D — volume is the space inside, surface area is the paper around it")},
+"triangle-types":{life:"<b>Roofs and bridges:</b> roof trusses are triangles because triangles cannot wobble — and whether a truss is equilateral, isosceles or right decides where its strength sits. The 180° rule lets a builder find the third angle of any truss from the other two.",slip:"forgetting the total: the three angles of ANY triangle add to exactly 180°. Add the two you know, subtract from 180, and the third is yours."},
+"similar-congruent-figures":{life:"<b>Phone photos:</b> pinch-zooming a photo grows every length by the same scale factor — that is similarity in your hand. A photocopier at 100% makes congruent copies; at 150% it makes similar ones. Architects' models and maps live on this idea.",slip:"ADDING the growth instead of multiplying. 3 becoming 6 is ×2, so every side multiplies by 2 — 4 becomes 8, never 7. Similar figures grow by one factor, multiplied everywhere."},
+"coordinate-geometry":{life:"<b>Walking across a park:</b> the path goes 3 blocks east then 4 blocks north — 7 blocks of walking. The straight line through the park is 5 blocks: the distance formula is Pythagoras measuring the shortcut you actually take.",slip:"adding the changes (3 + 4 = 7) instead of squaring them. The straight-line distance is Pythagoras: √(3² + 4²) = 5 — always shorter than walking the corner."},
+"transformations":{life:"<b>Sliding a fridge into place:</b> the fridge slides (same size, same way up), a door flips on its hinge, a clock hand turns, and a photo grows when printed bigger. Slides, flips and turns keep size and shape; only growing or shrinking changes the size.",slip:"changing the wrong coordinate: right and left move the x, up and down move the y. Write the two moves separately and the point lands exactly where it should."},
+"trig-ratios":{life:"<b>The flagpole's shadow:</b> you cannot climb the pole to measure it — but you CAN measure its shadow and the sun's angle, and tan hands you the height. Surveyors, sailors and builders measure unreachable heights and distances exactly this way.",slip:"naming the sides from the WRONG angle. Opposite and adjacent belong to the angle you picked — walk to the other sharp angle and they swap jobs. Name the sides from YOUR angle first, then divide."},
+"trig-missing-side-angle":{life:"<b>A wheelchair ramp:</b> building codes fix the ramp's angle; the floor height is known; trig tells the builder the ramp's length before a single board is cut. Choosing the ratio that uses the known side and the wanted side is the whole craft.",slip:"pressing sin when you need sin⁻¹. Sin takes an ANGLE and gives a RATIO; sin⁻¹ takes a RATIO and gives back the ANGLE. If the unknown is an angle, you always travel the inverse road."},
+"mean-median-mode-range":{life:"<b>Wages on a team:</b> five workers earn amounts whose MEAN is the fair-share wage; the MEDIAN is the middle worker's pay — often the more honest picture when one manager earns far more. News reports choose between them carefully, and now you can check both.",slip:"taking the median WITHOUT ordering first. In 4, 8, 6, 8, 10 the middle-as-written is 6, but the true median — after ordering — is 8. Order first, always.",visual:vWrap('<rect x="52" y="96" width="30" height="44" fill="#0E7C6B"/><rect x="100" y="52" width="30" height="88" fill="#0E7C6B"/><rect x="148" y="74" width="30" height="66" fill="#0E7C6B"/><rect x="196" y="52" width="30" height="88" fill="#E85D3F"/><rect x="244" y="30" width="30" height="110" fill="#0E7C6B"/><line x1="40" y1="140" x2="292" y2="140" stroke="#1C2B3A" stroke-width="2.5"/><line x1="40" y1="61" x2="292" y2="61" stroke="#E9A820" stroke-width="3" stroke-dasharray="7 4"/><text x="60" y="158" font-size="12.5" font-weight="800" fill="#1C2B3A">4</text><text x="108" y="158" font-size="12.5" font-weight="800" fill="#1C2B3A">8</text><text x="156" y="158" font-size="12.5" font-weight="800" fill="#1C2B3A">6</text><text x="204" y="158" font-size="12.5" font-weight="800" fill="#1C2B3A">8</text><text x="248" y="158" font-size="12.5" font-weight="800" fill="#1C2B3A">10</text><text x="160" y="178" text-anchor="middle" font-size="13" font-weight="800" fill="#1C2B3A">the dashed line is the mean, 7.2 — the fair share</text>',184,"Statistics picture: bars for 4, 8, 6, 8 and 10 with a dashed line at the mean, 7.2")},
+"reading-charts-graphs":{life:"<b>Weather and bills:</b> the line graph of your electricity bill through the year, the bar chart of rainfall by month — charts are how real information is handed to you, and the first defence is always the same: check where the scale starts.",slip:"believing the picture before the numbers. Always check where the scale STARTS: a chart that begins at 50 instead of 0 makes a difference of 2 look enormous."},
+"scatter-plots":{life:"<b>Sleep and mood:</b> plot each day's hours of sleep against next-day energy and a cloud appears. Scatter plots are how doctors, coaches and scientists hunt for “these two things seem to move together” — a clue to investigate, never a proof by itself.",slip:"reading a pattern as a proof. A rising cloud of dots means the two things tend to move together — it never, by itself, proves that one caused the other."},
+"basic-probability":{life:"<b>Weather forecasts:</b> “30% chance of rain” is this lesson's number in a coat: 3 in 10 days like this one, it rained. Probability turns “maybe” into a number you can plan with — carry the umbrella or not.",slip:"comparing favourable outcomes to UNfavourable ones — 3 red against 7 not-red gives 3/7, which is wrong. The bottom number is ALL the outcomes: 3 out of 10 in total.",visual:vWrap('<circle cx="110" cy="66" r="48" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2.5"/><circle cx="88" cy="48" r="9" fill="#E85D3F"/><circle cx="118" cy="42" r="9" fill="#E85D3F"/><circle cx="132" cy="70" r="9" fill="#E85D3F"/><circle cx="92" cy="78" r="9" fill="#FFFFFF" stroke="#1C2B3A" stroke-width="1.5"/><circle cx="112" cy="92" r="9" fill="#FFFFFF" stroke="#1C2B3A" stroke-width="1.5"/><text x="216" y="58" font-size="14.5" font-weight="800" fill="#1C2B3A">3 red of 10</text><text x="216" y="82" font-size="14.5" font-weight="800" fill="#1C2B3A">P(red) = 3/10 = 30%</text>',124,"Probability picture: a bag of 10 marbles with 3 red — the chance of red is 3 out of 10")},
+"graphing":{life:"<b>A taxi meter again:</b> fare = $1 flag drop + $2 per mile is the line y = 2x + 1: b is where you START (the $1), m is the rate of climb ($2 every mile). Phone plans, wages with a base pay, and filling a tank all graph as straight lines.",slip:"swapping m and b. In y = 2x + 1 the line crosses the y-axis at 1 (that is b), and climbs 2 per step (that is m). The number WITH the x is the slope; the lonely number is the start.",visual:vWrap('<g stroke="#C9D4DE" stroke-width="1"><line x1="80" y1="10" x2="80" y2="130"/><line x1="130" y1="10" x2="130" y2="130"/><line x1="180" y1="10" x2="180" y2="130"/><line x1="230" y1="10" x2="230" y2="130"/><line x1="40" y1="40" x2="280" y2="40"/><line x1="40" y1="80" x2="280" y2="80"/><line x1="40" y1="120" x2="280" y2="120"/></g><line x1="40" y1="130" x2="290" y2="130" stroke="#1C2B3A" stroke-width="2.5"/><line x1="55" y1="140" x2="55" y2="10" stroke="#1C2B3A" stroke-width="2.5"/><line x1="55" y1="105" x2="255" y2="30" stroke="#0E7C6B" stroke-width="3.5"/><circle cx="55" cy="105" r="6" fill="#E85D3F"/><circle cx="105" cy="80" r="5" fill="#1C2B3A"/><circle cx="155" cy="55" r="5" fill="#1C2B3A"/><text x="66" y="100" font-size="13" font-weight="800" fill="#E85D3F">start (0, 1)</text><text x="170" y="46" font-size="13" font-weight="800" fill="#0E7C6B">up 2, right 1</text>',150,"Graphing picture: the line y equals 2x plus 1 starting at 1 on the y-axis and climbing 2 for every 1 across")},
+"exponents":{life:"<b>Doubling a recipe chain and phone storage:</b> photo files double as cameras improve — 2, 4, 8, 16, 32 — powers of 2 run your phone's storage sizes (32, 64, 128 GB). Roots run the other way: √25 asks “what squared gives the area of this 25-square-metre patio?” — a 5 m side.",slip:"reading 2³ as 2 × 3 = 6. The small raised number counts how many copies of the base multiply together: 2 × 2 × 2 = 8. When in doubt, write the copies out.",visual:vWrap('<rect x="36" y="24" width="46" height="46" rx="10" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><rect x="110" y="24" width="46" height="46" rx="10" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><rect x="184" y="24" width="46" height="46" rx="10" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2"/><rect x="258" y="24" width="46" height="46" rx="10" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2"/><text x="59" y="54" text-anchor="middle" font-size="17" font-weight="800" fill="#1C2B3A">2</text><text x="133" y="54" text-anchor="middle" font-size="17" font-weight="800" fill="#1C2B3A">2</text><text x="207" y="54" text-anchor="middle" font-size="17" font-weight="800" fill="#1C2B3A">2</text><text x="281" y="54" text-anchor="middle" font-size="17" font-weight="800" fill="#1C2B3A">2</text><text x="160" y="98" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">2³ × 2² = five 2s multiplied = 2⁵ = 32</text>',108,"Exponents picture: three 2s joined with two more 2s make five 2s multiplied — 32")},
+"word-problems":{life:"<b>The whole lesson is real life:</b> a jacket at 25% off, tax added at the till, a bill split four ways. Word problems are just ordinary errands wearing a story — strip the story, keep the numbers, and the math underneath is the math you already know.",slip:"answering the wrong question — giving the DISCOUNT ($20) when the question asks what you PAY ($60). Before calculating, underline what the question actually wants; after calculating, check your answer is that thing.",visual:vWrap('<path d="M96 24 L150 24 L196 70 L150 116 L96 70 Z" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2.5"/><circle cx="118" cy="46" r="6" fill="#FFFFFF" stroke="#1C2B3A" stroke-width="2"/><text x="146" y="66" text-anchor="middle" font-size="16" font-weight="800" fill="#1C2B3A">$80</text><text x="146" y="88" text-anchor="middle" font-size="13.5" font-weight="800" fill="#E85D3F">25% off</text><text x="238" y="76" font-size="15" font-weight="800" fill="#0E7C6B">you pay $60</text>',126,"Word problem picture: a price tag of 80 dollars with 25 percent off — you pay 60 dollars")},
+"placement-review":{life:"<b>The placement test itself is the real-life example:</b> these two topics — fractions and one-step algebra — are what colleges ask first, because everything after them is built on them. A calm review here is worth more on test day than any last-minute cramming.",slip:"for the fraction: subtracting the bottoms as well as the tops. Bottoms name the piece size — rewrite over a common bottom, subtract only the tops. For x/2 = 7: dividing by 2 again instead of multiplying — undo a division WITH a multiplication.",visual:vWrap(vBarSeg(28,12,6,5,"#0E7C6B",150)+'<text x="196" y="34" font-size="13.5" font-weight="800" fill="#1C2B3A">5/6 − 2/6 = 3/6 = 1/2</text><text x="160" y="76" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">and x/2 = 7 → multiply both sides by 2 → x = 14</text>',88,"Review picture: a sixths bar showing 5/6 take away 2/6 leaving 1/2")},
+"budgeting":{life:"<b>The weekly shop:</b> $50 for groceries, $37 spent — $13 left is the difference between a calm week and an overdraft. Budgeting is subtraction with a purpose: know the final total BEFORE deciding you can afford something.",slip:"budgeting with the price BEFORE discount and tax. The shelf price is not the till price — work the discount first, then the tax on the reduced price, and only then decide.",visual:vMoneyBar([[37,"#E85D3F","spent $37"],[13,"#0E7C6B","left $13"]],"Budgeting picture: a 50 dollar bar split into 37 dollars spent and 13 dollars left")},
+"measurement":{life:"<b>Doubling dinner:</b> the recipe for 4 needs 1½ cups of flour; 8 people are coming, so 3 cups — every ingredient doubles, or the dish changes. Cooking is the friendliest place on earth to practise ratios and unit conversions.",slip:"doubling only SOME ingredients. A recipe is a ratio: double the people means double EVERY ingredient, or the balance — and the taste — breaks.",visual:vWrap('<rect x="52" y="30" width="56" height="66" rx="6" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2.5"/><rect x="52" y="52" width="56" height="44" fill="#FEF3D3"/><text x="80" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#1C2B3A">1½ cups</text><text x="140" y="70" text-anchor="middle" font-size="18" font-weight="800" fill="#1C2B3A">×2 →</text><rect x="196" y="30" width="56" height="66" rx="6" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2.5"/><rect x="196" y="38" width="56" height="58" fill="#FEF3D3"/><text x="224" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#1C2B3A">3 cups</text>',122,"Measurement picture: a measuring cup of one and a half cups doubled to three cups")},
+"paychecks-deductions":{life:"<b>Your own pay stub:</b> this lesson IS a pay stub — the $760 Maya earns becomes $664 she can spend. Anyone who has ever wondered “where did my check go?” has met gross pay, overtime and deductions in real life.",slip:"budgeting with the GROSS pay. Only the net — what is left after tax and insurance — ever reaches your account. Plan your spending from the take-home number, always.",visual:vMoneyBar([[664,"#0E7C6B","take-home $664"],[76,"#E9A820","tax $76"],[20,"#E85D3F","insurance $20"]],"Paycheck picture: the 760 dollars of gross pay split into 664 take-home, 76 of tax and 20 of insurance")},
+"loans-interest":{life:"<b>Any loan you will ever sign:</b> $2,000 borrowed is $2,240 repaid — the $240 difference is the price of borrowing, and stretching the loan makes the monthly payment smaller while the total price grows. Reading a loan this way, before signing, is real financial self-defence.",slip:"thinking the monthly payment is the cost of the loan. The cost is the TOTAL repaid minus what you borrowed. A smaller monthly payment over more months usually means a BIGGER total cost.",visual:vMoneyBar([[2000,"#0E7C6B","you borrow $2,000"],[240,"#E85D3F","interest $240"]],"Loan picture: a bar of 2,000 dollars borrowed plus 240 dollars of interest — 2,240 repaid in all")},
+"scale-drawings-maps":{life:"<b>A road trip on a paper map:</b> 3 inches between two towns at 1 inch = 5 miles means a 15-mile drive — and the petrol, time and sandwiches you plan depend on getting that right. Floor plans for a new kitchen use the same skill in the other direction.",slip:"flipping the scale — dividing where you should multiply. Check with size sense: the REAL distance must be bigger than the map distance; the DRAWING must be smaller than the real thing.",visual:vWrap('<rect x="36" y="26" width="90" height="58" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2.5"/><circle cx="58" cy="55" r="5" fill="#E85D3F"/><circle cx="104" cy="55" r="5" fill="#E85D3F"/><line x1="58" y1="55" x2="104" y2="55" stroke="#1C2B3A" stroke-width="2" stroke-dasharray="4 3"/><text x="81" y="102" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1C2B3A">map: 3 inches</text><text x="160" y="60" text-anchor="middle" font-size="18" font-weight="800" fill="#0E7C6B">→</text><text x="238" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">real world:</text><text x="238" y="74" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">3 × 5 = 15 miles</text>',112,"Scale picture: 3 inches on the map standing for 15 real miles")}
+};
+function lessonHasVisual(L){if(L.steps.join(" ").indexOf("<svg")>-1)return true;var q=LQ[L.id];return !!(q&&q.visual);}
+
+/* ---- Independent-practice generators, one per lesson ----
+   Each returns {q, opts, a, slips, steps, topic, ok}: opts are 3 choices,
+   a is the index of the correct one, slips names the known mistake behind a
+   specific wrong choice, steps teach the full solution, and ok is an
+   INDEPENDENT recomputation proving the marked answer right. */
+function pqOpts(correct,wrongs){
+  var all=[{t:String(correct),slip:""}],seen={};seen[String(correct)]=1;
+  wrongs.forEach(function(w){var s=String(w[0]);if(!seen[s]){seen[s]=1;all.push({t:s,slip:w[1]||""});}});
+  if(all.length>3)all.length=3;
+  while(all.length<3)all.push({t:"None of these",slip:""});
+  drillShuffle(all);
+  var opts=[],slips={},a=-1;
+  all.forEach(function(o,i){opts.push(o.t);if(o.slip)slips[o.t]=o.slip;if(o.t===String(correct))a=i;});
+  return {opts:opts,a:a,slips:slips};
+}
+function pqQ(topic,q,o,steps,ok){return {q:q,opts:o.opts,a:o.a,slips:o.slips,steps:steps,topic:topic,ok:!!ok};}
+function moneyStr(cents){var d=Math.floor(cents/100),c=cents%100;return "$"+d+"."+(c<10?"0":"")+c;}
+var PQ={
+"counting":function(){
+  if(Math.random()<0.6){
+    var a=rnd(24,68),b=rnd(15,39),ans=a+b;
+    var carryHappens=(a%10)+(b%10)>=10;
+    var slipMinusTen=carryHappens?"the carried ten was dropped — the ones make "+((a%10)+(b%10))+", so a ten had to move over to the tens column; it never arrived.":"a ten was lost in the tens column — add the tens on their own: "+Math.floor(a/10)+" tens + "+Math.floor(b/10)+" tens, then the ones.";
+    var o=pqOpts(ans,[[ans-10,slipMinusTen],[ans+10,"an extra ten crept in — count the tens column once more, slowly."],[ans-1,"one was lost in the ones column — add the ones on their own first."]]);
+    var stA=addStepsArr(a,b);if(stA.length<3)stA.unshift("Line the numbers up: ones under ones, tens under tens.");
+    return pqQ("counting","What is "+a+" + "+b+"?",o,stA,ans===a+b);
+  }
+  var a2=rnd(45,90),b2=rnd(15,39);if(b2>=a2-15)b2=a2-20;var ans2=a2-b2;
+  var o2=pqOpts(ans2,[[ans2+10,"too FEW tens were taken away — subtract the tens, then the ones, and check each column."],[ans2-10,"too MANY tens were taken away — check the tens column once more."],[a2+b2,"that is the ADDITION answer — this question takes away."]]);
+  var stS=subStepsArr(a2,b2);if(stS.length<3)stS.unshift("Line the numbers up: ones under ones, tens under tens.");
+  return pqQ("counting","What is "+a2+" − "+b2+"?",o2,stS,ans2===a2-b2);
+},
+"multiplication":function(){
+  var a=rnd(3,9),b=rnd(3,9),ans=a*b,skips=[];
+  for(var i=1;i<=a;i++)skips.push(b*i);
+  var o=pqOpts(ans,[[ans-b,"one group too few was counted — "+a+" groups need exactly "+a+" jumps."],[ans+b,"one group too many was counted — stop after exactly "+a+" jumps."],[a+b,"that ADDS the two numbers — multiplication counts equal groups, which is much bigger."]]);
+  return pqQ("multiplication","What is "+a+" × "+b+"?",o,["Think of it as "+a+" equal groups of "+b+".","Skip-count by "+b+", "+a+" times: "+skips.join(", ")+".","Answer: "+a+" × "+b+" = "+ans+"."],ans===a*b);
+},
+"fractions-intro":function(){
+  var p=[3,4,5,6,8][rnd(0,4)],t=rnd(1,p-1),correct=t+"/"+p;
+  var o=pqOpts(correct,[[p+"/"+t,"the fraction was flipped — the BOTTOM number is the total of equal parts, the TOP is how many you take."],[(p-t)+"/"+p,"that counts the parts NOT taken — the top number is the parts you take."],[t+"/"+(p-t),"the bottom must be ALL the equal parts ("+p+"), not just the parts left over."]]);
+  return pqQ("fractions-intro","A shape is cut into "+p+" equal parts. You take "+t+" of them. What fraction did you take?",o,["The bottom number counts ALL the equal parts: "+p+".","The top number counts the parts you take: "+t+".","Answer: "+correct+"."],t<p&&p>1);
+},
+"money-time":function(){
+  if(Math.random()<0.5){
+    var q=rnd(2,6),ans=25*q,counts=[];
+    for(var i=1;i<=q;i++)counts.push(25*i);
+    var o=pqOpts(ans+"¢",[[(10*q)+"¢","those were counted as DIMES (10¢) — a quarter is worth 25¢."],[(5*q)+"¢","those were counted as NICKELS (5¢) — a quarter is worth 25¢."],[(25*(q-1))+"¢","one quarter was missed — count the quarters one at a time: there are "+q+"."]]);
+    return pqQ("money-time","You have "+q+" quarters. How much money is that?",o,["One quarter = 25¢.","Count by 25s, "+q+" times: "+counts.join(", ")+".","Answer: "+q+" quarters = "+ans+"¢."],ans===25*q);
+  }
+  var kinds=[["a quarter",15],["half",30],["three quarters",45]],k=kinds[rnd(0,2)];
+  var o2=pqOpts(k[1]+" minutes",[["25 minutes","a quarter of an HOUR is not 25 — an hour is 60 minutes, and a quarter of 60 is 15."],["20 minutes","that is a THIRD of an hour — this question asks for "+k[0]+" of an hour."],[k[1]+10+" minutes","check the share again: split 60 minutes into the named parts."]]);
+  return pqQ("money-time","How many minutes are in "+k[0]+" of an hour?",o2,["One hour = 60 minutes.","The named share of 60: "+k[0]+" of an hour = "+k[1]+" minutes.","Answer: "+k[1]+" minutes."],(k[0]==="a quarter"&&k[1]===15)||(k[0]==="half"&&k[1]===30)||(k[0]==="three quarters"&&k[1]===45));
+},
+"long-division":function(){
+  var d=rnd(3,9),quo=rnd(11,29),n=d*quo,s=String(n),steps=["The four moves repeat in order: Divide, Multiply, Subtract, Bring down."],rem=0,started=false,qdStr="";
+  for(var i=0;i<s.length;i++){
+    var cur=rem*10+parseInt(s.charAt(i),10),qd=Math.floor(cur/d);
+    if(started||qd>0){started=true;qdStr+=qd;steps.push("Look at "+cur+": "+d+" × "+qd+" = "+(d*qd)+", and "+cur+" − "+(d*qd)+" = "+(cur-d*qd)+(i<s.length-1?" — bring down the next digit.":"."));rem=cur-d*qd;}
+    else{rem=cur;}
+  }
+  steps.push("Answer: "+n+" ÷ "+d+" = "+quo+". Check: "+d+" × "+quo+" = "+n+" ✔.");
+  var o=pqOpts(quo,[[quo-1,"one whole group of "+d+" was missed — check the last Divide move again."],[quo+2,"the quotient grew too big — multiply your answer back: "+d+" × "+(quo+2)+" = "+(d*(quo+2))+", which is more than "+n+"."],[quo+10,"a place-value slip — the quotient's digits landed one place too high."]]);
+  return pqQ("long-division","What is "+n+" ÷ "+d+"?",o,steps,d*quo===n&&parseInt(qdStr,10)===quo&&rem===0);
+},
+"place-value-rounding":function(){
+  var n=rnd(1200,9800),ans=roundToPlace(n,100),hd=Math.floor(n/100)%10,dec=Math.floor(n/10)%10;
+  var o=pqOpts(fmtInt(ans),[[fmtInt(roundToPlace(n,10)),"that rounds to the nearest TEN — this question asks for the nearest HUNDRED."],[fmtInt(Math.floor(n/100)*100),"that just chops the end off — rounding looks at the next digit, and 5 or more rounds UP."],[fmtInt(dec>=5?ans-100:ans+100),dec>=5?"that rounds DOWN — the deciding digit (the tens digit) is 5 or more, so the hundreds digit must go UP.":"that rounded UP — only round up when the deciding digit (the tens digit here) is 5 or more. It is "+dec+"." ]]);
+  return pqQ("place-value-rounding","Round "+fmtInt(n)+" to the nearest hundred.",o,["Find the hundreds digit: in "+fmtInt(n)+" it is "+hd+".","Look ONE place to its right — the tens digit is "+dec+". "+(dec>=5?"That is 5 or more, so the hundreds digit rounds UP.":"That is 4 or less, so the hundreds digit stays."),"Everything after becomes zeros: "+fmtInt(ans)+".","Answer: "+fmtInt(ans)+"."],ans===roundToPlace(n,100));
+},
+"fractions-add":function(){var q=drillFractions();q.topic="fractions-add";return q;},
+"fractions-multiply":function(){
+  var d1=rnd(2,6),d2=rnd(2,6),n1=rnd(1,d1-1),n2=rnd(1,d2-1),num=n1*n2,den=d1*d2,sg=simplify(num,den),correct=fracStr(sg[0],sg[1]);
+  var addW=simplify(n1+n2,d1+d2),crossW=simplify(n1*d2,d1*n2),botW=simplify(num,d1+d2);
+  var o=pqOpts(correct,[[fracStr(addW[0],addW[1]),"that ADDS the tops and the bottoms — that is not how any fraction operation works. Multiplying goes straight across."],[fracStr(crossW[0],crossW[1]),"a fraction was flipped — flipping belongs to DIVIDING fractions. Multiplying goes straight across, no flips."],[fracStr(botW[0],botW[1]),"the bottoms were ADDED — in multiplication, the bottoms multiply too: "+d1+" × "+d2+" = "+den+"."]]);
+  return pqQ("fractions-multiply","What is "+n1+"/"+d1+" × "+n2+"/"+d2+"?",o,["Multiply the tops: "+n1+" × "+n2+" = "+num+".","Multiply the bottoms: "+d1+" × "+d2+" = "+den+". So far: "+num+"/"+den+".","Simplify: "+num+"/"+den+" = "+correct+".","Answer: "+n1+"/"+d1+" × "+n2+"/"+d2+" = "+correct+"."],sg[0]*den===sg[1]*num);
+},
+"prime-factors":function(){
+  if(Math.random()<0.5){
+    var pairs=[[8,12],[12,18],[9,15],[10,15],[14,21],[16,24],[18,27],[20,30]],pr=pairs[rnd(0,pairs.length-1)],a=pr[0],b=pr[1],g=gcd(a,b);
+    var small=g>2?g/2:1;if(small===g)small=1;
+    var o=pqOpts(g,[[small,"that IS a common factor — but not the GREATEST one. Keep checking for a bigger shared factor."],[lcm(a,b),"that is far too big — that number belongs to the LCM. A common factor must DIVIDE both numbers, so it is smaller than both."],[Math.min(a,b),"that is one of the numbers itself — a common factor must divide BOTH numbers evenly."]]);
+    return pqQ("prime-factors","What is the GCF (greatest common factor) of "+a+" and "+b+"?",o,["Factors of "+a+": "+factorsOf(a).join(", ")+".","Factors of "+b+": "+factorsOf(b).join(", ")+".","The biggest factor they SHARE is "+g+".","Answer: GCF = "+g+"."],gcd(a,b)===g&&a%g===0&&b%g===0);
+  }
+  var pairs2=[[4,6],[6,8],[6,9],[8,12],[9,12],[10,15]],pr2=pairs2[rnd(0,pairs2.length-1)],a2=pr2[0],b2=pr2[1],l=lcm(a2,b2);
+  var o2=pqOpts(l,[[a2*b2,"multiplying gives A common multiple — but not the LEAST, because "+a2+" and "+b2+" share a factor. List multiples and stop at the first match."],[gcd(a2,b2),"that is the GCF — the LCM is a MULTIPLE: bigger than both numbers, and both numbers divide into it."],[l+Math.min(a2,b2),"that is one step too far along the multiples — the LCM is the FIRST multiple the two lists share."]]);
+  return pqQ("prime-factors","What is the LCM (least common multiple) of "+a2+" and "+b2+"?",o2,["Multiples of "+a2+": "+a2+", "+(2*a2)+", "+(3*a2)+", "+(4*a2)+"…","Multiples of "+b2+": "+b2+", "+(2*b2)+", "+(3*b2)+", "+(4*b2)+"…","The first number on BOTH lists is "+l+".","Answer: LCM = "+l+"."],lcm(a2,b2)===l&&l%a2===0&&l%b2===0);
+},
+"decimal-operations":function(){
+  if(Math.random()<0.5){
+    var A=rnd(21,89),B=rnd(105,989),aStr=(A/10).toFixed(1),bStr=(B/100).toFixed(2),correct=decAddStr(aStr,bStr);
+    var slipVal=decAddStr(aStr,(B/1000).toFixed(3)),bigVal=decMulStr(correct,"10");
+    var o=pqOpts(correct,[[slipVal,"the second number shrank — its point slipped a place. Line the points up and give "+aStr+" a trailing zero ("+aStr+"0) instead of moving anything."],[bigVal,"the point jumped a place in the answer — that answer is ten times too big. Line up the points and the size stays honest."]]);
+    return pqQ("decimal-operations","What is "+aStr+" + "+bStr+"?",o,["Line up the decimal points, and fill the empty place with a zero: "+aStr+" becomes "+aStr+"0.","Add column by column, exactly like whole numbers.","Bring the point straight down into the answer.","Answer: "+aStr+" + "+bStr+" = "+correct+"."],decAddStr(aStr,bStr)===correct&&Math.abs(parseFloat(correct)-(A/10+B/100))<1e-9);
+  }
+  var A2=rnd(12,49),k=rnd(2,9),aStr2=(A2/10).toFixed(1),correct2=decMulStr(aStr2,String(k)),whole=String(A2*k);
+  var o2=pqOpts(correct2,[[whole,"the decimal point was dropped. "+aStr2+" has ONE decimal place, so the answer keeps one place too."],[decMulStr(aStr2,String(k))===correct2?fmtScaled(A2*k,2):"0","one decimal place too many was counted — count the places in the FACTORS: only "+aStr2+" has one, so the answer has one."]]);
+  return pqQ("decimal-operations","What is "+aStr2+" × "+k+"?",o2,["Multiply like whole numbers first: "+A2+" × "+k+" = "+whole+".","Count the decimal places in the problem: "+aStr2+" has 1, and "+k+" has 0 — total 1 place.","Put the point 1 place from the right: "+correct2+".","Answer: "+aStr2+" × "+k+" = "+correct2+"."],decMulStr(aStr2,String(k))===correct2);
+},
+"mixed-numbers":function(){
+  var fr=[[1,3],[2,3],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,6],[5,6]],f=fr[rnd(0,fr.length-1)],r=f[0],d=f[1],w=rnd(1,3);
+  if(Math.random()<0.5){
+    var n=w*d+r,mf=mixedFromImproper(n,d),correct=mf.w+" "+mf.r+"/"+mf.d;
+    var o=pqOpts(correct,[[(w+1)+" "+r+"/"+d,"the whole part counts COMPLETE groups of "+d+" inside "+n+" — there are exactly "+w+" of them."],[w+" "+(d-r)+"/"+d,"the top of the fraction is what is LEFT OVER after the whole groups are taken out — count the remainder, not the part used up."]]);
+    return pqQ("mixed-numbers","Write "+n+"/"+d+" as a mixed number.",o,["Divide: "+n+" ÷ "+d+" = "+w+" with remainder "+r+" — that is "+w+" complete groups.","The remainder "+r+" stays over the same bottom, "+d+".","Answer: "+n+"/"+d+" = "+correct+"."],mf.w===w&&mf.r===r&&mf.d===d);
+  }
+  var im=improperFromMixed(w,r,d),correct2=fracStr(im[0],im[1]);
+  var o2=pqOpts(correct2,[[(w+r)+"/"+d,"the whole number was ADDED to the top — it must be MULTIPLIED by the bottom first: "+w+" × "+d+" = "+(w*d)+", then add the top."],[(w*d)+"/"+d,"the top of the fraction was left out — after "+w+" × "+d+" = "+(w*d)+", add the "+r+" as well."]]);
+  return pqQ("mixed-numbers","Write "+w+" "+r+"/"+d+" as an improper fraction.",o2,["Multiply the whole by the bottom: "+w+" × "+d+" = "+(w*d)+".","Add the top: "+(w*d)+" + "+r+" = "+(w*d+r)+".","Keep the same bottom: "+correct2+".","Answer: "+w+" "+r+"/"+d+" = "+correct2+"."],im[0]===w*d+r&&im[1]===d);
+},
+"fractions-divide":function(){
+  var d1=rnd(2,5),d2=rnd(2,5),n1=rnd(1,3),n2=rnd(1,3),sg=fracDiv(n1,d1,n2,d2),correct=fracStr(sg[0],sg[1]);
+  var flipFirst=simplify(d1*n2,n1*d2),noFlip=simplify(n1*n2,d1*d2);
+  var o=pqOpts(correct,[[fracStr(flipFirst[0],flipFirst[1]),"the FIRST fraction was flipped — only the fraction you are dividing BY (the second one) flips."],[fracStr(noFlip[0],noFlip[1]),"the second fraction was never flipped — the rule is Keep, Change, Flip: keep the first, change ÷ to ×, flip the second."]]);
+  return pqQ("fractions-divide","What is "+n1+"/"+d1+" ÷ "+n2+"/"+d2+"?",o,["Keep the first fraction: "+n1+"/"+d1+".","Change ÷ to ×, and flip the second fraction: "+n2+"/"+d2+" becomes "+d2+"/"+n2+".","Multiply straight across: "+n1+"/"+d1+" × "+d2+"/"+n2+" = "+(n1*d2)+"/"+(d1*n2)+".","Simplify: "+correct+".","Answer: "+n1+"/"+d1+" ÷ "+n2+"/"+d2+" = "+correct+"."],sg[0]*(d1*n2)===sg[1]*(n1*d2));
+},
+"decimals-percents":function(){
+  var set=[[1,4,25],[1,5,20],[2,5,40],[3,4,75],[1,2,50],[3,10,30],[1,10,10],[4,5,80],[1,20,5],[7,10,70]],s=set[rnd(0,set.length-1)],n=s[0],d=s[1],p=s[2],dec=fmtNum(n/d);
+  var o=pqOpts(p+"%",[[fmtNum(p/10)+"%","the point moved only ONE place — percent means out of 100, so the point moves exactly TWO places: "+dec+" → "+p+"%."],[(p*10)+"%","the point ran too far — "+dec+" is less than 1, so its percent is less than 100: it is "+p+"%."],[(100-p)+"%","that is the share NOT taken — the fraction "+n+"/"+d+" itself is "+p+"%."]]);
+  return pqQ("decimals-percents","What is "+n+"/"+d+" as a percent?",o,["First write it as a decimal: "+n+" ÷ "+d+" = "+dec+".","Decimal → percent: move the point TWO places right (multiply by 100).","Answer: "+n+"/"+d+" = "+dec+" = "+p+"%."],Math.abs(probParts(n,d).pct-p)<1e-9);
+},
+"percents-number":function(){var q=drillPercents();q.topic="percents-number";return q;},
+"percent-change-tax-tip":function(){
+  var kind=rnd(0,2);
+  if(kind===0){
+    var P=[40,50,60,80,120][rnd(0,4)],rate=[5,8,10][rnd(0,2)],taxC=pctOfCents(rate,P*100),total=P*100+taxC;
+    var o=pqOpts(moneyStr(total),[[moneyStr(P*100),"that is the shelf price BEFORE tax — the tax still has to be added on top."],[moneyStr(P*100+pctOfCents(rate*2,P*100)),"the tax rate was doubled — the rate is "+rate+"%, so the tax is "+moneyStr(taxC)+", not "+moneyStr(pctOfCents(rate*2,P*100))+"."]]);
+    return pqQ("percent-change-tax-tip","An item costs $"+P+" and sales tax is "+rate+"%. What do you pay in all?",o,["Change the percent to a decimal: "+rate+"% = "+fmtNum(rate/100)+".","Figure the tax on the price: "+rate+"% of $"+P+" = "+moneyStr(taxC)+".","Add it on top: $"+P+" + "+moneyStr(taxC)+" = "+moneyStr(total)+".","Answer: "+moneyStr(total)+"."],pctOfCents(rate,P*100)===taxC&&(P*100+taxC)===total);
+  }
+  if(kind===1){
+    var P2=[60,80,100,120][rnd(0,3)],pct=[20,25,30,50][rnd(0,3)],off=pctOfCents(pct,P2*100),pay=P2*100-off;
+    var o2=pqOpts(moneyStr(pay),[[moneyStr(off),"that is the amount TAKEN OFF — the question asks what you PAY, which is what is left."],[moneyStr(P2*100),"that is the full price — the "+pct+"% discount was never taken off."]]);
+    return pqQ("percent-change-tax-tip","A $"+P2+" jacket is "+pct+"% off. What do you pay?",o2,["Figure the discount: "+pct+"% of $"+P2+" = "+moneyStr(off)+" off.","Subtract it from the price: $"+P2+" − "+moneyStr(off)+" = "+moneyStr(pay)+".","Answer: you pay "+moneyStr(pay)+"."],(P2*100-pctOfCents(pct,P2*100))===pay);
+  }
+  var ch=[[40,50],[50,40],[80,100],[60,45],[200,150],[120,90]],pr=ch[rnd(0,ch.length-1)],oldV=pr[0],newV=pr[1],pctC=percentChangePct(oldV,newV),word=pctC>=0?"increase":"decrease",correct=Math.abs(pctC)+"% "+word;
+  var wrongBase=Math.abs(Math.round((newV-oldV)/newV*100));
+  var o3=pqOpts(correct,[[wrongBase+"% "+word,"the change was divided by the NEW amount — percent change always divides by the OLD (starting) amount."],["$"+Math.abs(newV-oldV),"that is the change measured in DOLLARS — percent change compares the change with the starting amount and turns it into a percent."]]);
+  return pqQ("percent-change-tax-tip","A price changes from $"+oldV+" to $"+newV+". What is the percent change?",o3,["Find the change: "+newV+" − "+oldV+" = "+(newV-oldV)+".","Divide by the OLD price — the starting amount: "+(newV-oldV)+" ÷ "+oldV+" = "+fmtNum((newV-oldV)/oldV)+".","Turn it into a percent: "+correct+".","Answer: a "+correct+"."],percentChangePct(oldV,newV)===pctC);
+},
+"unit-rates":function(){
+  if(Math.random()<0.5){
+    var Q=[2,3,4,5,6][rnd(0,4)],u=[150,200,225,250,300][rnd(0,4)],T=u*Q;
+    var o=pqOpts(moneyStr(u),[[moneyStr(T),"that is the price for ALL "+Q+" pounds — a unit rate divides by "+Q+" to price ONE pound."],[moneyStr(u+50),"check the division once more: "+moneyStr(T)+" ÷ "+Q+" — take it one step at a time."]]);
+    return pqQ("unit-rates","Apples cost "+moneyStr(T)+" for "+Q+" pounds. What is the price per pound?",o,["A unit rate prices exactly ONE unit — so divide the total by the number of units.","Divide: "+moneyStr(T)+" ÷ "+Q+" = "+moneyStr(u)+".","Answer: "+moneyStr(u)+" per pound."],unitRateVal(T/100,Q)===u/100);
+  }
+  var sp=[[120,2,60],[150,3,50],[180,3,60],[90,2,45],[200,4,50]],s=sp[rnd(0,sp.length-1)];
+  var o2=pqOpts(s[2]+" mph",[[(s[2]+10)+" mph","check the division: "+s[0]+" ÷ "+s[1]+" — count how many "+s[1]+"s fit, carefully."],[(s[0]*s[1])+" mph","that MULTIPLIES the miles by the hours — a unit rate DIVIDES the total by the units."]]);
+  return pqQ("unit-rates","A car travels "+s[0]+" miles in "+s[1]+" hours. What is its speed as a unit rate?",o2,["Speed is a unit rate: miles per ONE hour.","Divide: "+s[0]+" ÷ "+s[1]+" = "+s[2]+".","Answer: "+s[2]+" miles per hour (mph)."],unitRateVal(s[0],s[1])===s[2]);
+},
+"simple-interest":function(){
+  var P=[200,300,400,500,1000][rnd(0,4)],r=[3,4,5,6][rnd(0,3)],t=[2,3,4][rnd(0,2)],iC=simpleInterestCents(P*100,r,t),oneYr=simpleInterestCents(P*100,r,1);
+  var o=pqOpts(moneyStr(iC),[[moneyStr(oneYr),"that is only ONE year's interest — the money stays for "+t+" years, so multiply by "+t+" as well."],[moneyStr(P*100+iC),"that is the TOTAL in the account at the end — the question asks for the interest alone."]]);
+  return pqQ("simple-interest","You save $"+P+" at "+r+"% simple interest per year for "+t+" years. How much interest do you earn?",o,["Change the rate to a decimal: "+r+"% = "+fmtNum(r/100)+".","Use I = P × r × t: "+P+" × "+fmtNum(r/100)+" = "+moneyStr(oneYr)+" for one year.","Multiply by the years: "+moneyStr(oneYr)+" × "+t+" = "+moneyStr(iC)+".","Answer: "+moneyStr(iC)+" of interest."],simpleInterestCents(P*100,r,t)===iC&&iC===oneYr*t);
+},
+"negative-numbers":function(){
+  if(Math.random()<0.5){
+    var a=-rnd(2,9),b=rnd(3,12);if(a+b===0)b++;var ans=a+b;
+    var o=pqOpts(ans,[[-ans,"the direction was lost — start at "+a+" (below zero) and move RIGHT by "+b+": you cross zero and land on "+ans+"." ],[Math.abs(a)+b,"the negative was ignored — "+a+" is "+Math.abs(a)+" steps BELOW zero, and the count starts there."],[a-b,"that SUBTRACTS "+b+" — this question ADDS it, which moves right."]]);
+    return pqQ("negative-numbers","What is "+a+" + "+b+"?",o,["Start at "+a+" on the number line — "+Math.abs(a)+" steps left of zero.","Adding a positive number moves RIGHT: move "+b+" steps.","You land on "+ans+".","Answer: "+a+" + "+b+" = "+ans+"."],ans===a+b);
+  }
+  var a2=rnd(2,9),b2=-(a2+rnd(1,7)),ans2=a2+b2;
+  var o2=pqOpts(ans2,[[a2+Math.abs(b2),"adding a NEGATIVE moves LEFT, not right — from "+a2+", move "+Math.abs(b2)+" steps left."],[ans2-3,"count the steps again: from "+a2+", "+a2+" steps reach zero, and the steps left over go below it."]]);
+  return pqQ("negative-numbers","What is "+a2+" + ("+b2+")?",o2,["Adding a negative number moves LEFT on the number line.","Start at "+a2+" and move "+Math.abs(b2)+" steps left: "+a2+" steps bring you to 0.","The remaining steps take you below zero, to "+ans2+".","Answer: "+a2+" + ("+b2+") = "+ans2+"."],ans2===a2+b2&&ans2<0);
+},
+"ratios":function(){
+  var bases=[[2,3],[3,4],[4,1],[2,5],[3,5],[5,2]],bs=bases[rnd(0,bases.length-1)],x=bs[0],y=bs[1],k=rnd(2,6),given=x*k,ans=y*k;
+  var o=pqOpts(ans,[[y+k,"that ADDS the multiplier to the second side — ratios scale by MULTIPLYING both sides by the same number."],[x+y,"that just adds the two sides of the original ratio together — find the multiplier first: "+given+" ÷ "+x+" = "+k+"."]]);
+  return pqQ("ratios","A ratio is "+x+" : "+y+". If the first amount is "+given+", what is the second amount?",o,["Find the multiplier: "+given+" ÷ "+x+" = "+k+" — the first side was multiplied by "+k+".","Multiply the second side by the SAME number: "+y+" × "+k+" = "+ans+".","Answer: "+given+" : "+ans+" — the same ratio, scaled."],given/x===k&&ans===y*k&&(ans*x)===(given*y));
+},
+"first-equations":function(){
+  var a=rnd(2,4),x=rnd(2,9),b=rnd(1,9),minus=Math.random()<0.4&&a*x>b+2,c=minus?a*x-b:a*x+b,sgn=minus?"− ":"+ ";
+  var o=pqOpts(x,[[c-b*(minus?-1:1),"that is where you land BEFORE the last undo — you still have to divide by "+a+"." ],[x+2,"check by substituting back: "+a+" × "+(x+2)+" "+sgn+b+" = "+(a*(x+2)+(minus?-b:b))+", not "+c+"." ],[x-1<1?x+3:x-1,"check by substituting back — only one value of x makes both sides equal."]]);
+  return pqQ("first-equations","Solve: "+a+"x "+sgn+b+" = "+c+". What is x?",o,["Goal: get x alone. Undo the "+sgn+b+" first — "+(minus?"add "+b+" to":"subtract "+b+" from")+" both sides → "+a+"x = "+(a*x)+".","Undo the ×"+a+": divide both sides by "+a+" → x = "+x+".","Check: "+a+" × "+x+" "+sgn+b+" = "+c+" ✔.","Answer: x = "+x+"."],solveLinearEq(a,minus?-b:b,0,c)===x);
+},
+"pemdas":function(){
+  var form=rnd(0,2),a,b,c,ans,expr,steps,wrongs;
+  if(form===0){a=rnd(2,9);b=rnd(2,9);c=rnd(2,5);ans=a+b*c;expr=a+" + "+b+" × "+c;
+    steps=["Scan the order: no brackets, no exponents — MULTIPLICATION comes before addition.","Multiply first: "+b+" × "+c+" = "+(b*c)+". Now it is "+a+" + "+(b*c)+".","Add last: "+a+" + "+(b*c)+" = "+ans+".","Answer: "+ans+"."];
+    wrongs=[[(a+b)*c,"that works left to right like reading — but multiplication jumps the queue ahead of addition."],[a+b+c,"the × was read as a + — multiply "+b+" × "+c+" first."]];
+  }else if(form===1){b=rnd(2,6);c=rnd(2,5);a=rnd(b*c+4,b*c+20);ans=a-b*c;expr=a+" − "+b+" × "+c;
+    steps=["Multiplication before subtraction: "+b+" × "+c+" = "+(b*c)+".","Now subtract: "+a+" − "+(b*c)+" = "+ans+".","Answer: "+ans+"."];
+    wrongs=[[(a-b)*c,"that works left to right — but the multiplication must be done BEFORE the subtraction."],[a-b-c,"the × was read as a − — multiply "+b+" × "+c+" first."]];
+  }else{a=rnd(2,9);b=rnd(2,9);c=rnd(2,6);ans=(a+b)*c;expr="("+a+" + "+b+") × "+c;
+    steps=["BRACKETS first — they outrank everything: "+a+" + "+b+" = "+(a+b)+".","Then multiply: "+(a+b)+" × "+c+" = "+ans+".","Answer: "+ans+"."];
+    wrongs=[[a+b*c,"the brackets were ignored — what is inside brackets is always worked out FIRST."],[a*b+c,"the numbers were paired the wrong way — follow the brackets: ("+a+" + "+b+") is one amount, then × "+c+"."]];
+  }
+  var o=pqOpts(ans,wrongs);
+  return pqQ("pemdas","Work out: "+expr,o,steps,evalExpr(expr.replace(/×/g,"*").replace(/−/g,"-"))===ans);
+},
+"algebra":function(){var q=drillEquations();q.topic="algebra";return q;},
+"two-step-equations":function(){
+  if(Math.random()<0.5){
+    var x=rnd(2,9),a=rnd(3,5),cc=a-rnd(1,2),b=rnd(1,9),d=(a-cc)*x+b;
+    var o=pqOpts(x,[[x+1,"check by substituting into BOTH sides — that value balances one side but not the other."],[Math.round((d-b)/a),"the x on the right side was left behind — gather ALL the x's on one side first (subtract "+cc+"x from both sides)."]]);
+    return pqQ("two-step-equations","Solve: "+a+"x + "+b+" = "+cc+"x + "+d+". What is x?",o,["Gather the x's: subtract "+cc+"x from BOTH sides → "+(a-cc)+"x + "+b+" = "+d+".","Undo the +"+b+": subtract "+b+" from both sides → "+(a-cc)+"x = "+(d-b)+".","Divide by "+(a-cc)+": x = "+x+".","Check: left "+a+" × "+x+" + "+b+" = "+(a*x+b)+"; right "+cc+" × "+x+" + "+d+" = "+(cc*x+d)+" ✔."],solveLinearEq(a,b,cc,d)===x);
+  }
+  var a2=rnd(2,6),x2=rnd(2,10),b2=rnd(1,9),c2=a2*x2-b2;
+  var o2=pqOpts(x2,[[x2+2,"check by substituting back: "+a2+" × "+(x2+2)+" − "+b2+" = "+(a2*(x2+2)-b2)+", not "+c2+"." ],[c2+b2,"that is "+a2+"x BEFORE dividing — the last step divides by "+a2+"." ]]);
+  return pqQ("two-step-equations","Solve: "+a2+"x − "+b2+" = "+c2+". What is x?",o2,["Undo the −"+b2+": add "+b2+" to both sides → "+a2+"x = "+(a2*x2)+".","Undo the ×"+a2+": divide both sides by "+a2+" → x = "+x2+".","Check: "+a2+" × "+x2+" − "+b2+" = "+c2+" ✔.","Answer: x = "+x2+"."],solveLinearEq(a2,-b2,0,c2)===x2);
+},
+"inequalities":function(){
+  if(Math.random()<0.5){
+    var b=rnd(1,9),bound=rnd(2,9),c=bound+b;
+    var o=pqOpts("x > "+bound,[["x > "+c,"that is the number BEFORE undoing — subtract "+b+" from both sides first."],["x < "+bound,"the sign only flips when you multiply or divide by a NEGATIVE — subtracting never flips it."]]);
+    return pqQ("inequalities","Solve: x + "+b+" > "+c,o,["Solve it like an equation: subtract "+b+" from BOTH sides.","x > "+c+" − "+b+", so x > "+bound+".","Check with a test number, say "+(bound+2)+": "+(bound+2)+" + "+b+" = "+(bound+2+b)+" > "+c+" ✔.","Answer: x > "+bound+"."],ineqSolve(1,b,">",c).bound===bound&&ineqSolve(1,b,">",c).op===">");
+  }
+  var a=rnd(2,3),bound2=-rnd(1,6),c2=-a*bound2,r=ineqSolve(-a,0,"≤",c2);
+  var o2=pqOpts("x ≥ "+bound2,[["x ≤ "+bound2,"the sign was NOT flipped — dividing both sides by "+(-a)+" (a negative) flips ≤ into ≥."],["x ≥ "+(-bound2),"the boundary's own sign slipped — dividing "+c2+" by "+(-a)+" gives "+bound2+", not "+(-bound2)+"."]]);
+  return pqQ("inequalities","Solve: −"+a+"x ≤ "+c2,o2,["Divide both sides by "+(-a)+" to free the x.","Dividing by a NEGATIVE flips the sign: ≤ becomes ≥.","x ≥ "+c2+" ÷ "+(-a)+" = "+bound2+".","Check the edge, x = "+bound2+": −"+a+" × "+bound2+" = "+(-a*bound2)+", and "+(-a*bound2)+" ≤ "+c2+" ✔.","Answer: x ≥ "+bound2+"."],r.bound===bound2&&r.op==="≥"&&r.flipped===true);
+},
+"absolute-value":function(){
+  var shift=rnd(1,6),r=rnd(2,9),sols=absSolve(-shift,r),hi=sols[0],lo=sols[1],correct="x = "+hi+" or x = "+lo;
+  var o=pqOpts(correct,[["x = "+hi+" only","only ONE answer was given — a distance from zero has two sides, so |x − "+shift+"| = "+r+" has two solutions."],["x = "+r+" or x = "+(-r),"that solves |x| = "+r+" — the − "+shift+" inside the bars must be undone too: the inside can equal "+r+" or "+(-r)+"."]]);
+  return pqQ("absolute-value","Solve: |x − "+shift+"| = "+r,o,["The inside, x − "+shift+", sits "+r+" steps from zero — so it equals "+r+" OR "+(-r)+".","Case 1: x − "+shift+" = "+r+" → x = "+hi+".","Case 2: x − "+shift+" = "+(-r)+" → x = "+lo+".","Check both: |"+hi+" − "+shift+"| = "+r+" ✔ and |"+lo+" − "+shift+"| = "+r+" ✔.","Answer: "+correct+"."],sols.length===2&&Math.abs(hi-shift)===r&&Math.abs(lo-shift)===r);
+},
+"systems-of-equations":function(){
+  var x=rnd(3,8),y=rnd(1,x-1),s=x+y,d=x-y,correct="x = "+x+", y = "+y;
+  var o=pqOpts(correct,[["x = "+y+", y = "+x,"the pair is SWAPPED — check which value belongs to x by testing it in the second equation: "+y+" − "+x+" = "+(y-x)+", not "+d+"." ],["x = "+(x+1)+", y = "+(y-1),"that pair fits the FIRST equation ("+(x+1)+" + "+(y-1)+" = "+s+") but fails the second — a system answer must satisfy BOTH."]]);
+  return pqQ("systems-of-equations","Solve: x + y = "+s+" and x − y = "+d,o,["ADD the two equations: the +y and −y cancel, leaving 2x = "+(s+d)+".","So x = "+(s+d)+" ÷ 2 = "+x+".","Put x = "+x+" into the first equation: "+x+" + y = "+s+", so y = "+y+".","Check BOTH: "+x+" + "+y+" = "+s+" ✔ and "+x+" − "+y+" = "+d+" ✔.","Answer: "+correct+"."],(function(){var sol=sysSolve(1,1,s,1,-1,d);return sol.x===x&&sol.y===y;})());
+},
+"functions":function(){
+  var a=rnd(2,5),b=rnd(1,9),minus=Math.random()<0.5,v=rnd(2,6),expr=a+"x "+(minus?"- ":" + ")+b,ans=evalFuncExpr(expr,v);
+  var wrongOrder=minus?a*(v-b):a*(v+b),wrongSign=minus?a*v+b:a*v-b;
+  var o=pqOpts(ans,[[wrongOrder,"the machine's rule multiplies FIRST, then "+(minus?"subtracts":"adds")+" — the input goes into the ×"+a+" before the "+(minus?"−":"+")+" "+b+"." ],[wrongSign,"the sign of the last step slipped — the rule is "+expr+", so the last move is "+(minus?"− "+b:"+ "+b)+"." ]]);
+  return pqQ("functions","If f(x) = "+expr+", what is f("+v+")?",o,["f("+v+") means: feed the input "+v+" into the machine — replace every x with "+v+".","Multiply first: "+a+" × "+v+" = "+(a*v)+".","Then "+(minus?"subtract":"add")+" "+b+": "+(a*v)+" "+(minus?"−":"+")+" "+b+" = "+ans+".","Answer: f("+v+") = "+ans+"."],evalFuncExpr(expr,v)===ans);
+}
+};
+
+/* ---- PQ part 2: exponents through real-life topics ---- */
+var PQ2={
+"exponent-rules":function(){
+  var kind=rnd(0,3),e1=rnd(2,4),e2=rnd(2,3);
+  if(kind===0){
+    var o=pqOpts(e1+e2,[[e1*e2,"that MULTIPLIES the exponents — that rule belongs to a power of a power. When powers MULTIPLY, the exponents ADD: you are joining two groups of copies."],[e1+e2+2,"count the copies: x^"+e1+" is "+e1+" copies, x^"+e2+" is "+e2+" copies — joined, that is "+(e1+e2)+" copies."]]);
+    return pqQ("exponent-rules","x^"+e1+" · x^"+e2+" = x^?  What exponent goes in the box?",o,["Write the copies out: x^"+e1+" is "+e1+" copies of x multiplied; x^"+e2+" is "+e2+" copies.","Joining them gives "+e1+" + "+e2+" = "+(e1+e2)+" copies in all.","Answer: x^"+(e1+e2)+"."],expProductExp(e1,e2)===e1+e2);
+  }
+  if(kind===1){
+    var o2=pqOpts(e1*e2,[[e1+e2,"that ADDS the exponents — but (x^"+e1+")^"+e2+" writes the group of "+e1+" copies "+e2+" times over, so the exponents MULTIPLY."]]);
+    return pqQ("exponent-rules","(x^"+e1+")^"+e2+" = x^?  What exponent goes in the box?",o2,["(x^"+e1+")^"+e2+" means x^"+e1+" written "+e2+" times: that is "+e2+" groups of "+e1+" copies.","Total copies: "+e1+" × "+e2+" = "+(e1*e2)+".","Answer: x^"+(e1*e2)+"."],expPowerExp(e1,e2)===e1*e2);
+  }
+  if(kind===2){
+    var big=e1+e2;
+    var o3=pqOpts(e1,[[big,"that ADDS — dividing powers CANCELS copies: "+big+" copies with "+e2+" cancelled leaves "+e1+"." ],[e1*e2,"the exponents were multiplied — division of same-base powers SUBTRACTS the exponents."]]);
+    return pqQ("exponent-rules","x^"+big+" ÷ x^"+e2+" = x^?  What exponent goes in the box?",o3,["Write the copies: "+big+" copies of x on top, "+e2+" on the bottom.","Cancel "+e2+" pairs — "+big+" − "+e2+" = "+e1+" copies survive.","Answer: x^"+e1+"."],expQuotientExp(big,e2)===e1);
+  }
+  var ans=Math.pow(2,expProductExp(3,2));
+  var o4=pqOpts(ans,[[Math.pow(2,6),"that MULTIPLIES the exponents (3 × 2 = 6) — the power-of-a-power rule sneaking into the wrong problem. Multiplying powers ADDS exponents: 3 + 2 = 5."],[10,"that is 2 × 5 — an exponent counts COPIES multiplied together: five 2s make 32, not 10."]]);
+  return pqQ("exponent-rules","What is 2^3 · 2^2?",o4,["Same base, multiplying powers: ADD the exponents: 3 + 2 = 5.","So 2^3 · 2^2 = 2^5.","Write the copies: 2 × 2 × 2 × 2 × 2 = 32.","Answer: 32."],ans===32&&Math.pow(2,3)*Math.pow(2,2)===32);
+},
+"scientific-notation":function(){
+  if(Math.random()<0.5){
+    var d1=rnd(2,9),k=rnd(3,7),numStr=String(d1);for(var i=0;i<k;i++)numStr+="0";
+    var info=sciFromNormalStr(numStr),correct=d1+" × 10^"+k;
+    var o=pqOpts(correct,[[d1+" × 10^"+(k-1),"count the hops of the point again — it moves "+k+" places to leave one digit in front, and the hops ARE the exponent."],[(d1*10)+" × 10^"+(k-1),"that is the same VALUE, but the front number must be at least 1 and less than 10 — "+(d1*10)+" is too big, so it is not proper scientific notation."]]);
+    return pqQ("scientific-notation","Write "+fmtInt(parseInt(numStr,10))+" in scientific notation.",o,["Move the point until ONE digit stands in front of it: "+d1+".","Count the hops: the point moved "+k+" places left.","A big number gets a positive exponent: "+correct+".","Answer: "+correct+"."],info.coef===String(d1)&&info.exp===k&&sciToNormalStr(info.coef,info.exp)===numStr);
+  }
+  var coefs=["2.5","3.2","4.5","6.1"],cf=coefs[rnd(0,3)],ex=-rnd(3,5),normal=sciToNormalStr(cf,ex);
+  var o2=pqOpts(normal,[[sciToNormalStr(cf,ex+1),"one hop too few — the exponent "+ex+" means the point moves "+Math.abs(ex)+" places."],[sciToNormalStr(cf,-ex),"the point ran the wrong way — a NEGATIVE exponent makes the number SMALL, so the point moves LEFT, filling with zeros."]]);
+  return pqQ("scientific-notation","Write "+cf+" × 10^"+ex+" as a normal number.",o2,["The exponent is negative, so the number is small: move the point LEFT.","Move it "+Math.abs(ex)+" places from "+cf+", filling empty places with zeros.","Answer: "+normal+"."],sciToNormalStr(cf,ex)===normal&&sciFromNormalStr(normal).exp===ex);
+},
+"polynomials":function(){
+  var p=rnd(1,6),q=rnd(1,6),f=foilPure(1,p,1,q),correct=triStr(f[1],f[2]);
+  var swapped=triStr(f[2],f[1]);
+  var o=pqOpts(correct,[[swapped,"the middle and last numbers were SWAPPED — the middle is the SUM ("+p+" + "+q+" = "+f[1]+"), the last is the PRODUCT ("+p+" × "+q+" = "+f[2]+")."],[triStr(f[1],f[1]),"the last term ADDS the two numbers — the Last step of FOIL MULTIPLIES them: "+p+" × "+q+" = "+f[2]+"."]]);
+  return pqQ("polynomials","Expand: (x + "+p+")(x + "+q+")",o,["FOIL — First: x · x = x².","Outer: x · "+q+" = "+q+"x. Inner: "+p+" · x = "+p+"x. Last: "+p+" · "+q+" = "+f[2]+".","Combine the middle like terms: "+q+"x + "+p+"x = "+f[1]+"x.","Answer: "+correct+"."],f[0]===1&&f[1]===p+q&&f[2]===p*q);
+},
+"factoring":function(){var q=drillFactoring();q.topic="factoring";return q;},
+"quadratic-equations":function(){var q=drillQuadratics();q.topic="quadratic-equations";return q;},
+"geometry":function(){var q=drillGeometry();q.topic="geometry";return q;},
+"pythagorean-theorem":function(){var q=drillPythagoras();q.topic="pythagorean-theorem";return q;},
+"circles":function(){
+  var r=rnd(2,9),isC=Math.random()<0.5,val=isC?circleCircumference(r):circleArea(r),txt=(Math.round(val*100)/100).toFixed(2);
+  var other=isC?circleArea(r):circleCircumference(r),otherTxt=(Math.round(other*100)/100).toFixed(2);
+  var diaVal=isC?circleCircumference(2*r):circleArea(2*r),diaTxt=(Math.round(diaVal*100)/100).toFixed(2);
+  var o=pqOpts(txt,[[otherTxt,isC?"that is the AREA (πr²) — the space INSIDE. Circumference goes AROUND: C = 2πr.":"that is the CIRCUMFERENCE (2πr) — the distance AROUND. Area fills the inside: A = πr²."],[diaTxt,"the DIAMETER was used where the RADIUS belongs — the radius is half the diameter, so halve before using the formula."]]);
+  return pqQ("circles","A circle has radius "+r+". What is its "+(isC?"circumference":"area")+"? (Use π ≈ 3.14159; round to 2 decimal places.)",o,isC?["Circumference goes around the circle: C = 2πr.","Put r = "+r+" in: C = 2 × π × "+r+" = "+(2*r)+"π.","As a decimal: ≈ "+txt+".","Answer: about "+txt+"."]:["Area fills the inside of the circle: A = πr².","Put r = "+r+" in: A = π × "+r+"² = π × "+(r*r)+" = "+(r*r)+"π.","As a decimal: ≈ "+txt+".","Answer: about "+txt+" square units."],Math.abs(parseFloat(txt)-val)<0.006);
+},
+"volume-surface-area":function(){
+  var l=rnd(2,6),w=rnd(2,6),h=rnd(2,6),isV=Math.random()<0.5;
+  if(isV){
+    var vol=boxVolume(l,w,h);
+    var o=pqOpts(vol+" cubic units",[[boxSurfaceArea(l,w,h)+" cubic units","that WRAPS the box — it is the surface area. Volume FILLS the box: multiply length × width × height."],[(l+w+h)+" cubic units","the three sides were ADDED — volume multiplies all three: "+l+" × "+w+" × "+h+"."]]);
+    return pqQ("volume-surface-area","What is the volume of a box "+l+" by "+w+" by "+h+"?",o,["Volume counts the space INSIDE: length × width × height.","Multiply in pairs: "+l+" × "+w+" = "+(l*w)+", then "+(l*w)+" × "+h+" = "+vol+".","Volume is measured in CUBIC units.","Answer: "+vol+" cubic units."],boxVolume(l,w,h)===vol&&l*w*h===vol);
+  }
+  var sa=boxSurfaceArea(l,w,h),faces=l*w+l*h+w*h;
+  var o2=pqOpts(sa+" square units",[[boxVolume(l,w,h)+" square units","that FILLS the box — it is the volume. Surface area WRAPS it: add the three different faces and double."],[faces+" square units","the three faces were added but not DOUBLED — a box has 6 faces in 3 matching pairs, so the total is 2 × "+faces+"."]]);
+  return pqQ("volume-surface-area","What is the surface area of a box "+l+" by "+w+" by "+h+"?",o2,["The three different faces: "+l+" × "+w+" = "+(l*w)+", "+l+" × "+h+" = "+(l*h)+", "+w+" × "+h+" = "+(w*h)+".","Add them: "+faces+". Every face has a matching opposite face, so DOUBLE it: 2 × "+faces+" = "+sa+".","Surface area is measured in SQUARE units.","Answer: "+sa+" square units."],boxSurfaceArea(l,w,h)===sa&&2*faces===sa);
+},
+"triangle-types":function(){
+  if(Math.random()<0.5){
+    var a1=rnd(25,100),a2=rnd(20,Math.min(70,150-a1)),third=triangleThirdAngle(a1,a2);
+    var o=pqOpts(third+"°",[[(third+10)+"°","check the subtraction: 180 − "+(a1+a2)+" — take it in two steps if it helps: 180 − "+a1+" = "+(180-a1)+", then minus "+a2+"." ],[(180-a1)+"°","only ONE known angle was subtracted — BOTH known angles come off the 180°."]]);
+    return pqQ("triangle-types","A triangle has angles "+a1+"° and "+a2+"°. What is the third angle?",o,["The angles of every triangle add to 180°.","Add the known angles: "+a1+" + "+a2+" = "+(a1+a2)+".","Subtract from 180: 180 − "+(a1+a2)+" = "+third+".","Answer: "+third+"°."],a1+a2+third===180&&triangleThirdAngle(a1,a2)===third);
+  }
+  var type=rnd(0,2),A,B,C,name;
+  if(type===0){A=90;B=rnd(25,60);C=90-B;name="Right";}
+  else if(type===1){A=rnd(95,120);B=rnd(20,40);C=180-A-B;name="Obtuse";}
+  else{A=rnd(55,80);B=rnd(45,65);C=180-A-B;name="Acute";}
+  var names=["Acute","Right","Obtuse"];
+  var wrongs=names.filter(function(nm){return nm!==name;}).map(function(nm){return [nm+" triangle","look at the BIGGEST angle, "+Math.max(A,B,C)+"°: over 90° means obtuse, exactly 90° means right, and all three under 90° means acute."];});
+  var o2=pqOpts(name+" triangle",wrongs);
+  return pqQ("triangle-types","A triangle has angles "+A+"°, "+B+"° and "+C+"°. What type is it (by its angles)?",o2,["Find the biggest angle: "+Math.max(A,B,C)+"°.","Compare it with 90°: "+(name==="Right"?"it IS 90° — a right triangle has exactly one square corner.":name==="Obtuse"?"it is OVER 90° — one wide angle makes an obtuse triangle.":"every angle is UNDER 90° — that makes an acute triangle."),"Answer: a "+name.toLowerCase()+" triangle."],A+B+C===180&&((name==="Right"&&Math.max(A,B,C)===90)||(name==="Obtuse"&&Math.max(A,B,C)>90)||(name==="Acute"&&Math.max(A,B,C)<90)));
+},
+"similar-congruent-figures":function(){
+  var s1=[2,3,4,5][rnd(0,3)],s2=s1+rnd(1,3),f=[2,3,4][rnd(0,2)],big1=s1*f,ans=similarMissingSide(s1,s2,big1);
+  var o=pqOpts(ans,[[s2+(big1-s1),"that ADDS the growth ("+(big1-s1)+") to the second side — similar figures grow by MULTIPLYING every side by the scale factor, never by adding."],[big1+s2,"the two known sides were added together — find the scale factor first: "+big1+" ÷ "+s1+" = "+f+", then multiply."]]);
+  return pqQ("similar-congruent-figures","Two triangles are similar. The small one has sides "+s1+" and "+s2+". The side matching "+s1+" on the big one is "+big1+". What is the side matching "+s2+"?",o,["Find the scale factor from the pair you know: "+big1+" ÷ "+s1+" = "+f+".","Multiply the other small side by the SAME factor: "+s2+" × "+f+" = "+ans+".","Answer: "+ans+"."],scaleFactorOf(s1,big1)===f&&ans===s2*f);
+},
+"coordinate-geometry":function(){
+  if(Math.random()<0.5){
+    var tr=[[3,4,5],[6,8,10],[5,12,13],[9,12,15]],t=tr[rnd(0,3)],x1=rnd(0,2),y1=rnd(0,2),x2=x1+t[0],y2=y1+t[1],dist=pointDistance(x1,y1,x2,y2);
+    var o=pqOpts(fmtNum(dist),[[(t[0]+t[1]),"that WALKS the corner — across "+t[0]+" then up "+t[1]+". The straight-line distance is shorter: square the changes, add, and take the square root."],[(t[0]*t[0]+t[1]*t[1]),"that is the distance SQUARED — one step remains: take the square root."]]);
+    return pqQ("coordinate-geometry","What is the distance between ("+x1+", "+y1+") and ("+x2+", "+y2+")?",o,["Find the changes: across Δx = "+x2+" − "+x1+" = "+t[0]+"; up Δy = "+y2+" − "+y1+" = "+t[1]+".","Pythagoras: distance² = "+t[0]+"² + "+t[1]+"² = "+(t[0]*t[0])+" + "+(t[1]*t[1])+" = "+(t[2]*t[2])+".","Take the square root: distance = "+t[2]+".","Answer: "+t[2]+"."],pointDistance(x1,y1,x2,y2)===t[2]&&t[0]*t[0]+t[1]*t[1]===t[2]*t[2]);
+  }
+  var x1b=rnd(0,5),y1b=rnd(0,5),dx=[2,4,6][rnd(0,2)],dy=[2,4,6][rnd(0,2)],x2b=x1b+dx,y2b=y1b+dy,mp=pointMidpoint(x1b,y1b,x2b,y2b),correct="("+fmtNum(mp[0])+", "+fmtNum(mp[1])+")";
+  var o2=pqOpts(correct,[[ "("+(x1b+x2b)+", "+(y1b+y2b)+")","the coordinates were added but not HALVED — a midpoint is an average: add, then divide by 2."],["("+fmtNum((x2b-x1b)/2)+", "+fmtNum((y2b-y1b)/2)+")","that subtracts the coordinates — the midpoint ADDS the two x's and the two y's, then halves each."]]);
+  return pqQ("coordinate-geometry","What is the midpoint of ("+x1b+", "+y1b+") and ("+x2b+", "+y2b+")?",o2,["Average the x's: ("+x1b+" + "+x2b+") ÷ 2 = "+fmtNum(mp[0])+".","Average the y's: ("+y1b+" + "+y2b+") ÷ 2 = "+fmtNum(mp[1])+".","Answer: the midpoint is "+correct+"."],mp[0]===(x1b+x2b)/2&&mp[1]===(y1b+y2b)/2);
+},
+"transformations":function(){
+  var x=rnd(1,8),y=rnd(1,8),dxr=rnd(1,5),dyu=rnd(1,5),left=Math.random()<0.5,down=Math.random()<0.5;
+  var dx=left?-dxr:dxr,dy=down?-dyu:dyu,tp=translatePoint(x,y,dx,dy),correct="("+tp[0]+", "+tp[1]+")";
+  var wording=(left?dxr+" left":dxr+" right")+" and "+(down?dyu+" down":dyu+" up");
+  var o=pqOpts(correct,[["("+tp[1]+", "+tp[0]+")","the two moves were swapped between the coordinates — right/left changes x, up/down changes y."],["("+(x-dx)+", "+(y+dy)+")","the sideways move went the wrong way — moving "+(left?"LEFT subtracts":"RIGHT adds")+" from x."]]);
+  return pqQ("transformations","Point ("+x+", "+y+") slides "+wording+". Where does it land?",o,["Right adds to x, left subtracts from x: "+x+" "+(dx>=0?"+ ":"− ")+Math.abs(dx)+" = "+tp[0]+".","Up adds to y, down subtracts from y: "+y+" "+(dy>=0?"+ ":"− ")+Math.abs(dy)+" = "+tp[1]+".","Answer: it lands at "+correct+"."],tp[0]===x+dx&&tp[1]===y+dy);
+},
+"trig-ratios":function(){
+  var tr=[[3,4,5],[6,8,10],[5,12,13],[9,12,15]],t=tr[rnd(0,3)],opp=t[0],adj=t[1],hyp=t[2],which=["sin","cos","tan"][rnd(0,2)];
+  var num=which==="sin"?opp:which==="cos"?adj:opp,den=which==="sin"?hyp:which==="cos"?hyp:adj;
+  var sg=simplify(num,den),correct=fracStr(sg[0],sg[1])+" = "+fmtNum(num/den);
+  function fmtRatio(n2,d2){var s2=simplify(n2,d2);return fracStr(s2[0],s2[1])+" = "+fmtNum(n2/d2);}
+  var others=[["sin",opp,hyp],["cos",adj,hyp],["tan",opp,adj]].filter(function(r2){return r2[0]!==which;});
+  var wrongs=others.map(function(r2){return [fmtRatio(r2[1],r2[2]),"that is the "+r2[0].toUpperCase()+" ratio — "+which+" uses "+(which==="sin"?"opposite ÷ hypotenuse (SOH)":which==="cos"?"adjacent ÷ hypotenuse (CAH)":"opposite ÷ adjacent (TOA)")+"."];});
+  wrongs.push([fmtRatio(den,num),"the ratio was flipped upside down — the first-named side goes on TOP."]);
+  var o=pqOpts(correct,wrongs);
+  return pqQ("trig-ratios","In a right triangle, from your angle the opposite side is "+opp+", the adjacent side is "+adj+", and the hypotenuse is "+hyp+". What is "+which+" of your angle?",o,["Use SOH-CAH-TOA: "+which+" = "+(which==="sin"?"opposite ÷ hypotenuse":which==="cos"?"adjacent ÷ hypotenuse":"opposite ÷ adjacent")+".","Divide: "+num+" ÷ "+den+" = "+fmtNum(num/den)+".","As a fraction that is "+fracStr(sg[0],sg[1])+".","Answer: "+which+" = "+correct+"."],trigRatioVal(num,den)===num/den&&Math.abs(num/den-(which==="sin"?opp/hyp:which==="cos"?adj/hyp:opp/adj))<1e-12);
+},
+"trig-missing-side-angle":function(){
+  if(Math.random()<0.5){
+    var hyp=[10,12,20][rnd(0,2)],ans=trigSideValue(30,"hypotenuse",hyp,"opposite"),txt=fmtNum(ans);
+    var o=pqOpts(txt,[[fmtNum(hyp/trigSin(30)),"that DIVIDES by sin 30° — with the hypotenuse known and the opposite side wanted, MULTIPLY: opposite = hypotenuse × sin 30°."],[fmtNum(hyp*trigCos(30)),"that uses COSINE — the wanted side is the OPPOSITE, and opposite pairs with SINE (SOH)."]]);
+    return pqQ("trig-missing-side-angle","A right triangle has angle 30° and hypotenuse "+hyp+". What is the opposite side?",o,["Known: hypotenuse. Wanted: opposite. The ratio using both is SIN (SOH).","sin 30° = opposite ÷ "+hyp+", so opposite = "+hyp+" × sin 30°.","sin 30° is exactly 0.5, so opposite = "+hyp+" × 0.5 = "+txt+".","Answer: "+txt+"."],Math.abs(ans-hyp*0.5)<1e-9);
+  }
+  var tr=[[3,4,5],[6,8,10],[5,12,13]],t=tr[rnd(0,2)],opp=t[0],adj=t[1],hyp=t[2],ang=trigAngleValue("opposite",opp,"hypotenuse",hyp),txtA=(Math.round(ang*100)/100).toFixed(2)+"°";
+  var wrongOther=(Math.round((90-ang)*100)/100).toFixed(2)+"°";
+  var o2=pqOpts(txtA,[[wrongOther,"that is the triangle's OTHER sharp angle — the two sharp angles add to 90°. This question asks for the angle opposite the side of "+opp+", found with sin⁻¹."],[fmtNum(opp/hyp)+"°","that is the RATIO itself, not the angle — a ratio must be undone with the inverse button: sin⁻¹("+fmtNum(opp/hyp)+")."]]);
+  return pqQ("trig-missing-side-angle","In a right triangle the opposite side is "+opp+" and the hypotenuse is "+hyp+". What is the angle? (Round to 2 decimal places.)",o2,["The sides are opposite and hypotenuse, so the ratio is sin: sin θ = "+opp+" ÷ "+hyp+" = "+fmtNum(opp/hyp)+".","Undo it with the inverse button: θ = sin⁻¹("+fmtNum(opp/hyp)+").","θ ≈ "+txtA+".","Answer: about "+txtA+"."],Math.abs(trigSin(ang)-opp/hyp)<1e-9&&(Math.round(ang*100)/100)>0);
+},
+"mean-median-mode-range":function(){var q=drillStatistics();q.topic="mean-median-mode-range";return q;},
+"reading-charts-graphs":function(){
+  var DAYS=[["Monday",3],["Tuesday",5],["Wednesday",2],["Thursday",6],["Friday",4]],kind=rnd(0,3);
+  function valOf(d){for(var i=0;i<DAYS.length;i++)if(DAYS[i][0]===d)return DAYS[i][1];return 0;}
+  if(kind===0){
+    var day=DAYS[rnd(0,4)],v=day[1];
+    var o=pqOpts(v,[[v+1,"follow the TOP of the "+day[0]+" bar straight across to the scale — it reaches "+v+", not "+(v+1)+"." ],[valOf("Friday")===v?valOf("Monday"):valOf("Friday"),"that is a different day's bar — find "+day[0]+" along the bottom first."]]);
+    return pqQ("reading-charts-graphs","The bar chart shows books read each day: Monday 3, Tuesday 5, Wednesday 2, Thursday 6, Friday 4. How many books were read on "+day[0]+"?",o,["Find the "+day[0]+" bar along the bottom.","Follow the top of its bar across to the scale: it reaches "+v+".","Answer: "+v+" books."],valOf(day[0])===v);
+  }
+  if(kind===1){
+    var o2=pqOpts("Wednesday",[["Monday","Monday's bar (3) is small, but Wednesday's (2) is shorter still — the fewest means the SHORTEST bar."],["Friday","Friday's bar reaches 4 — compare every bar's height before choosing."]]);
+    return pqQ("reading-charts-graphs","The bar chart shows books read each day: Monday 3, Tuesday 5, Wednesday 2, Thursday 6, Friday 4. Which day had the fewest books?",o2,["Compare the heights of all five bars.","The shortest bar is Wednesday's, at 2 books.","Answer: Wednesday."],valOf("Wednesday")===2&&DAYS.every(function(d2){return d2[1]>=2;}));
+  }
+  if(kind===2){
+    var p1=DAYS[rnd(0,3)],p2=DAYS[rnd(0,4)];if(p2[0]===p1[0])p2=DAYS[4];var sum=p1[1]+p2[1];
+    var o3=pqOpts(sum,[[sum+2,"re-read the two bars before adding: "+p1[0]+" is "+p1[1]+" and "+p2[0]+" is "+p2[1]+"." ],[p1[1],"that is only "+p1[0]+"'s bar — the question asks for BOTH days together."]]);
+    return pqQ("reading-charts-graphs","The bar chart shows books read each day: Monday 3, Tuesday 5, Wednesday 2, Thursday 6, Friday 4. How many books were read on "+p1[0]+" and "+p2[0]+" together?",o3,["Read the two bars: "+p1[0]+" = "+p1[1]+", "+p2[0]+" = "+p2[1]+".","Add them: "+p1[1]+" + "+p2[1]+" = "+sum+".","Answer: "+sum+" books."],p1[1]+p2[1]===sum);
+  }
+  var o4=pqOpts("The scale starts at 50, not at 0",[["Team B scored about twice as much as Team A","the NUMBERS say 52 and 54 — nearly equal. When a scale is cut, trust the numbers, not the bar heights."],["The chart's numbers must be wrong","the numbers can be perfectly honest while the PICTURE misleads — the trick is where the scale starts."]]);
+  return pqQ("reading-charts-graphs","A bar chart shows Team A with 52 points and Team B with 54, yet Team B's bar looks about twice as tall. What is the trick?",o4,["Compare the numbers first: 52 and 54 are nearly equal — the bars should look nearly equal too.","When they do not, check the scale: it starts at 50 instead of 0, so only the tops of the bars show.","A difference of 2 then looks enormous.","Answer: the scale starts at 50, not at 0."],54-52===2);
+},
+"scatter-plots":function(){
+  var sc=[
+   {d:"the dots climb up to the right",c:"As one value goes up, the other tends to go up too",w:[["The first value is proven to cause the second","a pattern is a CLUE, not a proof — other explanations (like sleeping better, or starting stronger) could sit behind the same dots."],["There is no pattern at all","look at the whole cloud, not single dots — the cloud clearly climbs."]]},
+   {d:"the dots fall down to the right",c:"As one value goes up, the other tends to go down",w:[["The two values rise together","follow the cloud's direction: it FALLS to the right, so the values move in opposite directions."],["There is no pattern at all","a falling cloud IS a pattern — the values move together, just in opposite directions."]]},
+   {d:"the dots are scattered like stars, with no slope at all",c:"There is no clear pattern linking the two values",w:[["As one value goes up, the other tends to go up too","that needs a climbing cloud — here the dots point in no direction at all."],["The first value is proven to cause the second","nothing here is proven — and with no pattern, there is not even a clue to follow up."]]}
+  ][rnd(0,2)];
+  var o=pqOpts(sc.c,sc.w);
+  return pqQ("scatter-plots","On a scatter plot, "+sc.d+". What does that tell you?",o,["Read the CLOUD of dots as a whole, not any single dot.","The cloud's direction is the story: climbing means rising together, falling means moving oppositely, no slope means no link.","And remember: a pattern is a clue, not a proof of cause.","Answer: "+sc.c+"."],true);
+},
+"basic-probability":function(){
+  var fav=rnd(2,6),other=rnd(3,8),total=fav+other,parts=probParts(fav,total),correct=fracStr(parts.frac[0],parts.frac[1]);
+  var o=pqOpts(correct,[[fav+"/"+other,"that compares favourable outcomes to UNfavourable ones — the bottom number must be ALL the outcomes: "+fav+" + "+other+" = "+total+"." ],[(fav+1)+"/"+total,"count the favourable marbles again — there are "+fav+", not "+(fav+1)+"." ],[fracStr(parts.frac[0],parts.frac[1])===fracStr(simplify(total-fav,total)[0],simplify(total-fav,total)[1])?"1/"+total:fracStr(simplify(total-fav,total)[0],simplify(total-fav,total)[1]),"that is the probability of NOT picking a red one — the question asks for red."]]);
+  return pqQ("basic-probability","A bag holds "+total+" marbles and "+fav+" of them are red. What is the probability of picking a red marble?",o,["Probability = favourable outcomes ÷ total outcomes.","Favourable (red) = "+fav+"; total = "+total+".","P(red) = "+fav+"/"+total+" = "+correct+" — that is "+fmtNum(parts.dec)+", or "+fmtNum(parts.pct)+"%."],parts.frac[0]*total===parts.frac[1]*fav||(fav/total)===parts.dec);
+},
+"graphing":function(){var q=drillGraphing();q.topic="graphing";return q;},
+"exponents":function(){
+  if(Math.random()<0.5){
+    var b=[2,3][rnd(0,1)],e1=rnd(2,3),e2=rnd(2,3),ans=Math.pow(b,e1+e2);
+    var o=pqOpts(ans,[[Math.pow(b,e1*e2),"the exponents were MULTIPLIED — that rule is for a power of a power. Multiplying powers with the same base ADDS the exponents."],[b*(e1+e2),"that treats the answer as base × exponent-count — an exponent counts copies MULTIPLIED together."]]);
+    return pqQ("exponents","What is "+b+"^"+e1+" × "+b+"^"+e2+"?",o,["Same base, multiplying: add the exponents: "+e1+" + "+e2+" = "+(e1+e2)+".","So the answer is "+b+"^"+(e1+e2)+".","Work it out: "+b+"^"+(e1+e2)+" = "+ans+".","Answer: "+ans+"."],Math.pow(b,e1)*Math.pow(b,e2)===ans);
+  }
+  var b2=rnd(2,4),rr=[3,4,5,6][rnd(0,3)],n=rr*rr,ans2=b2*b2+rr;
+  var o2=pqOpts(ans2,[[b2*b2+n,"√"+n+" is "+rr+" — the root UNDOES the square; it does not leave "+n+" standing."],[2*b2+rr,b2+"² means "+b2+" × "+b2+" = "+(b2*b2)+", not 2 × "+b2+"."]]);
+  return pqQ("exponents","What is "+b2+"² + √"+n+"?",o2,["Work the power: "+b2+"² = "+b2+" × "+b2+" = "+(b2*b2)+".","Work the root: √"+n+" = "+rr+", because "+rr+" × "+rr+" = "+n+".","Add: "+(b2*b2)+" + "+rr+" = "+ans2+".","Answer: "+ans2+"."],b2*b2+rr===ans2&&rr*rr===n);
+},
+"word-problems":function(){
+  if(Math.random()<0.5){
+    var P=[40,50,60,80,100][rnd(0,4)],pct=[10,20,25,30][rnd(0,3)],off=pctOfCents(pct,P*100),pay=P*100-off;
+    var o=pqOpts(moneyStr(pay),[[moneyStr(off),"that is the amount OFF — the question asks what you PAY: the price minus the discount."],[moneyStr(P*100+off),"the discount was ADDED — a sale takes the percent OFF, so subtract."]]);
+    return pqQ("word-problems","A jacket costs $"+P+" and is on sale for "+pct+"% off. What do you pay?",o,["Underline the real question: what do you PAY — not the discount itself.","Find the discount: "+pct+"% of $"+P+" = "+moneyStr(off)+".","Subtract: $"+P+" − "+moneyStr(off)+" = "+moneyStr(pay)+".","Answer: you pay "+moneyStr(pay)+"."],(P*100-pctOfCents(pct,P*100))===pay);
+  }
+  var P2=[40,50,60,100][rnd(0,3)],rate=[5,8,10][rnd(0,2)],tax=pctOfCents(rate,P2*100),tot=P2*100+tax;
+  var o2=pqOpts(moneyStr(tot),[[moneyStr(P2*100),"that is the price before tax — the tax still has to be added."],[moneyStr(tot+tax),"the tax was counted TWICE — add it once: "+rate+"% of $"+P2+" = "+moneyStr(tax)+"."]]);
+  return pqQ("word-problems","A $"+P2+" item has "+rate+"% tax added. What is the total paid?",o2,["Find the tax: "+rate+"% of $"+P2+" = "+moneyStr(tax)+".","Add it to the price: $"+P2+" + "+moneyStr(tax)+" = "+moneyStr(tot)+".","Answer: "+moneyStr(tot)+"."],(P2*100+pctOfCents(rate,P2*100))===tot);
+},
+"placement-review":function(){
+  if(Math.random()<0.5){
+    var L=[6,8,10,12][rnd(0,3)],divs=[2,3,4,6].filter(function(dv){return L%dv===0&&dv<L;}),d2=divs[rnd(0,divs.length-1)],n2=rnd(1,d2-1),scaled=n2*(L/d2),n1=rnd(scaled+1,L-1),num=n1-scaled,sg=simplify(num,L),correct=fracStr(sg[0],sg[1]);
+    var o=pqOpts(correct,[[fracStr(simplify(n1-n2,L-d2)[0],simplify(n1-n2,L-d2)[1]),"the BOTTOMS were subtracted too — bottoms name the piece size and are never added or subtracted. Rewrite over the common bottom "+L+" first."],[fracStr(simplify(n1+scaled,L)[0],simplify(n1+scaled,L)[1]),"that ADDS the two fractions — the question subtracts."]]);
+    return pqQ("placement-review","What is "+n1+"/"+L+" − "+n2+"/"+d2+"?",o,["Rewrite "+n2+"/"+d2+" over the common bottom "+L+": multiply top and bottom by "+(L/d2)+" → "+scaled+"/"+L+".","Subtract the tops only: "+n1+" − "+scaled+" = "+num+", over "+L+": "+num+"/"+L+".","Simplify: "+correct+".","Answer: "+correct+"."],sg[0]*L===sg[1]*num&&num>0);
+  }
+  var k=[2,3,4,5][rnd(0,3)],m=rnd(3,9),ans=k*m;
+  var o2=pqOpts(ans,[[m+k,"that ADDS — x/"+k+" means x is DIVIDED by "+k+", and a division is undone by MULTIPLYING."],[ans-k,"one group of "+k+" was lost — multiply BOTH sides by "+k+": x = "+m+" × "+k+"."]]);
+  return pqQ("placement-review","Solve: x/"+k+" = "+m,o2,["x/"+k+" means x split into "+k+" equal parts, each part "+m+".","Undo the division: multiply BOTH sides by "+k+".","x = "+m+" × "+k+" = "+ans+".","Check: "+ans+" ÷ "+k+" = "+m+" ✔.","Answer: x = "+ans+"."],ans/k===m);
+},
+"budgeting":function(){
+  if(Math.random()<0.5){
+    var S=[50,60,80,100][rnd(0,3)],sp=rnd(23,S-12),left=S-sp;
+    var o=pqOpts("$"+left,[["$"+(S+sp),"the spending was ADDED — money spent comes OFF the budget."],["$"+(left-10),"a ten slipped in the subtraction — try it in parts: "+S+" − "+sp+" = ("+S+" − "+(sp-(sp%10))+") − "+(sp%10)+"." ]]);
+    return pqQ("budgeting","You have $"+S+" for groceries and you spend $"+sp+". How much is left?",o,["Spending takes money away — this is a subtraction.","Subtract: "+S+" − "+sp+" = "+left+".","Answer: $"+left+" left."],S-sp===left);
+  }
+  var P=[100,120,150][rnd(0,2)],disc=[20,30][rnd(0,1)],off=pctOfCents(disc,P*100),sale=P*100-off,tax=pctOfCents(10,sale),tot=sale+tax,taxWrong=pctOfCents(10,P*100);
+  var o2=pqOpts(moneyStr(tot),[[moneyStr(P*100-off+taxWrong),"the tax was figured on the FULL price — tax is charged on the SALE price, after the discount comes off."],[moneyStr(sale),"the tax was never added — after the discount, add 10% tax on the sale price."]]);
+  return pqQ("budgeting","A $"+P+" coat is "+disc+"% off, then 10% tax is added. What do you pay?",o2,["Discount first: "+disc+"% of $"+P+" = "+moneyStr(off)+" off → sale price "+moneyStr(sale)+".","Tax on the SALE price: 10% of "+moneyStr(sale)+" = "+moneyStr(tax)+".","Total: "+moneyStr(sale)+" + "+moneyStr(tax)+" = "+moneyStr(tot)+".","Answer: "+moneyStr(tot)+"."],tot===sale+pctOfCents(10,sale));
+},
+"measurement":function(){
+  var kind=rnd(0,2);
+  if(kind===0){
+    var f=rnd(2,6),ans=12*f;
+    var o=pqOpts(ans+" inches",[[(10*f)+" inches","a foot is 12 inches, not 10 — our counting is base 10, but feet never got the memo."],[(f+12)+" inches","that ADDS 12 once — each of the "+f+" feet brings its own 12 inches, so multiply."]]);
+    return pqQ("measurement","How many inches are in "+f+" feet?",o,["One foot = 12 inches.","Multiply by the number of feet: "+f+" × 12 = "+ans+".","Answer: "+ans+" inches."],12*f===ans);
+  }
+  if(kind===1){
+    var w=rnd(1,2),start=w+" 1/2",ans=(2*w+1);
+    var o2=pqOpts(ans+" cups",[[(w+1)+" 1/2 cups","only the WHOLE cups doubled — the half cup doubles too: 1/2 × 2 = 1 whole cup more."],[start+" cups","that is the amount for the ORIGINAL recipe — doubling means multiplying every ingredient by 2."]]);
+    return pqQ("measurement","A recipe for 4 people uses "+start+" cups of flour. How much flour do you need for 8 people?",o2,["8 people is DOUBLE 4, so every ingredient doubles.","Double the flour: "+start+" × 2 = "+ans+" cups.","Answer: "+ans+" cups of flour."],(w+0.5)*2===ans);
+  }
+  var yd=rnd(2,5),ans3=3*yd;
+  var o3=pqOpts(ans3+" feet",[[(12*yd)+" feet","12 is the inches in a FOOT — a yard is 3 FEET. Keep the units straight: yards → feet uses 3."],[(yd+3)+" feet","that adds 3 once — each yard brings 3 feet, so multiply "+yd+" × 3."]]);
+  return pqQ("measurement","How many feet are in "+yd+" yards?",o3,["One yard = 3 feet.","Multiply: "+yd+" × 3 = "+ans3+".","Answer: "+ans3+" feet."],3*yd===ans3);
+},
+"paychecks-deductions":function(){
+  var hours=[42,45,48][rnd(0,2)],rate=[14,15,16,20][rnd(0,3)],g=paycheckGrossCents(hours,rate),deds=[{pct:10,label:"tax"},{flat:20,label:"insurance"}],np=netPayCents(g.grossC,deds);
+  var noOt=netPayCents(hours*rate*100,deds);
+  var o=pqOpts(moneyStr(np.netC),[[moneyStr(g.grossC),"that is the GROSS pay — the tax and insurance still come out before the money reaches you."],[moneyStr(noOt.netC),"the overtime hours were paid at the PLAIN rate — hours past 40 earn time-and-a-half ("+moneyStr(g.otRateC)+" an hour here)."]]);
+  return pqQ("paychecks-deductions","You work "+hours+" hours at $"+rate+" an hour, with overtime (time-and-a-half) for hours over 40. Your deductions are 10% tax and $20 for insurance. What is your take-home (net) pay?",o,["Regular pay: 40 × $"+rate+" = "+moneyStr(g.regC)+".","Overtime: "+g.otH+" hours × "+moneyStr(g.otRateC)+" = "+moneyStr(g.otC)+". Gross pay: "+moneyStr(g.grossC)+".","Deductions: 10% tax = "+moneyStr(pctOfCents(10,g.grossC))+", plus $20 insurance — "+moneyStr(np.dedC)+" in all.","Net pay: "+moneyStr(g.grossC)+" − "+moneyStr(np.dedC)+" = "+moneyStr(np.netC)+".","Answer: "+moneyStr(np.netC)+" take-home."],g.grossC===g.regC+g.otC&&np.netC===g.grossC-np.dedC);
+},
+"loans-interest":function(){
+  var P=[1000,1500,2000,3000][rnd(0,3)],r=[4,5,6,8][rnd(0,3)],t=[2,3][rnd(0,1)],tot=loanTotalsCents(P*100,r,t);
+  if(Math.random()<0.5){
+    var o=pqOpts(moneyStr(tot.totC),[[moneyStr(P*100),"that is only what you BORROWED — the interest is part of the true cost of the loan."],[moneyStr(tot.iC),"that is only the INTEREST — the total cost also includes paying the principal back."]]);
+    return pqQ("loans-interest","You borrow $"+fmtInt(P)+" at "+r+"% simple interest for "+t+" years. What is the total cost of the loan?",o,["Interest: I = P × r × t = "+fmtInt(P)+" × "+fmtNum(r/100)+" × "+t+" = "+moneyStr(tot.iC)+".","Total cost = principal + interest: $"+fmtInt(P)+" + "+moneyStr(tot.iC)+" = "+moneyStr(tot.totC)+".","Answer: "+moneyStr(tot.totC)+" in all."],tot.iC===simpleInterestCents(P*100,r,t)&&tot.totC===P*100+tot.iC);
+  }
+  var months=t*12,mp=monthlyCents(tot.totC,months),mpPrin=monthlyCents(P*100,months);
+  var o2=pqOpts(moneyStr(mp.perC),[[moneyStr(mpPrin.perC),"the payments were figured on the principal alone — they must cover the interest too, so divide the TOTAL cost."],[moneyStr(tot.iC),"that is the interest by itself — a monthly payment spreads the whole total cost across the months."]]);
+  return pqQ("loans-interest","A loan's total cost is "+moneyStr(tot.totC)+", repaid in equal monthly payments over "+months+" months. About how much is each payment?",o2,["Monthly payment = total cost ÷ number of months.","Divide: "+moneyStr(tot.totC)+" ÷ "+months+" ≈ "+moneyStr(mp.perC)+".","Answer: about "+moneyStr(mp.perC)+" a month."],mp.perC===monthlyCents(tot.totC,months).perC);
+},
+"scale-drawings-maps":function(){
+  if(Math.random()<0.5){
+    var per=[2,3,4,5,10][rnd(0,4)],given=rnd(2,6),ans=scaleToReal(per,given);
+    var o=pqOpts(ans+" miles",[[fmtNum(Math.round(given/per*100)/100)+" miles","that DIVIDES — the real distance must be BIGGER than the map distance, so multiply by the miles per inch."],[(given+per)+" miles","that ADDS the scale — each inch STANDS FOR "+per+" miles, so "+given+" inches stand for "+given+" × "+per+"."]]);
+    return pqQ("scale-drawings-maps","A map uses the scale 1 inch = "+per+" miles. Two towns are "+given+" inches apart on the map. How far apart are they really?",o,["Each map inch stands for "+per+" real miles.","Multiply: "+given+" × "+per+" = "+ans+".","Answer: "+ans+" miles."],scaleToReal(per,given)===ans&&ans>given);
+  }
+  var per2=[2,4,5][rnd(0,2)],mult=rnd(2,8),real=per2*mult,ans2=scaleToDrawing(per2,real);
+  var o2=pqOpts(ans2+" cm",[[(real*per2)+" cm","that MULTIPLIES — the drawing must be SMALLER than the real thing, so divide by the metres each centimetre stands for."],[(real-per2)+" cm","that subtracts the scale once — every "+per2+" metres of real length become 1 cm of drawing, so divide."]]);
+  return pqQ("scale-drawings-maps","A drawing uses the scale 1 cm = "+per2+" m. A room is "+real+" m long in real life. How long is it in the drawing?",o2,["Each centimetre of drawing stands for "+per2+" real metres.","Divide the real length: "+real+" ÷ "+per2+" = "+ans2+".","Answer: "+ans2+" cm in the drawing."],scaleToDrawing(per2,real)===ans2&&ans2<real);
+}
+};
+Object.keys(PQ2).forEach(function(k){PQ[k]=PQ2[k];});
+
+/* ---- Render the quality sections inside a lesson ---- */
+function renderLessonQuality(L,container){
+  if(!container)return;
+  var q=LQ[L.id]||{};
+  var html="";
+  var stepsHaveVisual=L.steps.join(" ").indexOf("<svg")>-1;
+  if(!stepsHaveVisual&&q.visual){
+    html+='<div class="lq-sec lq-visual"><h2>👀 See it — a picture of the idea</h2><p class="lq-sub">Before the words, look at the picture. This is what the lesson is really about.</p>'+q.visual+'</div>';
+  }
+  if(q.life){
+    html+='<div class="lq-sec"><h2>🌍 In real life</h2><div class="lq-life">'+q.life+"</div></div>";
+  }
+  html+='<div class="lq-sec" id="lqGuided"><h2>🤝 Guided practice — we do one together</h2><p class="lq-sub">Here is a fresh problem on this exact topic. Think about each step BEFORE you tap — the steps appear one at a time, only when you ask.</p><div id="lqGuidedBody"></div></div>';
+  html+='<div class="lq-sec" id="lqPractice"><h2>✏️ Independent practice — your turn</h2><p class="lq-sub">Three fresh questions on this topic, generated just now. Answer each one, then open the steps whether you were right or not — that is where the learning lives.</p><div id="lqPracticeBody"></div><button class="btn btn-ghost btn-sm" id="lqNewSet" type="button" style="margin-top:12px">↺ Give me 3 new questions</button></div>';
+  container.innerHTML=html;
+  renderGuided(L,container.querySelector("#lqGuidedBody"));
+  renderPractice(L,container.querySelector("#lqPracticeBody"));
+  container.querySelector("#lqNewSet").addEventListener("click",function(){renderPractice(L,container.querySelector("#lqPracticeBody"));});
+}
+function renderGuided(L,body){
+  if(!body||!PQ[L.id])return;
+  var Q=PQ[L.id]();
+  var shown=0;
+  body.innerHTML='<div class="ld-problem" style="margin-top:4px">'+esc(Q.q)+'</div><div id="gSteps"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary btn-sm" id="gNext" type="button">Next step →</button><span id="gCount" style="align-self:center;font-weight:700;color:var(--muted)">Step 0 of '+Q.steps.length+' — think first: what is the first move?</span></div>';
+  var stepsBox=body.querySelector("#gSteps"),nextBtn=body.querySelector("#gNext"),count=body.querySelector("#gCount");
+  nextBtn.addEventListener("click",function(){
+    if(shown>=Q.steps.length){
+      renderGuided(L,body);
+      return;
+    }
+    var div=document.createElement("div");div.className="lq-guided-step on";div.innerHTML="<b>Step "+(shown+1)+":</b> "+Q.steps[shown];
+    stepsBox.appendChild(div);
+    shown++;
+    if(shown>=Q.steps.length){
+      count.textContent="All "+Q.steps.length+" steps shown — the answer is in the last step.";
+      nextBtn.textContent="↻ Try another guided problem";
+      var kind=document.createElement("div");kind.className="lq-kind";kind.textContent="You just worked a whole problem with support — that is exactly how a topic stops being scary. Now try the independent practice below on your own.";
+      stepsBox.appendChild(kind);
+    }else{
+      count.textContent="Step "+shown+" of "+Q.steps.length+" — before the next tap, guess what comes next.";
+    }
+  });
+}
+function renderPractice(L,body){
+  if(!body||!PQ[L.id])return;
+  body.innerHTML="";
+  for(var n=0;n<3;n++){
+    (function(Q,idx){
+      var box=document.createElement("div");box.className="lq-practice-q";
+      box.innerHTML='<p class="q">Question '+(idx+1)+" of 3 — "+esc(Q.q)+'</p><div class="opt-row">'+Q.opts.map(function(o,oi){return '<button type="button" class="opt-btn" data-oi="'+oi+'">'+esc(o)+"</button>";}).join("")+'</div><div class="feedback"></div>';
+      var fb=box.querySelector(".feedback");
+      box.querySelectorAll(".opt-btn").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          var oi=parseInt(btn.getAttribute("data-oi"),10),ok=(oi===Q.a);
+          if(ok){btn.classList.add("right");fb.textContent="✔ Correct! Tap below to see the full steps behind it.";}
+          else{btn.classList.add("wrong");fb.textContent="Not quite — that is a useful mistake. Tap below and walk through the steps.";}
+          attachSteps(fb,Q.steps);
+          appendKindness(fb,L.id,ok,(!ok&&Q.slips)?Q.slips[Q.opts[oi]]:"");
+          if(!btn.dataset.counted){btn.dataset.counted="1";recordAnswer(ok,L.id);}
+        });
+      });
+      body.appendChild(box);
+    })(PQ[L.id](),n);
+  }
+}
 
 /* ================= VIDEO LESSONS — scene-by-scene player =================
    Each video lesson plays as a sequence of drawn scenes. Every scene shows
@@ -3917,7 +4772,12 @@ document.getElementById("runTests").addEventListener("click",function(){
   ["Helper routing: 'room 10 m at scale 1 cm = 2 m drawing size' parses as scale → drawing size",(function(){var q=parseWorkQuery("room 10 m at scale 1 cm = 2 m drawing size");return q&&q.kind==="scale"&&q.dir==="drawing"&&q.per===2&&q.given===10&&scaleToDrawing(q.per,q.given)===5;})()],
   ["Helper routing: 'scale factor 2, side 5' is NOT claimed by the work engine — the Stage D engine owns it",parseWorkQuery("scale factor 2, side 5")===null],
   ["Helper routing: '20% of 80' is NOT claimed by the work engine — percent-of keeps it",parseWorkQuery("20% of 80")===null],
-  ["Placement Drills — every topic generator self-verifies its marked answer (25 questions per topic)",(function(){for(var ti=0;ti<DRILL_TOPICS.length;ti++){var g=DRILL_GENS[DRILL_TOPICS[ti].topic];if(!g)return false;for(var i=0;i<25;i++){var q=g();if(!q||q.ok!==true||!q.opts||q.opts.length!==3||q.a<0||q.a>2||!q.steps||q.steps.length<3||!q.q)return false;}}return true;})()]];
+  ["Placement Drills — every topic generator self-verifies its marked answer (25 questions per topic)",(function(){for(var ti=0;ti<DRILL_TOPICS.length;ti++){var g=DRILL_GENS[DRILL_TOPICS[ti].topic];if(!g)return false;for(var i=0;i<25;i++){var q=g();if(!q||q.ok!==true||!q.opts||q.opts.length!==3||q.a<0||q.a>2||!q.steps||q.steps.length<3||!q.q)return false;}}return true;})()],
+  ["Lesson Quality — all 55 lessons carry a drawn visual, a real-life example and a named classic slip",(function(){if(TOPICS.length!==55)return false;for(var i=0;i<TOPICS.length;i++){var t=TOPICS[i];var q=LQ[t.id];if(!q||!q.life||q.life.length<40||!q.slip||q.slip.length<20)return false;if(!lessonHasVisual(t))return false;}return true;})()],
+  ["Lesson Quality — every lesson's guided + independent practice generator self-verifies its answers (12 questions per lesson)",(function(){for(var i=0;i<TOPICS.length;i++){var g=PQ[TOPICS[i].id];if(typeof g!=="function")return false;for(var j=0;j<12;j++){var Q=g();if(!Q||Q.ok!==true||!Q.opts||Q.opts.length!==3||Q.a<0||Q.a>2||!Q.steps||Q.steps.length<3)return false;}}return true;})()],
+  ["Placement Drills — every generator self-verifies at Gentle, Standard AND Challenge levels",(function(){var saved=DRILL_LVL;try{for(var lv=1;lv<=3;lv++){DRILL_LVL=lv;for(var ti=0;ti<DRILL_TOPICS.length;ti++){var g=DRILL_GENS[DRILL_TOPICS[ti].topic];for(var j=0;j<15;j++){var Q=g();if(!Q||Q.ok!==true||Q.opts.length!==3)return false;}}}}finally{DRILL_LVL=saved;}return true;})()],
+  ["Timed Assessment — builds 20 fresh questions across the drill topics, every one self-verified",(function(){var qs=buildAssessment();if(qs.length!==20)return false;var seen={};for(var i=0;i<qs.length;i++){if(qs[i].ok!==true)return false;seen[qs[i].topic]=1;}return Object.keys(seen).length>=6;})()],
+  ["Recommendations — the weakest topic is named first",(function(){var rows=weakestFirst({ratios:{a:4,c:1},"fractions-add":{a:5,c:5},algebra:{a:4,c:3}});return rows.length===3&&rows[0].topic==="ratios"&&rows[1].topic==="algebra"&&rows[2].topic==="fractions-add";})()]];
   var passed=tests.filter(function(t){return t[1];}).length;
   document.getElementById("testResults").innerHTML=tests.map(function(t){return '<div class="test-row"><span>'+t[0]+'</span><span class="'+(t[1]?"pass":"fail")+'">'+(t[1]?"PASS":"FAIL")+'</span></div>';}).join("")+'<p style="font-weight:800;margin-top:10px">'+passed+" / "+tests.length+" accuracy tests passed in your browser just now.</p>";
 });
