@@ -476,7 +476,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <section style="padding-top:16px">
       <div class="assistant">
         <h2>What problem shall we solve together?</h2>
-        <p class="sub">I can do fraction math (including dividing fractions and mixed numbers), equations — including two-step and multi-step equations, inequalities, absolute value, systems of two equations, and evaluating functions like f(3) — plus exponent rules, scientific notation, polynomials and FOIL, factoring, quadratic equations and the quadratic formula, percents, division, multiplication, exponents, square roots, PEMDAS problems, rounding, GCF &amp; LCM, decimal operations, the Pythagorean theorem (a² + b² = c²), circles (circumference &amp; area), volume &amp; surface area of boxes, cubes and cylinders, and missing triangle angles — and I’ll show the steps, not just the answer.</p>
+        <p class="sub">I can do fraction math (including dividing fractions and mixed numbers), equations — including two-step and multi-step equations, inequalities, absolute value, systems of two equations, and evaluating functions like f(3) — plus exponent rules, scientific notation, polynomials and FOIL, factoring, quadratic equations and the quadratic formula, percents, division, multiplication, exponents, square roots, PEMDAS problems, rounding, GCF &amp; LCM, decimal operations, the Pythagorean theorem (a² + b² = c²), circles (circumference &amp; area), volume &amp; surface area of boxes, cubes and cylinders, missing triangle angles, similar figures &amp; scale factors, distance &amp; midpoint between two points, and sliding points (translations) — and I’ll show the steps, not just the answer.</p>
         <div class="helper-chips" id="helperChips"></div>
         <form class="helper-form" id="helperForm">
           <input id="helperInput" type="text" placeholder="Type a problem… e.g. 2/3 + 1/4  •  3x + 5 = 20  •  25% of 80" autocomplete="off" aria-label="Type a math problem">
@@ -672,16 +672,16 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 
       <div class="curr-domain">
         <h2>📐 4. Geometry</h2>
-        <p class="curr-count">5 topics live · 3 coming soon — tap a live topic to open its lesson.</p>
+        <p class="curr-count">8 topics live — tap a topic to open its lesson.</p>
         <div class="curr-rows">
           <button class="topic-row" type="button" data-topic="geometry">Geometry &amp; Angles <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="pythagorean-theorem">The Pythagorean Theorem <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="circles">Circles — Circumference &amp; Area <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="volume-surface-area">Volume &amp; Surface Area <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="triangle-types">Triangle Types &amp; Angle Sums <span class="t-arr">→</span></button>
-          <div class="curr-soon">Similar &amp; Congruent Figures <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Coordinate Geometry <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Transformations <span class="soon-badge">Coming soon</span></div>
+          <button class="topic-row" type="button" data-topic="similar-congruent-figures">Similar &amp; Congruent Figures <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="coordinate-geometry">Coordinate Geometry <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="transformations">Transformations <span class="t-arr">→</span></button>
         </div>
       </div>
 
@@ -878,6 +878,15 @@ var TOPICS=[
  {id:"triangle-types",level:"High School",icon:"🔺",title:"Triangle Types & Angle Sums",desc:"Triangles by sides and by angles, why the angles always add to 180°, and finding a missing angle.",
   problem:"A triangle has angles 50° and 60°. Find the third angle.",steps:["<b>Triangles by SIDES:</b> an <b>equilateral</b> triangle has 3 equal sides (and 3 equal angles, 60° each). An <b>isosceles</b> triangle has 2 equal sides (and the angles opposite them are equal). A <b>scalene</b> triangle has NO equal sides — every side and every angle is different.<svg viewBox='0 0 320 130' style='width:100%;max-width:360px;height:auto;display:block;margin:12px auto' role='img' aria-label='Three triangles by sides: equilateral with three equal sides, isosceles with two equal sides, scalene with no equal sides'><polygon points='55,15 20,95 90,95' fill='#E6F4F0' stroke='#1C2B3A' stroke-width='2.5'/><polygon points='160,15 125,95 195,95' fill='#FEF3D3' stroke='#1C2B3A' stroke-width='2.5'/><polygon points='255,25 225,95 305,95' fill='#FDECE7' stroke='#1C2B3A' stroke-width='2.5'/><text x='55' y='118' text-anchor='middle' font-size='13' font-weight='800' fill='#1C2B3A'>Equilateral</text><text x='160' y='118' text-anchor='middle' font-size='13' font-weight='800' fill='#1C2B3A'>Isosceles</text><text x='265' y='118' text-anchor='middle' font-size='13' font-weight='800' fill='#1C2B3A'>Scalene</text></svg>","<b>Triangles by ANGLES:</b> an <b>acute</b> triangle has all 3 angles less than 90°. A <b>right</b> triangle has exactly one 90° angle — look for the little square drawn in its corner. An <b>obtuse</b> triangle has one angle greater than 90°. A triangle is named both ways at once — for example, a right isosceles triangle.<svg viewBox='0 0 320 130' style='width:100%;max-width:360px;height:auto;display:block;margin:12px auto' role='img' aria-label='Three triangles by angles: acute with all angles under 90 degrees, right with a square corner marking 90 degrees, obtuse with one angle over 90 degrees'><polygon points='55,20 20,95 90,95' fill='#E6F4F0' stroke='#1C2B3A' stroke-width='2.5'/><polygon points='140,95 140,20 200,95' fill='#FEF3D3' stroke='#1C2B3A' stroke-width='2.5'/><polyline points='140,80 155,80 155,95' fill='none' stroke='#1C2B3A' stroke-width='2'/><polygon points='240,95 275,30 310,95' fill='#FDECE7' stroke='#1C2B3A' stroke-width='2.5'/><text x='55' y='118' text-anchor='middle' font-size='13' font-weight='800' fill='#1C2B3A'>Acute</text><text x='170' y='118' text-anchor='middle' font-size='13' font-weight='800' fill='#1C2B3A'>Right (90°)</text><text x='275' y='118' text-anchor='middle' font-size='13' font-weight='800' fill='#1C2B3A'>Obtuse</text></svg>","<b>The 180° rule — and why it is true (the torn-corners proof):</b> the three angles of ANY triangle always add to exactly <b>180°</b>. Here is a proof you can do with paper: draw any triangle, tear off its three corners, and place the three torn corners side by side, points together. They always fit together to make a perfectly <b>straight line</b> — and a straight line is 180°. No measuring, no special triangle: it works every time because the corners themselves rebuild 180°.","<b>Worked example — finding a missing angle:</b> the angles are 50° and 60°, and the third is unknown. Add what you know: 50 + 60 = 110. Subtract from 180: 180 − 110 = <b>70°</b>. The third angle is 70°. Check: 50 + 60 + 70 = 180 ✔.","<b>Second example — a right triangle:</b> one angle is 90° (the square corner) and another is 30°. Missing angle: 180 − 90 − 30 = <b>60°</b>. Useful shortcut: in a right triangle, the two smaller angles always add to 90°.","<b>Exterior angle — kept simple:</b> extend one side of a triangle and the angle formed outside is called an <b>exterior angle</b>. It always equals the sum of the two interior angles on the far side of the triangle (the two that are NOT next to it). Example: far angles 50° and 60° → exterior angle = 110°. It is really the 180° rule in disguise: 180 − 70 = 110 on the straight line, and 50 + 60 = 110 the other way — same answer."],
   check:{q:"A triangle has angles 50° and 60°. What is the third angle?",opts:["70°","110°","50°"],answer:0,why:"Angles in a triangle add to 180°: 180 − 50 − 60 = 70°. ✔"}},
+ {id:"similar-congruent-figures",level:"High School",icon:"🔷",title:"Similar & Congruent Figures",desc:"Same shape, same size — or same shape, scaled. Scale factors and finding a missing side with a proportion.",
+  problem:"Two triangles are similar. The small one has sides 3 and 4; the side matching 3 on the big one is 6. Find the missing side.",steps:["<b>Two words that sound alike but mean different things:</b> <b>Congruent</b> figures are exact copies — same shape AND same size. Two congruent triangles could be stacked perfectly on top of each other. <b>Similar</b> figures have the same shape but NOT the same size — one is a grown or shrunk copy of the other, like a photo and its enlargement.<svg viewBox='0 0 250 112' style='width:100%;max-width:340px;height:auto;display:block;margin:12px auto' role='img' aria-label='Two identical triangles marked congruent, and a larger triangle of the same shape marked similar'><polygon points='20,20 20,72 62,72' fill='#E6F4F0' stroke='#1C2B3A' stroke-width='2.5'/><polygon points='92,20 92,72 134,72' fill='#E6F4F0' stroke='#1C2B3A' stroke-width='2.5'/><polygon points='172,8 172,84 236,84' fill='#FEF3D3' stroke='#1C2B3A' stroke-width='2.5'/><text x='41' y='94' text-anchor='middle' font-size='12.5' font-weight='800' fill='#1C2B3A'>Congruent</text><text x='113' y='94' text-anchor='middle' font-size='12.5' font-weight='800' fill='#1C2B3A'>Congruent</text><text x='204' y='102' text-anchor='middle' font-size='12.5' font-weight='800' fill='#1C2B3A'>Similar (bigger)</text></svg>","<b>The scale factor — the one number that does all the growing:</b> in similar figures, EVERY side is multiplied by the same number, called the <b>scale factor</b>. If the small triangle's sides are 3 and 4 and the matching big sides are 6 and 8, the scale factor is 2 — every side doubled. Nothing is added; everything is <b>multiplied</b>.","<b>The scale factor works both ways:</b> going small → big here multiplies by <b>2</b> (×2). Going back, big → small, multiplies by <b>½</b> — the same fact read in the other direction. A scale factor bigger than 1 grows the figure; a scale factor smaller than 1 shrinks it; a scale factor of exactly 1 keeps the same size — that is congruent.","<b>Worked example — finding a missing side with a proportion:</b> the small triangle has sides 3 and 4. On the big triangle, the side matching 3 is 6, and the side matching 4 is unknown.<svg viewBox='0 0 330 150' style='width:100%;max-width:360px;height:auto;display:block;margin:12px auto' role='img' aria-label='Small right triangle with legs 3 and 4 beside a big right triangle with legs 6 and unknown, twice the size'><polygon points='30,110 30,50 110,110' fill='#E6F4F0' stroke='#1C2B3A' stroke-width='2.5'/><polyline points='30,98 42,98 42,110' fill='none' stroke='#1C2B3A' stroke-width='2'/><polygon points='180,110 180,20 300,110' fill='#FEF3D3' stroke='#1C2B3A' stroke-width='2.5'/><polyline points='180,92 198,92 198,110' fill='none' stroke='#1C2B3A' stroke-width='2'/><text x='16' y='84' font-size='15' font-weight='800' fill='#1C2B3A'>3</text><text x='70' y='128' text-anchor='middle' font-size='15' font-weight='800' fill='#1C2B3A'>4</text><text x='164' y='68' font-size='15' font-weight='800' fill='#1C2B3A'>6</text><text x='240' y='128' text-anchor='middle' font-size='15' font-weight='800' fill='#1C2B3A'>?</text><text x='70' y='146' text-anchor='middle' font-size='12.5' font-weight='700' fill='#1C2B3A'>Small</text><text x='240' y='146' text-anchor='middle' font-size='12.5' font-weight='700' fill='#1C2B3A'>Big</text></svg>Write the matching sides as a proportion: <b>3/6 = 4/?</b>. First find the scale factor from the pair you know: 6 ÷ 3 = <b>2</b>. Then multiply the other small side by that same factor: 4 × 2 = <b>8</b>. The missing side is <b>8</b>. (Check with the proportion: 3/6 = 1/2 and 4/8 = 1/2 — equal. ✔)","<b>The common mistake — adding instead of multiplying:</b> it is tempting to say “3 became 6, that's +3, so 4 becomes 4 + 3 = 7.” That is <b>wrong</b> — similar figures do not grow by adding the same amount to every side; they grow by <b>multiplying</b> every side by the same factor. 3 → 6 is ×2, so 4 → 8, never 7. If you added, the shape itself would warp — a long side and a short side would grow by the same amount and stop matching.","<b>Second example — shrinking:</b> a big rectangle has a side of 10, and the scale factor big → small is ½. The matching small side is 10 × ½ = <b>5</b>. Same rule, other direction: one factor, multiplied, every side."],
+  check:{q:"Two similar triangles: the small sides are 3 and 5, and the side matching 3 on the big one is 9. What is the missing side?",opts:["15","11","7"],answer:0,why:"Scale factor: 9 ÷ 3 = 3. Multiply — don't add: 5 × 3 = 15. (11 would be adding 6 — the classic mistake.) ✔"}},
+ {id:"coordinate-geometry",level:"High School",icon:"📍",title:"Coordinate Geometry",desc:"Distance between two points — honestly just Pythagoras — and the midpoint, which is just an average.",
+  problem:"Find the distance between (1, 2) and (4, 6), and the midpoint of (1, 2) and (5, 6).",steps:["<b>Points on a grid:</b> a point is written <b>(x, y)</b> — x is how far ACROSS from the origin (0, 0), y is how far UP. So (1, 2) sits 1 across and 2 up; (4, 6) sits 4 across and 6 up. <b>Distance</b> asks: how long is the straight line between them?","<b>Distance — using Pythagoras, honestly:</b> draw a right triangle between the two points: go straight across from (1, 2) to (4, 2), then straight up to (4, 6). The distance you want is that triangle's hypotenuse.<svg viewBox='0 0 210 182' style='width:100%;max-width:320px;height:auto;display:block;margin:12px auto' role='img' aria-label='Grid with points A (1, 2) and B (4, 6), a right triangle between them with horizontal change 3, vertical change 4, and distance 5'><g stroke='#C9D4DE' stroke-width='1'><line x1='30' y1='10' x2='30' y2='150'/><line x1='50' y1='10' x2='50' y2='150'/><line x1='70' y1='10' x2='70' y2='150'/><line x1='90' y1='10' x2='90' y2='150'/><line x1='110' y1='10' x2='110' y2='150'/><line x1='130' y1='10' x2='130' y2='150'/><line x1='150' y1='10' x2='150' y2='150'/><line x1='170' y1='10' x2='170' y2='150'/><line x1='190' y1='10' x2='190' y2='150'/><line x1='30' y1='150' x2='190' y2='150'/><line x1='30' y1='130' x2='190' y2='130'/><line x1='30' y1='110' x2='190' y2='110'/><line x1='30' y1='90' x2='190' y2='90'/><line x1='30' y1='70' x2='190' y2='70'/><line x1='30' y1='50' x2='190' y2='50'/><line x1='30' y1='30' x2='190' y2='30'/><line x1='30' y1='10' x2='190' y2='10'/></g><line x1='50' y1='110' x2='110' y2='110' stroke='#E85D3F' stroke-width='2.5' stroke-dasharray='5 4'/><line x1='110' y1='110' x2='110' y2='30' stroke='#E85D3F' stroke-width='2.5' stroke-dasharray='5 4'/><line x1='50' y1='110' x2='110' y2='30' stroke='#0E7C6B' stroke-width='3.5'/><circle cx='50' cy='110' r='5' fill='#1C2B3A'/><circle cx='110' cy='30' r='5' fill='#1C2B3A'/><text x='30' y='128' font-size='13' font-weight='800' fill='#1C2B3A'>A (1, 2)</text><text x='118' y='26' font-size='13' font-weight='800' fill='#1C2B3A'>B (4, 6)</text><text x='80' y='126' text-anchor='middle' font-size='13' font-weight='800' fill='#E85D3F'>Δx = 3</text><text x='118' y='74' font-size='13' font-weight='800' fill='#E85D3F'>Δy = 4</text><text x='58' y='62' font-size='14' font-weight='800' fill='#0E7C6B'>5</text><text x='30' y='168' font-size='11.5' font-weight='700' fill='#1C2B3A'>origin (0, 0) is the bottom-left corner</text></svg>The across-change is Δx = 4 − 1 = <b>3</b>. The up-change is Δy = 6 − 2 = <b>4</b>. Now Pythagoras: distance² = 3² + 4² = 9 + 16 = 25, so distance = √25 = <b>5</b>. Nothing new — it is the 3-4-5 triangle wearing a grid.","<b>The distance formula — the same idea, written formally:</b> <b>d = √((x₂ − x₁)² + (y₂ − y₁)²)</b>. Read it slowly and it says exactly what we just did: subtract the x's (that is Δx), subtract the y's (that is Δy), square both, add, and take the square root. The formula is not a new rule to memorise — it is Pythagoras with the points' names written in.","<b>Midpoint — the average of the two points:</b> the midpoint is the point exactly halfway between two points. Because halfway means <b>average</b>, you average the x's and average the y's: midpoint = ((x₁ + x₂)/2, (y₁ + y₂)/2). For (1, 2) and (5, 6): x: (1 + 5) ÷ 2 = <b>3</b>; y: (2 + 6) ÷ 2 = <b>4</b>. The midpoint is <b>(3, 4)</b> — halfway across and halfway up, which you can see on the grid.","<b>Second example — when the answer is not whole:</b> the distance from (0, 0) to (1, 1): Δx = 1, Δy = 1, so distance² = 1 + 1 = 2 and distance = √2. √2 is not a whole number and never becomes a tidy decimal, so we write <b>√2 ≈ 1.41</b> — the √2 is the exact answer, and 1.41 is an approximation, honestly labelled with ≈. Watch for that ≈ whenever a root does not come out whole.","<b>The common mistake:</b> adding the changes — 3 + 4 = 7 — instead of squaring them. The straight-line distance is always <b>shorter</b> than walking across-then-up, which is exactly why Pythagoras (5) beats the walking total (7). If your distance comes out equal to Δx + Δy, you walked the corner instead of cutting across it."],
+  check:{q:"What is the distance between (0, 0) and (6, 8)?",opts:["10","14","48"],answer:0,why:"Δx = 6, Δy = 8: 6² + 8² = 36 + 64 = 100, and √100 = 10. (14 is just 6 + 8 — walking the corner.) ✔"}},
+ {id:"transformations",level:"High School",icon:"🔄",title:"Transformations",desc:"The four ways a figure can move — slide, flip, turn, and grow or shrink — and what each move keeps the same.",
+  problem:"Point (2, 3) slides 3 right and 1 up. Where does it land?",steps:["<b>A transformation is a move:</b> you take a figure and move it by a rule, and every point of the figure follows the same rule. There are four basic moves, and each has a plain name and a formal name.","<b>The four moves:</b> a <b>slide</b> (translation) pushes the figure in a straight line — every point moves the same distance in the same direction. A <b>flip</b> (reflection) mirrors the figure over a line, like a reflection in water. A <b>turn</b> (rotation) spins the figure around a fixed point, like a hand on a clock. A <b>grow/shrink</b> (dilation) makes the figure bigger or smaller from a centre point, keeping its shape.<svg viewBox='0 0 340 118' style='width:100%;max-width:380px;height:auto;display:block;margin:12px auto' role='img' aria-label='Four small before and after pictures: a triangle sliding right, flipping over a dashed mirror line, turning, and growing bigger'><polygon points='8,72 8,44 32,72' fill='#DCE9E4' stroke='#8AA79B' stroke-width='2'/><polygon points='46,72 46,44 70,72' fill='#E6F4F0' stroke='#0E7C6B' stroke-width='2.5'/><text x='39' y='102' text-anchor='middle' font-size='12.5' font-weight='800' fill='#1C2B3A'>Slide</text><polygon points='92,72 92,44 116,72' fill='#DCE9E4' stroke='#8AA79B' stroke-width='2'/><line x1='128' y1='30' x2='128' y2='80' stroke='#E85D3F' stroke-width='2' stroke-dasharray='4 3'/><polygon points='164,72 164,44 140,72' fill='#FEF3D3' stroke='#1C2B3A' stroke-width='2.5'/><text x='128' y='102' text-anchor='middle' font-size='12.5' font-weight='800' fill='#1C2B3A'>Flip</text><polygon points='182,72 182,44 206,72' fill='#DCE9E4' stroke='#8AA79B' stroke-width='2'/><polygon points='224,44 252,44 252,72' fill='#FDECE7' stroke='#1C2B3A' stroke-width='2.5'/><text x='217' y='102' text-anchor='middle' font-size='12.5' font-weight='800' fill='#1C2B3A'>Turn</text><polygon points='266,72 266,54 284,72' fill='#DCE9E4' stroke='#8AA79B' stroke-width='2'/><polygon points='296,72 296,30 330,72' fill='#E6F4F0' stroke='#0E7C6B' stroke-width='2.5'/><text x='298' y='102' text-anchor='middle' font-size='12.5' font-weight='800' fill='#1C2B3A'>Grow / Shrink</text></svg>","<b>Slides in coordinates — the rule:</b> sliding changes the point's numbers in a simple way: <b>right adds to x, left subtracts from x; up adds to y, down subtracts from y</b>. Nothing else about the point changes.","<b>Worked example:</b> point (2, 3) slides <b>3 right</b> and <b>1 up</b>. Right adds to x: 2 + 3 = 5. Up adds to y: 3 + 1 = 4. The point lands at <b>(5, 4)</b>. Every point of a whole figure slides by these same amounts, so the figure arrives un-stretched and un-turned — just somewhere new.","<b>What stays the same in each move:</b> slide, flip and turn are <b>rigid</b> moves — the figure's <b>size and shape both stay exactly the same</b>, so the before and after figures are <b>congruent</b>. (A flip does reverse left and right — the mirror image cannot be slid on top of the original — but its size and shape are untouched.) A dilation is different: the <b>shape</b> stays the same but the <b>size</b> changes, so before and after are <b>similar</b>, not congruent — a dilation is exactly the scale-factor move from the Similar &amp; Congruent lesson.","<b>Second example:</b> point (5, 4) slides <b>2 left</b> and <b>3 down</b>. Left subtracts from x: 5 − 2 = 3. Down subtracts from y: 4 − 3 = 1. It lands at <b>(3, 1)</b>. Same rule, other directions."],
+  check:{q:"Point (1, 2) slides 4 right and 3 up. Where does it land?",opts:["(5, 5)","(4, 3)","(5, 2)"],answer:0,why:"Right adds to x: 1 + 4 = 5. Up adds to y: 2 + 3 = 5. It lands at (5, 5). ✔"}},
  {id:"graphing",level:"High School",icon:"📈",title:"Graphing Lines",desc:"y = mx + b finally explained: where the line starts, and how steep it climbs.",
   problem:"Graph: y = 2x + 1",steps:["<b>The +1 (b)</b> is where the line crosses the y-axis: start at <b>(0, 1)</b>.","<b>The 2 (m)</b> is the slope: go up 2, right 1, each step.","<b>Plot points:</b> (0,1), (1,3), (2,5) — then draw the line through them.","<b>Check:</b> at x = 2, y = 2×2 + 1 = 5. ✔ On the line!"],
   check:{q:"In y = 3x − 2, where does the line cross the y-axis?",opts:["3","−2","2"],answer:1,why:"The b value is −2, so it crosses at (0, −2). ✔"}},
@@ -1108,7 +1117,7 @@ function botAnswer(title,steps,answer,lessonId){
 }
 addMsg("👋 <b>Hello! I’m your Math Helper.</b> Type a problem below — like <b>2/3 + 1/4</b>, <b>3x + 5 = 20</b>, or <b>25% of 80</b> — or tap an example, and I’ll solve it step by step. You can also type a topic word like <b>fractions</b> and I’ll open the right lesson.","bot");
 
-var examples=["1/2 + 1/3","3/4 − 1/6","2/3 × 3/5","2x + 6 = 14","20% of 50","96 / 4","3 + 4 × 2","√144","2^5","Hypotenuse: legs 3 and 4","Pythagoras: hypotenuse 10, leg 6","Round 4,672 to nearest hundred","1/2 divided by 1/4","Solve 3x + 5 = 20","x + y = 10, x − y = 2","Factor x^2 + 5x + 6","Solve x^2 - 3x - 4 = 0","Area of a circle, radius 5","Volume of a box 3 by 4 by 5"];
+var examples=["1/2 + 1/3","3/4 − 1/6","2/3 × 3/5","2x + 6 = 14","20% of 50","96 / 4","3 + 4 × 2","√144","2^5","Hypotenuse: legs 3 and 4","Pythagoras: hypotenuse 10, leg 6","Round 4,672 to nearest hundred","1/2 divided by 1/4","Solve 3x + 5 = 20","x + y = 10, x − y = 2","Factor x^2 + 5x + 6","Solve x^2 - 3x - 4 = 0","Area of a circle, radius 5","Volume of a box 3 by 4 by 5","Distance between (1, 2) and (4, 6)","Midpoint of (1, 2) and (5, 6)"];
 var chipsEl=document.getElementById("helperChips");
 examples.forEach(function(ex){
   var b=document.createElement("button");b.type="button";b.className="hchip";b.textContent=ex;
@@ -1895,6 +1904,75 @@ function solveTriangleMissing(a,b){
    "Answer: the third angle is "+fmtNum(third)+"°","triangle-types");
 }
 /* STAGED-FUNCTIONS-END */
+/* STAGED2-FUNCTIONS-START — Stage D Part 2 skills: similar figures (missing side
+   via one scale factor), coordinate geometry (distance & midpoint), and
+   translations of a point. Pure deterministic helpers first (the accuracy
+   self-test checks these directly), then the Guide-Me solvers. */
+function scaleFactorOf(small,big){return big/small;}
+function similarMissingSide(smallMatch,smallOther,bigMatch){return smallOther*(bigMatch/smallMatch);}
+function scaleApply(factor,side){return factor*side;}
+function pointDistance(x1,y1,x2,y2){var dx=x2-x1,dy=y2-y1;return Math.sqrt(dx*dx+dy*dy);}
+function pointMidpoint(x1,y1,x2,y2){return [(x1+x2)/2,(y1+y2)/2];}
+function translatePoint(x,y,dx,dy){return [x+dx,y+dy];}
+function fmtFactor(f){
+  if(Math.abs(f-0.5)<1e-9)return "½";
+  if(Math.abs(f-1/3)<1e-9)return "⅓";
+  if(Math.abs(f-2/3)<1e-9)return "⅔";
+  if(Math.abs(f-0.25)<1e-9)return "¼";
+  if(Math.abs(f-0.75)<1e-9)return "¾";
+  return fmtNum(f);
+}
+function ptStr(x,y){return "("+fmtNum(x)+", "+fmtNum(y)+")";}
+function sqTerm(v){return v<0?"("+fmtNum(v)+")":fmtNum(v);}
+function solveSimilarProportion(smallMatch,smallOther,bigMatch){
+  var k=scaleFactorOf(smallMatch,bigMatch),missing=similarMissingSide(smallMatch,smallOther,bigMatch);
+  botAnswer("Similar figures — find the missing side",
+   ["The two figures are <b>similar</b>: same shape, and every side grows by the <b>same scale factor</b> — you multiply, never add.",
+    "Find the scale factor from the matching sides you know: "+fmtNum(smallMatch)+" → "+fmtNum(bigMatch)+". Scale factor = "+fmtNum(bigMatch)+" ÷ "+fmtNum(smallMatch)+" = <b>"+fmtFactor(k)+"</b>. (Small → big multiplies by "+fmtFactor(k)+"; big → small multiplies by "+fmtFactor(1/k)+").",
+    "As a proportion: "+fmtNum(smallMatch)+"/"+fmtNum(bigMatch)+" = "+fmtNum(smallOther)+"/? — the missing side sits under "+fmtNum(smallOther)+", so ? = "+fmtNum(smallOther)+" × "+fmtFactor(k)+".",
+    "Multiply: "+fmtNum(smallOther)+" × "+fmtFactor(k)+" = <b>"+fmtNum(missing)+"</b>.",
+    "<b>Check:</b> "+fmtNum(smallMatch)+" × "+fmtFactor(k)+" = "+fmtNum(bigMatch)+" ✔ and "+fmtNum(smallOther)+" × "+fmtFactor(k)+" = "+fmtNum(missing)+" — both sides grew by the same factor. (Adding instead — "+fmtNum(smallOther)+" + "+fmtNum(bigMatch-smallMatch)+" — is the classic mistake.)"],
+   "Answer: the missing side is "+fmtNum(missing),"similar-congruent-figures");
+}
+function solveSimilarScale(factor,side){
+  var res=scaleApply(factor,side);
+  botAnswer("Similar figures — using the scale factor",
+   ["A <b>scale factor</b> tells you how every side of a similar figure grows or shrinks — and it always <b>multiplies</b>, never adds.",
+    "Scale factor "+fmtFactor(factor)+", side "+fmtNum(side)+": multiply: "+fmtNum(side)+" × "+fmtFactor(factor)+" = <b>"+fmtNum(res)+"</b>.",
+    (factor>1?"The scale factor is above 1, so the figure is getting <b>bigger</b>.":(factor<1?"The scale factor is below 1, so the figure is getting <b>smaller</b> — multiplying by "+fmtFactor(factor)+" shrinks every side.":"A scale factor of exactly 1 keeps the figure the same size — the figures are <b>congruent</b>.")),
+    "<b>Check:</b> the new side ÷ the old side = "+fmtNum(res)+" ÷ "+fmtNum(side)+" = "+fmtFactor(factor)+" — the scale factor itself. ✔"],
+   "Answer: the new side is "+fmtNum(res),"similar-congruent-figures");
+}
+function solveDistance(x1,y1,x2,y2){
+  var dx=x2-x1,dy=y2-y1,sum=dx*dx+dy*dy,info=rootInfo(sum);
+  botAnswer("Distance between "+ptStr(x1,y1)+" and "+ptStr(x2,y2),
+   ["Distance is the <b>straight line</b> between the two points. Build a right triangle — go across, then up — and the distance is its hypotenuse: this is Pythagoras on a grid.",
+    "Across: Δx = "+fmtNum(x2)+" − "+fmtNum(x1)+" = <b>"+fmtNum(dx)+"</b>. Up: Δy = "+fmtNum(y2)+" − "+fmtNum(y1)+" = <b>"+fmtNum(dy)+"</b>.",
+    "Square and add (a² + b² = c²): "+sqTerm(dx)+"² + "+sqTerm(dy)+"² = "+fmtNum(dx*dx)+" + "+fmtNum(dy*dy)+" = <b>"+fmtNum(sum)+"</b>.",
+    "Take the square root: distance = √"+fmtNum(sum)+(info.exact?" = <b>"+info.text+"</b>.":" ≈ <b>"+info.root.toFixed(2)+"</b> — the exact answer is √"+fmtNum(sum)+"; the decimal is rounded to 2 places and honestly marked ≈."),
+    "That is all the distance formula d = √((x₂ − x₁)² + (y₂ − y₁)²) says — Pythagoras written formally."],
+   info.exact?("Answer: the distance is "+info.text):("Answer: the distance is "+info.text+" (rounded to 2 decimal places)"),"coordinate-geometry");
+}
+function solveMidpoint(x1,y1,x2,y2){
+  var mp=pointMidpoint(x1,y1,x2,y2);
+  botAnswer("Midpoint of "+ptStr(x1,y1)+" and "+ptStr(x2,y2),
+   ["The midpoint is the point <b>exactly halfway</b> between the two — so it is the <b>average</b> of the two points, one coordinate at a time.",
+    "Average the x's: ("+fmtNum(x1)+" + "+fmtNum(x2)+") ÷ 2 = "+fmtNum(x1+x2)+" ÷ 2 = <b>"+fmtNum(mp[0])+"</b>.",
+    "Average the y's: ("+fmtNum(y1)+" + "+fmtNum(y2)+") ÷ 2 = "+fmtNum(y1+y2)+" ÷ 2 = <b>"+fmtNum(mp[1])+"</b>.",
+    "Put them together as (x, y): <b>"+ptStr(mp[0],mp[1])+"</b> — halfway across and halfway up. ✔"],
+   "Answer: the midpoint is "+ptStr(mp[0],mp[1]),"coordinate-geometry");
+}
+function solveTranslate(x,y,dx,dy){
+  var tp=translatePoint(x,y,dx,dy),steps=[];
+  steps.push("A <b>slide (translation)</b> moves a point without turning or stretching it: <b>right/left changes x</b>, <b>up/down changes y</b>. The point keeps its size and shape — only its position changes.");
+  if(dx>0)steps.push("Right "+fmtNum(dx)+": x grows: "+fmtNum(x)+" + "+fmtNum(dx)+" = <b>"+fmtNum(tp[0])+"</b>.");
+  if(dx<0)steps.push("Left "+fmtNum(-dx)+": x shrinks: "+fmtNum(x)+" − "+fmtNum(-dx)+" = <b>"+fmtNum(tp[0])+"</b>.");
+  if(dy>0)steps.push("Up "+fmtNum(dy)+": y grows: "+fmtNum(y)+" + "+fmtNum(dy)+" = <b>"+fmtNum(tp[1])+"</b>.");
+  if(dy<0)steps.push("Down "+fmtNum(-dy)+": y shrinks: "+fmtNum(y)+" − "+fmtNum(-dy)+" = <b>"+fmtNum(tp[1])+"</b>.");
+  steps.push("New point: <b>"+ptStr(tp[0],tp[1])+"</b>. Check: x moved by "+(dx>=0?"+":"")+fmtNum(dx)+" and y moved by "+(dy>=0?"+":"")+fmtNum(dy)+" — exactly the slide you asked for. ✔");
+  botAnswer("Sliding the point "+ptStr(x,y),steps,"Answer: the point lands at "+ptStr(tp[0],tp[1]),"transformations");
+}
+/* STAGED2-FUNCTIONS-END */
 /* Safe arithmetic evaluator (no eval): + - * / parentheses, ^, decimals */
 function evalExpr(src){
   var tokens=[],i=0,s=src.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");
@@ -1940,6 +2018,50 @@ function runHelper(raw){
     var ptp=topicById("pythagorean-theorem");
     if(ptp){botAnswer("Let’s learn: "+ptp.title,["You asked about the <b>Pythagorean theorem</b> — a² + b² = c² for right triangles.","Give me two sides and I’ll find the third — try <b>legs 3 and 4</b>, or <b>hypotenuse 10, leg 6</b>. Or tap below to open the full lesson."],"",ptp.id);return;}
   }
+  /* STAGE D PART 2 dispatch — similar figures, distance, midpoint, translations.
+     Every pattern requires its own keyword (similar / scale factor / distance /
+     midpoint / a point that moves), so inputs the existing engines handle are
+     never hijacked. Placed BEFORE the Stage D Part 1 dispatch so that
+     "similar triangles 3 4 and 6" is not mistaken for a triangle-angle question. */
+  (function(){
+    var pts=[],pm2,ptRe=/\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)/g;
+    while((pm2=ptRe.exec(s))!==null){pts.push([parseFloat(pm2[1]),parseFloat(pm2[2])]);}
+    if(/distance/.test(low)&&pts.length>=2){solveDistance(pts[0][0],pts[0][1],pts[1][0],pts[1][1]);window.__stagedHandled=true;return;}
+    if(/midpoint/.test(low)&&pts.length>=2){solveMidpoint(pts[0][0],pts[0][1],pts[1][0],pts[1][1]);window.__stagedHandled=true;return;}
+    if(pts.length>=1&&/(moves?|slides?|sliding|translate|translation|shifts?|shifted)/.test(low)){
+      var dx=0,dy=0,dm;
+      if(dm=low.match(/(\d+(?:\.\d+)?)\s*(?:to the\s*)?right/))dx=parseFloat(dm[1]);
+      else if(dm=low.match(/right\s*(?:by\s*)?(\d+(?:\.\d+)?)/))dx=parseFloat(dm[1]);
+      if(dm=low.match(/(\d+(?:\.\d+)?)\s*(?:to the\s*)?left/))dx=-parseFloat(dm[1]);
+      else if(dm=low.match(/left\s*(?:by\s*)?(\d+(?:\.\d+)?)/))dx=-parseFloat(dm[1]);
+      if(dm=low.match(/(\d+(?:\.\d+)?)\s*up\b/))dy=parseFloat(dm[1]);
+      else if(dm=low.match(/up\s*(?:by\s*)?(\d+(?:\.\d+)?)/))dy=parseFloat(dm[1]);
+      if(dm=low.match(/(\d+(?:\.\d+)?)\s*down\b/))dy=-parseFloat(dm[1]);
+      else if(dm=low.match(/down\s*(?:by\s*)?(\d+(?:\.\d+)?)/))dy=-parseFloat(dm[1]);
+      if(dx!==0||dy!==0){solveTranslate(pts[0][0],pts[0][1],dx,dy);window.__stagedHandled=true;return;}
+    }
+    if(/similar/.test(low)||/scale factor/.test(low)){
+      var sfM=low.match(/scale factor\s*(?:of\s*)?(\d+\s*\/\s*\d+|\d+(?:\.\d+)?)/);
+      if(sfM){
+        var fStr=sfM[1].replace(/\s+/g,""),factor;
+        if(fStr.indexOf("/")>-1){var fp=fStr.split("/");factor=parseFloat(fp[0])/parseFloat(fp[1]);}
+        else factor=parseFloat(fStr);
+        var sideM=low.match(/side\s*(?:of|is|=|:)?\s*(\d+(?:\.\d+)?)/);
+        if(sideM&&isFinite(factor)&&factor>0){solveSimilarScale(factor,parseFloat(sideM[1]));window.__stagedHandled=true;return;}
+        var restNums=low.replace(sfM[0],"").match(/\d+(?:\.\d+)?/g);
+        if(restNums&&restNums.length>=1&&isFinite(factor)&&factor>0){solveSimilarScale(factor,parseFloat(restNums[restNums.length-1]));window.__stagedHandled=true;return;}
+      }
+      var sNums=low.match(/\d+(?:\.\d+)?/g);
+      if(sNums&&sNums.length>=3){solveSimilarProportion(parseFloat(sNums[0]),parseFloat(sNums[1]),parseFloat(sNums[2]));window.__stagedHandled=true;return;}
+      if(/\d/.test(low)){
+        botAnswer("Similar figures — let’s set it up",
+         ["For <b>similar</b> figures, every side grows or shrinks by one <b>scale factor</b> — multiply, never add.","Give me either the <b>scale factor and a side</b> — try <b>scale factor 2, side 5</b> — or <b>three sides</b>: two from the small figure and the matching one from the big figure — try <b>similar triangles 3 4 and 6 find the missing side</b>."],
+         "","similar-congruent-figures");
+        window.__stagedHandled=true;return;
+      }
+    }
+  })();
+  if(window.__stagedHandled){window.__stagedHandled=false;return;}
   /* STAGE D dispatch — circles, volume & surface area, missing triangle angles.
      Every pattern requires a geometry keyword (circle / box / cube / cylinder /
      triangle), so inputs the existing engines handle are never hijacked. */
@@ -2069,7 +2191,7 @@ function runHelper(raw){
     }
   }
   /* Topic words → open lesson suggestion */
-  var topicWords=[["fraction","fractions-add"],["count","counting"],["multiply","multiplication"],["times table","multiplication"],["money","money-time"],["time","money-time"],["clock","money-time"],["division","long-division"],["divide","long-division"],["negative","negative-numbers"],["ratio","ratios"],["proportion","ratios"],["percent","percents-number"],["decimal","decimals-percents"],["equation","first-equations"],["algebra","algebra"],["angle","geometry"],["geometry","geometry"],["graph","graphing"],["exponent","exponents"],["root","exponents"],["pemdas","pemdas"],["order of operations","pemdas"],["word problem","word-problems"]];
+  var topicWords=[["fraction","fractions-add"],["count","counting"],["multiply","multiplication"],["times table","multiplication"],["money","money-time"],["time","money-time"],["clock","money-time"],["division","long-division"],["divide","long-division"],["negative","negative-numbers"],["ratio","ratios"],["proportion","ratios"],["percent","percents-number"],["decimal","decimals-percents"],["equation","first-equations"],["algebra","algebra"],["angle","geometry"],["geometry","geometry"],["graph","graphing"],["exponent","exponents"],["root","exponents"],["pemdas","pemdas"],["order of operations","pemdas"],["word problem","word-problems"],["similar","similar-congruent-figures"],["congruent","similar-congruent-figures"],["midpoint","coordinate-geometry"],["coordinate","coordinate-geometry"],["distance","coordinate-geometry"],["transformation","transformations"],["translation","transformations"],["reflection","transformations"],["rotation","transformations"],["dilation","transformations"]];
   if(!/[0-9]/.test(s)){
     for(var ti=0;ti<topicWords.length;ti++){if(low.indexOf(topicWords[ti][0])>-1){var tp=topicById(topicWords[ti][1]);botAnswer("Let’s learn: "+tp.title,["You asked about <b>"+esc(topicWords[ti][0])+"</b> — that’s a full lesson on Math Steps.","Tap below to open it: teaching first, then worked steps, then a check question."],"",tp.id);return;}}
   }
@@ -2106,7 +2228,7 @@ function runHelper(raw){
     }catch(e){/* fall through */}
   }
   botAnswer("Let’s set that one up together",
-   ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17","<b>Percents:</b> 25% of 80","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","<b>Rounding & factors:</b> round 4,672 to the nearest hundred · GCF of 12 and 18 · LCM of 4 and 6","<b>Decimals & mixed numbers:</b> 3.5 + 1.25 · 2.4 x 3 · 7.5 / 3 · 7/4 as a mixed number · 2 1/3 as an improper fraction · 1/2 divided by 1/4","<b>Algebra family:</b> solve 2x + 3 = x + 9 · solve x + 4 &gt; 7 · -2x ≤ 8 · |x| = 5 · |x - 2| = 3 · x + y = 10, x - y = 2 · f(x) = 2x + 1, f(3)","<b>Powers, polynomials &amp; quadratics:</b> x^2 * x^3 · (x^2)^3 · x^-2 · write 4500000 in scientific notation · 3.2 x 10^-4 as a normal number · (2x + 3) + (x + 5) · (x + 2)(x + 3) · factor x^2 + 5x + 6 · factor 6x + 9 · solve x^2 + 5x + 6 = 0 · use the quadratic formula for x^2 - 3x - 4 = 0","<b>Geometry:</b> circumference of a circle radius 5 · area of a circle with diameter 10 · circle r=3 area · volume of a box 3 by 4 by 5 · surface area of a box 3 4 5 · volume of a cylinder radius 2 height 7 · triangle angles 50 and 60 find the third","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
+   ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17","<b>Percents:</b> 25% of 80","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","<b>Rounding & factors:</b> round 4,672 to the nearest hundred · GCF of 12 and 18 · LCM of 4 and 6","<b>Decimals & mixed numbers:</b> 3.5 + 1.25 · 2.4 x 3 · 7.5 / 3 · 7/4 as a mixed number · 2 1/3 as an improper fraction · 1/2 divided by 1/4","<b>Algebra family:</b> solve 2x + 3 = x + 9 · solve x + 4 &gt; 7 · -2x ≤ 8 · |x| = 5 · |x - 2| = 3 · x + y = 10, x - y = 2 · f(x) = 2x + 1, f(3)","<b>Powers, polynomials &amp; quadratics:</b> x^2 * x^3 · (x^2)^3 · x^-2 · write 4500000 in scientific notation · 3.2 x 10^-4 as a normal number · (2x + 3) + (x + 5) · (x + 2)(x + 3) · factor x^2 + 5x + 6 · factor 6x + 9 · solve x^2 + 5x + 6 = 0 · use the quadratic formula for x^2 - 3x - 4 = 0","<b>Geometry:</b> circumference of a circle radius 5 · area of a circle with diameter 10 · circle r=3 area · volume of a box 3 by 4 by 5 · surface area of a box 3 4 5 · volume of a cylinder radius 2 height 7 · triangle angles 50 and 60 find the third · similar triangles 3 4 and 6 find the missing side · scale factor 2, side 5 · distance between (1, 2) and (4, 6) · midpoint of (1, 2) and (5, 6) · point (2, 3) moves 3 right and 1 up","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
 }
 document.getElementById("helperForm").addEventListener("submit",function(e){e.preventDefault();runHelper(hInput.value);hInput.value="";});
 
@@ -2348,7 +2470,18 @@ document.getElementById("runTests").addEventListener("click",function(){
   ["Cube surface area: side 2 → 24",cubeSurfaceArea(2)===24],
   ["Cylinder volume: r = 2, h = 7 → 28π ≈ 87.96",Math.abs(cylinderVolume(2,7)-87.96452)<1e-9&&(Math.round(cylinderVolume(2,7)*100)/100).toFixed(2)==="87.96"],
   ["Triangle missing angle: 50° + 60° → 70°",triangleThirdAngle(50,60)===70&&50+60+triangleThirdAngle(50,60)===180],
-  ["Triangle missing angle: 90° + 30° → 60°",triangleThirdAngle(90,30)===60&&90+30+triangleThirdAngle(90,30)===180]];
+  ["Triangle missing angle: 90° + 30° → 60°",triangleThirdAngle(90,30)===60&&90+30+triangleThirdAngle(90,30)===180],
+  ["Similar figures: 3→6 scale factor is 2, missing side 4 → 8",scaleFactorOf(3,6)===2&&similarMissingSide(3,4,6)===8&&3*(6/3)===6&&4*(6/3)===8],
+  ["Similar figures: scale factor 2, side 5 → 10",scaleApply(2,5)===10],
+  ["Similar figures: scale factor ½, side 8 → 4",scaleApply(0.5,8)===4],
+  ["Similar figures: scale factor 3, sides 3 & 5 → 9 & 15",similarMissingSide(3,5,9)===15&&scaleFactorOf(3,9)===3],
+  ["Distance: (1, 2) to (4, 6) = 5",pointDistance(1,2,4,6)===5&&3*3+4*4===25],
+  ["Distance: (0, 0) to (6, 8) = 10",pointDistance(0,0,6,8)===10&&6*6+8*8===100],
+  ["Distance: (0, 0) to (1, 1) = √2 ≈ 1.41 (labelled approximation)",Math.abs(pointDistance(0,0,1,1)-Math.SQRT2)<1e-9&&Math.round(pointDistance(0,0,1,1)*100)/100===1.41],
+  ["Midpoint: (1, 2) and (5, 6) → (3, 4)",(function(){var mp=pointMidpoint(1,2,5,6);return mp[0]===3&&mp[1]===4&&(1+5)/2===3&&(2+6)/2===4;})()],
+  ["Midpoint: (0, 0) and (3, 5) → (1.5, 2.5)",(function(){var mp=pointMidpoint(0,0,3,5);return mp[0]===1.5&&mp[1]===2.5;})()],
+  ["Translation: (2, 3) + 3 right, 1 up → (5, 4)",(function(){var tp=translatePoint(2,3,3,1);return tp[0]===5&&tp[1]===4;})()],
+  ["Translation: (5, 4) + 2 left, 3 down → (3, 1)",(function(){var tp=translatePoint(5,4,-2,-3);return tp[0]===3&&tp[1]===1;})()]];
   var passed=tests.filter(function(t){return t[1];}).length;
   document.getElementById("testResults").innerHTML=tests.map(function(t){return '<div class="test-row"><span>'+t[0]+'</span><span class="'+(t[1]?"pass":"fail")+'">'+(t[1]?"PASS":"FAIL")+'</span></div>';}).join("")+'<p style="font-weight:800;margin-top:10px">'+passed+" / "+tests.length+" accuracy tests passed in your browser just now.</p>";
 });
