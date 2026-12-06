@@ -252,6 +252,40 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 .mode-toggle button{min-height:44px;padding:9px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-weight:700}
 .mode-toggle button.on{background:#fff;color:#1C2B3A}
 @media(prefers-color-scheme:dark){.mode-toggle button{border-color:var(--line);color:var(--ink)}.mode-toggle button.on{background:var(--teal);color:#fff}}
+/* ===== Saved Notes + Games ===== */
+.note-title-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.note-title-row input{flex:1;min-width:200px;min-height:50px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:16px;font-family:inherit;background:var(--surface);color:var(--ink)}
+.saved-list{display:grid;gap:10px;margin-top:12px}
+.saved-item{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left}
+.saved-item-main{flex:1;min-width:160px}
+.saved-item-main b{display:block;font-size:16.5px;line-height:1.3}
+.saved-item-main span{font-size:13.5px;color:var(--muted)}
+.saved-empty{border:1.5px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted);background:var(--bg)}
+.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.game-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.game-card.wide{grid-column:1/-1}
+.game-card h3{font-size:22px;margin-bottom:4px}
+.game-card p{color:var(--muted);margin:0 0 12px;font-size:15px}
+.game-meta{display:flex;gap:14px;flex-wrap:wrap;font-weight:700;font-size:14.5px;color:var(--muted);margin-bottom:10px}
+.game-q{font-size:30px;font-weight:800;text-align:center;margin:14px 0;background:var(--surface2);border-radius:14px;padding:18px 10px}
+.game-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.game-choice{min-height:58px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:20px;color:var(--ink)}
+.game-choice:hover{border-color:var(--teal)}
+.game-choice.right{border-color:var(--good);background:var(--teal-soft)}
+.game-choice.wrong{border-color:var(--bad);background:var(--coral-soft)}
+.match-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.match-card{min-height:84px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:18px;color:var(--ink);padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.match-card.sel{border-color:var(--mustard);background:var(--mustard-soft)}
+.match-card.matched{border-color:var(--good);background:var(--teal-soft);opacity:.92}
+.match-bar{display:flex;width:100%;max-width:86px;height:16px;border:2px solid var(--ink);border-radius:5px;overflow:hidden}
+.match-bar span{flex:1;border-right:1.5px solid var(--ink)}
+.match-bar span:last-child{border-right:none}
+.target-board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.target-tile{min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:24px;color:var(--ink)}
+.target-tile.sel{border-color:var(--mustard);background:var(--mustard-soft)}
+.target-tile.done{visibility:hidden;pointer-events:none}
+.timer-toggle{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;margin:8px 0}
+@media(max-width:760px){.game-grid{grid-template-columns:1fr}.match-grid{grid-template-columns:repeat(2,1fr)}.game-choices{grid-template-columns:1fr 1fr 1fr}}
 @media(max-width:760px){.lab-grid{grid-template-columns:1fr}}
 @media (max-width:900px){ .levels{grid-template-columns:1fr} .lesson-grid{grid-template-columns:1fr 1fr} .how-grid{grid-template-columns:1fr 1fr} .cap-grid{grid-template-columns:1fr 1fr} }
 @media (max-width:640px){
@@ -296,6 +330,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <button class="d-item" type="button" data-level="College Prep"><span class="ic">🎓</span> College Placement Prep <span class="arr">›</span></button>
     <div class="d-label">Your tools</div>
     <button class="d-item" type="button" data-nav="lab"><span class="ic">🧪</span> Interactive Lab <span class="arr">›</span></button>
+    <button class="d-item" type="button" data-nav="games"><span class="ic">🎮</span> Math Games <span class="arr">›</span></button>
     <button class="d-item" type="button" data-nav="unlimited"><span class="ic">♾️</span> Unlimited Practice <span class="arr">›</span></button>
     <button class="d-item" type="button" data-nav="progress"><span class="ic">🏆</span> My Progress &amp; Badges <span class="arr">›</span></button>
     <button class="d-item" type="button" data-nav="practice"><span class="ic">✅</span> Practice Test <span class="arr">›</span></button>
@@ -317,6 +352,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
         <div class="hero-ctas">
           <button class="btn btn-coral" type="button" data-nav="lessons">Browse Lessons ↓</button>
           <button class="btn btn-ghost" type="button" data-nav="helper">✦ Ask the Math Helper</button>
+          <button class="btn btn-ghost" type="button" data-nav="games">🎮 Play Math Games</button>
         </div>
         <form class="searchbar" id="searchForm">
           <input id="searchInput" type="search" placeholder="Search a topic… try “fractions” or “equations”" aria-label="Search topics">
@@ -370,7 +406,13 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
       <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
         <button class="btn btn-primary" type="button" data-nav="helper">Try the Smart Math Helper →</button>
         <button class="btn btn-ghost" type="button" data-nav="practice">Take the Practice Test</button>
+        <button class="btn btn-ghost" type="button" data-nav="games">🎮 Play Math Games</button>
         <button class="btn btn-ghost" type="button" data-nav="notebook">Open My Notebook 📓</button>
+      </div>
+      <div class="lab-card" style="margin-top:18px;text-align:left">
+        <h3 style="font-size:22px;margin-bottom:4px">🎮 New — Math Games</h3>
+        <p style="color:var(--muted);margin:0 0 12px">Learn by playing: race through Number Sprint, match fractions in Fraction Match, and find pairs in Make the Target. Every correct play earns XP toward your badges.</p>
+        <button class="btn btn-coral btn-sm" type="button" data-nav="games">Play games →</button>
       </div>
     </div>
   </section>
@@ -478,16 +520,71 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 <!-- ================= NOTEBOOK ================= -->
 <div class="view" id="view-notebook">
   <div class="wrap">
-    <div class="page-head"><div class="kicker">Your space</div><h1>📓 My Notebook</h1><p>Work out problems here while you learn. When you’re done, download your notes to keep them on your phone.</p></div>
+    <div class="page-head"><div class="kicker">Your space</div><h1>📓 My Notebook</h1><p>Work out problems here while you learn. Save a page right here on this device to find it again later, or download it to keep a copy.</p></div>
     <section style="padding-top:16px">
       <div class="notebook">
+        <div class="note-title-row">
+          <input id="noteTitle" type="text" placeholder="Title for this page — e.g. Fractions practice" aria-label="Title for this notebook page" maxlength="80">
+        </div>
         <textarea id="noteArea" placeholder="Write your work here…&#10;&#10;Example:&#10;1/2 + 1/3 → common denominator is 6 → 3/6 + 2/6 = 5/6" aria-label="Your math notebook"></textarea>
         <div class="note-actions">
-          <button class="btn btn-primary" id="noteDownload" type="button">⬇ Download my notes</button>
+          <button class="btn btn-primary" id="noteSave" type="button">💾 Save this page</button>
+          <button class="btn btn-ghost" id="noteDownload" type="button">⬇ Download my notes</button>
           <button class="btn btn-ghost" id="noteClear" type="button">Clear page</button>
           <button class="btn btn-ghost" type="button" data-nav="helper">Stuck? Ask the Helper →</button>
         </div>
+        <div class="feedback" id="noteSaveFb" role="status" aria-live="polite"></div>
+        <p style="color:var(--muted);font-size:14px;margin:10px 0 0">Saved pages live only on this device, in this browser — nothing is sent anywhere.</p>
       </div>
+
+      <div class="notebook" style="margin-top:16px">
+        <h2 style="font-size:26px;margin-bottom:4px">My Saved Notes</h2>
+        <p style="color:var(--muted);margin:0">Open a saved page to keep working on it, or delete pages you no longer need.</p>
+        <div class="saved-list" id="savedNotesList" aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ================= GAMES ================= -->
+<div class="view" id="view-games">
+  <div class="wrap">
+    <div class="page-head"><div class="kicker">Play &amp; learn</div><h1>🎮 Math Games</h1><p>Three quick games that use the same checked math as our lessons. Tap to play — no dragging needed. Correct plays earn XP and build your streak, and the games get a little harder as your accuracy grows.</p></div>
+    <section style="padding-top:16px">
+      <div class="game-grid">
+
+        <div class="game-card" id="sprintCard">
+          <h3>⚡ Number Sprint</h3>
+          <p>Quick addition, subtraction and multiplication. Tap the right answer from 3 choices — how many can you get in a row?</p>
+          <div class="game-meta"><span id="sprintMeta">Question 0 of 10</span><span id="sprintScore">Score: 0</span><span id="sprintStreak">Streak: 0</span><span id="sprintTimer"></span></div>
+          <label class="timer-toggle"><input type="checkbox" id="sprintTimerToggle" style="width:20px;height:20px;accent-color:var(--teal)"> Gentle timer — 60 seconds for the round (optional, no pressure)</label>
+          <div class="game-q" id="sprintQ">Tap Start to play</div>
+          <div class="game-choices" id="sprintChoices"></div>
+          <div class="feedback" id="sprintFb" role="status"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary btn-sm" id="sprintStart" type="button">▶ Start round</button><button class="btn btn-ghost btn-sm" id="sprintNext" type="button" style="display:none">Next question →</button></div>
+        </div>
+
+        <div class="game-card" id="fracMatchCard">
+          <h3>½ Fraction Match</h3>
+          <p>Tap two cards that mean the same amount — a fraction and its equal fraction, or its picture bar. Match all 4 pairs.</p>
+          <div class="game-meta"><span id="matchMeta">Pairs found: 0 of 4</span><span id="matchTries">Tries: 0</span></div>
+          <div class="match-grid" id="matchGrid"></div>
+          <div class="feedback" id="matchFb" role="status">Tap any card to start.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary btn-sm" id="matchNew" type="button">↺ New game</button></div>
+        </div>
+
+        <div class="game-card wide" id="targetCard">
+          <h3>🎯 Make the Target</h3>
+          <p id="targetIntro">Tap two numbers that add up to the target. Clear all the pairs and a fresh board appears with a new target.</p>
+          <div class="game-meta"><span id="targetMeta">Target: 10</span><span id="targetPairs">Pairs found: 0</span><span id="targetRounds">Boards cleared: 0</span></div>
+          <div class="game-q" id="targetRead" style="font-size:24px">Make 10</div>
+          <div class="target-board" id="targetBoard"></div>
+          <div class="feedback" id="targetFb" role="status">Tap a number, then tap its partner.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary btn-sm" id="targetNew" type="button">↺ New board</button></div>
+        </div>
+
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-ghost" type="button" data-nav="progress">🏆 See my XP &amp; badges</button><button class="btn btn-ghost" type="button" data-nav="unlimited">♾️ Unlimited Practice</button><button class="btn btn-ghost" type="button" data-nav="lab">🧪 Interactive Lab</button></div>
     </section>
   </div>
 </div>
@@ -600,7 +697,7 @@ var TOPICS=[
 function topicById(id){for(var i=0;i<TOPICS.length;i++)if(TOPICS[i].id===id)return TOPICS[i];return null;}
 
 /* ================= NAVIGATION / VIEWS ================= */
-var views=["home","lessons","level","lesson","helper","practice","videos","notebook","about","lab","unlimited","progress"];
+var views=["home","lessons","level","lesson","helper","practice","videos","notebook","about","lab","unlimited","progress","games"];
 /* ===== Progress — saved automatically on this device only, under a versioned key.
    Nothing is sent anywhere; no account, no personal information is collected.
    If saved data is missing or corrupted, we start fresh — never crash. ===== */
@@ -1021,15 +1118,209 @@ document.getElementById("runTests").addEventListener("click",function(){
   document.getElementById("testResults").innerHTML=tests.map(function(t){return '<div class="test-row"><span>'+t[0]+'</span><span class="'+(t[1]?"pass":"fail")+'">'+(t[1]?"PASS":"FAIL")+'</span></div>';}).join("")+'<p style="font-weight:800;margin-top:10px">'+passed+" / "+tests.length+" accuracy tests passed in your browser just now.</p>";
 });
 
-/* ================= NOTEBOOK ================= */
+/* ================= NOTEBOOK — save on this device + gallery ================= */
 var noteArea=document.getElementById("noteArea");
+var noteTitleEl=document.getElementById("noteTitle");
+var noteSaveFb=document.getElementById("noteSaveFb");
+var NOTES_KEY="mathsteps_saved_notes_v1";
+function loadSavedNotes(){
+  try{
+    var raw=localStorage.getItem(NOTES_KEY);
+    if(!raw)return [];
+    var arr=JSON.parse(raw);
+    if(!Array.isArray(arr))return [];
+    return arr.filter(function(n){return n&&typeof n.text==="string"&&typeof n.title==="string";}).slice(0,60);
+  }catch(e){return [];}
+}
+function persistSavedNotes(list){
+  try{localStorage.setItem(NOTES_KEY,JSON.stringify(list));return true;}catch(e){return false;}
+}
+function renderSavedNotes(){
+  var box=document.getElementById("savedNotesList"); if(!box)return;
+  var list=loadSavedNotes();
+  if(!list.length){box.innerHTML='<div class="saved-empty">No saved notes yet.<br><span style="font-size:14px">Write something above and tap “Save this page” — it will appear here for you to find again.</span></div>';return;}
+  box.innerHTML="";
+  list.forEach(function(n){
+    var item=document.createElement("div");item.className="saved-item";
+    var preview=n.text.replace(/\s+/g," ").slice(0,90);
+    item.innerHTML='<div class="saved-item-main"><b></b><span></span><div style="font-size:14px;color:var(--muted);margin-top:2px"></div></div>';
+    item.querySelector("b").textContent=n.title;
+    item.querySelector("span").textContent=n.date||"";
+    item.querySelectorAll("div")[1].textContent=preview+(n.text.length>90?"…":"");
+    var openBtn=document.createElement("button");openBtn.type="button";openBtn.className="btn btn-primary btn-sm";openBtn.textContent="Open";
+    openBtn.addEventListener("click",function(){
+      noteArea.value=n.text; if(noteTitleEl)noteTitleEl.value=n.title;
+      if(noteSaveFb)noteSaveFb.textContent="Opened “"+n.title+"” — it's in the notebook above, ready to keep working on.";
+      noteArea.focus(); noteArea.scrollIntoView({behavior:"smooth",block:"center"});
+    });
+    var delBtn=document.createElement("button");delBtn.type="button";delBtn.className="btn btn-ghost btn-sm";delBtn.textContent="Delete";
+    delBtn.addEventListener("click",function(){
+      var cur=loadSavedNotes().filter(function(x){return String(x.id)!==String(n.id);});
+      persistSavedNotes(cur); renderSavedNotes();
+      if(noteSaveFb)noteSaveFb.textContent="Deleted “"+n.title+"”.";
+    });
+    item.appendChild(openBtn); item.appendChild(delBtn);
+    box.appendChild(item);
+  });
+}
+var noteSaveBtn=document.getElementById("noteSave");
+if(noteSaveBtn)noteSaveBtn.addEventListener("click",function(){
+  var text=noteArea.value;
+  if(!text.trim()){if(noteSaveFb)noteSaveFb.textContent="Write a little work in the notebook first, then tap Save — there's nothing to save yet.";noteArea.focus();return;}
+  var now=new Date();
+  var dateStr=now.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})+" · "+now.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+  var title=(noteTitleEl&&noteTitleEl.value.trim())?noteTitleEl.value.trim().slice(0,80):("Notes — "+dateStr);
+  var list=loadSavedNotes();
+  list.unshift({id:Date.now(),title:title,text:text,date:dateStr});
+  if(!persistSavedNotes(list)){if(noteSaveFb)noteSaveFb.textContent="Saving isn't available in this browser right now — your work is still here, and you can use “Download my notes” to keep a copy.";return;}
+  renderSavedNotes();
+  if(noteSaveFb)noteSaveFb.textContent="Saved! “"+title+"” is in My Saved Notes below — saved only on this device.";
+});
 document.getElementById("noteDownload").addEventListener("click",function(){
   var text=noteArea.value.trim()||"My Math Steps notes";
   var blob=new Blob(["Math Steps — My Notes\n\n"+text],{type:"text/plain"});
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="math-steps-notes.txt";
   document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
 });
-document.getElementById("noteClear").addEventListener("click",function(){noteArea.value="";noteArea.focus();});
+document.getElementById("noteClear").addEventListener("click",function(){noteArea.value="";if(noteTitleEl)noteTitleEl.value="";if(noteSaveFb)noteSaveFb.textContent="";noteArea.focus();});
+try{renderSavedNotes();}catch(e){var snb=document.getElementById("savedNotesList");if(snb)snb.innerHTML='<div class="saved-empty">No saved notes yet.</div>';}
+
+/* ================= MATH GAMES ================= */
+function shuffleArr(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+/* --- Number Sprint --- */
+safeInit("sprintCard",function(){
+  var S={qNum:0,score:0,streak:0,cur:null,answered:false,timerId:null,timeLeft:0,active:false};
+  var qEl=document.getElementById("sprintQ"),chEl=document.getElementById("sprintChoices"),fb=document.getElementById("sprintFb"),meta=document.getElementById("sprintMeta"),scoreEl=document.getElementById("sprintScore"),streakEl=document.getElementById("sprintStreak"),timerEl=document.getElementById("sprintTimer"),nextBtn=document.getElementById("sprintNext"),startBtn=document.getElementById("sprintStart");
+  function genSprint(){
+    var lvl=P.level;
+    var ops=lvl===1?["+","-","×"]:["+","-","×","×"];
+    var op=ops[rnd(0,ops.length-1)],a,b,ans;
+    if(op==="+"){a=lvl===1?rnd(2,20):lvl===2?rnd(12,89):rnd(27,199);b=lvl===1?rnd(2,18):lvl===2?rnd(11,78):rnd(34,189);ans=a+b;}
+    else if(op==="-"){a=lvl===1?rnd(5,25):lvl===2?rnd(20,95):rnd(40,220);b=rnd(2,Math.max(3,a-1));ans=a-b;}
+    else{a=lvl===1?rnd(2,5):rnd(3,9);b=lvl===1?rnd(2,5):rnd(3,9);ans=a*b;}
+    var opts={};opts[ans]=true;var choices=[ans];
+    while(choices.length<3){var d=ans+rnd(-6,6);if(d===ans||d<0||opts[d])continue;opts[d]=true;choices.push(d);}
+    shuffleArr(choices);
+    return {text:a+" "+op+" "+b+" = ?",ans:ans,choices:choices,op:op,a:a,b:b};
+  }
+  function updMeta(){meta.textContent=S.active?("Question "+Math.min(S.qNum+1,10)+" of 10"):"Question 0 of 10";scoreEl.textContent="Score: "+S.score;streakEl.textContent="Streak: "+S.streak;}
+  function stopTimer(){if(S.timerId){clearInterval(S.timerId);S.timerId=null;}timerEl.textContent="";}
+  function finishRound(msg){S.active=false;stopTimer();nextBtn.style.display="none";startBtn.textContent="▶ Play again";fb.textContent=msg||("Round complete — you scored "+S.score+" out of 10. "+(S.score>=8?"Outstanding sprinting!":S.score>=5?"Great work — every round makes you faster and surer.":"Good effort! Short rounds like this are exactly how speed grows. Try again when you're ready."));qEl.textContent="Round finished 🎉";chEl.innerHTML="";updMeta();}
+  function nextSprint(){
+    if(S.qNum>=10){finishRound();return;}
+    S.cur=genSprint();S.answered=false;
+    qEl.textContent=S.cur.text;fb.textContent="";
+    chEl.innerHTML="";
+    S.cur.choices.forEach(function(c){
+      var btn=document.createElement("button");btn.type="button";btn.className="game-choice";btn.textContent=c;
+      btn.addEventListener("click",function(){
+        if(S.answered||!S.cur)return;S.answered=true;
+        var ok=c===S.cur.ans;
+        if(ok){btn.classList.add("right");S.score++;S.streak++;fb.textContent="✔ Correct! "+S.cur.text.replace(" = ?","")+" = "+S.cur.ans+". +10 XP"+(S.streak>=3?" — "+S.streak+" in a row, you're flying!":"");}
+        else{btn.classList.add("wrong");S.streak=0;chEl.querySelectorAll(".game-choice").forEach(function(x){if(parseInt(x.textContent,10)===S.cur.ans)x.classList.add("right");});fb.textContent="Good try — the answer is "+S.cur.ans+". "+(S.cur.op==="×"?"Tip: skip-count or split one number into parts you know.":S.cur.op==="-"?"Tip: count up from the smaller number to check.":"Tip: add the tens first, then the ones.")+" No worries — the next one is yours.";}
+        try{recordAnswer(ok);}catch(e){}
+        S.qNum++;updMeta();
+        if(S.qNum>=10){setTimeout(function(){finishRound();},900);}else{nextBtn.style.display="";}
+      });
+      chEl.appendChild(btn);
+    });
+    updMeta();
+  }
+  startBtn.addEventListener("click",function(){
+    S.qNum=0;S.score=0;S.streak=0;S.active=true;startBtn.textContent="↺ Restart round";nextBtn.style.display="none";
+    stopTimer();
+    var useTimer=document.getElementById("sprintTimerToggle")&&document.getElementById("sprintTimerToggle").checked;
+    if(useTimer){S.timeLeft=60;timerEl.textContent="⏱ "+S.timeLeft+"s left";S.timerId=setInterval(function(){S.timeLeft--;if(S.timeLeft<=0){finishRound("Time's up — gentle finish, no penalty. You scored "+S.score+". Every answer you tried earned XP.");return;}timerEl.textContent="⏱ "+S.timeLeft+"s left";},1000);}
+    nextSprint();
+  });
+  nextBtn.addEventListener("click",function(){nextBtn.style.display="none";nextSprint();});
+  updMeta();
+});
+/* --- Fraction Match --- */
+safeInit("fracMatchCard",function(){
+  var grid=document.getElementById("matchGrid"),fb=document.getElementById("matchFb"),meta=document.getElementById("matchMeta"),triesEl=document.getElementById("matchTries");
+  var M={first:null,lock:false,found:0,tries:0};
+  function barHTML(n,d){var s="";for(var i=0;i<d;i++){s+='<span style="background:'+(i<n?"var(--teal)":"transparent")+'"></span>';}return '<span class="match-bar" aria-hidden="true">'+s+"</span>";}
+  function newMatch(){
+    M={first:null,lock:false,found:0,tries:0};
+    var pairs=[
+      {id:0,cards:[{label:"1/2",html:"1/2"},{label:"2/4",html:"2/4"}]},
+      {id:1,cards:[{label:"1/4",html:"1/4"},{label:"2/8",html:"2/8"}]},
+      {id:2,cards:[{label:"3/4 — picture bar",html:barHTML(3,4)+'<span style="font-size:13px">3 of 4 filled</span>'},{label:"3/4",html:"3/4"}]},
+      {id:3,cards:[{label:"1/3 — picture bar",html:barHTML(1,3)+'<span style="font-size:13px">1 of 3 filled</span>'},{label:"2/6",html:"2/6"}]}
+    ];
+    var cards=[];
+    pairs.forEach(function(p){p.cards.forEach(function(c){cards.push({pair:p.id,html:c.html,label:c.label});});});
+    shuffleArr(cards);
+    grid.innerHTML="";
+    cards.forEach(function(card){
+      var b=document.createElement("button");b.type="button";b.className="match-card";b.innerHTML=card.html;b.setAttribute("aria-label",card.label);b.dataset.pair=card.pair;
+      b.addEventListener("click",function(){
+        if(M.lock||b.classList.contains("matched"))return;
+        if(M.first===b)return;
+        b.classList.add("sel");
+        if(!M.first){M.first=b;fb.textContent="Good — now tap the card that means the same amount.";return;}
+        M.tries++;triesEl.textContent="Tries: "+M.tries;
+        var first=M.first;M.first=null;
+        if(first.dataset.pair===b.dataset.pair){
+          first.classList.remove("sel");b.classList.remove("sel");first.classList.add("matched");b.classList.add("matched");
+          M.found++;meta.textContent="Pairs found: "+M.found+" of 4";
+          try{recordAnswer(true);}catch(e){}
+          fb.textContent=M.found>=4?"🎉 All 4 pairs matched — brilliant! Fractions that look different can be worth exactly the same. +10 XP each pair. Tap “New game” to play again.":"✔ That's a match — same amount, different look! +10 XP. "+(4-M.found)+" pair(s) to go.";
+        }else{
+          M.lock=true;fb.textContent="Not the same amount — good try! Look at the bar or think: can both fractions simplify to the same thing? They'll flip back — try another pair.";
+          try{recordAnswer(false);}catch(e){}
+          setTimeout(function(){first.classList.remove("sel");b.classList.remove("sel");M.lock=false;},850);
+        }
+      });
+      grid.appendChild(b);
+    });
+    meta.textContent="Pairs found: 0 of 4";triesEl.textContent="Tries: 0";fb.textContent="Tap any card to start.";
+  }
+  document.getElementById("matchNew").addEventListener("click",newMatch);
+  newMatch();
+});
+/* --- Make the Target --- */
+safeInit("targetCard",function(){
+  var board=document.getElementById("targetBoard"),fb=document.getElementById("targetFb"),meta=document.getElementById("targetMeta"),pairsEl=document.getElementById("targetPairs"),roundsEl=document.getElementById("targetRounds"),read=document.getElementById("targetRead");
+  var T={target:10,first:null,firstVal:null,found:0,rounds:0,totalPairs:4};
+  function newBoard(){
+    /* Difficulty rises with saved practice level: 10 → 12 → 15/20 */
+    var targets=P.level>=3?[15,18,20,12]:P.level===2?[10,12,15]:[10,10,12];
+    T.target=targets[rnd(0,targets.length-1)];
+    T.first=null;T.firstVal=null;T.found=0;T.totalPairs=4;
+    var used={},tiles=[];
+    while(tiles.length<8){
+      var a=rnd(1,T.target-1);if(used[a]||used[T.target-a])continue;used[a]=true;used[T.target-a]=true;tiles.push(a);tiles.push(T.target-a);
+    }
+    shuffleArr(tiles);
+    board.innerHTML="";
+    tiles.forEach(function(v){
+      var b=document.createElement("button");b.type="button";b.className="target-tile";b.textContent=v;b.dataset.val=v;
+      b.addEventListener("click",function(){
+        if(b.classList.contains("done"))return;
+        if(T.first===b){b.classList.remove("sel");T.first=null;T.firstVal=null;fb.textContent="Tap a number, then tap its partner.";return;}
+        if(!T.first){T.first=b;T.firstVal=v;b.classList.add("sel");fb.textContent=v+" selected — now tap the number that makes "+T.target+" with it. ("+T.target+" − "+v+" = "+(T.target-v)+")";return;}
+        var sum=T.firstVal+v;
+        if(sum===T.target){
+          var first=T.first;first.classList.add("done");first.classList.remove("sel");b.classList.add("done");
+          T.first=null;T.firstVal=null;T.found++;pairsEl.textContent="Pairs found: "+T.found+" of "+T.totalPairs;
+          try{recordAnswer(true);}catch(e){}
+          if(T.found>=T.totalPairs){T.rounds++;roundsEl.textContent="Boards cleared: "+T.rounds;fb.textContent="🎉 Board cleared! Every pair made "+T.target+". +10 XP each pair. A fresh board is coming…";setTimeout(newBoard,1200);}
+          else fb.textContent="✔ "+(sum-v)+" + "+v+" = "+T.target+" — perfect pair! +10 XP. "+(T.totalPairs-T.found)+" pair(s) left on this board.";
+        }else{
+          fb.textContent="That makes "+sum+", not "+T.target+" — close thinking! Remember you need "+(T.target-T.firstVal)+" to go with "+T.firstVal+". Try a different partner.";
+          try{recordAnswer(false);}catch(e){}
+          T.first.classList.remove("sel");T.first=null;T.firstVal=null;b.classList.remove("sel");
+        }
+      });
+      board.appendChild(b);
+    });
+    meta.textContent="Target: "+T.target;pairsEl.textContent="Pairs found: 0 of "+T.totalPairs;roundsEl.textContent="Boards cleared: "+T.rounds;read.textContent="Make "+T.target+" — tap two numbers that add to "+T.target;fb.textContent="Tap a number, then tap its partner.";
+  }
+  document.getElementById("targetNew").addEventListener("click",newBoard);
+  newBoard();
+});
 /* Resume an unfinished Unlimited Practice question saved on this device */
 if(LOADED.up&&!LOADED.up.answered){
   UP.cur=LOADED.up.cur;UP.answered=false;
