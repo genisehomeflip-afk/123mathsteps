@@ -240,16 +240,16 @@ ol.steps li b{color:var(--teal-dark)}
 .review-q .rq-a{font-size:15.5px;margin-top:4px}
 .calc-open{position:fixed;right:14px;bottom:14px;z-index:70;background:var(--teal);color:#fff;border:none;border-radius:999px;padding:12px 20px;font-size:16px;font-weight:800;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;min-height:48px}
 .calc-open:active{transform:scale(.97)}
-.calc-panel{position:fixed;right:12px;bottom:74px;z-index:75;width:302px;max-width:calc(100vw - 24px);background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.35);padding:12px;display:none}
+.calc-panel{position:fixed;right:12px;bottom:74px;z-index:75;width:312px;max-width:calc(100vw - 24px);background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.35);padding:10px;display:none}
 .calc-panel.open{display:block}
-.calc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 10px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.calc-title{font-weight:800;font-size:17px}
+.calc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 8px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.calc-title{font-weight:800;font-size:15px}
 .calc-head-btns{display:flex;gap:6px}
-.calc-hbtn{background:var(--surface2);border:1px solid var(--line);color:var(--ink);border-radius:10px;min-width:44px;min-height:40px;padding:6px 10px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer}
-.calc-hist{min-height:20px;text-align:right;color:var(--muted);font-size:14px;font-weight:600;padding:0 4px}
-.calc-disp{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:30px;font-weight:800;text-align:right;min-height:62px;overflow-x:auto;white-space:nowrap}
-.calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
-.calc-key{background:var(--surface2);border:1px solid var(--line);color:var(--ink);border-radius:12px;min-height:48px;font-size:19px;font-weight:700;font-family:inherit;cursor:pointer}
+.calc-hbtn{background:var(--surface2);border:1px solid var(--line);color:var(--ink);border-radius:10px;min-width:42px;min-height:38px;padding:5px 9px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
+.calc-hist{min-height:18px;text-align:right;color:var(--muted);font-size:13px;font-weight:600;padding:0 4px}
+.calc-disp{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:26px;font-weight:800;text-align:right;min-height:48px;overflow-x:auto;white-space:nowrap}
+.calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.calc-key{background:var(--surface2);border:1px solid var(--line);color:var(--ink);border-radius:11px;min-height:46px;font-size:18px;font-weight:700;font-family:inherit;cursor:pointer}
 .calc-key:active{transform:scale(.96)}
 .calc-key.op{background:var(--teal);color:#fff;border-color:var(--teal)}
 .calc-key.eq{background:#E85D3F;color:#fff;border-color:#E85D3F}
@@ -257,7 +257,7 @@ ol.steps li b{color:var(--teal-dark)}
 .calc-panel.big{width:392px}
 .calc-panel.big .calc-disp{font-size:38px;min-height:76px}
 .calc-panel.big .calc-key{min-height:62px;font-size:23px;border-radius:14px}
-@media (max-width:560px){.calc-panel{left:12px;right:12px;width:auto}.calc-panel.big{width:auto}}
+@media (max-width:560px){.calc-panel{width:min(78vw,312px)}.calc-panel.big{left:12px;right:12px;width:auto;max-width:none}}
 .next-lessons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
 
 /* Helper / Assistant */
@@ -1571,7 +1571,7 @@ var views=["home","lessons","levels","level","lesson","helper","practice","video
    Nothing is sent anywhere; no account, no personal information is collected.
    If saved data is missing or corrupted, we start fresh — never crash. ===== */
 var PROGRESS_KEY="mathsteps_progress_v1";
-function freshProgress(){return {xp:0,correct:0,attempted:0,streak:0,best:0,level:1,recent:[],badges:{},voice:null};}
+function freshProgress(){return {xp:0,correct:0,attempted:0,streak:0,best:0,level:1,recent:[],badges:{},voice:null,calcBig:false};}
 /* Per-topic mastery lives in the SAME saved object, under its own field, so
    progress saved by older versions loads untouched (mastery simply starts
    empty) and nothing a student has earned is ever lost in the upgrade. */
@@ -1605,6 +1605,7 @@ function loadProgress(){
     if(Array.isArray(s.recent))p.recent=s.recent.filter(function(x){return x===0||x===1;}).slice(-5);
     if(s.badges&&typeof s.badges==="object"){Object.keys(s.badges).forEach(function(k){if(s.badges[k]===true)p.badges[k]=true;});}
     if(typeof s.voice==="string"&&VOICE_IDS.indexOf(s.voice)>-1)p.voice=s.voice;
+    if(s.calcBig===true)p.calcBig=true;
     var up=(data.up&&data.up.cur&&typeof data.up.cur.q==="string"&&(typeof data.up.cur.ans==="number"||typeof data.up.cur.ans==="string"))?{cur:data.up.cur,answered:!!data.up.answered}:null;
     return {p:p,up:up,mastery:sanitizeMastery(data.mastery)};
   }catch(e){return {p:freshProgress(),up:null};}
@@ -6741,7 +6742,15 @@ safeInit("calcPanel",function(){
   document.getElementById("calcOpenBtn").addEventListener("click",function(){if(panel.classList.contains("open"))closeCalc();else openCalc();});
   document.getElementById("calcClose").addEventListener("click",closeCalc);
   var sizeBtn=document.getElementById("calcSize");
-  sizeBtn.addEventListener("click",function(){panel.classList.toggle("big");sizeBtn.textContent=panel.classList.contains("big")?"⤡ Small":"⤢ Big";});
+  function syncSizeBtn(){sizeBtn.textContent=panel.classList.contains("big")?"⤡ Small":"⤢ Big";}
+  /* The student's size choice is remembered in their saved progress, like
+     their voice choice; new visitors start Small (compact). */
+  if(typeof P!=="undefined"&&P&&P.calcBig===true)panel.classList.add("big");
+  syncSizeBtn();
+  sizeBtn.addEventListener("click",function(){
+    panel.classList.toggle("big");syncSizeBtn();
+    if(typeof P!=="undefined"&&P){P.calcBig=panel.classList.contains("big");if(typeof saveProgress==="function")saveProgress();}
+  });
   /* Drag by the header — pointer events, so mouse, pen and touch all work.
      The header buttons are excluded so Size and ✕ stay tappable. */
   var drag=null;
@@ -6755,7 +6764,7 @@ safeInit("calcPanel",function(){
   });
   head.addEventListener("pointermove",function(e){
     if(!drag)return;
-    var w=panel.offsetWidth||302,h=panel.offsetHeight||420;
+    var w=panel.offsetWidth||312,h=panel.offsetHeight||450;
     var nx=Math.max(4,Math.min((window.innerWidth||360)-w-4,e.clientX-drag.dx));
     var ny=Math.max(4,Math.min((window.innerHeight||640)-h-4,e.clientY-drag.dy));
     panel.style.left=nx+"px";panel.style.top=ny+"px";
