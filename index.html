@@ -177,6 +177,8 @@ ol.steps li b{color:var(--teal-dark)}
 .msg.bot li{margin:6px 0}
 .msg .ans{font-weight:800;font-size:17.5px;margin-top:8px;color:var(--teal-dark)}
 .msg .try-lesson{margin-top:10px}
+#chatBox{scroll-margin-top:74px}
+.msg{scroll-margin-top:74px}
 .helper-chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
 .hchip{min-height:44px;padding:9px 15px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-weight:600;font-size:14.5px}
 @media (prefers-color-scheme: dark){ .hchip{border-color:var(--line);color:var(--ink)} }
@@ -414,12 +416,11 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
       <div class="assistant">
         <h2>What problem shall we solve together?</h2>
         <p class="sub">I can do fraction math, equations, percents, division, multiplication, exponents, square roots, and PEMDAS problems — and I’ll show the steps, not just the answer.</p>
-        <div class="mode-toggle" role="group" aria-label="Helper mode"><button type="button" id="modeGuide" class="on">💡 Guide me — hints first, don't just tell me</button><button type="button" id="modeSteps">Show all steps</button></div>
         <div class="chat" id="chatBox" aria-live="polite"></div>
         <div class="helper-chips" id="helperChips"></div>
         <form class="helper-form" id="helperForm">
           <input id="helperInput" type="text" placeholder="Type a problem… e.g. 2/3 + 1/4  •  3x + 5 = 20  •  25% of 80" autocomplete="off" aria-label="Type a math problem">
-          <button class="btn btn-coral" type="submit">Show me the steps →</button>
+          <button class="btn btn-coral" type="submit">Solve it →</button>
         </form>
       </div>
       <h2 style="font-size:26px;margin:28px 0 6px">What the Helper can do — tap one to try it</h2>
@@ -787,17 +788,23 @@ function addMsg(html,who){
   var m=document.createElement("div");m.className="msg "+who;m.innerHTML=html;chatBox.appendChild(m);chatBox.scrollTop=chatBox.scrollHeight;return m;
 }
 var helperMode="guide";
+function bringIntoView(el){
+  if(!el||typeof el.scrollIntoView!=="function")return;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try{el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});}catch(e){el.scrollIntoView();}
+}
 function botAnswer(title,steps,answer,lessonId){
   var full="<b>"+esc(title)+"</b><ol>"+steps.map(function(s){return "<li>"+s+"</li>";}).join("")+"</ol>";
   if(answer)full+='<div class="ans">'+esc(answer)+"</div>";
   if(lessonId)full+='<div class="try-lesson"><button class="btn btn-primary btn-sm" type="button" data-topic="'+lessonId+'">Open the full lesson →</button></div>';
   if(helperMode==="guide"&&steps.length>1&&answer){
-    var hintHtml="<b>"+esc(title)+"</b><p>💡 <b>Hint first — try before you peek:</b></p><ol><li>"+steps[0]+"</li></ol><p>Think it through, write a try in your Notebook, then reveal the steps when you're ready.</p><button class='btn btn-primary btn-sm revealBtn' type='button'>Reveal the steps →</button>";
+    var hintHtml="<b>"+esc(title)+"</b><p>💡 <b>Hint first — try before you peek:</b></p><ol><li>"+steps[0]+"</li></ol><p>Think it through, write a try in your Notebook, then tap below when you're ready to see every step.</p><button class='btn btn-primary btn-sm revealBtn' type='button'>Show me the steps →</button>";
     var msgEl=addMsg(hintHtml,"bot");
-    var btn=msgEl.querySelector(".revealBtn"); if(btn)btn.addEventListener("click",function(){msgEl.innerHTML=full;chatBox.scrollTop=chatBox.scrollHeight;});
+    var btn=msgEl.querySelector(".revealBtn"); if(btn)btn.addEventListener("click",function(){msgEl.innerHTML=full;chatBox.scrollTop=chatBox.scrollHeight;bringIntoView(msgEl);});
+    bringIntoView(msgEl);
     return;
   }
-  addMsg(full,"bot");
+  bringIntoView(addMsg(full,"bot"));
 }
 addMsg("👋 <b>Hello! I’m your Math Helper.</b> Type a problem below — like <b>2/3 + 1/4</b>, <b>3x + 5 = 20</b>, or <b>25% of 80</b> — or tap an example, and I’ll solve it step by step. You can also type a topic word like <b>fractions</b> and I’ll open the right lesson.","bot");
 
@@ -819,7 +826,7 @@ var caps=[
 var capGrid=document.getElementById("capGrid");
 caps.forEach(function(c){
   var b=document.createElement("button");b.type="button";b.className="cap";b.innerHTML="<b>"+c.t+'</b><span>'+c.s+" · Try: "+c.ex+"</span>";
-  b.addEventListener("click",function(){showView("helper");hInput.value=c.ex;runHelper(c.ex);window.scrollTo({top:0});});
+  b.addEventListener("click",function(){showView("helper");hInput.value=c.ex;runHelper(c.ex);});
   capGrid.appendChild(b);
 });
 
@@ -1013,10 +1020,6 @@ document.getElementById("runTests").addEventListener("click",function(){
   var passed=tests.filter(function(t){return t[1];}).length;
   document.getElementById("testResults").innerHTML=tests.map(function(t){return '<div class="test-row"><span>'+t[0]+'</span><span class="'+(t[1]?"pass":"fail")+'">'+(t[1]?"PASS":"FAIL")+'</span></div>';}).join("")+'<p style="font-weight:800;margin-top:10px">'+passed+" / "+tests.length+" accuracy tests passed in your browser just now.</p>";
 });
-
-/* Helper guide mode */
-document.getElementById("modeGuide").addEventListener("click",function(){helperMode="guide";this.classList.add("on");document.getElementById("modeSteps").classList.remove("on");addMsg("💡 <b>Guide mode on.</b> I'll give you a hint first so you can try — tap “Show steps” above any time you want the full walk-through.","bot");});
-document.getElementById("modeSteps").addEventListener("click",function(){helperMode="steps";this.classList.add("on");document.getElementById("modeGuide").classList.remove("on");});
 
 /* ================= NOTEBOOK ================= */
 var noteArea=document.getElementById("noteArea");
