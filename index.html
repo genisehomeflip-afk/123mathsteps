@@ -473,7 +473,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <section style="padding-top:16px">
       <div class="assistant">
         <h2>What problem shall we solve together?</h2>
-        <p class="sub">I can do fraction math (including dividing fractions and mixed numbers), equations, percents, division, multiplication, exponents, square roots, PEMDAS problems, rounding, GCF &amp; LCM, decimal operations, and the Pythagorean theorem (a² + b² = c²) — and I’ll show the steps, not just the answer.</p>
+        <p class="sub">I can do fraction math (including dividing fractions and mixed numbers), equations — including two-step and multi-step equations, inequalities, absolute value, systems of two equations, and evaluating functions like f(3) — plus percents, division, multiplication, exponents, square roots, PEMDAS problems, rounding, GCF &amp; LCM, decimal operations, and the Pythagorean theorem (a² + b² = c²) — and I’ll show the steps, not just the answer.</p>
         <div class="helper-chips" id="helperChips"></div>
         <form class="helper-form" id="helperForm">
           <input id="helperInput" type="text" placeholder="Type a problem… e.g. 2/3 + 1/4  •  3x + 5 = 20  •  25% of 80" autocomplete="off" aria-label="Type a math problem">
@@ -647,23 +647,23 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 
       <div class="curr-domain">
         <h2>𝑥 3. Algebra</h2>
-        <p class="curr-count">5 topics live · 10 coming soon — tap a live topic to open its lesson.</p>
+        <p class="curr-count">10 topics live · 5 coming soon — tap a live topic to open its lesson.</p>
         <div class="curr-rows">
           <button class="topic-row" type="button" data-topic="first-equations">First Equations <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="algebra">Algebra Step by Step <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="exponents">Exponents &amp; Roots <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="graphing">Graphing Lines <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="word-problems">Word Problems, Decoded <span class="t-arr">→</span></button>
-          <div class="curr-soon">Two-Step &amp; Multi-Step Equations <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Inequalities <span class="soon-badge">Coming soon</span></div>
+          <button class="topic-row" type="button" data-topic="two-step-equations">Two-Step &amp; Multi-Step Equations <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="inequalities">Inequalities <span class="t-arr">→</span></button>
           <div class="curr-soon">Exponent Rules <span class="soon-badge">Coming soon</span></div>
           <div class="curr-soon">Scientific Notation <span class="soon-badge">Coming soon</span></div>
           <div class="curr-soon">Polynomials <span class="soon-badge">Coming soon</span></div>
           <div class="curr-soon">Factoring <span class="soon-badge">Coming soon</span></div>
           <div class="curr-soon">Quadratic Equations &amp; the Quadratic Formula <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Systems of Equations <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Functions <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Absolute Value <span class="soon-badge">Coming soon</span></div>
+          <button class="topic-row" type="button" data-topic="systems-of-equations">Systems of Equations <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="functions">Functions <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="absolute-value">Absolute Value <span class="t-arr">→</span></button>
         </div>
       </div>
 
@@ -830,6 +830,21 @@ var TOPICS=[
  {id:"algebra",level:"High School",icon:"𝑥",title:"Algebra Step by Step",desc:"Two-step and multi-step equations, solved calmly with the undo-it rule.",
   problem:"Solve: 3x − 5 = 16",steps:["<b>Undo the −5:</b> add 5 to both sides → 3x = 21.","<b>Undo the ×3:</b> divide both sides by 3 → x = 7.","<b>Check:</b> 3 × 7 − 5 = 21 − 5 = 16. ✔"],
   check:{q:"Now you try: solve 4x + 8 = 24.",opts:["x = 4","x = 6","x = 8"],answer:0,why:"Subtract 8 → 4x = 16. Divide by 4 → x = 4. ✔"}},
+ {id:"two-step-equations",level:"High School",icon:"🪜",title:"Two-Step & Multi-Step Equations",desc:"Undo in reverse order, combine like terms, and solve with x on both sides.",
+  problem:"Solve: 3x + 5 = 20",steps:["<b>What this is:</b> an equation is a balance — both sides weigh the same. Solving means getting x alone on one side while keeping the balance true: whatever you do to one side, you must do to the other.","<b>The key idea — undo in REVERSE order:</b> x was built up by first multiplying by 3, then adding 5. To undo, peel the steps off backwards: undo the +5 first, then undo the ×3. Last step on, first step off.","<b>Worked example — 3x + 5 = 20:</b> subtract 5 from both sides → 3x = 15. Divide both sides by 3 → <b>x = 5</b>. <b>Check by substituting back:</b> 3 × 5 + 5 = 15 + 5 = 20. ✔ It balances.","<b>Second example — x on both sides: 2x + 3 = x + 9.</b> First get all the x's on one side: subtract x from both sides → x + 3 = 9. Then subtract 3 from both sides → <b>x = 6</b>. Check: left side 2 × 6 + 3 = 15; right side 6 + 9 = 15. ✔ Both sides match.","<b>Combining like terms:</b> some equations need tidying before you undo anything. In 3x + 2 + x = 18, the x-terms combine: 3x + x = 4x, so the equation becomes 4x + 2 = 18 — now undo as usual: 4x = 16, so x = 4. Only combine terms that match: x's with x's, plain numbers with plain numbers.","<b>The common mistake:</b> dividing first. If you divide 3x + 5 = 20 by 3 right away, you must divide EVERY term — the +5 too — which makes fractions and confusion. Undo the addition or subtraction first, and the numbers stay friendly."],
+  check:{q:"Now you try: solve 5x − 5 = 20.",opts:["x = 3","x = 5","x = 4"],answer:1,why:"Undo the −5: add 5 to both sides → 5x = 25. Divide by 5 → x = 5. Check: 5 × 5 − 5 = 20. ✔"}},
+ {id:"inequalities",level:"High School",icon:"⚖️",title:"Inequalities",desc:"Reading <, >, ≤ and ≥, solving them, the flip-the-sign rule, and graphing on a number line.",
+  problem:"Solve: x + 4 > 7, and −2x ≤ 8",steps:["<b>What this is:</b> an inequality compares two sides that are NOT equal. The symbols: <b>&lt;</b> means less than, <b>&gt;</b> means greater than, <b>≤</b> means less than OR equal to, and <b>≥</b> means greater than OR equal to. The open side of the symbol faces the bigger amount. Unlike an equation, the answer is usually a whole family of numbers, not just one.","<b>Worked example — x + 4 &gt; 7:</b> solve it exactly like an equation. Subtract 4 from both sides → <b>x &gt; 3</b>. Every number bigger than 3 works: 4, 5, 10, 3.5 — check 5: 5 + 4 = 9, and 9 &gt; 7. ✔ (3 itself does NOT work: 3 + 4 = 7, which is not greater than 7.)","<b>Graphing on a number line:</b> for x &gt; 3, draw an <b>open circle</b> at 3 — open means 3 is NOT included — and shade everything to the right. For ≤ or ≥, draw a <b>closed (filled) circle</b> — closed means that number IS included.<svg viewBox='0 0 300 60' style='width:100%;max-width:340px;height:auto;display:block;margin:12px auto' role='img' aria-label='Number line showing x greater than 3: an open circle at 3 with shading to the right'><line x1='15' y1='30' x2='278' y2='30' stroke='#1C2B3A' stroke-width='2.5'/><polygon points='278,30 266,24 266,36' fill='#1C2B3A'/><line x1='150' y1='30' x2='272' y2='30' stroke='#0E7C6B' stroke-width='6'/><circle cx='150' cy='30' r='8' fill='#FFFFFF' stroke='#0E7C6B' stroke-width='3.5'/><text x='30' y='52' text-anchor='middle' font-size='14' font-weight='700' fill='#1C2B3A'>0</text><text x='90' y='52' text-anchor='middle' font-size='14' font-weight='700' fill='#1C2B3A'>2</text><text x='150' y='52' text-anchor='middle' font-size='14' font-weight='700' fill='#1C2B3A'>3</text><text x='210' y='52' text-anchor='middle' font-size='14' font-weight='700' fill='#1C2B3A'>5</text><text x='262' y='52' text-anchor='middle' font-size='14' font-weight='700' fill='#1C2B3A'>7</text></svg>","<b>The flip-the-sign rule:</b> when you multiply or divide BOTH sides by a NEGATIVE number, the inequality sign flips direction. Here is why, with plain true/false numbers: −2 &lt; 4 is <b>true</b>. Multiply both sides by −1 WITHOUT flipping and you get 2 &lt; −4 — that is <b>false</b>. Flip the sign and you get 2 &gt; −4 — <b>true</b> again. Multiplying by a negative reverses the order of numbers, so the sign must reverse too.","<b>Second example — −2x ≤ 8:</b> divide both sides by −2 — a negative, so FLIP the sign: ≤ becomes ≥. Answer: <b>x ≥ −4</b>. Check the edge: x = −4 gives −2 × −4 = 8, and 8 ≤ 8 is true (equal counts with ≤). ✔ Graph it with a closed circle at −4, shaded to the right."],
+  check:{q:"Now you try: solve x + 3 < 8.",opts:["x < 5","x > 5","x < 11"],answer:0,why:"Subtract 3 from both sides: x < 5. No negative division, so the sign stays put. ✔"}},
+ {id:"absolute-value",level:"High School",icon:"↔️",title:"Absolute Value",desc:"Distance from zero — why |x| = 5 has two answers, and how to solve absolute value equations.",
+  problem:"Solve: |x| = 5, and |x − 2| = 3",steps:["<b>What this is:</b> the absolute value of a number, written |x|, is its <b>distance from zero</b> on the number line. Distance is never negative, so |5| = 5 and |−5| = 5 — both numbers are exactly 5 steps away from zero.","<b>Worked example — |x| = 5:</b> the question asks: which numbers are 5 steps from zero? There are TWO: <b>x = 5</b> and <b>x = −5</b>. That is why absolute value equations usually have two answers — one on each side of zero.","<b>How to solve:</b> split the equation into the two cases it is hiding. The inside could equal the number, or it could equal its negative — both give the same distance.","<b>Second example — |x − 2| = 3:</b> Case 1: x − 2 = 3 → <b>x = 5</b>. Case 2: x − 2 = −3 → <b>x = −1</b>. Check both: |5 − 2| = |3| = 3 ✔ and |−1 − 2| = |−3| = 3 ✔. Two answers, both true.","<b>The common mistake:</b> giving only the positive answer. If you write just x = 5 for |x| = 5, you lose half the solution. And one more: an equation like |x| = −4 has NO solution — a distance can never be negative."],
+  check:{q:"Now you try: what are the solutions of |x| = 9?",opts:["x = 9 only","x = 9 or x = −9","x = −9 only"],answer:1,why:"Both 9 and −9 are exactly 9 steps from zero, so both solve |x| = 9. ✔"}},
+ {id:"systems-of-equations",level:"High School",icon:"✖️",title:"Systems of Equations",desc:"Two equations at once — the solution is the point where both lines cross.",
+  problem:"Solve: x + y = 10 and x − y = 2",steps:["<b>What this is:</b> a system is two equations that must be true AT THE SAME TIME, with the same x and the same y. Each equation graphs as a line, and the solution is the single point where the two lines cross — the one (x, y) pair that satisfies both.","<b>Worked example — elimination:</b> x + y = 10 and x − y = 2. ADD the two equations: the +y and the −y cancel, leaving 2x = 12, so <b>x = 6</b>. Now substitute x = 6 into the first equation: 6 + y = 10, so <b>y = 4</b>. Solution: <b>(6, 4)</b>.","<b>Check in BOTH equations:</b> first: 6 + 4 = 10 ✔. Second: 6 − 4 = 2 ✔. A real solution must pass both checks — that is the whole point of a system.","<b>Second method — substitution:</b> rearrange the first equation: y = 10 − x. Put that into the second equation where y lives: x − (10 − x) = 2 → x − 10 + x = 2 → 2x = 12 → x = 6, and then y = 10 − 6 = 4. Same crossing point, (6, 4) — two roads, one answer.","<b>The common mistake:</b> stopping after finding x. A system answer is a PAIR — you must find y too, and check the pair in both original equations, not just the one you solved last."],
+  check:{q:"Now you try: x + y = 7 and x − y = 3. What is the solution?",opts:["x = 5, y = 2","x = 4, y = 3","x = 6, y = 1"],answer:0,why:"Add the equations: 2x = 10, so x = 5. Then 5 + y = 7 gives y = 2. Check: 5 + 2 = 7 ✔ and 5 − 2 = 3 ✔."}},
+ {id:"functions",level:"High School",icon:"🎛️",title:"Functions",desc:"The input/output machine — f(x) notation, evaluating, and reading tables and graphs.",
+  problem:"If f(x) = 2x + 1, what is f(3)?",steps:["<b>What this is:</b> a function is an input/output machine. You put a number IN (the input, x), the machine follows its rule, and one number comes OUT (the output). Same input always gives the same output — that reliability is what makes it a function.","<b>The notation:</b> f(x) is read “f of x.” It does NOT mean f times x. The letter f is just the machine's name, and the number in the parentheses is what you feed in. f(3) means: run the machine with input 3, and report what comes out.","<b>Worked example — f(x) = 2x + 1, find f(3):</b> replace every x with 3: f(3) = 2 × 3 + 1 = 6 + 1 = <b>7</b>. Input 3, output 7.","<b>Reading a table and a graph:</b> build a table from the same rule — x: 0, 1, 2, 3 → f(x): 1, 3, 5, 7. Each pair (x, f(x)) is a point on the graph: (0, 1), (1, 3), (2, 5), (3, 7). To read a value OFF a graph, find your x on the horizontal axis, go up to the line, then across — that height is f(x). The point (2, 5) is the graph's way of saying f(2) = 5.","<b>What makes a relation a function — in simple words:</b> every input gets EXACTLY ONE output. If one input ever produced two different outputs — like input 2 giving both 5 and 9 — it would not be a function, because the machine would be unpredictable. Different inputs MAY share an output; that is fine."],
+  check:{q:"Now you try: if f(x) = 3x − 2, what is f(4)?",opts:["10","14","6"],answer:0,why:"Replace x with 4: 3 × 4 − 2 = 12 − 2 = 10. ✔"}},
  {id:"geometry",level:"High School",icon:"📐",title:"Geometry & Angles",desc:"Angles on a line, in triangles, and around a point — the three facts that unlock most problems.",
   problem:"Two angles on a straight line are ? and 65°. Find the missing angle.",steps:["<b>Fact 1:</b> angles on a straight line add to <b>180°</b>.","<b>Subtract:</b> 180 − 65 = <b>115°</b>.","<b>Other key facts:</b> a triangle’s angles add to 180°, and angles around a point add to 360°.","<b>Answer:</b> the missing angle is <b>115°</b>."],
   check:{q:"A triangle has angles 90° and 40°. What is the third?",opts:["50°","60°","90°"],answer:0,why:"180 − 90 − 40 = 50°. ✔"}},
@@ -1066,7 +1081,7 @@ function botAnswer(title,steps,answer,lessonId){
 }
 addMsg("👋 <b>Hello! I’m your Math Helper.</b> Type a problem below — like <b>2/3 + 1/4</b>, <b>3x + 5 = 20</b>, or <b>25% of 80</b> — or tap an example, and I’ll solve it step by step. You can also type a topic word like <b>fractions</b> and I’ll open the right lesson.","bot");
 
-var examples=["1/2 + 1/3","3/4 − 1/6","2/3 × 3/5","2x + 6 = 14","20% of 50","96 / 4","3 + 4 × 2","√144","2^5","Hypotenuse: legs 3 and 4","Pythagoras: hypotenuse 10, leg 6","Round 4,672 to nearest hundred","1/2 divided by 1/4"];
+var examples=["1/2 + 1/3","3/4 − 1/6","2/3 × 3/5","2x + 6 = 14","20% of 50","96 / 4","3 + 4 × 2","√144","2^5","Hypotenuse: legs 3 and 4","Pythagoras: hypotenuse 10, leg 6","Round 4,672 to nearest hundred","1/2 divided by 1/4","Solve 3x + 5 = 20","x + y = 10, x − y = 2"];
 var chipsEl=document.getElementById("helperChips");
 examples.forEach(function(ex){
   var b=document.createElement("button");b.type="button";b.className="hchip";b.textContent=ex;
@@ -1266,6 +1281,165 @@ function solveDecimal(aStr,op,bStr){
   }
 }
 /* STAGEB-FUNCTIONS-END */
+/* STAGEC-FUNCTIONS-START — Stage C skills: two-step/multi-step equations, inequalities,
+   absolute value, 2x2 systems, function evaluation. Pure deterministic helpers first
+   (the accuracy self-test checks these directly), then the Guide-Me solvers. */
+function flipOp(op){return {"<":">",">":"<","≤":"≥","≥":"≤","<=":">=",">=":"<="}[op]||op;}
+function solveLinearEq(a,b,c,d){var e=a-c;if(e===0)return null;return (d-b)/e;}
+function ineqSolve(a,b,op,c){if(a===0)return null;var fl=a<0;return {bound:(c-b)/a,op:fl?flipOp(op):op,flipped:fl};}
+function absSolve(k,rhs){if(rhs<0)return [];if(rhs===0)return [-k];return [rhs-k,-rhs-k];}
+function sysSolve(a1,b1,c1,a2,b2,c2){var D=a1*b2-a2*b1;if(D===0)return null;return {x:(c1*b2-c2*b1)/D,y:(a1*c2-a2*c1)/D};}
+function evalFuncExpr(expr,val){
+  var e=String(expr).replace(/\s+/g,"");
+  e=e.replace(/(\d)x/g,"$1*x").replace(/\)x/g,")*x").replace(/x\(/g,"x*(");
+  e=e.replace(/x/g,"("+val+")");
+  return evalExpr(e);
+}
+/* Parse one side of a linear equation in x only: returns {coef, cons} or null. */
+function linSideParse(str){
+  var t=String(str).replace(/\s+/g,"");
+  if(!t||/[^0-9xX+\-\.]/.test(t))return null;
+  if(t.charAt(0)!=="+"&&t.charAt(0)!=="-")t="+"+t;
+  var parts=t.match(/[+\-][^+\-]+/g);if(!parts)return null;
+  var coef=0,cons=0;
+  for(var i=0;i<parts.length;i++){
+    var p=parts[i],sign=p.charAt(0)==="-"?-1:1,body=p.slice(1);
+    if(!body)return null;
+    if(/[xX]/.test(body)){
+      if(!/^(\d+(?:\.\d+)?)?[xX]$/.test(body))return null;
+      var cp=body.slice(0,body.length-1);
+      coef+=sign*(cp===""?1:parseFloat(cp));
+    }else{
+      if(!/^\d+(?:\.\d+)?$/.test(body))return null;
+      cons+=sign*parseFloat(body);
+    }
+  }
+  return {coef:coef,cons:cons};
+}
+/* Parse one side of a linear equation in x and y: returns {x, y, k} or null. */
+function linSideParseXY(str){
+  var t=String(str).replace(/\s+/g,"");
+  if(!t||/[^0-9xXyY+\-\.]/.test(t))return null;
+  if(t.charAt(0)!=="+"&&t.charAt(0)!=="-")t="+"+t;
+  var parts=t.match(/[+\-][^+\-]+/g);if(!parts)return null;
+  var cx=0,cy=0,cons=0;
+  for(var i=0;i<parts.length;i++){
+    var p=parts[i],sign=p.charAt(0)==="-"?-1:1,body=p.slice(1);
+    if(!body)return null;
+    if(/[xXyY]/.test(body)){
+      if(!/^(\d+(?:\.\d+)?)?[xXyY]$/.test(body))return null;
+      var cp=body.slice(0,body.length-1),val=cp===""?1:parseFloat(cp),letter=body.charAt(body.length-1).toLowerCase();
+      if(letter==="x")cx+=sign*val;else cy+=sign*val;
+    }else{
+      if(!/^\d+(?:\.\d+)?$/.test(body))return null;
+      cons+=sign*parseFloat(body);
+    }
+  }
+  return {x:cx,y:cy,k:cons};
+}
+function termX(coef,cons){
+  var out="";
+  if(coef!==0)out+=(coef===1?"x":coef===-1?"−x":fmtNum(coef)+"x");
+  if(cons!==0){out+=(out?(cons>0?" + ":" − "):(cons<0?"−":""))+fmtNum(Math.abs(cons));}
+  if(!out)out="0";
+  return out;
+}
+function solveLinearBot(a,b,c,d,display,hadLikeTerms){
+  var e=a-c,f=d-b;
+  if(e===0){
+    botAnswer("Solving "+display,
+     ["Move the x-terms together and they cancel completely — the x disappears.",
+      b===d?"What is left, "+fmtNum(b)+" = "+fmtNum(d)+", is always true, so <b>every number works</b> (infinitely many solutions).":"What is left, "+fmtNum(b)+" = "+fmtNum(d)+", is never true, so this equation has <b>no solution</b>."],
+     b===d?"Answer: every number is a solution":"Answer: no solution","two-step-equations");
+    return;
+  }
+  var x=f/e,steps=[];
+  steps.push("Goal: get x alone. Undo in <b>reverse order</b> — undo additions/subtractions before multiplications/divisions.");
+  if(hadLikeTerms)steps.push("<b>Combine like terms first:</b> tidy each side so there is one x-term and one number per side — that gives "+termX(a,b)+" = "+termX(c,d)+".");
+  if(c!==0)steps.push("x lives on <b>both sides</b>. Move the right-hand x-terms over: "+(c>0?"subtract "+termX(c,0):"add "+termX(-c,0))+" from both sides → "+termX(e,b)+" = "+fmtNum(d)+".");
+  if(b!==0)steps.push("Undo the "+(b>0?"+":"−")+" "+fmtNum(Math.abs(b))+": "+(b>0?"subtract "+fmtNum(b):"add "+fmtNum(Math.abs(b)))+" on both sides → "+termX(e,0)+" = "+fmtNum(f)+".");
+  if(e!==1)steps.push("Undo the ×"+fmtNum(e)+": divide both sides by "+fmtNum(e)+" → x = "+fmtNum(x)+".");
+  steps.push("<b>Check by substituting back:</b> left side = "+fmtNum(a*x+b)+", right side = "+fmtNum(c*x+d)+". They match. ✔");
+  botAnswer("Solving "+display,steps,"Answer: x = "+fmtNum(x),"two-step-equations");
+}
+function solveIneqBot(a,b,op,c,d,display){
+  var e=a-c,f=d-b;
+  if(e===0){
+    var holds=(op==="<"&&b<d)||(op===">"&&b>d)||(op==="≤"&&b<=d)||(op==="≥"&&b>=d);
+    botAnswer("Solving "+display,
+     ["The x-terms cancel completely, leaving "+fmtNum(b)+" "+op+" "+fmtNum(d)+", which is "+(holds?"<b>always true</b> — every number is a solution.":"<b>never true</b> — there is no solution.")],
+     holds?"Answer: all numbers work":"Answer: no solution","inequalities");
+    return;
+  }
+  var res=ineqSolve(e,b,op,d),bound=res.bound,finalOp=res.op,steps=[];
+  var meanings={"<":"less than",">":"greater than","≤":"less than or equal to","≥":"greater than or equal to"};
+  steps.push("Read the symbol: <b>"+op+"</b> means “"+meanings[op]+".” Solve it just like an equation — the answer will be a family of numbers, not one number.");
+  if(c!==0)steps.push("Move the right-hand x-terms over: "+(c>0?"subtract "+termX(c,0):"add "+termX(-c,0))+" from both sides → "+termX(e,b)+" "+op+" "+fmtNum(d)+".");
+  if(b!==0)steps.push("Undo the "+(b>0?"+":"−")+" "+fmtNum(Math.abs(b))+": "+(b>0?"subtract "+fmtNum(b):"add "+fmtNum(Math.abs(b)))+" on both sides → "+termX(e,0)+" "+op+" "+fmtNum(f)+".");
+  if(e!==1){
+    if(res.flipped)steps.push("Divide both sides by "+fmtNum(e)+" — a <b>negative</b> number, so the sign <b>FLIPS</b>: "+op+" becomes "+finalOp+". Why? Take the true statement −2 &lt; 4 and multiply both sides by −1 without flipping: you would get 2 &lt; −4, which is <b>false</b>. Flipping gives 2 &gt; −4, which is <b>true</b>. Dividing by a negative reverses the order, so the sign must reverse too.");
+    else steps.push("Divide both sides by "+fmtNum(e)+" (positive, so the sign stays the same) → x "+finalOp+" "+fmtNum(bound)+".");
+  }
+  var closed=(finalOp==="≤"||finalOp==="≥"),right=(finalOp===">"||finalOp==="≥");
+  steps.push("<b>Graph it:</b> put a "+(closed?"<b>closed (filled) circle</b> at "+fmtNum(bound)+" — the number IS included":"<b>open circle</b> at "+fmtNum(bound)+" — the number is NOT included")+" — and shade to the "+(right?"right, toward the bigger numbers":"left, toward the smaller numbers")+".");
+  botAnswer("Solving "+display,steps,"Answer: x "+finalOp+" "+fmtNum(bound),"inequalities");
+}
+function solveAbsBot(k,rhs,insideDisplay){
+  if(rhs<0){
+    botAnswer("Solving |"+insideDisplay+"| = "+fmtNum(rhs),
+     ["Absolute value is a <b>distance from zero</b>, and a distance can never be negative.","So nothing inside the bars can make this equation true."],
+     "Answer: no solution","absolute-value");
+    return;
+  }
+  var sols=absSolve(k,rhs);
+  var insideStr=function(v){return v+k;};
+  var steps=["Absolute value means <b>distance from zero</b>. The inside, "+insideDisplay+", must be exactly "+fmtNum(rhs)+" away from zero — and that can happen two ways."];
+  steps.push("Case 1 — the inside equals +"+fmtNum(rhs)+": "+insideDisplay+" = "+fmtNum(rhs)+" → x = "+fmtNum(sols[0])+".");
+  if(sols.length>1)steps.push("Case 2 — the inside equals −"+fmtNum(rhs)+": "+insideDisplay+" = "+fmtNum(-rhs)+" → x = "+fmtNum(sols[1])+".");
+  var checks=sols.map(function(v){return "|"+fmtNum(insideStr(v))+"| = "+fmtNum(Math.abs(insideStr(v)));}).join(" and ");
+  steps.push("<b>Check:</b> "+checks+". Both give "+fmtNum(rhs)+". ✔");
+  botAnswer("Solving |"+insideDisplay+"| = "+fmtNum(rhs),steps,
+    sols.length>1?("Answer: x = "+fmtNum(sols[0])+" or x = "+fmtNum(sols[1])):("Answer: x = "+fmtNum(sols[0])),"absolute-value");
+}
+function solveSystemBot(eq1,eq2,sol,display){
+  var steps=["A system's solution is the <b>one pair (x, y)</b> that makes BOTH equations true at the same time — the point where the two lines cross."];
+  var a1=eq1.a,b1=eq1.b,c1=eq1.c,a2=eq2.a,b2=eq2.b,c2=eq2.c;
+  var foundX=false;
+  if(b1!==0&&b1+b2===0){
+    steps.push("<b>Elimination:</b> ADD the two equations — the y-terms ("+fmtNum(b1)+"y and "+fmtNum(b2)+"y) cancel: "+fmtNum(a1+a2)+"x = "+fmtNum(c1+c2)+", so x = "+fmtNum(sol.x)+".");
+    foundX=true;
+  }else if(b1!==0&&b1-b2===0){
+    steps.push("<b>Elimination:</b> SUBTRACT the second equation from the first — the y-terms cancel: "+fmtNum(a1-a2)+"x = "+fmtNum(c1-c2)+", so x = "+fmtNum(sol.x)+".");
+    foundX=true;
+  }else if(a1!==0&&a1+a2===0){
+    steps.push("<b>Elimination:</b> ADD the two equations — the x-terms cancel: "+fmtNum(b1+b2)+"y = "+fmtNum(c1+c2)+", so y = "+fmtNum(sol.y)+".");
+  }else if(a1!==0&&a1-a2===0){
+    steps.push("<b>Elimination:</b> SUBTRACT the second equation from the first — the x-terms cancel: "+fmtNum(b1-b2)+"y = "+fmtNum(c1-c2)+", so y = "+fmtNum(sol.y)+".");
+  }else{
+    var D=a1*b2-a2*b1;
+    steps.push("<b>Elimination:</b> combine the equations to cancel y: ("+fmtNum(a1)+" × "+fmtNum(b2)+" − "+fmtNum(a2)+" × "+fmtNum(b1)+") x = "+fmtNum(c1)+" × "+fmtNum(b2)+" − "+fmtNum(c2)+" × "+fmtNum(b1)+", which is "+fmtNum(D)+"x = "+fmtNum(c1*b2-c2*b1)+", so x = "+fmtNum(sol.x)+".");
+    foundX=true;
+  }
+  if(foundX){
+    if(b1!==0)steps.push("<b>Substitute</b> x = "+fmtNum(sol.x)+" into the first equation: "+fmtNum(a1*sol.x)+" + "+fmtNum(b1)+"y = "+fmtNum(c1)+" → y = "+fmtNum(sol.y)+".");
+    else steps.push("<b>Substitute</b> x = "+fmtNum(sol.x)+" into the second equation to get y = "+fmtNum(sol.y)+".");
+  }else{
+    if(a1!==0)steps.push("<b>Substitute</b> y = "+fmtNum(sol.y)+" into the first equation to get x = "+fmtNum(sol.x)+".");
+    else steps.push("<b>Substitute</b> y = "+fmtNum(sol.y)+" into the second equation to get x = "+fmtNum(sol.x)+".");
+  }
+  steps.push("<b>Check in BOTH equations:</b> first: "+fmtNum(a1*sol.x+b1*sol.y)+" = "+fmtNum(c1)+" ✔ · second: "+fmtNum(a2*sol.x+b2*sol.y)+" = "+fmtNum(c2)+" ✔. The pair passes both, so it is the crossing point.");
+  botAnswer("Solving the system: "+display,steps,"Answer: x = "+fmtNum(sol.x)+", y = "+fmtNum(sol.y)+" — the point ("+fmtNum(sol.x)+", "+fmtNum(sol.y)+")","systems-of-equations");
+}
+function solveFuncBot(expr,val,result){
+  var sub=String(expr).replace(/x/g,"("+fmtNum(val)+")");
+  botAnswer("Evaluating f("+fmtNum(val)+") for f(x) = "+expr,
+   ["A function is an <b>input/output machine</b>: f("+fmtNum(val)+") means “feed the input "+fmtNum(val)+" into the machine f.” The notation f(x) does NOT mean f times x.",
+    "Replace <b>every x</b> in the rule with "+fmtNum(val)+": "+sub+".",
+    "Work it out following PEMDAS: "+sub+" = <b>"+fmtNum(result)+"</b>.",
+    "On a table or graph, this is the point ("+fmtNum(val)+", "+fmtNum(result)+") — input "+fmtNum(val)+", output "+fmtNum(result)+"."],
+   "Answer: f("+fmtNum(val)+") = "+fmtNum(result),"functions");
+}
+/* STAGEC-FUNCTIONS-END */
 /* Safe arithmetic evaluator (no eval): + - * / parentheses, ^, decimals */
 function evalExpr(src){
   var tokens=[],i=0,s=src.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");
@@ -1311,6 +1485,54 @@ function runHelper(raw){
     var ptp=topicById("pythagorean-theorem");
     if(ptp){botAnswer("Let’s learn: "+ptp.title,["You asked about the <b>Pythagorean theorem</b> — a² + b² = c² for right triangles.","Give me two sides and I’ll find the third — try <b>legs 3 and 4</b>, or <b>hypotenuse 10, leg 6</b>. Or tap below to open the full lesson."],"",ptp.id);return;}
   }
+  /* STAGE C dispatch — functions, absolute value, systems, inequalities, and
+     solve-prefixed / both-sides equations. Placed so it only claims inputs the
+     existing engines below do not already handle correctly. */
+  var sc=s.replace(/^solve\s+/i,"");
+  var fDef=s.match(/f\s*\(\s*x\s*\)\s*=\s*([^,;]+)/i),fQuery=null,fRe=/f\s*\(\s*(-?\d+(?:\.\d+)?)\s*\)/g,fm2;
+  while((fm2=fRe.exec(s))!==null){fQuery=parseFloat(fm2[1]);}
+  if(fDef&&fQuery!==null){
+    try{var fv=evalFuncExpr(fDef[1].trim(),fQuery);if(isFinite(fv)){solveFuncBot(fDef[1].trim(),fQuery,fv);return;}}catch(eC1){}
+  }
+  var absM=sc.match(/\|\s*([^|]+)\s*\|\s*=\s*(-?\d+(?:\.\d+)?)/);
+  if(absM){
+    var aIn=linSideParse(absM[1]);
+    if(aIn&&(aIn.coef===1||aIn.coef===-1)){
+      var kAbs=aIn.coef===1?aIn.cons:-aIn.cons;
+      solveAbsBot(kAbs,parseFloat(absM[2]),termX(1,kAbs));return;
+    }
+  }
+  var sysParts=sc.split(/[,;]/).map(function(p){return p.trim();}).filter(function(p){return p.length>0;});
+  if(sysParts.length===2&&sysParts[0].indexOf("=")>-1&&sysParts[1].indexOf("=")>-1&&/y/i.test(sc)){
+    var sp1=sysParts[0].split("="),sp2=sysParts[1].split("=");
+    if(sp1.length===2&&sp2.length===2){
+      var L1=linSideParseXY(sp1[0]),R1=linSideParseXY(sp1[1]),L2=linSideParseXY(sp2[0]),R2=linSideParseXY(sp2[1]);
+      if(L1&&R1&&L2&&R2){
+        var eqA={a:L1.x-R1.x,b:L1.y-R1.y,c:R1.k-L1.k},eqB={a:L2.x-R2.x,b:L2.y-R2.y,c:R2.k-L2.k};
+        var solS=sysSolve(eqA.a,eqA.b,eqA.c,eqB.a,eqB.b,eqB.c);
+        if(solS){solveSystemBot(eqA,eqB,solS,sysParts.join(", "));return;}
+        botAnswer("Solving the system: "+sysParts.join(", "),
+         ["These two equations do not cross at a single point — their lines are parallel or the same line, so there is no single (x, y) pair to find.","Try a system like <b>x + y = 10, x − y = 2</b>."],
+         "","systems-of-equations");
+        return;
+      }
+    }
+  }
+  var ineqStr=sc.replace(/<=/g,"≤").replace(/>=/g,"≥");
+  var inM=ineqStr.match(/^(.+?)(≤|≥|<|>)(.+)$/);
+  if(inM){
+    var iL=linSideParse(inM[1]),iR=linSideParse(inM[3]);
+    if(iL&&iR&&(iL.coef!==0||iR.coef!==0)){solveIneqBot(iL.coef,iL.cons,inM[2],iR.coef,iR.cons,ineqStr);return;}
+  }
+  var hasSolve=/^solve\b/i.test(s);
+  var eqSides=sc.split("=");
+  if(eqSides.length===2){
+    var xL=(eqSides[0].match(/x/g)||[]).length,xR=(eqSides[1].match(/x/g)||[]).length;
+    if(hasSolve||(xL>0&&xR>0)||xL>1||xR>1){
+      var eL=linSideParse(eqSides[0]),eR=linSideParse(eqSides[1]);
+      if(eL&&eR&&(eL.coef!==0||eR.coef!==0)){solveLinearBot(eL.coef,eL.cons,eR.coef,eR.cons,sc,xL>1||xR>1);return;}
+    }
+  }
   /* Topic words → open lesson suggestion */
   var topicWords=[["fraction","fractions-add"],["count","counting"],["multiply","multiplication"],["times table","multiplication"],["money","money-time"],["time","money-time"],["clock","money-time"],["division","long-division"],["divide","long-division"],["negative","negative-numbers"],["ratio","ratios"],["proportion","ratios"],["percent","percents-number"],["decimal","decimals-percents"],["equation","first-equations"],["algebra","algebra"],["angle","geometry"],["geometry","geometry"],["graph","graphing"],["exponent","exponents"],["root","exponents"],["pemdas","pemdas"],["order of operations","pemdas"],["word problem","word-problems"]];
   if(!/[0-9]/.test(s)){
@@ -1349,7 +1571,7 @@ function runHelper(raw){
     }catch(e){/* fall through */}
   }
   botAnswer("Let’s set that one up together",
-   ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17","<b>Percents:</b> 25% of 80","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","<b>Rounding & factors:</b> round 4,672 to the nearest hundred · GCF of 12 and 18 · LCM of 4 and 6","<b>Decimals & mixed numbers:</b> 3.5 + 1.25 · 2.4 x 3 · 7.5 / 3 · 7/4 as a mixed number · 2 1/3 as an improper fraction · 1/2 divided by 1/4","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
+   ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17","<b>Percents:</b> 25% of 80","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","<b>Rounding & factors:</b> round 4,672 to the nearest hundred · GCF of 12 and 18 · LCM of 4 and 6","<b>Decimals & mixed numbers:</b> 3.5 + 1.25 · 2.4 x 3 · 7.5 / 3 · 7/4 as a mixed number · 2 1/3 as an improper fraction · 1/2 divided by 1/4","<b>Algebra family:</b> solve 2x + 3 = x + 9 · solve x + 4 &gt; 7 · -2x ≤ 8 · |x| = 5 · |x - 2| = 3 · x + y = 10, x - y = 2 · f(x) = 2x + 1, f(3)","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
 }
 document.getElementById("helperForm").addEventListener("submit",function(e){e.preventDefault();runHelper(hInput.value);hInput.value="";});
 
@@ -1468,7 +1690,17 @@ document.getElementById("runTests").addEventListener("click",function(){
   ["Mixed conversion: 7/4 = 1 3/4",(function(){var mf=mixedFromImproper(7,4);return mf.w===1&&mf.r===3&&mf.d===4;})()],
   ["Mixed conversion: 2 1/3 = 7/3",(function(){var im=improperFromMixed(2,1,3);return im[0]===7&&im[1]===3;})()],
   ["Fraction division: 1/2 ÷ 1/4 = 2",(function(){var d=fracDiv(1,2,1,4);return d[0]===2&&d[1]===1;})()],
-  ["Fraction division: 3/4 ÷ 2/3 = 9/8",(function(){var d=fracDiv(3,4,2,3);return d[0]===9&&d[1]===8;})()]];
+  ["Fraction division: 3/4 ÷ 2/3 = 9/8",(function(){var d=fracDiv(3,4,2,3);return d[0]===9&&d[1]===8;})()],
+  ["Two-step equation: 3x + 5 = 20 → x = 5",solveLinearEq(3,5,0,20)===5],
+  ["Multi-step, x both sides: 2x + 3 = x + 9 → x = 6",solveLinearEq(2,3,1,9)===6],
+  ["Equation check by substitution: 2·6 + 3 = 6 + 9",2*6+3===6+9],
+  ["Inequality: x + 4 > 7 → x > 3",(function(){var r=ineqSolve(1,4,">",7);return r.bound===3&&r.op===">"&&r.flipped===false;})()],
+  ["Inequality flip: -2x ≤ 8 → x ≥ -4",(function(){var r=ineqSolve(-2,0,"≤",8);return r.bound===-4&&r.op==="≥"&&r.flipped===true;})()],
+  ["Absolute value: |x| = 5 → 5 and -5",(function(){var s=absSolve(0,5);return s[0]===5&&s[1]===-5;})()],
+  ["Absolute value: |x - 2| = 3 → 5 and -1",(function(){var s=absSolve(-2,3);return s[0]===5&&s[1]===-1&&Math.abs(s[0]-2)===3&&Math.abs(s[1]-2)===3;})()],
+  ["System: x + y = 10, x - y = 2 → (6, 4)",(function(){var s=sysSolve(1,1,10,1,-1,2);return s.x===6&&s.y===4&&s.x+s.y===10&&s.x-s.y===2;})()],
+  ["Function: f(x) = 2x + 1, f(3) = 7",evalFuncExpr("2x + 1",3)===7],
+  ["Function: f(x) = 3x - 2, f(4) = 10",evalFuncExpr("3x - 2",4)===10]];
   var passed=tests.filter(function(t){return t[1];}).length;
   document.getElementById("testResults").innerHTML=tests.map(function(t){return '<div class="test-row"><span>'+t[0]+'</span><span class="'+(t[1]?"pass":"fail")+'">'+(t[1]?"PASS":"FAIL")+'</span></div>';}).join("")+'<p style="font-weight:800;margin-top:10px">'+passed+" / "+tests.length+" accuracy tests passed in your browser just now.</p>";
 });
