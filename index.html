@@ -416,12 +416,12 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
       <div class="assistant">
         <h2>What problem shall we solve together?</h2>
         <p class="sub">I can do fraction math, equations, percents, division, multiplication, exponents, square roots, and PEMDAS problems — and I’ll show the steps, not just the answer.</p>
-        <div class="chat" id="chatBox" aria-live="polite"></div>
         <div class="helper-chips" id="helperChips"></div>
         <form class="helper-form" id="helperForm">
           <input id="helperInput" type="text" placeholder="Type a problem… e.g. 2/3 + 1/4  •  3x + 5 = 20  •  25% of 80" autocomplete="off" aria-label="Type a math problem">
           <button class="btn btn-coral" type="submit">Solve it →</button>
         </form>
+        <div class="chat" id="chatBox" aria-live="polite" aria-label="Helper answers"></div>
       </div>
       <h2 style="font-size:26px;margin:28px 0 6px">What the Helper can do — tap one to try it</h2>
       <p style="color:var(--muted);margin:0 0 6px">Each card loads a real example into the Helper above.</p>
