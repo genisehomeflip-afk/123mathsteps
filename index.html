@@ -217,6 +217,10 @@ ol.steps li b{color:var(--teal-dark)}
 .method-panel{margin-top:10px}
 .method-panel:empty{display:none}
 .method-note{font-size:14.5px;color:var(--muted);margin:0}
+.xz{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--coral);opacity:.72;font-weight:800}
+.quick-visual{display:block;font-size:clamp(21px,4.5vw,27px);font-weight:800;text-align:center;padding:12px 8px;background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;letter-spacing:.01em;line-height:1.35}
+.quick-why{font-size:15px;background:var(--teal-soft);border-radius:10px;padding:10px 12px;margin:10px 0 0;line-height:1.5}
+.quick-limit{font-size:15px;background:var(--mustard-soft);border-radius:10px;padding:10px 12px;margin:8px 0 0;line-height:1.5}
 .method-next{margin-top:10px}
 .form-hint{font-size:14px;font-weight:700;color:var(--teal-dark);margin:6px 0 2px}
 .big-panel{flex:1;min-width:230px;background:var(--surface2);border:2px solid var(--line);border-radius:14px;padding:14px 16px}
@@ -2149,6 +2153,104 @@ function altPctFraction(p,n){
     "Same answer as the decimal method — reached by sharing and taking parts, no decimal conversion anywhere."],
    answer:"Answer (another way): "+p+"% of "+n+" = "+fmtNum(ans)};
 }
+/* ---- Quick Methods — short, visual, one-move tricks, each with its honest
+   why and its honest limit. Every one is GATED: it is offered only when it
+   truly applies cleanly to the numbers given, and its plan is re-checked
+   against the standard answer before it is built (pctCrossPlan returns null
+   unless the cancelled multiplication reproduces p × n ÷ 100 exactly). ---- */
+function trailingZerosInt(x){
+  if(x===0)return 0;var c=0;while(x%10===0){c++;x=x/10;}return c;
+}
+function pctCrossPlan(p,n){
+  if(!isFinite(p)||!isFinite(n)||p<=0||n<=0)return null;
+  if(Math.round(p)!==p||Math.round(n)!==n)return null;
+  var tzP=trailingZerosInt(p),tzN=trailingZerosInt(n);
+  if(tzP+tzN<2)return null;
+  var cP=Math.min(tzP,2),cN=Math.min(tzN,2-cP);
+  if(cP+cN!==2)return null;
+  var p2=p/Math.pow(10,cP),n2=n/Math.pow(10,cN);
+  var simple=(p2<10||n2<10||p2%10===0||n2%10===0)&&p2<=999&&n2<=999;
+  if(!simple)return null;
+  var ans=p*n/100;
+  if(Math.abs(p2*n2-ans)>1e-9)return null;
+  return {cP:cP,cN:cN,p2:p2,n2:n2,ans:ans};
+}
+function crossedNumHTML(x,cancel){
+  var s=String(x);if(cancel<=0)return s;
+  var keep=s.slice(0,s.length-cancel),z="";
+  for(var i=0;i<cancel;i++)z+='<s class="xz">0</s>';
+  return keep+z;
+}
+function zerosPhrase(count,from){
+  if(count===1)return "one zero from "+from;
+  if(count===2)return "two zeros from "+from;
+  return count+" zeros from "+from;
+}
+function altPctCrossZeros(p,n){
+  var plan=pctCrossPlan(p,n);if(!plan)return null;
+  var visual=crossedNumHTML(p,plan.cP)+"% of "+crossedNumHTML(n,plan.cN);
+  var parts=[];
+  if(plan.cP>0)parts.push(zerosPhrase(plan.cP,p));
+  if(plan.cN>0)parts.push(zerosPhrase(plan.cN,n));
+  return {label:"Quick Method — Cross Out the Zeros",
+   steps:['<span class="quick-visual">'+visual+' &nbsp;→&nbsp; '+plan.p2+" × "+plan.n2+" = "+fmtNum(plan.ans)+"</span>",
+    "The % means ÷ 100 — and that 100 brings <b>two zeros</b> to cancel.",
+    "Cross out "+parts.join(" and ")+".",
+    "Multiply what is left: "+plan.p2+" × "+plan.n2+" = <b>"+fmtNum(plan.ans)+"</b>."],
+   why:"It works because % means “out of 100” — cancelling zeros is just dividing the top and the bottom by 10, which never changes the value.",
+   limit:"Only use it when there are zeros to cancel — for 17% of 63, use the Standard or Benchmark way.",
+   answer:"Answer (another way): "+p+"% of "+n+" = "+fmtNum(plan.ans)};
+}
+function altPctBenchmark(p,n){
+  if(!isFinite(p)||!isFinite(n)||p<=0||n<=0)return null;
+  if(Math.round(p)!==p||Math.round(n)!==n)return null;
+  var ans=p*n/100,steps=null;
+  if(p===1){
+    steps=['<span class="quick-visual">1% of '+n+" = "+n+" ÷ 100 = "+fmtNum(ans)+"</span>",
+     "1% is one hundredth of the amount — just divide by 100.",
+     n+" ÷ 100 = <b>"+fmtNum(ans)+"</b>."];
+  }else if(p===10){
+    steps=['<span class="quick-visual">10% of '+n+" = "+n+" ÷ 10 = "+fmtNum(ans)+"</span>",
+     "10% is one tenth of the amount — just divide by 10 (move the point one place).",
+     n+" ÷ 10 = <b>"+fmtNum(ans)+"</b>."];
+  }else if(p%10===0&&p>=20&&p<=90&&n%10===0){
+    var k=p/10,ten=n/10;
+    steps=['<span class="quick-visual">10% of '+n+" = "+fmtNum(ten)+" &nbsp;→&nbsp; "+p+"% = "+k+" × "+fmtNum(ten)+" = "+fmtNum(ans)+"</span>",
+     "Find 10% first: "+n+" ÷ 10 = <b>"+fmtNum(ten)+"</b>.",
+     p+"% is "+k+" blocks of 10%: "+k+" × "+fmtNum(ten)+" = <b>"+fmtNum(ans)+"</b>."];
+  }else if(p===5&&n%20===0){
+    var ten2=n/10;
+    steps=['<span class="quick-visual">10% of '+n+" = "+fmtNum(ten2)+" &nbsp;→&nbsp; half of that: 5% = "+fmtNum(ans)+"</span>",
+     "Find 10% first: "+n+" ÷ 10 = <b>"+fmtNum(ten2)+"</b>.",
+     "5% is HALF of 10%: "+fmtNum(ten2)+" ÷ 2 = <b>"+fmtNum(ans)+"</b>."];
+  }
+  if(!steps)return null;
+  return {label:"Quick Method — 10% Building Blocks",
+   steps:steps,
+   why:"It works because 10% is exactly one tenth of the amount and 1% is one hundredth — round percents are just stacks of those two blocks.",
+   limit:"Use it for percents built from 10% and 1% blocks — 10%, 20%, 30%… For 17% of 63, the Standard way is straighter.",
+   answer:"Answer (another way): "+p+"% of "+n+" = "+fmtNum(ans)};
+}
+/* The same Cross-Out-the-Zeros trick for the money solvers (tax, tip,
+   discount): the percent-of amount IS the tax / tip / discount, in dollars.
+   Gated by the same plan — non-integer or zero-less amounts get no row. */
+function quickPctMoneyAlt(p,amt,kindWord){
+  var base=altPctCrossZeros(p,amt);if(!base)return null;
+  var plan=pctCrossPlan(p,amt);
+  base.answer="Answer (another way): the "+kindWord+" is "+fmtMoney(moneyCentsOf(plan.ans));
+  return base;
+}
+function altDiv5(dn,dd){
+  if(dd!==5||dn<5||dn%5!==0)return null;
+  var doubled=dn*2,ans=dn/5;
+  return {label:"Quick Method — Divide by 5: Double, Then Divide by 10",
+   steps:['<span class="quick-visual">'+dn+' ÷ 5 &nbsp;→&nbsp; '+dn+" × 2 = "+doubled+" &nbsp;→&nbsp; "+doubled+" ÷ 10 = "+fmtNum(ans)+"</span>",
+    "Multiply by 2 first: "+dn+" × 2 = <b>"+doubled+"</b>.",
+    "Now divide by 10 — just drop the zero: "+doubled+" ÷ 10 = <b>"+fmtNum(ans)+"</b>."],
+   why:"It works because 5 is half of 10: dividing by 5 must give twice as much as dividing by 10, so × 2 then ÷ 10 lands in exactly the same place.",
+   limit:"Only for dividing by 5. For any other divisor, use the Standard way or Chunking.",
+   answer:"Answer (another way): "+dn+" ÷ 5 = "+fmtNum(ans)};
+}
 function altFracNumberLine(a,b,op,c,d,L,na,nc,sg){
   var res=op==="+"?na+nc:na-nc;
   return {label:"Visual Method — Number Line",
@@ -2201,9 +2303,12 @@ function solveMult(a,b){
   var quick=null;
   if(b===25)quick={label:"Quick Method — Use 100 and Quarters",steps:["25 is exactly one quarter of 100 — so multiplying by 25 is the same as multiplying by 100 and then dividing by 4.","First: "+a+" × 100 = <b>"+fmtInt(a*100)+"</b>.","Then divide by 4: "+fmtInt(a*100)+" ÷ 4 = <b>"+fmtInt(ans)+"</b>.","Two easy moves instead of one hard one — that is the whole trick, and it works for ANY number × 25."],answer:"Answer (another way): "+a+" × "+b+" = "+fmtInt(ans)};
   else if(b===50)quick={label:"Quick Method — Use 100 and Halves",steps:["50 is exactly half of 100 — so multiplying by 50 is multiplying by 100 and then halving.","First: "+a+" × 100 = <b>"+fmtInt(a*100)+"</b>.","Then halve it: "+fmtInt(a*100)+" ÷ 2 = <b>"+fmtInt(ans)+"</b>."],answer:"Answer (another way): "+a+" × "+b+" = "+fmtInt(ans)};
-  else if(b===5)quick={label:"Quick Method — Times 10, Then Halve",steps:["Multiplying by 5 is half of multiplying by 10 — and × 10 is the easiest multiplication there is.","First: "+a+" × 10 = <b>"+fmtInt(a*10)+"</b>.","Then halve it: "+fmtInt(a*10)+" ÷ 2 = <b>"+fmtInt(ans)+"</b>."],answer:"Answer (another way): "+a+" × "+b+" = "+fmtInt(ans)};
+  else if(b===5)quick={label:"Quick Method — Times 10, Then Halve",steps:["Multiplying by 5 is half of multiplying by 10 — and × 10 is the easiest multiplication there is.","First: "+a+" × 10 = <b>"+fmtInt(a*10)+"</b>.","Then halve it: "+fmtInt(a*10)+" ÷ 2 = <b>"+fmtInt(ans)+"</b>."],why:"It works because 5 is exactly half of 10 — so half of × 10 is exactly × 5.",limit:"Only for × 5. For other multipliers, the Standard way or the Area Model carries you.",answer:"Answer (another way): "+a+" × "+b+" = "+fmtInt(ans)};
   else if(b===9)quick={label:"Quick Method — Times 10, Take One Away",steps:["9 is one less than 10, so × 9 is × 10 with one group taken back.","First: "+a+" × 10 = <b>"+fmtInt(a*10)+"</b>.","Take one "+a+" away: "+fmtInt(a*10)+" − "+a+" = <b>"+fmtInt(ans)+"</b>."],answer:"Answer (another way): "+a+" × "+b+" = "+fmtInt(ans)};
   else if(b===11)quick={label:"Quick Method — Times 10, Add One More",steps:["11 is 10 plus one more group, so × 11 is × 10 and then add the number once more.","First: "+a+" × 10 = <b>"+fmtInt(a*10)+"</b>.","Add one more "+a+": "+fmtInt(a*10)+" + "+a+" = <b>"+fmtInt(ans)+"</b>."],answer:"Answer (another way): "+a+" × "+b+" = "+fmtInt(ans)};
+  if(!quick&&a===5){
+    quick={label:"Quick Method — Times 10, Then Halve",steps:["Turn it around first: 5 × "+b+" is the same as "+b+" × 5 — multiplication does not care about order.","First: "+b+" × 10 = <b>"+fmtInt(b*10)+"</b>.","Then halve it: "+fmtInt(b*10)+" ÷ 2 = <b>"+fmtInt(ans)+"</b>."],why:"It works because 5 is exactly half of 10 — so half of × 10 is exactly × 5.",limit:"Only for × 5. For other multipliers, the Standard way or the Area Model carries you.",answer:"Answer (another way): "+a+" × "+b+" = "+fmtInt(ans)};
+  }
   if(quick)alts.push(quick);
   (function(){
     var x=a,y=b,chain=[a+" × "+b],steps=0;
@@ -2342,6 +2447,8 @@ function mulStepsArr(a,b){
 }
 function methodPanelHTML(m){
   var html="<ol>"+m.steps.map(function(s2){return "<li>"+s2+"</li>";}).join("")+"</ol>";
+  if(m.why)html+='<p class="quick-why">'+m.why+"</p>";
+  if(m.limit)html+='<p class="quick-limit">'+m.limit+"</p>";
   if(m.answer)html+='<div class="ans">'+esc(m.answer)+"</div>";
   html+='<div style="margin-top:8px">'+listenBtn((m.label||"Method")+". "+(m.answer||""))+"</div>";
   return html;
@@ -3726,7 +3833,7 @@ function solveTaxBot(pct,amt){
    ["Sales tax is a percent of the price, ADDED on top. First change the percent to a decimal: "+fmtNum(pct)+"% = <b>"+fmtNum(pct/100)+"</b>.",
     "Figure the tax: "+fmtNum(pct/100)+" × "+fmtMoney(amtC)+" = <b>"+fmtMoney(taxC)+"</b>.",
     "Add it to the price: "+fmtMoney(amtC)+" + "+fmtMoney(taxC)+" = <b>"+fmtMoney(totC)+"</b>."],
-   "Answer: the tax is "+fmtMoney(taxC)+", so you pay "+fmtMoney(totC)+" in total","percent-change-tax-tip");
+   "Answer: the tax is "+fmtMoney(taxC)+", so you pay "+fmtMoney(totC)+" in total","percent-change-tax-tip",quickPctMoneyAlt(pct,amt,"tax"));
 }
 function solveTipBot(pct,amt){
   var amtC=moneyCentsOf(amt),tipC=pctOfCents(pct,amtC),totC=amtC+tipC;
@@ -3734,7 +3841,7 @@ function solveTipBot(pct,amt){
    ["A tip is a percent of the bill. First change the percent to a decimal: "+fmtNum(pct)+"% = <b>"+fmtNum(pct/100)+"</b>.",
     "Figure the tip: "+fmtNum(pct/100)+" × "+fmtMoney(amtC)+" = <b>"+fmtMoney(tipC)+"</b>.",
     "Add it to the bill: "+fmtMoney(amtC)+" + "+fmtMoney(tipC)+" = <b>"+fmtMoney(totC)+"</b> in all."],
-   "Answer: the tip is "+fmtMoney(tipC)+" (total with the bill: "+fmtMoney(totC)+")","percent-change-tax-tip");
+   "Answer: the tip is "+fmtMoney(tipC)+" (total with the bill: "+fmtMoney(totC)+")","percent-change-tax-tip",quickPctMoneyAlt(pct,amt,"tip"));
 }
 function solveDiscountBot(pct,amt){
   var amtC=moneyCentsOf(amt),offC=pctOfCents(pct,amtC),payC=amtC-offC;
@@ -3742,7 +3849,7 @@ function solveDiscountBot(pct,amt){
    ["A discount is a percent of the price, TAKEN OFF. First figure the amount off: "+fmtNum(pct)+"% = <b>"+fmtNum(pct/100)+"</b>, and "+fmtNum(pct/100)+" × "+fmtMoney(amtC)+" = <b>"+fmtMoney(offC)+"</b> off.",
     "Subtract it from the price: "+fmtMoney(amtC)+" − "+fmtMoney(offC)+" = <b>"+fmtMoney(payC)+"</b>.",
     "Shortcut check: paying after "+fmtNum(pct)+"% off means paying "+fmtNum(100-pct)+"% — and the answer comes out the same. ✔"],
-   "Answer: you save "+fmtMoney(offC)+" and pay "+fmtMoney(payC),"percent-change-tax-tip");
+   "Answer: you save "+fmtMoney(offC)+" and pay "+fmtMoney(payC),"percent-change-tax-tip",quickPctMoneyAlt(pct,amt,"discount"));
 }
 function solveUnitRateBot(q){
   var rate=unitRateVal(q.amount,q.qty);
@@ -4271,7 +4378,7 @@ function runHelper(raw){
   if(m=s.match(/^(-?\d+(?:\.\d+)?)x\s*([+\-])\s*(\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?)$/)){solveEquation(parseFloat(m[1]),parseFloat(m[3]),parseFloat(m[4]),m[2]);return;}
   if(m=s.match(/^(-?\d+(?:\.\d+)?)x\s*=\s*(-?\d+(?:\.\d+)?)$/)){var a=parseFloat(m[1]),c=parseFloat(m[2]);botAnswer("Solving "+a+"x = "+c,["x is multiplied by "+a+" — undo it by dividing both sides by "+a+".",c+" ÷ "+a+" = <b>"+(c/a)+"</b>."],"Answer: x = "+(c/a),"first-equations");return;}
   if(m=s.match(/^x\s*([+\-])\s*(\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?)$/)){var b2=parseFloat(m[2]),c2=parseFloat(m[3]),x2=m[1]==="+"?c2-b2:c2+b2;botAnswer("Solving x "+m[1]+" "+b2+" = "+c2,["Undo the "+m[1]+" "+b2+" by doing the opposite to both sides.","x = "+x2+".","Check: "+x2+" "+m[1]+" "+b2+" = "+c2+". ✔"],"Answer: x = "+x2,"first-equations");return;}
-  if(m=s.match(/^(\d+(?:\.\d+)?)%\s*of\s*(\d+(?:\.\d+)?)$/i)){var p=parseFloat(m[1]),n=parseFloat(m[2]);botAnswer("Finding "+p+"% of "+n,[p+"% = "+p+" ÷ 100 = <b>"+(p/100)+"</b> as a decimal.","“Of” means multiply: "+(p/100)+" × "+n+".","Multiply: = <b>"+(p*n/100)+"</b>."],"Answer: "+p+"% of "+n+" = "+(p*n/100),"percents-number",[altPctUnitary(p,n),altPctFraction(p,n)]);return;}
+  if(m=s.match(/^(\d+(?:\.\d+)?)%\s*of\s*(\d+(?:\.\d+)?)$/i)){var p=parseFloat(m[1]),n=parseFloat(m[2]);botAnswer("Finding "+p+"% of "+n,[p+"% = "+p+" ÷ 100 = <b>"+(p/100)+"</b> as a decimal.","“Of” means multiply: "+(p/100)+" × "+n+".","Multiply: = <b>"+(p*n/100)+"</b>."],"Answer: "+p+"% of "+n+" = "+(p*n/100),"percents-number",[altPctCrossZeros(p,n),altPctBenchmark(p,n),altPctUnitary(p,n),altPctFraction(p,n)]);return;}
   /* Square roots — the symbol forms (√144, sqrt(72), sqrt 72) AND the word
      forms students actually type: "square root of 72", "square root 72",
      "sqrt of 72", "root of 72", "what is the square root of 144", with
@@ -4281,7 +4388,7 @@ function runHelper(raw){
      (Prime Factorization / Estimation / Babylonian) as the symbol form. */
   var sqrtAsk=s.replace(/^(?:what(?:'s| is)|find|calculate|compute|evaluate|please)\s+/i,"").replace(/\?+\s*$/,"").trim();
   if((m=sqrtAsk.match(/^(?:the\s+)?(?:square\s+root|sqrt|root)(?:\s+of)?\s*\(?\s*([\d,]+(?:\.\d+)?)\s*\)?$/i))||(m=s.match(/^√\s*([\d,]+(?:\.\d+)?)$/))){solveSqrt(parseFloat(m[1].replace(/,/g,"")));return;}
-  if(m=s.match(/^(\d+)\s*(?:\/|÷)\s*(\d+)$/)){var dn=+m[1],dd2=+m[2],q=Math.floor(dn/dd2),r=dn%dd2;botAnswer("Dividing "+dn+" ÷ "+dd2,["How many whole groups of "+dd2+" fit in "+dn+"?",""+dd2+" × "+q+" = "+(dd2*q)+(r===0?" — exact fit, no remainder.":", with "+r+" left over, so the exact answer is "+(dn/dd2)+".")],"Answer: "+dn+" ÷ "+dd2+" = "+(dn/dd2),"long-division",altDivChunks(dn,dd2));return;}
+  if(m=s.match(/^(\d+)\s*(?:\/|÷)\s*(\d+)$/)){var dn=+m[1],dd2=+m[2],q=Math.floor(dn/dd2),r=dn%dd2;botAnswer("Dividing "+dn+" ÷ "+dd2,["How many whole groups of "+dd2+" fit in "+dn+"?",""+dd2+" × "+q+" = "+(dd2*q)+(r===0?" — exact fit, no remainder.":", with "+r+" left over, so the exact answer is "+(dn/dd2)+".")],"Answer: "+dn+" ÷ "+dd2+" = "+(dn/dd2),"long-division",[altDivChunks(dn,dd2),altDiv5(dn,dd2)]);return;}
   if(m=s.match(/^(\d{1,4})\s*[x×\*]\s*(\d{1,4})$/)){var ma=parseInt(m[1],10),mb=parseInt(m[2],10);if(ma>=3&&mb>=3&&(ma>=10||mb>=10)){solveMult(ma,mb);return;}}
   /* General arithmetic with PEMDAS explanation */
   if(/^[0-9+\-\s\*\/\^\(\)\.×÷√]+$/.test(s)&&/[+\-\*\/\^×÷]/.test(s)){
@@ -5445,10 +5552,25 @@ var SW={
   steps:["<b>Read:</b> “Boys and girls are in the ratio 3 : 4. There are 12 boys. How many students are there in all?”","<b>Draw the bars:</b> boys get <b>3 units</b>, girls get <b>4 units</b> — every unit the same size, because a ratio compares equal shares.","<b>Label:</b> the boys' 3 units are worth 12. The ? is the whole class: 3 + 4 = <b>7 units</b>.","<b>Find 1 unit:</b> 3 units = 12, so 1 unit = 12 ÷ 3 = <b>4</b>.","<b>Compute:</b> 7 units × 4 = <b>28</b>. (Girls alone: 4 units × 4 = 16 — and 12 + 16 = 28 ✔.)","<b>Answer in a sentence:</b> there are <b>28 students</b> in all. And notice what the bar protects you from: boys are 3 of the 7 units — <b>3/7 of the class, not 3/4</b>. The ratio's whole is 3 + 4, and the drawing makes that impossible to miss."],
   visual:twoBarsSVG(["unit","unit","unit"],"Boys",["unit","unit","unit","unit"],"Girls","boys: 3 units = 12 · girls: 4 units · the whole class is 7 units"),
   limit:"Bars handle ratios of two or three groups beautifully. When a ratio problem brings in changes over time or percents of changing wholes, draw a fresh bar for each stage — or switch to the proportion method in the main lesson."},
-"percents-number":{title:"Visual Method — Bar Model",intro:"Draw the whole amount as one bar and call it 100%. Equal slices of the bar are equal percents — so a percent becomes a unit problem. The routine: <b>read → draw the bar → label knowns and the ? → find 1 unit → compute → answer in a sentence.</b>",
-  steps:["<b>Read:</b> “What is 25% of $60?” The whole is $60 — that is 100%.","<b>Draw the bar:</b> one bar for $60, split into <b>4 equal units</b> — because 25% is a quarter of 100%, each unit is 25%.","<b>Label:</b> the whole bar is $60 = 100%; the ? is one unit — the 25% slice.","<b>Find 1 unit:</b> 4 units = $60, so 1 unit = 60 ÷ 4 = <b>$15</b>.","<b>Compute:</b> 25% is exactly 1 unit: <b>$15</b>. (The same bar runs backwards, too: if you were told 80% of a price is $48, then 1% = 48 ÷ 80 = $0.60 and the whole 100% is $60.)","<b>Answer in a sentence:</b> 25% of $60 is <b>$15</b>. Check: $15 × 4 = $60 — the whole bar. ✔"],
-  visual:unitsBarSVG(4,["#FEF3D3","#E6F4F0","#E6F4F0","#E6F4F0"],["25% = ?","25%","25%","25%"],"the whole bar is $60 = 100% — four units of 25%"),
-  limit:"The bar shines on percent word problems — especially finding the whole when you know a percent part. For a plain “percent of a number” calculation with no story, the decimal method in the main lesson is quicker."},
+"percents-number":{title:"More Ways to Find a Percent of a Number",
+  focus:"Two <b>Quick Methods</b> first — short, visual, one move each, with their honest why and their honest limit — working this lesson's own problem, <b>20% of 50</b>. Then the Bar Model, on a money story. Every way is checked against the Standard Method above.",
+  methods:[
+   {label:"Quick Method — Cross Out the Zeros",
+    intro:"Percent means “out of 100” — and that 100 brings two zeros. When the numbers carry zeros of their own, cancel them and multiply what is left. Watch:",
+    steps:['<span class="quick-visual">2<s class="xz">0</s>% of 5<s class="xz">0</s> &nbsp;→&nbsp; 2 × 5 = 10</span>',"The % means ÷ 100 — and that 100 brings <b>two zeros</b> to cancel.","Cross out one zero from 20 and one zero from 50.","Multiply what is left: 2 × 5 = <b>10</b>."],
+    why:"It works because % means “out of 100” — cancelling zeros is just dividing the top and the bottom by 10, which never changes the value.",
+    limit:"Only use it when there are zeros to cancel — for 17% of 63, use the Standard or Benchmark way."},
+   {label:"Quick Method — 10% Building Blocks",
+    intro:"Find 10% first — that is just dividing by 10 — then build the percent you need out of 10% blocks. 1% is the smaller block: divide by 100.",
+    steps:['<span class="quick-visual">10% of 50 = 5 &nbsp;→&nbsp; 20% = 2 × 5 = 10</span>',"10% is one tenth: 50 ÷ 10 = <b>5</b>. So 10% of 50 is 5.","20% is two blocks of 10%: 2 × 5 = <b>10</b>.","The same blocks build more: 30% = 3 × 10%, and 1% = the number ÷ 100 when you need smaller pieces."],
+    why:"It works because 10% is exactly one tenth of the amount and 1% is one hundredth — round percents are just stacks of those two blocks.",
+    limit:"Cleanest for percents built from 10 and 1 — 10%, 20%, 30%… and 1%, 2%, 3%…. For a percent like 17%, the Standard way is straighter."},
+   {label:"Visual Method — Bar Model",
+    intro:"Draw the whole amount as one bar and call it 100%. Equal slices of the bar are equal percents — so a percent becomes a unit problem. The routine: <b>read → draw the bar → label knowns and the ? → find 1 unit → compute → answer in a sentence.</b>",
+    steps:["<b>Read:</b> “What is 25% of $60?” The whole is $60 — that is 100%.","<b>Draw the bar:</b> one bar for $60, split into <b>4 equal units</b> — because 25% is a quarter of 100%, each unit is 25%.","<b>Label:</b> the whole bar is $60 = 100%; the ? is one unit — the 25% slice.","<b>Find 1 unit:</b> 4 units = $60, so 1 unit = 60 ÷ 4 = <b>$15</b>.","<b>Compute:</b> 25% is exactly 1 unit: <b>$15</b>. (The same bar runs backwards, too: if you were told 80% of a price is $48, then 1% = 48 ÷ 80 = $0.60 and the whole 100% is $60.)","<b>Answer in a sentence:</b> 25% of $60 is <b>$15</b>. Check: $15 × 4 = $60 — the whole bar. ✔"],
+    visual:unitsBarSVG(4,["#FEF3D3","#E6F4F0","#E6F4F0","#E6F4F0"],["25% = ?","25%","25%","25%"],"the whole bar is $60 = 100% — four units of 25%"),
+    limit:"The bar shines on percent word problems — especially finding the whole when you know a percent part. For a plain “percent of a number” calculation with no story, the decimal method in the main lesson is quicker."}
+  ]},
 "first-equations":{title:"Visual Method — Bar Model",intro:"Beginner equations are unit problems in disguise. Draw each unknown amount as equal units and the equation solves itself — the drawing approach developed in Singapore’s schools to prepare young students for algebra. The routine: <b>read → draw the units → label the total and the ? → find 1 unit → compute → answer in a sentence.</b>",
   steps:["<b>Read:</b> “Bala has some stamps. Ahmad has 3 times as many. Together they have 48 stamps. How many does each have?”","<b>Draw the units:</b> Bala is <b>1 unit</b>. Ahmad is 3 times as many — <b>3 units</b> of exactly the same size.","<b>Label:</b> together the bars hold 48, so 1 + 3 = <b>4 units = 48</b>. The ? is 1 unit — Bala's stamps.","<b>Find 1 unit:</b> 48 ÷ 4 = <b>12</b>.","<b>Compute:</b> Bala has 12 stamps; Ahmad has 3 × 12 = <b>36</b>.","<b>Answer in a sentence:</b> Bala has <b>12</b> stamps and Ahmad has <b>36</b>. Now look at the symbols for the same problem: <b>x + 3x = 48</b> — the bar IS that equation, drawn. Check: 12 + 36 = 48 ✔."],
   visual:twoBarsSVG(["1 unit = ?"],"Bala",["unit","unit","unit"],"Ahmad","4 units together = 48 — so 1 unit = 12"),
@@ -5609,6 +5731,7 @@ function renderSecondWay(L,container){
         var mm=sw.methods[mi-1],mBody='<p class="lq-sub">'+mm.intro+"</p>";
         if(mm.visual)mBody+='<div class="lq-visual">'+mm.visual+"</div>";
         mBody+='<div class="swMain"></div>';
+        if(mm.why)mBody+='<p class="quick-why">'+mm.why+"</p>";
         if(mm.limit)mBody+='<div class="lq-kind"><b>Where this way stops:</b> '+mm.limit+"</div>";
         mPanel.innerHTML=mBody;
         makeReveal(mm.steps,mPanel.querySelector(".swMain"));
@@ -6270,6 +6393,13 @@ document.getElementById("runTests").addEventListener("click",function(){
   ["Final Refinement — struggle rule: 3+ misses on a topic is what triggers rebuild support",(function(){var st={m:{},review:[]};applyMastery(st,"ratios",false);applyMastery(st,"ratios",false);applyMastery(st,"ratios",true);applyMastery(st,"ratios",false);var e=st.m.ratios;return (e.a-e.c)>=3;})()],
   ["Methods — 48 × 25 offers Standard, Area Model, Quick (×100 ÷ 4) and Mental Math (doubling & halving), all landing on 1,200",(function(){var cap=null;var real=botAnswer;botAnswer=function(t,st,an,lid,alt){cap={alts:(Array.isArray(alt)?alt:(alt?[alt]:[])).filter(Boolean),answer:an};};try{solveMult(48,25);}catch(e){botAnswer=real;return false;}botAnswer=real;if(!cap||cap.alts.length!==3)return false;for(var i=0;i<cap.alts.length;i++){if(cap.alts[i].answer.indexOf("1,200")<0)return false;}return cap.answer.indexOf("1,200")>-1;})()],
   ["Methods — Helper second ways are genuine: chunking 96 ÷ 4 = 24, fraction-of for friendly percents only, number line for fraction addition",(function(){var dc=altDivChunks(96,4);if(!dc||dc.answer.indexOf("= 24")<0)return false;if(altDivChunks(97,4)!==null)return false;if(!altPctFraction(25,80)||altPctFraction(30,80)!==null)return false;var nl=altFracNumberLine(1,2,"+",1,3,6,3,2,[5,6]);return nl.answer.indexOf("= 5/6")>-1;})()],
+  ["Quick Method — Cross Out the Zeros: 20% of 70 = 14, with one zero really crossed out in each number",(function(){var a=altPctCrossZeros(20,70);if(!a)return false;var html=a.steps.join(" ");var crosses=(html.match(/class="xz"/g)||[]).length;return a.label.indexOf("Cross Out the Zeros")>-1&&a.answer.indexOf("= 14")>-1&&crosses===2&&html.indexOf("2 × 7")>-1&&a.why.indexOf("out of 100")>-1&&a.limit.indexOf("17% of 63")>-1;})()],
+  ["Quick Method — Cross Out the Zeros: 5% of 300 = 15 (both zeros of 300 crossed against the 100)",(function(){var a=altPctCrossZeros(5,300);if(!a)return false;var html=a.steps.join(" ");var crosses=(html.match(/class="xz"/g)||[]).length;return a.answer.indexOf("= 15")>-1&&crosses===2&&html.indexOf("5 × 3")>-1;})()],
+  ["Quick Method — Cross Out the Zeros: NOT offered when there is nothing clean to cancel (17% of 63, 25% of 80, 5% of 30, 20% of 75)",altPctCrossZeros(17,63)===null&&altPctCrossZeros(25,80)===null&&altPctCrossZeros(5,30)===null&&altPctCrossZeros(20,75)===null],
+  ["Quick Method — Cross Out the Zeros: randomized sweep of 240 cases — every case it offers matches the standard percent-of answer",(function(){var offered=0;for(var i=0;i<240;i++){var p=(i%3===0)?rnd(1,30):rnd(1,20)*10;var n=(i%2===0)?rnd(1,60)*10:rnd(1,600);var a=altPctCrossZeros(p,n);if(a){offered++;var plan=pctCrossPlan(p,n);if(!plan||Math.abs(plan.p2*plan.n2-p*n/100)>1e-9||Math.abs(plan.ans-p*n/100)>1e-9)return false;if(a.answer.indexOf(fmtNum(p*n/100))<0)return false;}}return offered>=25;})()],
+  ["Quick Method — 10% Building Blocks: 30% of 80 = 24 built from 10% = 8; 10% of 70 = 7; NOT offered for 17% of 63",(function(){var a=altPctBenchmark(30,80);return !!a&&a.answer.indexOf("= 24")>-1&&a.steps.join(" ").indexOf("10%")>-1&&altPctBenchmark(17,63)===null&&altPctBenchmark(10,70).answer.indexOf("= 7")>-1;})()],
+  ["Quick Method — divide by 5 by doubling: 40 ÷ 5 = 8 via 40 × 2 = 80 then ÷ 10; not offered for ÷ 4 or for 42 ÷ 5",(function(){var a=altDiv5(40,5);return !!a&&a.answer.indexOf("= 8")>-1&&a.steps.join(" ").indexOf("× 2 = 80")>-1&&altDiv5(40,4)===null&&altDiv5(42,5)===null;})()],
+  ["Quick Methods — the Percents lesson carries Cross Out the Zeros and 10% Building Blocks rows beside the Bar Model",(function(){var sw=SW["percents-number"];if(!sw||!sw.methods||sw.methods.length<3)return false;var labels=sw.methods.map(function(m){return m.label;}).join("|");return labels.indexOf("Cross Out the Zeros")>-1&&labels.indexOf("10% Building Blocks")>-1&&labels.indexOf("Bar Model")>-1;})()],
   ["Methods — second ways now live in lessons across domains (number line, cover-up, decomposition, squares, layers, pairing off, ratio table)",(function(){var need=["fractions-add","fractions-divide","algebra","geometry","pythagorean-theorem","volume-surface-area","mean-median-mode-range","trig-ratios"];for(var i=0;i<need.length;i++){if(!SW[need[i]])return false;}return true;})()],
   ["Typed answers — format respect: right value in the wrong form earns partial credit in words, not full marks",(function(){var a=typedFormCheck("0.5","1/2",false,"");if(a.status!=="partial"||a.form.indexOf("fraction")<0)return false;if(typedFormCheck("1/2","1/2",false,"").status!=="correct")return false;if(typedFormCheck("2/4","1/2",false,"").status!=="partial")return false;if(typedFormCheck("50","50%",false,"").status!=="partial")return false;if(typedFormCheck("50%","50%",false,"").status!=="correct")return false;if(typedFormCheck("92.4","$92.40",false,"").status!=="partial")return false;if(typedFormCheck("$92.40","$92.40",false,"").status!=="correct")return false;if(typedFormCheck("8","7",false,"").status!=="wrong")return false;return formHint("1/2","").indexOf("simplest form")>-1&&formHint("12","")==="";})()],
   ["Voice chooser — six voices, sane settings, saved choice honoured with a safe fallback",(function(){if(VOICES.length!==6)return false;var seen={};for(var i=0;i<VOICES.length;i++){var v=VOICES[i];if(seen[v.id]||v.pitch<0.5||v.pitch>2||v.rate<0.5||v.rate>2||!v.name||!v.desc)return false;seen[v.id]=1;}if(voiceById("kid").name!=="Kid"||voiceById("wise").name!=="Wise Old Teacher")return false;var keep=P.voice;P.voice="kid";var ok1=currentVoiceId()==="kid";P.voice="bogus";var ok2=currentVoiceId()==="female";P.voice=keep;return ok1&&ok2;})()],
