@@ -2352,6 +2352,124 @@ function mixedFromImproper(n,d){var w=Math.floor(n/d),r=n-w*d;if(r===0)return {w
 function improperFromMixed(w,n,d){return simplify(w*d+n,d);}
 function fracDiv(a,b,c,d){return simplify(a*d,b*c);}
 function mixedStr(n,d){var sg=simplify(n,d);if(sg[1]===1)return String(sg[0]);if(sg[0]>sg[1]){var mf=mixedFromImproper(sg[0],sg[1]);return sg[0]+"/"+sg[1]+" = "+mf.w+" "+mf.r+"/"+mf.d;}return sg[0]+"/"+sg[1];}
+/* ---- Square roots: three genuine methods, level-gated, exact vs approximate
+   always labelled. Prime factorization (exact, whole numbers), estimation by
+   bracketing between perfect squares (approximation), and the Babylonian
+   averaging step as an Advanced enrichment. The lesson switcher in the
+   Exponents & Roots lesson works the SAME numbers (√144, √72, √50). ---- */
+function primeFactors(n){
+  var f=[],d=2;n=Math.round(n);
+  while(d*d<=n){while(n%d===0){f.push(d);n=Math.floor(n/d);}d++;}
+  if(n>1)f.push(n);
+  return f;
+}
+function sqrtParts(n){ /* whole number n ≥ 2 → {factors, k, m} with n = k²·m, m squarefree */
+  var f=primeFactors(n),counts={},order=[],i,p;
+  for(i=0;i<f.length;i++){p=f[i];if(!counts[p]){counts[p]=0;order.push(p);}counts[p]++;}
+  var k=1,m=1;
+  for(i=0;i<order.length;i++){p=order[i];var c=counts[p];for(var j=0;j<Math.floor(c/2);j++)k*=p;if(c%2===1)m*=p;}
+  return {factors:f,k:k,m:m};
+}
+function rootStr(k,m){return m===1?String(k):(k===1?"√"+m:k+"√"+m);}
+function altSqrtPrime(n){
+  if(n!==Math.round(n)||n<2)return null;
+  var sp=sqrtParts(n),counts={},order=[],i,p;
+  for(i=0;i<sp.factors.length;i++){p=sp.factors[i];if(!counts[p]){counts[p]=0;order.push(p);}counts[p]++;}
+  var pairTxt=[],outside=[],left=[];
+  for(i=0;i<order.length;i++){p=order[i];var c=counts[p];
+    for(var j=0;j<Math.floor(c/2);j++){pairTxt.push("("+p+", "+p+")");outside.push(p);}
+    if(c%2===1)left.push(p);}
+  var steps=["Break "+n+" into <b>prime factors</b> — keep dividing by the smallest prime that fits: "+n+" = <b>"+sp.factors.join(" × ")+"</b>.",
+   "A square root undoes a square, so the primes <b>pair up</b> — one from each pair steps outside the root."+(pairTxt.length?(" Pairs here: <b>"+pairTxt.join(", ")+"</b> → outside goes "+outside.join(" × ")+" = <b>"+sp.k+"</b>."):" No prime repeats, so there are <b>no pairs at all</b> — nothing can step outside.")];
+  if(sp.m===1){
+    steps.push("Every prime found a partner, so nothing stays inside: √"+n+" = <b>"+sp.k+"</b> — <b>exact</b>. Check: "+sp.k+" × "+sp.k+" = "+n+" ✔.");
+  }else if(sp.k===1){
+    steps.push("With no pairs, √"+n+" cannot simplify — it stays <b>√"+n+"</b>, and that IS the exact answer. As a decimal it is ≈ <b>"+Math.sqrt(n).toFixed(2)+"</b> (rounded to 2 places).");
+  }else{
+    steps.push("The unpaired "+left.join(" and ")+" has no partner, so it stays under the root: √"+n+" = <b>"+rootStr(sp.k,sp.m)+"</b> — the <b>exact</b> answer, root and all. As a decimal, "+rootStr(sp.k,sp.m)+" ≈ <b>"+Math.sqrt(n).toFixed(2)+"</b> (rounded to 2 places).");
+  }
+  return {label:"Alternative Method — Prime Factorization",steps:steps,
+   answer:"Answer (another way): √"+n+" = "+rootStr(sp.k,sp.m)+(sp.m===1?" (exact)":" (exact) ≈ "+Math.sqrt(n).toFixed(2))};
+}
+function altSqrtEstimate(n){
+  var rv=Math.sqrt(n);if(Math.abs(rv-Math.round(rv))<1e-9)return null;
+  var lo=Math.floor(rv),hi=lo+1,t=Math.floor(rv*10+1e-9)/10;
+  var f1=function(x){return (Math.round(x*10)/10).toFixed(1);};
+  var dLo=n-lo*lo,dHi=hi*hi-n,nearTxt;
+  if(Math.abs(dLo-dHi)<1e-9)nearTxt=""+pn(n)+" is exactly halfway between the two squares, so the root sits near the middle of "+lo+" and "+hi+".";
+  else nearTxt=""+pn(n)+" is "+pn(Math.round(dLo*10000)/10000)+" above "+pn(lo*lo)+" but "+pn(Math.round(dHi*10000)/10000)+" below "+pn(hi*hi)+" — nearer the "+(dLo<dHi?lo:hi)+" end, so the root leans that way.";
+  var steps=["<b>Bracket it</b> between the perfect squares it lives between: "+lo+"² = "+pn(lo*lo)+" and "+hi+"² = "+pn(hi*hi)+", and "+pn(n)+" sits between them — so √"+pn(n)+" sits between "+lo+" and "+hi+".",
+   nearTxt,
+   "<b>Narrow to tenths:</b> "+f1(t)+"² = "+pn(Math.round(t*t*10000)/10000)+" is under "+pn(n)+", and "+f1(t+0.1)+"² = "+pn(Math.round((t+0.1)*(t+0.1)*10000)/10000)+" is over it. So to 1 decimal place, √"+pn(n)+" ≈ <b>"+f1(rv)+"</b>.",
+   "That is an <b>approximation</b> — honestly marked ≈. The true decimal for √"+pn(n)+" never ends, so no decimal is ever the exact answer; the exact answer keeps the root."];
+  return {label:"Estimation Method — Bracket Between Squares",steps:steps,
+   answer:"Answer (another way): √"+pn(n)+" ≈ "+f1(rv)+" (approximation, to 1 decimal place)"};
+}
+function altSqrtBabylon(n){
+  var rv=Math.sqrt(n);if(Math.abs(rv-Math.round(rv))<1e-9)return null;
+  var lo=Math.floor(rv),hi=lo+1;
+  var g0=(n-lo*lo<=hi*hi-n)?lo:hi;if(g0===0)g0=hi;
+  var d1=n/g0,g1=(g0+d1)/2,d2=n/g1,g2=(g1+d2)/2;
+  var f4=function(x){return String(Math.round(x*10000)/10000);};
+  var exactTxt=(n===Math.round(n)&&n>=2)?rootStr(sqrtParts(n).k,sqrtParts(n).m):"√"+pn(n);
+  var steps=["An <b>enrichment for Advanced and College Prep students</b> — the averaging method used in ancient Babylon some 3,000 years ago. Start with the whole number nearest the root: <b>"+g0+"</b> (because "+g0+"² = "+pn(g0*g0)+", close to "+pn(n)+").",
+   "<b>Divide</b> the number by your guess: "+pn(n)+" ÷ "+g0+" ≈ <b>"+f4(d1)+"</b>. The true root lies between "+g0+" and "+f4(d1)+" — so <b>average</b> them: ("+g0+" + "+f4(d1)+") ÷ 2 ≈ <b>"+f4(g1)+"</b>.",
+   "<b>Repeat once:</b> "+pn(n)+" ÷ "+f4(g1)+" ≈ <b>"+f4(d2)+"</b>, and averaging gives ≈ <b>"+f4(g2)+"</b>.",
+   "Two rounds land on √"+pn(n)+" ≈ <b>"+f4(g2)+"</b> — and the true value to 4 decimal places is "+f4(rv)+". Each round of averaging roughly doubles the correct digits. It is still an approximation: the exact answer is <b>"+exactTxt+"</b>."];
+  return {label:"Enrichment (Advanced) — Averaging Method (Babylonian)",steps:steps,
+   answer:"Answer (another way): √"+pn(n)+" ≈ "+f4(g2)+" (approximation)"};
+}
+function solveSqrt(n){
+  var rv=Math.sqrt(n),ri=Math.round(rv),r4=Math.round(rv*10000)/10000;
+  var exactRoot=(Math.abs(rv-ri)<1e-9)?ri:(Math.abs(r4*r4-n)<1e-9?r4:null);
+  var steps=[],alts=[],ans;
+  if(exactRoot!==null){
+    steps=["Ask the undo question: <b>what number, multiplied by itself, gives "+pn(n)+"?</b>",
+     "<b>"+pn(exactRoot)+" × "+pn(exactRoot)+" = "+pn(Math.round(exactRoot*exactRoot*10000)/10000)+"</b> — so √"+pn(n)+" = <b>"+pn(exactRoot)+"</b>, exactly. Powers and roots undo each other: "+pn(exactRoot)+"² = "+pn(n)+" read backwards is √"+pn(n)+" = "+pn(exactRoot)+"."];
+    alts=[altSqrtPrime(n)];
+    ans="Answer: √"+pn(n)+" = "+pn(exactRoot)+" (exact)";
+  }else{
+    var lo=Math.floor(rv),hi=lo+1,isInt=(n===Math.round(n)&&n>=2),sp=isInt?sqrtParts(n):null;
+    steps=["Ask the undo question: <b>what number, multiplied by itself, gives "+pn(n)+"?</b>",
+     "No whole number does: "+lo+"² = "+pn(lo*lo)+" and "+hi+"² = "+pn(hi*hi)+", and "+pn(n)+" sits between them — so √"+pn(n)+" sits between "+lo+" and "+hi+".",
+     isInt?(sp.k>1?("The <b>exact</b> answer keeps the root: √"+n+" = <b>"+rootStr(sp.k,sp.m)+"</b>. As a decimal, √"+n+" ≈ <b>"+rv.toFixed(2)+"</b> — rounded to 2 decimal places and marked ≈, because the true decimal never ends. The methods below find both forms properly.")
+                    :("The <b>exact</b> answer is √"+n+" itself — it does not simplify (the Prime Factorization method below shows why). As a decimal, √"+n+" ≈ <b>"+rv.toFixed(2)+"</b> — rounded to 2 decimal places and marked ≈, because the true decimal never ends."))
+          :("As a decimal, √"+pn(n)+" ≈ <b>"+rv.toFixed(2)+"</b> — rounded to 2 decimal places and marked ≈, because the true decimal never ends. The exact answer is √"+pn(n)+" itself.")];
+    alts=[altSqrtPrime(n),altSqrtEstimate(n),altSqrtBabylon(n)];
+    ans=isInt?(sp.k>1?("Answer: √"+n+" = "+rootStr(sp.k,sp.m)+" (exact) ≈ "+rv.toFixed(2)+" (approximation)")
+                      :("Answer: √"+n+" ≈ "+rv.toFixed(2)+" (approximation) — the exact answer is √"+n+" itself"))
+             :("Answer: √"+pn(n)+" ≈ "+rv.toFixed(2)+" (approximation)");
+  }
+  botAnswer("Square root of "+pn(n),steps,ans,"exponents",alts);
+}
+/* ---- Rounding, seen: the Visual Method — a number line with the two
+   neighbouring values and the midpoint made visible. ---- */
+function altRoundVisual(n,place,placeName,info){
+  var lower=Math.round(Math.floor(n/place)*place*1000000)/1000000;
+  var upper=Math.round((lower+place)*1000000)/1000000;
+  var mid=Math.round((lower+place/2)*1000000)/1000000;
+  var disp=function(x){return place>=1?fmtInt(x):fmtNum(x);};
+  var fr=(n-lower)/place;if(fr<0)fr=0;if(fr>1)fr=1;
+  var nx=Math.round(30+fr*260);
+  var svg="<svg viewBox='0 0 320 96' style='width:100%;max-width:340px;height:auto;display:block;margin:8px auto' role='img' aria-label='Number line from "+disp(lower)+" to "+disp(upper)+", midpoint "+disp(mid)+", with "+disp(n)+" marked — its nearest neighbour is "+disp(info.result)+"'>"
+   +"<line x1='30' y1='54' x2='290' y2='54' stroke='#1C2B3A' stroke-width='2.5'/>"
+   +"<line x1='30' y1='46' x2='30' y2='62' stroke='#1C2B3A' stroke-width='2'/><line x1='160' y1='42' x2='160' y2='66' stroke='#E85D3F' stroke-width='2'/><line x1='290' y1='46' x2='290' y2='62' stroke='#1C2B3A' stroke-width='2'/>"
+   +"<circle cx='"+nx+"' cy='54' r='6' fill='#0E7C6B'/>"
+   +"<text x='"+nx+"' y='36' text-anchor='middle' font-size='12.5' font-weight='800' fill='#0E7C6B'>"+disp(n)+"</text>"
+   +"<text x='30' y='84' text-anchor='middle' font-size='12' font-weight='800' fill='#1C2B3A'>"+disp(lower)+"</text>"
+   +"<text x='160' y='84' text-anchor='middle' font-size='11.5' font-weight='800' fill='#E85D3F'>midpoint "+disp(mid)+"</text>"
+   +"<text x='290' y='84' text-anchor='middle' font-size='12' font-weight='800' fill='#1C2B3A'>"+disp(upper)+"</text></svg>";
+  var dLow=Math.round(Math.abs(n-lower)*1000000)/1000000,dUp=Math.round(Math.abs(upper-n)*1000000)/1000000;
+  var lean;
+  if(n===lower)lean="But "+disp(n)+" is already sitting exactly ON "+disp(lower)+" — it is already a round "+placeName+", so it stays <b>"+disp(info.result)+"</b>.";
+  else if(n===mid)lean=""+disp(n)+" sits exactly ON the midpoint — a perfect tie. The school rule breaks ties <b>upward</b>, so it rounds to <b>"+disp(info.result)+"</b>.";
+  else lean=""+disp(n)+" is "+(info.up?"<b>past</b>":"<b>before</b>")+" the midpoint: it is "+fmtNum(dLow)+" away from "+disp(lower)+" and "+fmtNum(dUp)+" away from "+disp(upper)+", so its <b>nearest</b> neighbour is <b>"+disp(info.result)+"</b>.";
+  var steps=["Rounding is a <b>nearest-neighbour</b> choice. On the line, "+disp(n)+" sits between its two "+placeName+" neighbours: <b>"+disp(lower)+"</b> and <b>"+disp(upper)+"</b>."+svg,
+   "The <b>midpoint</b>, "+disp(mid)+", is the tipping point: numbers before it lean DOWN to "+disp(lower)+"; numbers at or past it lean UP to "+disp(upper)+". That tipping point IS the digit rule, made visible — “the next digit is 5 or more” means “past the midpoint.”",
+   lean];
+  return {label:"Visual Method — the Number Line",steps:steps,
+   answer:"Answer (another way): "+disp(n)+" rounded to the nearest "+placeName+" = "+disp(info.result)};
+}
 function solveRounding(numStr,placeName){
   var places={"ten":10,"hundred":100,"thousand":1000,"ten thousand":10000,"hundred thousand":100000,"million":1000000,"one":1,"whole number":1,"tenth":0.1,"hundredth":0.01,"thousandth":0.001};
   var place=places[placeName];if(!place)return;
@@ -2361,7 +2479,7 @@ function solveRounding(numStr,placeName){
    ["Find the <b>"+placeName+"</b> place in "+fmtNum(n)+" — the digit there is <b>"+info.placeDigit+"</b>. Now look at the digit just to its right: it is <b>"+info.deciding+"</b>.",
     info.up?("<b>"+info.deciding+" is 5 or more</b>, so the digit in the "+placeName+" place rounds <b>up</b> by 1, and everything after it becomes zeros (or drops off past the point)."):("<b>"+info.deciding+" is less than 5</b>, so the digit in the "+placeName+" place <b>stays the same</b>, and everything after it becomes zeros (or drops off past the point)."),
     "That gives <b>"+disp(info.result)+"</b>. Estimation uses this same move — round first, then compute with friendly numbers to check whether an answer makes sense."],
-   "Answer: "+fmtNum(n)+" rounded to the nearest "+placeName+" = "+disp(info.result),"place-value-rounding");
+   "Answer: "+fmtNum(n)+" rounded to the nearest "+placeName+" = "+disp(info.result),"place-value-rounding",altRoundVisual(n,place,placeName,info));
 }
 function solveGCF(a,b){
   var fa=factorsOf(a),fb=factorsOf(b);
@@ -4005,7 +4123,7 @@ function runHelper(raw){
   if(m=s.match(/^(-?\d+(?:\.\d+)?)x\s*=\s*(-?\d+(?:\.\d+)?)$/)){var a=parseFloat(m[1]),c=parseFloat(m[2]);botAnswer("Solving "+a+"x = "+c,["x is multiplied by "+a+" — undo it by dividing both sides by "+a+".",c+" ÷ "+a+" = <b>"+(c/a)+"</b>."],"Answer: x = "+(c/a),"first-equations");return;}
   if(m=s.match(/^x\s*([+\-])\s*(\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?)$/)){var b2=parseFloat(m[2]),c2=parseFloat(m[3]),x2=m[1]==="+"?c2-b2:c2+b2;botAnswer("Solving x "+m[1]+" "+b2+" = "+c2,["Undo the "+m[1]+" "+b2+" by doing the opposite to both sides.","x = "+x2+".","Check: "+x2+" "+m[1]+" "+b2+" = "+c2+". ✔"],"Answer: x = "+x2,"first-equations");return;}
   if(m=s.match(/^(\d+(?:\.\d+)?)%\s*of\s*(\d+(?:\.\d+)?)$/i)){var p=parseFloat(m[1]),n=parseFloat(m[2]);botAnswer("Finding "+p+"% of "+n,[p+"% = "+p+" ÷ 100 = <b>"+(p/100)+"</b> as a decimal.","“Of” means multiply: "+(p/100)+" × "+n+".","Multiply: = <b>"+(p*n/100)+"</b>."],"Answer: "+p+"% of "+n+" = "+(p*n/100),"percents-number",[altPctUnitary(p,n),altPctFraction(p,n)]);return;}
-  if((m=s.match(/^sqrt\(?(\d+(?:\.\d+)?)\)?$/i))||(m=s.match(/^√\s*(\d+(?:\.\d+)?)$/))){var rn=parseFloat(m[1]),rv=Math.sqrt(rn);botAnswer("Square root of "+rn,["Ask: what number times itself makes "+rn+"?",""+rv+" × "+rv+" = "+rn+(Number.isInteger(rv)?".":" (approximately).")],"Answer: √"+rn+" = "+(Math.round(rv*10000)/10000),"exponents");return;}
+  if((m=s.match(/^sqrt\(?(\d+(?:\.\d+)?)\)?$/i))||(m=s.match(/^√\s*(\d+(?:\.\d+)?)$/))){solveSqrt(parseFloat(m[1]));return;}
   if(m=s.match(/^(\d+)\s*(?:\/|÷)\s*(\d+)$/)){var dn=+m[1],dd2=+m[2],q=Math.floor(dn/dd2),r=dn%dd2;botAnswer("Dividing "+dn+" ÷ "+dd2,["How many whole groups of "+dd2+" fit in "+dn+"?",""+dd2+" × "+q+" = "+(dd2*q)+(r===0?" — exact fit, no remainder.":", with "+r+" left over, so the exact answer is "+(dn/dd2)+".")],"Answer: "+dn+" ÷ "+dd2+" = "+(dn/dd2),"long-division",altDivChunks(dn,dd2));return;}
   if(m=s.match(/^(\d{1,4})\s*[x×\*]\s*(\d{1,4})$/)){var ma=parseInt(m[1],10),mb=parseInt(m[2],10);if(ma>=3&&mb>=3&&(ma>=10||mb>=10)){solveMult(ma,mb);return;}}
   /* General arithmetic with PEMDAS explanation */
@@ -5220,7 +5338,65 @@ var SW={
   limit:"Pairing off is the clear way for short lists. With an even count of numbers, nobody is left alone — the median is the average of the two middle survivors, exactly as the main lesson says. For long lists, ordering first (the main lesson's way) keeps the pairing honest."},
 "trig-ratios":{title:"Alternative Method — the Ratio Table",intro:"A trigonometric ratio belongs to the ANGLE, not to the triangle's size. The ratio table proves it with your own eyes: grow the same triangle bigger and bigger, and the ratio never moves — which is why one ratio can serve every triangle with that angle.",
   steps:["<b>Start with the friendliest right triangle:</b> sides 3 (opposite the angle), 4 (adjacent), 5 (hypotenuse). For that angle, sin = opposite ÷ hypotenuse = 3/5 = <b>0.6</b>.","<b>Grow it ×2:</b> sides 6, 8, 10 — the same angle, a bigger triangle. sin = 6/10 = <b>0.6</b>.","<b>Grow it ×3:</b> sides 9, 12, 15. sin = 9/15 = <b>0.6</b>. The table never changes its answer: 3/5, 6/10, 9/15 — one ratio wearing bigger clothes.","<b>Use the table backwards:</b> a triangle with the same angle and hypotenuse 20 must be the ×4 row: opposite = 4 × 3 = <b>12</b>. Check with the formula road: sin × hypotenuse = 0.6 × 20 = 12 ✔."],
-  limit:"The table reasons beautifully when a known friendly triangle (like 3-4-5) shares your angle. For angles with no friendly triangle, the calculator ratios in the main lesson are the road — the table explains what those ratios MEAN."}
+  limit:"The table reasons beautifully when a known friendly triangle (like 3-4-5) shares your angle. For angles with no friendly triangle, the calculator ratios in the main lesson are the road — the table explains what those ratios MEAN."},
+"exponents":{title:"Square Roots — Three Genuine Ways",
+  focus:"The powers half of this lesson (2³ × 2²) honestly has one road — expand and count the copies, which is what the Standard Method shows. The <b>roots</b> half is different: a square root can be found several genuine ways. Here they are on the numbers students actually meet — <b>√144</b> (exact), <b>√72</b> (simplify it) and <b>√50</b> (no whole answer exists — estimate it). The Helper works these same numbers, so both places agree. Exact answers and approximations are labelled as what they are.",
+  methods:[
+   {label:"Alternative Method — Prime Factorization",
+    intro:"Break the number under the root into prime factors. A square root undoes a square, so every PAIR of matching primes contributes one prime outside the root. This method is exact — and it is the only one here that also simplifies roots that are not perfect.",
+    steps:["<b>√144 — factor it:</b> keep dividing by the smallest prime that fits: 144 = 2 × 72, then 72 = 2 × 36, and so on down. Fully broken down: <b>144 = 2 × 2 × 2 × 2 × 3 × 3</b>.","<b>Pair them up:</b> (2, 2), (2, 2), (3, 3) — every prime has a partner, so everything comes out: one from each pair gives 2 × 2 × 3.","<b>Multiply the outsiders:</b> 2 × 2 × 3 = <b>12</b>. So √144 = <b>12</b> — exact. Check: 12 × 12 = 144 ✔.","<b>The same method simplifies a root that is NOT perfect — √72:</b> 72 = 2 × 2 × 2 × 3 × 3. The pairs (2, 2) and (3, 3) come out as 2 × 3 = 6, but one 2 has no partner and stays inside: <b>√72 = 6√2</b> — still the exact answer, just wearing a root. (As a decimal, 6√2 ≈ 8.49.)"],
+    limit:"Prime factorization is exact and always works for whole numbers — but the factoring itself can be slow for very big numbers, and it gives no decimal for a root like √50. When a decimal is what you need, estimation is the tool."},
+   {label:"Estimation Method — Bracket Between Squares",
+    intro:"When a root is not a whole number, trap it between the two perfect squares it lives between, then narrow in. The answer is an approximation — honestly labelled ≈, never dressed up as exact.",
+    steps:["<b>The problem:</b> √50. <b>Bracket it:</b> 7² = 49 and 8² = 64, and 50 sits between them — so √50 sits between 7 and 8.","<b>Which end is it nearer?</b> 50 is only 1 above 49 but 14 below 64 — much closer to 49, so √50 is just a little above 7.","<b>Narrow to tenths:</b> try 7.1: 7.1² = 50.41 — slightly OVER 50. And 7.0² = 49 — under. So to one decimal place, √50 ≈ <b>7.1</b>.","<b>One more digit, if you want it:</b> 7.07² = 49.9849 — just under 50; 7.08² = 50.1264 — just over. So √50 ≈ <b>7.07</b> to two decimal places. The true value (7.0710…) never ends — which is exactly why the sign is ≈ and not =."],
+    limit:"Estimation gives a decimal as accurate as you have patience for, but never an exact value. When a problem asks for an exact answer, give the root form (√50 itself, or 6√2); when it asks “about how much”, estimation is the honest tool."},
+   {label:"Enrichment (Advanced) — Averaging Method (Babylonian)",
+    intro:"An enrichment for Advanced and College Prep students — an improvement machine some 3,000 years old, used in ancient Babylon. Guess, divide, average: each round roughly doubles the correct digits.",
+    steps:["<b>Start with the bracket's good guess:</b> √50 is just above 7 (because 7² = 49), so guess <b>7</b>.","<b>Divide the number by your guess:</b> 50 ÷ 7 ≈ 7.1429. If 7 were exactly right, this would come out as 7 too — it doesn't, so the true root lies between 7 and 7.1429.","<b>Average them:</b> (7 + 7.1429) ÷ 2 ≈ <b>7.0714</b>. That improved guess is already right to 3 decimal places.","<b>One more round:</b> 50 ÷ 7.0714 ≈ 7.0707, and averaging 7.0714 and 7.0707 gives ≈ <b>7.0711</b> — and the true √50 to 4 decimal places is 7.0711. Two rounds of averaging beat many rounds of tenths-hunting."],
+    limit:"Averaging asks for confident division, so it is enrichment rather than a school requirement — bracketing and narrowing is the expected method at most levels. But it is genuinely how root-finding machines begin, and it grows straight out of the estimation you just did."}
+  ]},
+"place-value-rounding":{title:"Visual Method — the Number Line",intro:"The digit rule computes; the number line lets you SEE the choice. Every rounding is a nearest-neighbour decision: put the number on a line between the two neighbours it could round to, find the midpoint, and look at which side it leans to.",
+  steps:["<b>The problem</b> (from the top of this lesson): round 4,672 to the nearest hundred. <b>The two neighbours</b> are the hundreds on either side: <b>4,600</b> and <b>4,700</b> — 4,672 lives between them, as the picture above shows.","<b>Find the midpoint:</b> halfway between 4,600 and 4,700 is <b>4,650</b>. The midpoint is the tipping point of the line.","<b>See which side it leans to:</b> 4,672 is PAST 4,650 — it has crossed the midpoint toward 4,700. Measured honestly, it is 72 away from 4,600 but only 28 away from 4,700.","<b>So the nearest hundred is 4,700</b> — the same answer the digit rule gives (the tens digit is 7, which is 5 or more, so round up). The rule and the picture are one fact in two clothes: “the digit to the right is 5 or more” IS “past the midpoint”, said in digits instead of distance.","<b>The halfway case, honestly:</b> a number exactly ON the midpoint — 4,650 itself — is tied between its neighbours. The line shows you the tie; the school rule settles it upward: 4,650 rounds to 4,700."],
+  visual:vWrap('<line x1="30" y1="62" x2="290" y2="62" stroke="#1C2B3A" stroke-width="2.5"/><line x1="30" y1="52" x2="30" y2="72" stroke="#1C2B3A" stroke-width="2"/><line x1="160" y1="30" x2="160" y2="72" stroke="#E85D3F" stroke-width="2" stroke-dasharray="4 3"/><line x1="290" y1="52" x2="290" y2="72" stroke="#1C2B3A" stroke-width="2"/><circle cx="217" cy="62" r="6" fill="#0E7C6B"/><text x="217" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#0E7C6B">4,672</text><text x="88" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#1C2B3A">72 away</text><text x="262" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#1C2B3A">28 away</text><text x="30" y="92" text-anchor="middle" font-size="12" font-weight="800" fill="#1C2B3A">4,600</text><text x="160" y="92" text-anchor="middle" font-size="11.5" font-weight="800" fill="#E85D3F">midpoint 4,650</text><text x="290" y="92" text-anchor="middle" font-size="12" font-weight="800" fill="#1C2B3A">4,700</text>',100,"A number line from 4,600 to 4,700 with midpoint 4,650: 4,672 sits past the midpoint, 72 away from 4,600 and only 28 away from 4,700, so it rounds to 4,700"),
+  limit:"The number line is clearest for one rounding at a time with friendly neighbours. For rounding long decimals or several numbers in a row, the digit rule in the main lesson is faster — the line remains your picture of WHY the rule works, and your check when an answer feels wrong."},
+"fractions-multiply":{title:"Quick Method — Cancel First",intro:"The standard way multiplies first and simplifies at the end. Cancelling first simplifies EARLY instead: hunt for a top number and a bottom number that share a factor, shrink them before you multiply, and the numbers stay small enough to trust.",
+  steps:["<b>The problem:</b> 2/3 × 3/5. Before multiplying anything, look diagonally: the <b>3</b> on the bottom of 2/3 and the <b>3</b> on top of 3/5 share the factor 3.","<b>Cancel them:</b> divide both 3s by 3 — each becomes 1. The problem is now 2/1 × 1/5: the same value, wearing smaller numbers. (Cancelling is just simplifying moved to the front.)","<b>Multiply across:</b> tops 2 × 1 = 2; bottoms 1 × 5 = 5 → <b>2/5</b> — already in simplest form, with no simplifying step left to forget.","<b>Check against the standard way:</b> 2/3 × 3/5 = 6/15, and 6/15 simplifies to 2/5 ✔. Cancelling first never changes the answer — it only changes how big the numbers get on the way."],
+  limit:"Cancel only a TOP with a BOTTOM — never top-with-top or bottom-with-bottom — and only a factor the two numbers truly share. When no pair shares a factor, there is nothing to cancel: multiply straight across, exactly as the main lesson does."},
+"prime-factors":{title:"Alternative Method — Prime Factorization",intro:"The main lesson finds the GCF from factor lists and the LCM from multiple lists. This road breaks both numbers into primes once, then reads BOTH answers off the same two breakdowns — the method that scales to numbers too big to list.",
+  steps:["<b>The problem:</b> GCF and LCM of 12 and 18. <b>Break both into primes:</b> 12 = 2 × 2 × 3 = <b>2² × 3</b>, and 18 = 2 × 3 × 3 = <b>2 × 3²</b>.","<b>GCF — take the primes they SHARE, at the LOWER count:</b> both numbers hold a 2 (12 holds two, 18 holds one — take one) and a 3 (take one). GCF = 2 × 3 = <b>6</b> — the same 6 the factor lists gave ✔.","<b>LCM — take EVERY prime at its HIGHEST count:</b> 2² (from 12) and 3² (from 18): LCM = 4 × 9 = <b>36</b> — the same 36 the multiple lists met at ✔.","<b>Why the two rules differ:</b> a common FACTOR must fit inside BOTH numbers, so it can only use what both hold — shared primes, lower count. A common MULTIPLE must CONTAIN both numbers, so it needs everything — all primes, highest count."],
+  limit:"For small numbers like 12 and 18, the listing methods in the main lesson are just as quick. Prime factorization earns its place as numbers grow — and because both roads must agree, each is a check on the other."},
+"decimals-percents":{title:"Alternative Method — Build It Over 100",intro:"The main lesson divides (3 ÷ 5) to get the decimal. This road never divides: percents live over 100, so rebuild the fraction with 100 on the bottom — and then the decimal AND the percent can both be read straight off it.",
+  steps:["<b>The problem:</b> write 3/5 as a decimal and a percent. <b>Scale the fraction:</b> 5 × 20 = 100, so multiply top and bottom by 20: 3/5 = <b>60/100</b>.","<b>Read the decimal off it:</b> 60/100 means 60 hundredths — that is <b>0.60</b>.","<b>Read the percent off the same fraction:</b> “percent” means out of 100, and this literally says 60 out of 100 — <b>60%</b>.","<b>Check against the division road:</b> 3 ÷ 5 = 0.6 ✔. Same value — one road divides, the other rescales; both are honest, and the over-100 road shows WHY 0.6 and 60% are the same amount."],
+  limit:"Building over 100 is clean when the denominator divides 100 nicely — 2, 4, 5, 10, 20, 25, 50. For denominators like 3 or 7 it cannot land exactly, and there the division method in the main lesson is the road (the answer will be a repeating decimal)."},
+"unit-rates":{title:"Visual Method — the Ratio Table",intro:"The main lesson divides straight to one unit. The ratio table walks there instead: write the rate as the first row of a table, then scale the row down (or up) — both sides always scaled together, so every row is the same rate wearing different amounts.",
+  steps:["<b>The problem:</b> apples cost $6 for 3 pounds. <b>First row of the table:</b> 3 lb ↔ $6.","<b>Scale DOWN to one pound:</b> divide both sides by 3 — 3 ÷ 3 = 1 lb ↔ 6 ÷ 3 = <b>$2</b>. That row IS the unit rate: <b>$2 per pound</b>, the same answer the division road gives ✔.","<b>The table keeps working after that:</b> double the unit row → 2 lb ↔ $4. Five unit rows → 5 lb ↔ $10. Any amount prices itself from the unit row, no new division needed.","<b>Why it must agree:</b> a ratio table is the division drawn out in rows — scaling 3 lb ↔ $6 down by 3 is exactly 6 ÷ 3, seen instead of computed."],
+  limit:"The table is happiest when the scaling numbers are whole and friendly. When the scale factor is an awkward decimal, the straight division in the main lesson is quicker — the table stays your picture of what a rate MEANS, and your way to price several amounts at once."},
+"simple-interest":{title:"Alternative Method — Build It Year by Year",intro:"The formula compresses three years into one multiplication. This road un-compresses it: work out ONE year of interest, then ask what “simple” really promises about years two and three. The staircase you build is what the formula is counting.",
+  steps:["<b>The problem:</b> $500 at 4% per year for 3 years. <b>One year first:</b> 4% of $500 = 0.04 × 500 = <b>$20</b> of interest per year.","<b>Why “simple” is simple:</b> simple interest pays on the ORIGINAL $500 every year — the interest itself never earns interest. So year 2 pays another $20, and year 3 another $20. No growth on growth.","<b>Add the years:</b> $20 + $20 + $20 = <b>$60</b> — the same answer the formula gives: I = 500 × 0.04 × 3 = $60 ✔.","<b>See the staircase:</b> the savings stand at $520 after 1 year, $540 after 2, $560 after 3 — equal steps of $20. Equal steps ARE simple interest; if the steps grew, it would be compound interest, a different promise."],
+  limit:"Year-by-year is perfect for a handful of years and for understanding. For 20 or 30 years, the formula in the main lesson earns its keep — the staircase remains your explanation of what the formula counts, and your check that its answer is sane."},
+"mixed-numbers":{title:"Visual Method — Count the Pieces",intro:"The main lesson converts by dividing (for 7/4) and by multiplying-then-adding (for 2 1/3). This road skips the shortcuts and counts what the numbers literally are: pieces, and how many pieces glue into a whole.",
+  steps:["<b>7/4 first:</b> the fraction counts pieces — <b>7 quarter-pieces</b>. Four quarters glue into one whole, so 7 quarters make 1 whole with 3 quarters left over: <b>1 3/4</b>. The picture above shades exactly those 7 quarters.","<b>Now 2 1/3, run backwards:</b> each whole is worth 3 thirds. Two wholes = 6 thirds, plus the extra 1 third = <b>7 thirds = 7/3</b>.","<b>Same answers as the shortcut road:</b> 7 ÷ 4 = 1 remainder 3 → 1 3/4 ✔; and 2 × 3 + 1 = 7 → 7/3 ✔. Counting pieces is what those shortcuts are secretly counting — the division finds how many WHOLES hide in the pieces; the multiply-add counts the pieces inside the wholes."],
+  visual:vWrap('<rect x="28" y="14" width="62" height="30" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><rect x="96" y="14" width="62" height="30" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><rect x="164" y="14" width="62" height="30" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><rect x="232" y="14" width="62" height="30" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><rect x="28" y="58" width="62" height="30" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2"/><rect x="96" y="58" width="62" height="30" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2"/><rect x="164" y="58" width="62" height="30" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2"/><rect x="232" y="58" width="62" height="30" fill="#FFFFFF" stroke="#1C2B3A" stroke-width="2" stroke-dasharray="4 3"/><text x="160" y="110" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1C2B3A">7 quarters shaded: one whole fills, 3 quarters spill over → 1 3/4</text>',118,"Two bars each cut into 4 quarters, with 7 quarters shaded: the first bar is completely full (one whole) and 3 quarters of the second bar are shaded, showing 7/4 equals 1 and 3/4"),
+  limit:"Counting pieces is the meaning itself, and it is perfect for small denominators. For big or awkward numbers — 47/6, say — the divide-and-remainder shortcut in the main lesson is faster; the picture stays your check that the shortcut makes sense."},
+"negative-numbers":{title:"Alternative Method — Counters & Zero Pairs",intro:"The main lesson walks the number line. This road uses counters you could hold in your hand: a positive counter and a negative counter paired together are worth exactly 0 — a zero pair — so adding becomes pairing off and counting what is left unpaired.",
+  steps:["<b>The problem:</b> −3 + 7. <b>Lay out the counters:</b> 3 negative counters and 7 positive counters — the picture above shows them.","<b>Pair them off:</b> match each negative with one positive. Each matched pair is a <b>zero pair</b>, worth 0. Three pairs use up all 3 negatives and 3 of the positives.","<b>Count what is left:</b> the zero pairs contribute nothing, and <b>4 positive counters</b> stand unpaired. So −3 + 7 = <b>4</b> ✔ — the same answer the number-line walk gives.","<b>Why both roads agree:</b> walking 3 steps left then 7 right passes zero with 4 steps to spare; pairing cancels 3 against 3 and leaves the same spare 4. Two pictures, one fact: opposites cancel."],
+  visual:vWrap('<rect x="24" y="16" width="88" height="40" fill="none" stroke="#1C2B3A" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="120" y="16" width="88" height="40" fill="none" stroke="#1C2B3A" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="216" y="16" width="88" height="40" fill="none" stroke="#1C2B3A" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="46" cy="36" r="14" fill="#FDECE7" stroke="#1C2B3A" stroke-width="2"/><text x="46" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#1C2B3A">−</text><circle cx="90" cy="36" r="14" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><text x="90" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#1C2B3A">+</text><circle cx="142" cy="36" r="14" fill="#FDECE7" stroke="#1C2B3A" stroke-width="2"/><text x="142" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#1C2B3A">−</text><circle cx="186" cy="36" r="14" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><text x="186" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#1C2B3A">+</text><circle cx="238" cy="36" r="14" fill="#FDECE7" stroke="#1C2B3A" stroke-width="2"/><text x="238" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#1C2B3A">−</text><circle cx="282" cy="36" r="14" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><text x="282" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#1C2B3A">+</text><text x="164" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#1C2B3A">3 zero pairs — each pair is worth 0</text><circle cx="46" cy="106" r="14" fill="#0E7C6B" stroke="#1C2B3A" stroke-width="2"/><text x="46" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">+</text><circle cx="94" cy="106" r="14" fill="#0E7C6B" stroke="#1C2B3A" stroke-width="2"/><text x="94" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">+</text><circle cx="142" cy="106" r="14" fill="#0E7C6B" stroke="#1C2B3A" stroke-width="2"/><text x="142" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">+</text><circle cx="190" cy="106" r="14" fill="#0E7C6B" stroke="#1C2B3A" stroke-width="2"/><text x="190" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">+</text><text x="222" y="112" font-size="12.5" font-weight="800" fill="#1C2B3A">4 left over → +4</text>',132,"Counters for negative 3 plus 7: three dashed zero pairs, each a minus counter matched with a plus counter, and four bright plus counters left over, giving the answer 4"),
+  limit:"Counters are perfect for small numbers you can picture in your hands. For big numbers, or a chain of several negatives, the number line in the main lesson scales better — the zero-pair idea stays your picture of WHY opposites cancel."},
+"two-step-equations":{title:"Alternative Method — the Cover-Up Method",intro:"For a two-step equation, cover the part you are not working on yet with your finger (or your thumb on the screen). Each cover turns the equation into a one-step question you can answer in your head — then you uncover and repeat.",
+  steps:["<b>The problem:</b> 3x + 5 = 20. <b>Cover 3x</b> with your finger: the equation reads “(something) + 5 = 20.”","<b>Ask the small question:</b> what plus 5 makes 20? <b>15</b>. So the covered part, 3x, must equal 15.","<b>Uncover, and cover just the x:</b> now it reads “3 × (something) = 15.”","<b>Ask again:</b> 3 times what makes 15? <b>5</b>. So x = <b>5</b>. Check in the original: 3 × 5 + 5 = 15 + 5 = 20 ✔."],
+  limit:"Cover-up shines when each small question has a friendly whole-number answer. When the numbers are awkward, or x appears on BOTH sides (like 2x + 3 = x + 9 in the main lesson), the undo-in-reverse-order method takes over — cover-up is the friendly doorway into it."},
+"systems-of-equations":{title:"Visual Method — Where the Lines Cross",intro:"The main lesson solves by elimination (and shows substitution too). This road draws the system: each equation is a line of points that make it true, and the solution — the one pair making BOTH true — is the point sitting on both lines: where they cross. The lesson's own first step names this idea; here it is, worked.",
+  steps:["<b>The problem:</b> x + y = 10 and x − y = 2. <b>Points on line one</b> (pairs summing to 10): (0, 10), (5, 5), (10, 0). <b>Points on line two</b> (pairs differing by 2): (2, 0), (6, 4), (10, 8).","<b>Draw both lines</b> through their points — the picture above. One pair appears in BOTH lists: <b>(6, 4)</b>.","<b>Read the crossing:</b> the lines cross at (6, 4), so x = <b>6</b> and y = <b>4</b>.","<b>Check in BOTH equations</b> (a system answer must pass both): 6 + 4 = 10 ✔ and 6 − 4 = 2 ✔ — the same pair elimination gives."],
+  visual:vWrap('<g stroke="#C9D4DE" stroke-width="1"><line x1="87" y1="28" x2="87" y2="168"/><line x1="139" y1="28" x2="139" y2="168"/><line x1="191" y1="28" x2="191" y2="168"/><line x1="243" y1="28" x2="243" y2="168"/><line x1="35" y1="140" x2="295" y2="140"/><line x1="35" y1="112" x2="295" y2="112"/><line x1="35" y1="84" x2="295" y2="84"/><line x1="35" y1="56" x2="295" y2="56"/></g><line x1="25" y1="168" x2="305" y2="168" stroke="#1C2B3A" stroke-width="2"/><line x1="35" y1="178" x2="35" y2="18" stroke="#1C2B3A" stroke-width="2"/><line x1="35" y1="28" x2="295" y2="168" stroke="#0E7C6B" stroke-width="3"/><line x1="87" y1="168" x2="295" y2="56" stroke="#E85D3F" stroke-width="3"/><circle cx="191" cy="112" r="6" fill="#1C2B3A"/><text x="201" y="104" font-size="13" font-weight="800" fill="#1C2B3A">(6, 4)</text><text x="52" y="40" font-size="12" font-weight="800" fill="#0E7C6B">x + y = 10</text><text x="238" y="46" font-size="12" font-weight="800" fill="#E85D3F">x − y = 2</text><text x="299" y="186" font-size="12" font-weight="800" fill="#1C2B3A">x</text><text x="24" y="24" font-size="12" font-weight="800" fill="#1C2B3A">y</text>',196,"A graph of the two lines x plus y equals 10 and x minus y equals 2 crossing at the point (6, 4), which is the solution of the system"),
+  limit:"Graphing shows the answer and proves it exists — but reading a crossing exactly is only easy when it lands on whole numbers. For fractional crossings, elimination or substitution from the main lesson gives the exact pair; the graph remains the picture of what “solution” means."},
+"polynomials":{title:"Visual Method — the Area Model",intro:"Expanding two brackets is area in disguise. Draw (x + 2)(x + 3) as one rectangle whose sides are split into x + 2 and x + 3, and the expansion is just the four small rectangles' areas added together.",
+  steps:["<b>The problem</b> (the expanding part of this lesson): (x + 2)(x + 3). <b>Draw the rectangle:</b> one side split as x and 2, the other as x and 3 — four cells, as in the picture above.","<b>Each cell's area:</b> x × x = <b>x²</b> · x × 3 = <b>3x</b> · 2 × x = <b>2x</b> · 2 × 3 = <b>6</b>.","<b>Add the four areas:</b> x² + 3x + 2x + 6 — and the two x-terms combine: <b>x² + 5x + 6</b>.","<b>Check against FOIL:</b> First x², Outer 3x, Inner 2x, Last 6 — the same four pieces ✔. FOIL is this picture memorised as four letters; the picture is FOIL you can see. (And the Factoring lesson runs this same picture backwards.)"],
+  visual:vWrap('<rect x="50" y="20" width="150" height="90" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><rect x="200" y="20" width="60" height="90" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2"/><rect x="50" y="110" width="150" height="54" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2"/><rect x="200" y="110" width="60" height="54" fill="#FDECE7" stroke="#1C2B3A" stroke-width="2"/><text x="125" y="70" text-anchor="middle" font-size="15" font-weight="800" fill="#1C2B3A">x²</text><text x="230" y="70" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">2x</text><text x="125" y="142" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">3x</text><text x="230" y="142" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">6</text><text x="125" y="13" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1C2B3A">x</text><text x="230" y="13" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1C2B3A">2</text><text x="38" y="70" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1C2B3A">x</text><text x="38" y="142" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1C2B3A">3</text><text x="160" y="184" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1C2B3A">(x + 2)(x + 3) = x² + 3x + 2x + 6 = x² + 5x + 6</text>',190,"An area model rectangle with sides x plus 2 and x plus 3, split into four cells labelled x squared, 2x, 3x and 6, whose areas add to x squared plus 5x plus 6"),
+  limit:"The area model is exact for two brackets with positive terms. With negative terms the picture needs signed areas, and there FOIL from the main lesson is the steadier road — the picture remains the reason FOIL's four products are the right four."},
+"graphing":{title:"Alternative Method — the Table of Values",intro:"The main lesson reads the line from its equation — start at the intercept, step with the slope. This road never reads the equation's shape at all: pick friendly x values, let the equation compute each y, plot the points, and draw the line through them.",
+  steps:["<b>The problem:</b> graph y = 2x + 1. <b>Choose x = 0, 1, 2</b> — small numbers keep the arithmetic friendly.","<b>Let the equation fill the table:</b> x = 0 → y = 2 × 0 + 1 = <b>1</b>, point (0, 1). x = 1 → y = 2 + 1 = <b>3</b>, point (1, 3). x = 2 → y = 4 + 1 = <b>5</b>, point (2, 5).","<b>Plot the three points and draw the line through them</b> — the picture above. Every other point on that line also obeys y = 2x + 1; the table simply sampled three of them.","<b>Same line as the slope road:</b> starting at (0, 1) and stepping up 2, right 1 lands on (1, 3), then (2, 5) — the very points the table computed ✔."],
+  visual:vWrap('<line x1="30" y1="168" x2="300" y2="168" stroke="#1C2B3A" stroke-width="2"/><line x1="45" y1="178" x2="45" y2="14" stroke="#1C2B3A" stroke-width="2"/><line x1="39" y1="148" x2="207" y2="25" stroke="#0E7C6B" stroke-width="3"/><circle cx="45" cy="145" r="5.5" fill="#E85D3F" stroke="#1C2B3A" stroke-width="1.5"/><circle cx="107" cy="99" r="5.5" fill="#E85D3F" stroke="#1C2B3A" stroke-width="1.5"/><circle cx="169" cy="53" r="5.5" fill="#E85D3F" stroke="#1C2B3A" stroke-width="1.5"/><text x="56" y="150" font-size="12" font-weight="800" fill="#1C2B3A">(0, 1)</text><text x="118" y="104" font-size="12" font-weight="800" fill="#1C2B3A">(1, 3)</text><text x="180" y="58" font-size="12" font-weight="800" fill="#1C2B3A">(2, 5)</text><text x="294" y="186" font-size="12" font-weight="800" fill="#1C2B3A">x</text><text x="28" y="20" font-size="12" font-weight="800" fill="#1C2B3A">y</text>',196,"The line y equals 2x plus 1 drawn through the three table points (0, 1), (1, 3) and (2, 5)"),
+  limit:"The table never misses — it works even when an equation is NOT written as y = mx + b. Its cost is arithmetic, so pick small x values. And always compute at least three points: two wrong points can still draw a straight (wrong) line, but a third point exposes the slip."}
 };
 function makeReveal(steps,mount){
   if(!mount||!steps||!steps.length)return;
@@ -5253,6 +5429,37 @@ function renderSecondWay(L,container){
     container.innerHTML='<h2>🧮 '+esc(sw.title)+'</h2>'+altBody;
     makeReveal(sw.steps,container.querySelector(".swMain"));
     if(sw.extraSteps)makeReveal(sw.extraSteps,container.querySelector(".swExtra"));
+    return;
+  }
+  /* Multi-method entries (sw.methods): several genuine alternatives, each
+     with its own intro / picture / steps / limits, beside the Standard
+     Method. Used where a topic honestly has three or more roads — square
+     roots are the first. Single-method entries keep the shape below. */
+  if(sw.methods){
+    var mlist=[{label:"Standard Method"}].concat(sw.methods);
+    container.innerHTML='<h2>🔀 Show me another way — '+esc(sw.title)+'</h2>'+
+     '<p class="lq-sub">'+(sw.focus||('The problem at the top of this lesson — <b>'+esc(L.problem)+'</b> — solved more than one way. Every way lands on the same answer; pick the one that makes it click for you.'))+'</p>'+
+     '<div class="method-box"><div class="method-rows" role="group" aria-label="Ways to solve this problem">'+
+     mlist.map(function(m,mi){return '<button type="button" class="method-row'+(mi===1?" on":"")+'" data-mi="'+mi+'">'+(mi===1?"✓ ":"")+esc(m.label)+"</button>";}).join("")+
+     '</div><div class="method-panel" id="swPanel"></div><button type="button" class="btn btn-ghost btn-sm method-next" id="swNextBtn">🔀 Show me another way</button></div>';
+    var mPanel=container.querySelector("#swPanel"),mRows=container.querySelectorAll(".method-row"),mCur=1;
+    function showM(mi){
+      mCur=mi;
+      mRows.forEach(function(r,ri){r.classList.toggle("on",ri===mi);r.textContent=(ri===mi?"✓ ":"")+mlist[ri].label;});
+      if(mi===0){
+        mPanel.innerHTML='<p class="lq-sub">The <b>Standard Method</b> — the worked steps from the top of this lesson:</p><ol class="steps">'+L.steps.map(function(st){return "<li>"+st+"</li>";}).join("")+"</ol>";
+      }else{
+        var mm=sw.methods[mi-1],mBody='<p class="lq-sub">'+mm.intro+"</p>";
+        if(mm.visual)mBody+='<div class="lq-visual">'+mm.visual+"</div>";
+        mBody+='<div class="swMain"></div>';
+        if(mm.limit)mBody+='<div class="lq-kind"><b>Where this way stops:</b> '+mm.limit+"</div>";
+        mPanel.innerHTML=mBody;
+        makeReveal(mm.steps,mPanel.querySelector(".swMain"));
+      }
+    }
+    mRows.forEach(function(r){r.addEventListener("click",function(){showM(parseInt(r.getAttribute("data-mi"),10));});});
+    container.querySelector("#swNextBtn").addEventListener("click",function(){showM((mCur+1)%mlist.length);bringIntoView(mPanel);});
+    showM(1);
     return;
   }
   /* The switcher shape: selectable method rows directly under the problem,
@@ -5944,6 +6151,13 @@ document.getElementById("runTests").addEventListener("click",function(){
   ["Line picture — 13 × 12: zones 1, 5, 6 make 156, from 12 crossings",lineZones(13,12).zones.join(",")==="1,5,6"&&lineZones(13,12).product===156&&lineZones(13,12).crossings===12&&13*12===156],
   ["Line picture — zones always reconstruct the true product for small digits",(function(){for(var i=0;i<40;i++){var a3=rnd(11,33),b3=rnd(11,33);if(lineZones(a3,b3).product!==a3*b3)return false;}return true;})()],
   ["Two Ways — second ways exist only where a sound one does: bar model ×5 topics, lattice ×2, and NONE for long division (no box division)",!!SW["word-problems"]&&!!SW["fractions-intro"]&&!!SW["ratios"]&&!!SW["percents-number"]&&!!SW["first-equations"]&&!!SW["multiplication"]&&!!SW["decimal-operations"]&&!SW["long-division"]],
+  ["Square roots — prime factorization: 144 = 2×2×2×2×3×3 and the pairs give k=12, m=1",(function(){var sp=sqrtParts(144);return sp.factors.join(",")==="2,2,2,2,3,3"&&sp.k===12&&sp.m===1;})()],
+  ["Square roots — √72 simplifies to 6√2 and √50 to 5√2",(function(){var a=sqrtParts(72),b=sqrtParts(50);return a.k===6&&a.m===2&&b.k===5&&b.m===2&&Math.abs(6*Math.SQRT2-Math.sqrt(72))<1e-9;})()],
+  ["Square roots — Helper estimation: √50 ≈ 7.1 to 1 decimal place, labelled an approximation",(function(){var e=altSqrtEstimate(50);return e&&e.answer.indexOf("7.1")>-1&&/approximation/.test(e.answer);})()],
+  ["Square roots — Babylonian enrichment: two averaging rounds on √50 land on 7.0711",(function(){var b=altSqrtBabylon(50);return b&&b.answer.indexOf("7.0711")>-1;})()],
+  ["Square roots — exact vs approximate kept apart: prime method on 144 ends exact, estimation refuses perfect squares",altSqrtEstimate(144)===null&&/\(exact\)/.test(altSqrtPrime(144).answer)],
+  ["Rounding — visual method: 4,672 leans past midpoint 4,650 to 4,700",(function(){var v=altRoundVisual(4672,100,"hundred",roundInfo(4672,100));return v&&v.answer.indexOf("4,700")>-1;})()],
+  ["Methods audit — switchers added only where a sound second road exists (roots ×3 ways, rounding visual, cancel-first, prime-factor GCF/LCM, over-100, ratio table, year-by-year, count-the-pieces, zero pairs, cover-up, crossing lines, area model, table of values)",!!SW["exponents"]&&!!SW["exponents"].methods&&SW["exponents"].methods.length===3&&!!SW["place-value-rounding"]&&!!SW["fractions-multiply"]&&!!SW["prime-factors"]&&!!SW["decimals-percents"]&&!!SW["unit-rates"]&&!!SW["simple-interest"]&&!!SW["mixed-numbers"]&&!!SW["negative-numbers"]&&!!SW["two-step-equations"]&&!!SW["systems-of-equations"]&&!!SW["polynomials"]&&!!SW["graphing"]],
   ["Recommendations — the weakest topic is named first",(function(){var rows=weakestFirst({ratios:{a:4,c:1},"fractions-add":{a:5,c:5},algebra:{a:4,c:3}});return rows.length===3&&rows[0].topic==="ratios"&&rows[1].topic==="algebra"&&rows[2].topic==="fractions-add";})()]];
   var passed=tests.filter(function(t){return t[1];}).length;
   document.getElementById("testResults").innerHTML=tests.map(function(t){return '<div class="test-row"><span>'+t[0]+'</span><span class="'+(t[1]?"pass":"fail")+'">'+(t[1]?"PASS":"FAIL")+'</span></div>';}).join("")+'<p style="font-weight:800;margin-top:10px">'+passed+" / "+tests.length+" accuracy tests passed in your browser just now.</p>";
