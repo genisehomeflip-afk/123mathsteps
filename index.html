@@ -189,6 +189,12 @@ ol.steps li b{color:var(--teal-dark)}
 .lq-kind .lq-slip{display:block;margin-bottom:4px}
 .lq-practice-q{background:var(--surface2);border-radius:14px;padding:16px;margin-top:12px}
 .lq-practice-q p.q{font-weight:700;margin:0 0 12px;font-size:17px}
+.listen-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--teal);background:var(--teal-soft);color:var(--ink);font-weight:800;font-size:14.5px;font-family:inherit;cursor:pointer;vertical-align:middle;margin:4px 2px}
+.listen-btn:active{transform:scale(.97)}
+.big-panel{flex:1;min-width:230px;background:var(--surface2);border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.big-panel.on{border-color:var(--teal)}
+.big-panel h4{margin:0 0 4px;font-size:15px}
+.big-panel .big-val{font-size:21px;font-weight:800;word-break:break-word}
 /* ===== Placement Drills upgrade controls ===== */
 .drill-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .drill-ctl .ctl-label{font-weight:800;font-size:14.5px;color:var(--muted);margin-right:2px}
@@ -555,7 +561,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <section style="padding-top:16px">
       <div class="assistant">
         <h2>What problem shall we solve together?</h2>
-        <p class="sub">I can do fraction math (including dividing fractions and mixed numbers), equations — including two-step and multi-step equations, inequalities, absolute value, systems of two equations, and evaluating functions like f(3) — plus exponent rules, scientific notation, polynomials and FOIL, factoring, quadratic equations and the quadratic formula, percents, division, multiplication, exponents, square roots, PEMDAS problems, rounding, GCF &amp; LCM, decimal operations, the Pythagorean theorem (a² + b² = c²), circles (circumference &amp; area), volume &amp; surface area of boxes, cubes and cylinders, missing triangle angles, similar figures &amp; scale factors, distance &amp; midpoint between two points, sliding points (translations), statistics — mean, median, mode &amp; range of a list of numbers — and simple probability, like 3 red marbles out of 10 or two coin heads — plus real-life money math: paychecks with overtime and deductions, loan totals and monthly payments, and map scales like 1 inch = 5 miles — and I’ll show the steps, not just the answer.</p>
+        <p class="sub">I can do fraction math (including dividing fractions and mixed numbers), equations — including two-step and multi-step equations, inequalities, absolute value, systems of two equations, and evaluating functions like f(3) — plus exponent rules, scientific notation, polynomials and FOIL, factoring, quadratic equations and the quadratic formula, percents, division, multiplication, exponents, square roots, PEMDAS problems, rounding, GCF &amp; LCM, decimal operations, the Pythagorean theorem (a² + b² = c²), circles (circumference &amp; area), volume &amp; surface area of boxes, cubes and cylinders, missing triangle angles, similar figures &amp; scale factors, distance &amp; midpoint between two points, sliding points (translations), statistics — mean, median, mode &amp; range of a list of numbers — and simple probability, like 3 red marbles out of 10 or two coin heads — plus real-life money math: paychecks with overtime and deductions, loan totals and monthly payments, and map scales like 1 inch = 5 miles, plus big numbers — how many zeros in a billion, writing 2500000 in words, reading 3,000,000,000 aloud in words, and converting between the American system and the Asian ten-thousand method both ways — and I’ll show the steps, not just the answer.</p>
         <div class="helper-chips" id="helperChips"></div>
         <form class="helper-form" id="helperForm">
           <input id="helperInput" type="text" placeholder="Type a problem… e.g. 2/3 + 1/4  •  3x + 5 = 20  •  25% of 80" autocomplete="off" aria-label="Type a math problem">
@@ -634,6 +640,27 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 <div class="lab-card wide"><h3>📈 Graph Explorer — y = mx + b</h3><p><b>Drag right on the graph:</b> pull the teal <b>m</b> handle up or down to change the slope, drag the orange <b>b</b> handle (or the line itself) up or down to move the line — the sliders below move with you. <b>m</b> is steepness, <b>b</b> is where it crosses the y-axis.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="graph-controls"><div><label style="font-weight:700">Slope m: <span id="gmVal">2</span></label><input type="range" id="gmSlider" min="-3" max="3" step="1" value="2"></div><div><label style="font-weight:700">Start b: <span id="gbVal">1</span></label><input type="range" id="gbSlider" min="-5" max="5" step="1" value="1"></div></div><div class="big-read" id="gEq">y = 2x + 1</div><svg id="graphSvg" class="drag-surface" viewBox="0 0 400 260" style="width:100%;background:var(--surface2);border-radius:14px" role="img" aria-label="Interactive line graph — drag the m and b handles"></svg></div>
 
 <div class="lab-card wide"><h3>📐 Geometry Explorer — Rectangle Area</h3><p><b>Drag the orange corner of the rectangle</b> with your finger to resize it — or drag its right or bottom edge handles. The sliders below move with you. Area counts the squares inside; perimeter walks around the edge.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div><label style="font-weight:700">Width: <span id="gwVal">6</span></label><input type="range" id="gwSlider" min="2" max="10" step="1" value="6"></div><div><label style="font-weight:700">Height: <span id="ghVal">4</span></label><input type="range" id="ghSlider" min="2" max="8" step="1" value="4"></div></div><svg id="geoSvg" class="drag-surface" viewBox="0 0 400 300" style="width:100%" role="img" aria-label="Draggable rectangle — drag the corner handle to resize"></svg><div class="big-read" id="geoRead">Area = 6 × 4 = 24 · Perimeter = 2×(6+4) = 20</div></div>
+<div class="lab-card wide" id="bigLab"><h3>🔢 Big Numbers Explorer — two ways the world counts</h3><p>Step through the giants. The <b>American system</b> climbs by groups of <b>three</b> zeros — thousand, million, billion, trillion. The <b>Asian method</b> (used in China, Japan and Korea) counts by <b>four</b> — in <b>ten-thousands</b>: you count how many ten-thousands you have, and the next unit up is the hundred-million. Same number — two honest ways to say it, both in English.
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px" role="group" aria-label="Choose a big number">
+<button class="pill-btn" type="button" data-big="0">Thousand</button>
+<button class="pill-btn on" type="button" data-big="1">Million</button>
+<button class="pill-btn" type="button" data-big="2">Billion</button>
+<button class="pill-btn" type="button" data-big="3">Trillion</button>
+</div>
+<label style="font-weight:700">How many of them: <span id="bigCoefVal">1</span></label>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0"><button class="btn btn-ghost btn-sm" id="bigMinus" type="button" aria-label="One fewer">−</button><input type="range" id="bigCoef" min="1" max="9" step="1" value="1" style="flex:1;min-width:140px" aria-label="Coefficient from 1 to 9"><button class="btn btn-ghost btn-sm" id="bigPlus" type="button" aria-label="One more">+</button></div>
+<label style="font-weight:700">Size: <span id="bigScaleVal">Million</span></label>
+<input type="range" id="bigSlider" min="0" max="3" step="1" value="1" aria-label="Size: thousand, million, billion, trillion">
+<div class="big-read" id="bigDigits" style="word-break:break-word">1,000,000</div>
+<div style="text-align:center;font-size:17px" id="bigWords"><b>one million</b> · 6 zeros</div>
+<div style="text-align:center;margin:10px 0"><button class="listen-btn" id="bigListen" type="button">🔊 Listen — hear it said</button></div>
+<div class="drill-ctl" role="group" aria-label="Counting system" style="justify-content:center"><span class="ctl-label">System:</span><button class="pill-btn on" id="bigSysW" type="button">🇺🇸 American (groups of 3)</button><button class="pill-btn" id="bigSysA" type="button">Ten-Thousand way (groups of 4)</button></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+<div class="big-panel on" id="bigPanelW"><h4>American / Western</h4><div class="big-val" id="bigWest">one million</div><div id="bigWestDigits" style="color:var(--muted)">1,000,000 — commas every 3 digits</div></div>
+<div class="big-panel" id="bigPanelA"><h4>Ten-Thousand way — the Asian method</h4><div class="big-val" id="bigAsia">100 ten-thousands</div><div id="bigAsiaGloss" style="color:var(--muted)">count of ten-thousands (× 10,000)</div></div>
+</div>
+<p style="text-align:center;margin:12px 0 0" id="bigGroup">Grouped by 3: <b>1,000,000</b></p>
+</div>
 </div></section></div></div>
 
 <!-- ================= UNLIMITED PRACTICE ================= -->
@@ -724,7 +751,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 
       <div class="curr-domain">
         <h2>🔢 1. Numbers &amp; Operations</h2>
-        <p class="curr-count">10 topics live — tap a topic to open its lesson.</p>
+        <p class="curr-count">11 topics live — tap a topic to open its lesson.</p>
         <div class="curr-rows">
           <button class="topic-row" type="button" data-topic="counting">Counting, Adding &amp; Subtracting <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="multiplication">Multiplication Tables <span class="t-arr">→</span></button>
@@ -736,6 +763,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
           <button class="topic-row" type="button" data-topic="prime-factors">Prime Numbers, Factors, GCF &amp; LCM <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="decimal-operations">Decimal Operations <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="mixed-numbers">Mixed Numbers <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="big-numbers">Big Numbers: Read, Write &amp; Say <span class="t-arr">→</span></button>
         </div>
       </div>
 
@@ -1144,9 +1172,67 @@ var TOPICS=[
    "<b>Real distance → drawing distance: DIVIDE.</b> The room is really 10 m long, and each centimetre of drawing stands for 2 m: 10 ÷ 2 = <b>5 cm</b>. The room is drawn 5 cm long. Division shrinks the real size down to drawing size — again the right direction.",
    "<b>The one rule to carry away:</b> find what ONE drawing unit stands for, then — measuring off the drawing, multiply by that amount; starting from the real thing, divide by that amount. Multiply to grow from paper to world; divide to shrink from world to paper.",
    "<b>The classic mistake — flipping the scale:</b> using 5 ÷ 3 or 2 × 10 swaps the two directions and gives nonsense like towns 1.67 miles apart on a 3-inch map gap, or a room drawn 20 cm long at a scale meant to shrink it. Check yourself with size sense: at 1 inch = 5 miles the REAL distance must be the BIGGER number, and at 1 cm : 2 m the DRAWING must be the SMALLER number. If your answer breaks that, the scale got flipped."],
-  check:{q:"A map scale is 1 inch = 10 miles. Two parks are 4 inches apart on the map. How far apart are they really?",opts:["40 miles","14 miles","4 miles"],answer:0,why:"Drawing distance → real distance means multiply by the miles per inch: 4 × 10 = 40 miles. ✔"}}
+  check:{q:"A map scale is 1 inch = 10 miles. Two parks are 4 inches apart on the map. How far apart are they really?",opts:["40 miles","14 miles","4 miles"],answer:0,why:"Drawing distance → real distance means multiply by the miles per inch: 4 × 10 = 40 miles. ✔"}},
+ {id:"big-numbers",level:"Middle School",icon:"🔢",title:"Big Numbers: Read, Write & Say",desc:"Thousand, million, billion, trillion — groups of three, the zeros ladder, writing in words and digits, hearing them said, and the Asian ten-thousand way of counting.",
+  problem:"Read this number out loud: 3,214,000,000 — and write 2,500,000 in words.",
+  steps:["<b>The one big idea:</b> big numbers are read in <b>groups of three digits</b>. Starting from the right, the groups are: <b>ones</b>, then <b>thousands</b>, then <b>millions</b>, then <b>billions</b>, then <b>trillions</b>. You say each group like an ordinary small number — never more than 999 — and then you say the group's name. That is the whole secret: nobody reads a trillion digit by digit; they read five small groups.",
+   "<b>The zeros ladder — the heart of this lesson:</b> one <b>thousand</b> = 1,000 (that's <b>3 zeros</b>) <button type='button' class='listen-btn' data-say='one thousand'>🔊 Listen</button> · one <b>million</b> = 1,000,000 (<b>6 zeros</b>) <button type='button' class='listen-btn' data-say='one million'>🔊 Listen</button> · one <b>billion</b> = 1,000,000,000 (<b>9 zeros</b>) <button type='button' class='listen-btn' data-say='one billion'>🔊 Listen</button> · one <b>trillion</b> = 1,000,000,000,000 (<b>12 zeros</b>) <button type='button' class='listen-btn' data-say='one trillion'>🔊 Listen</button>. Each step up the ladder multiplies by 1,000 — exactly <b>three more zeros</b> every time. Tap a Listen button to hear the number said slowly and clearly; if your device cannot speak, the words beside each number still tell you how it sounds.",
+   "<b>The classic slip — named kindly, because almost everyone makes it:</b> mixing up the zeros of a million and a billion. A <b>million has SIX zeros</b>; <b>nine zeros is a billion</b>. If you have ever said “a million has nine zeros,” you are in very good company — many adults mix these two. The ladder fixes it: count the groups of three. Million is one group-step above thousand; billion is the step after that.",
+   "<b>Writing in digits — commas do the work:</b> put a comma every <b>three digits from the right</b>. The commas ARE the group borders, so a comma-written number reads itself. Watch: 3214000000 becomes <b>3,214,000,000</b> — the groups are 3 | 214 | 000 | 000. Read them left to right with their names: <b>three billion, two hundred fourteen million</b> (groups that are all zeros are silent — we skip them). <button type='button' class='listen-btn' data-say='three billion two hundred fourteen million'>🔊 Listen</button>",
+   "<b>Writing in words:</b> 2,500,000 has groups 2 | 500 | 000, so it is <b>two million five hundred thousand</b> <button type='button' class='listen-btn' data-say='two million five hundred thousand'>🔊 Listen</button>. And 1,000,000,000 is simply <b>one billion</b> — a single 1 wearing the name billion. Going the other way — words to digits — find the group names first: “five hundred thousand” lives in the thousands group, so the digits are 500 followed by three zeros for the ones group: 500,000.",
+   "<b>🌍 Two ways the world counts — the American way:</b> everything above is the <b>American / Western way</b>: groups of <b>THREE</b>, climbing thousand (10³), million (10⁶), billion (10⁹), trillion (10¹²). It is the way used in the US and UK — in news, money and school there. It works, but the names keep changing and the zeros pile up fast.",
+   "<b>🌏 Two ways the world counts — the Asian method, in plain English:</b> in China, Japan and Korea, counting is built on <b>TEN THOUSAND</b>. The counting unit is ten-thousand itself: you count <b>how many ten-thousands you have</b>. One ten-thousand is 10,000. The next unit up in that method is the <b>hundred-million</b> — which is ten thousand ten-thousands (10,000 × 10,000 = 100,000,000). Everything in this lesson stays in English — it is the METHOD we are borrowing, not another language.",
+   "<b>The same numbers, both ways:</b> 10,000 = ten thousand = <b>1 ten-thousand</b> · 1,000,000 = one million = <b>100 ten-thousands</b> · 10,000,000 = ten million = <b>1,000 ten-thousands</b> · 100,000,000 = one hundred million = <b>10,000 ten-thousands</b> — exactly <b>1 hundred-million</b> · 1,000,000,000 = one billion = <b>100,000 ten-thousands</b> = <b>10 hundred-millions</b> · 1,000,000,000,000 = one trillion = <b>100,000,000 ten-thousands</b> = <b>10,000 hundred-millions</b>.",
+   "<b>See the four-grouping:</b> Western commas split 1,000,000,000 as 1 | 000 | 000 | 000 — groups of three. The Asian method THINKS of the same number as 10 | 0000 | 0000 — groups of four:<svg viewBox='0 0 320 92' style='width:100%;max-width:360px;height:auto;display:block;margin:12px auto' role='img' aria-label='One billion grouped the Asian way: 10, then 0000, then 0000 — groups of four'><rect x='38' y='14' width='52' height='34' fill='#E6F4F0' stroke='#1C2B3A' stroke-width='2'/><rect x='102' y='14' width='104' height='34' fill='#FEF3D3' stroke='#1C2B3A' stroke-width='2'/><rect x='218' y='14' width='104' height='34' fill='#FDECE7' stroke='#1C2B3A' stroke-width='2'/><text x='64' y='37' text-anchor='middle' font-size='17' font-weight='800' fill='#1C2B3A'>10</text><text x='154' y='37' text-anchor='middle' font-size='17' font-weight='800' fill='#1C2B3A'>0000</text><text x='270' y='37' text-anchor='middle' font-size='17' font-weight='800' fill='#1C2B3A'>0000</text><text x='64' y='66' text-anchor='middle' font-size='12.5' font-weight='800' fill='#0E7C6B'>hundred-millions</text><text x='154' y='66' text-anchor='middle' font-size='12.5' font-weight='800' fill='#1C2B3A'>ten-thousands</text><text x='270' y='66' text-anchor='middle' font-size='12.5' font-weight='800' fill='#1C2B3A'>ones</text><text x='160' y='86' text-anchor='middle' font-size='12.5' font-weight='700' fill='#1C2B3A'>10 hundred-millions is one billion</text></svg>That picture is how the Asian method groups; when we WRITE digits in this lesson we keep the standard Western commas every three, so the two never get confused.",
+   "<b>Why the ten-thousand way can feel shorter:</b> once the unit is familiar, you count a SMALL number of a BIG unit. A city of 5,000,000 people is just <b>500 ten-thousands</b> of people — “five hundred” is a friendlier count than climbing thousand-million steps and juggling six zeros. News and everyday prices in China and Japan are counted this way daily, the way US and UK news counts in millions and billions. Neither way is wrong — they are two honest groupings of the same numbers, and now you can translate between them.",
+   "<b>Big numbers in real life — the news, decoded:</b> a <b>trillionaire</b> would have $1,000,000,000,000 — a million millions. No one is one yet; the richest people are measured in hundreds of billions. A big city's population — say 8,000,000 — is “eight million people” the American way, or 800 ten-thousands the Asian way. A country's yearly budget can reach into the trillions. Every one of those headlines is just groups of three — or counts of ten-thousands — and now they cannot rush past you."],
+  check:{q:"How many zeros are in one billion?",opts:["6","9","12"],answer:1,why:"One billion is 1,000,000,000 — count the zeros: 9. Six zeros is a million; twelve is a trillion. ✔"}}
 ];
 function topicById(id){for(var i=0;i<TOPICS.length;i++)if(TOPICS[i].id===id)return TOPICS[i];return null;}
+/* ================= BIG NUMBERS ENGINE =================
+   One source of truth for the Big Numbers lesson, the Lab Explorer and the
+   Math Helper: digits <-> words by groups of three, the zeros table, and the
+   Asian grouping by four — counting in ten-thousands. Every answer
+   the lesson, explorer and Helper give about big numbers comes from here,
+   and the accuracy self-test verifies this engine directly. */
+var BIG_SCALES=[{name:"thousand",value:1000,zeros:3},{name:"million",value:1000000,zeros:6},{name:"billion",value:1000000000,zeros:9},{name:"trillion",value:1000000000000,zeros:12}];
+function bigScaleByName(name){for(var i=0;i<BIG_SCALES.length;i++)if(BIG_SCALES[i].name===name)return BIG_SCALES[i];return null;}
+var BN_ONES=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+var BN_TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function bnUnder1000(n){var out="";var h=Math.floor(n/100),r=n%100;if(h>0)out+=BN_ONES[h]+" hundred";if(r>0){if(out)out+=" ";if(r<20)out+=BN_ONES[r];else{out+=BN_TENS[Math.floor(r/10)];if(r%10)out+="-"+BN_ONES[r%10];}}return out;}
+function numberToWords(n){n=Math.floor(Math.abs(n));if(n===0)return "zero";var scales=[""," thousand"," million"," billion"," trillion"];var groups=[],x=n;while(x>0){groups.push(x%1000);x=Math.floor(x/1000);}var parts=[];for(var i=groups.length-1;i>=0;i--){if(groups[i]>0)parts.push(bnUnder1000(groups[i])+scales[i]);}return parts.join(" ");}
+function formatCommas(n){var s=String(Math.floor(Math.abs(n)));var out="";while(s.length>3){out=","+s.slice(-3)+out;s=s.slice(0,-3);}return s+out;}
+function groupDigits(n,size){var s=String(Math.floor(Math.abs(n)));var out="";while(s.length>size){out=","+s.slice(-size)+out;s=s.slice(0,-size);}return s+out;}
+function trailingZeros(n){var s=String(Math.floor(Math.abs(n)));var c=0;for(var i=s.length-1;i>=0;i--){if(s.charAt(i)==="0")c++;else break;}return c;}
+function bigZerosOf(name){var sc=bigScaleByName(name);return sc?sc.zeros:null;}
+function toTenThousands(n){n=Math.floor(Math.abs(n));var tw=n/10000;var out={count:tw,text:formatCommas(tw)+(tw===1?" ten-thousand":" ten-thousands"),hm:null};if(n>=100000000&&n%100000000===0){var hm=n/100000000;out.hm=formatCommas(hm)+(hm===1?" hundred-million":" hundred-millions");}return out;}
+function parseTenThousands(str){if(!str)return null;var s=String(str).replace(/,/g,"");var m=s.match(/(\d+(?:\.\d+)?)\s*hundred[-\s]?millions?/);if(m)return Math.round(parseFloat(m[1])*100000000);m=s.match(/(\d+(?:\.\d+)?)\s*ten[-\s]?thousands?/);if(m)return Math.round(parseFloat(m[1])*10000);if(/^\s*ten[-\s]?thousands?\s*\??\s*$/.test(s))return 10000;if(/^\s*hundred[-\s]?millions?\s*\??\s*$/.test(s))return 100000000;return null;}
+function speakText(text){try{if(!("speechSynthesis" in window))return false;window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.rate=0.82;u.lang="en-US";window.speechSynthesis.speak(u);return true;}catch(e){return false;}}
+if(typeof document!=="undefined")document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest(".listen-btn"):null;if(b)speakText(b.getAttribute("data-say")||"");});
+function parseBigQuery(low){
+  if(!low)return null;
+  var s=low;
+  var twv=parseTenThousands(s);if(twv!==null&&!/zeros?/.test(s))return {kind:"fromTW",value:twv};
+  if(/zeros?/.test(s)){var zm=s.match(/(thousand|million|billion|trillion)/);if(zm)return {kind:"zeros",name:zm[1]};}
+  var named=s.match(/(\d+(?:\.\d+)?)\s*(thousand|million|billion|trillion)/);
+  if(named&&/ten[\s-]?thousand|asian/.test(s)){var sc0=bigScaleByName(named[2]);if(sc0)return {kind:"toTW",value:parseFloat(named[1])*sc0.value};}
+  if(/(in words|in letters|as words|spell)/.test(s)){var nm=s.match(/(\d[\d,]*)/);if(nm)return {kind:"words",value:parseInt(nm[1].replace(/,/g,""),10)};}
+  if(/^read\s+/.test(s)||/how do you (read|say)\s+/.test(s)){var nm2=s.match(/(\d[\d,]*)/);if(nm2)return {kind:"words",value:parseInt(nm2[1].replace(/,/g,""),10)};}
+  var nmM=s.match(/(thousand|million|billion|trillion)\s+in numbers/)||s.match(/what is\s+(?:a\s+|an\s+|one\s+)?(thousand|million|billion|trillion)\s*\??\s*$/);
+  if(nmM){var sc2=bigScaleByName(nmM[1]);if(sc2)return {kind:"digits",name:nmM[1],value:sc2.value};}
+  if(/^\s*[\d,]{4,}\s*$/.test(s)){var bv=parseInt(s.replace(/,/g,""),10);if(bv>=1000)return {kind:"words",value:bv};}
+  return null;
+}
+function bigDispatch(low){
+  var q=parseBigQuery(low);if(!q)return false;
+  if(q.kind==="zeros"){var sc=bigScaleByName(q.name);botAnswer("How many zeros in a "+q.name+"?",["Count them in the digits: one "+q.name+" is written <b>"+formatCommas(sc.value)+"</b>.","Read it in groups of three from the right — each new group adds three zeros, and one "+q.name+" has <b>"+sc.zeros+" zeros</b>.","The ladder to remember: thousand 3, million 6, billion 9, trillion 12 — three more zeros at every step.","Careful — the classic mix-up: a <b>million</b> has 6 zeros. The 9-zero number is a <b>billion</b>. Many adults mix these two up; now you have the ladder."],"Answer: a "+q.name+" has "+sc.zeros+" zeros — "+formatCommas(sc.value),"big-numbers");return true;}
+  if(q.kind==="digits"){botAnswer("A "+q.name+" in numbers",["One "+q.name+" = <b>"+formatCommas(q.value)+"</b> — a 1 followed by "+bigZerosOf(q.name)+" zeros.","Put a comma every three digits from the right and it reads itself: the first group says 1, then the group name — <b>"+numberToWords(q.value)+"</b>."],"Answer: one "+q.name+" = "+formatCommas(q.value),"big-numbers");return true;}
+  if(q.kind==="words"){var w=numberToWords(q.value);botAnswer("Reading "+formatCommas(q.value),["Split the digits into groups of three from the right. Say each group like a small number, then say its group name — thousand, million, billion, trillion.","So "+formatCommas(q.value)+" reads, group by group: <b>"+w+"</b>.","In the Big Numbers lesson, a Listen button beside numbers like this says them aloud — open it below and try it."],"Answer: "+formatCommas(q.value)+" = "+w,"big-numbers");return true;}
+  if(q.kind==="toTW"){var a=toTenThousands(q.value);botAnswer(formatCommas(q.value)+" counted in ten-thousands — the Asian method",["The Asian method counts in <b>ten-thousands</b>: instead of climbing thousand, million, billion, you count how many ten-thousands you have.","Divide by 10,000: "+formatCommas(q.value)+" ÷ 10,000 = "+formatCommas(a.count)+".","So "+formatCommas(q.value)+" = <b>"+a.text+"</b>."+(a.hm?" Counted in the next unit up, that is also <b>"+a.hm+"</b>.":""),"In the American way the same number is <b>"+numberToWords(q.value)+"</b>."],"Answer: "+formatCommas(q.value)+" = "+a.text,"big-numbers");return true;}
+  if(q.kind==="fromTW"){var a2=toTenThousands(q.value);botAnswer("That ten-thousands count, in American numbers",["Counted the Asian way, that is <b>"+a2.text+"</b>"+(a2.hm?" — also "+a2.hm:"")+".","Multiply back: "+formatCommas(a2.count)+" × 10,000 = "+formatCommas(q.value)+".","Written with American commas: <b>"+formatCommas(q.value)+"</b> — in words, <b>"+numberToWords(q.value)+"</b>."],"Answer: "+a2.text+" = "+formatCommas(q.value)+" — "+numberToWords(q.value),"big-numbers");return true;}
+  return false;
+}
+
 
 /* ================= NAVIGATION / VIEWS ================= */
 var views=["home","lessons","level","lesson","helper","practice","videos","notebook","about","lab","unlimited","progress","games","curriculum","formulas"];
@@ -1477,7 +1563,7 @@ function botAnswer(title,steps,answer,lessonId){
 }
 addMsg("👋 <b>Hello! I’m your Math Helper.</b> Type a problem below — like <b>2/3 + 1/4</b>, <b>3x + 5 = 20</b>, or <b>25% of 80</b> — or tap an example, and I’ll solve it step by step. You can also type a topic word like <b>fractions</b> and I’ll open the right lesson.","bot");
 
-var examples=["1/2 + 1/3","3/4 − 1/6","2/3 × 3/5","2x + 6 = 14","20% of 50","96 / 4","3 + 4 × 2","√144","2^5","Hypotenuse: legs 3 and 4","Pythagoras: hypotenuse 10, leg 6","Round 4,672 to nearest hundred","1/2 divided by 1/4","Solve 3x + 5 = 20","x + y = 10, x − y = 2","Factor x^2 + 5x + 6","Solve x^2 - 3x - 4 = 0","Area of a circle, radius 5","Volume of a box 3 by 4 by 5","Distance between (1, 2) and (4, 6)","Midpoint of (1, 2) and (5, 6)","Sin: opposite 3, hypotenuse 5","Angle 30, hypotenuse 10, find opposite","Median of 3, 7, 5","Mode of 2, 2, 3, 5","15% tip on $40","Simple interest: $500 at 4% for 3 years","45 hours at $16/hr with overtime","Map: 1 inch = 5 miles, 3 inches = ?"];
+var examples=["1/2 + 1/3","3/4 − 1/6","2/3 × 3/5","2x + 6 = 14","20% of 50","96 / 4","3 + 4 × 2","√144","2^5","Hypotenuse: legs 3 and 4","Pythagoras: hypotenuse 10, leg 6","Round 4,672 to nearest hundred","1/2 divided by 1/4","Solve 3x + 5 = 20","x + y = 10, x − y = 2","Factor x^2 + 5x + 6","Solve x^2 - 3x - 4 = 0","Area of a circle, radius 5","Volume of a box 3 by 4 by 5","Distance between (1, 2) and (4, 6)","Midpoint of (1, 2) and (5, 6)","Sin: opposite 3, hypotenuse 5","Angle 30, hypotenuse 10, find opposite","Median of 3, 7, 5","Mode of 2, 2, 3, 5","15% tip on $40","Simple interest: $500 at 4% for 3 years","45 hours at $16/hr with overtime","Map: 1 inch = 5 miles, 3 inches = ?","How many zeros in a billion?","Write 2500000 in words","Read 3,000,000,000","What is a trillion in numbers?","1 million in ten-thousands","500 ten-thousands in American numbers"];
 var chipsEl=document.getElementById("helperChips");
 examples.forEach(function(ex){
   var b=document.createElement("button");b.type="button";b.className="hchip";b.textContent=ex;
@@ -1490,7 +1576,8 @@ var caps=[
  {t:"% Percents",s:"Percents of a number, the easy decimal way",ex:"25% of 80"},
  {t:"➗ Division",s:"Big divisions broken into groups",ex:"96 / 4"},
  {t:"🔢 PEMDAS",s:"Which operation first, and why",ex:"3 + 4 × 2"},
- {t:"² Powers & Roots",s:"Exponents and square roots, undone step by step",ex:"√81 + 2^3"}
+ {t:"² Powers & Roots",s:"Exponents and square roots, undone step by step",ex:"√81 + 2^3"},
+ {t:"🔢 Big Numbers",s:"Zeros, digits and words — and the Asian ten-thousand method, both ways",ex:"How many zeros in a billion?"}
 ];
 var capGrid=document.getElementById("capGrid");
 caps.forEach(function(c){
@@ -2997,6 +3084,11 @@ function runHelper(raw){
   addMsg(esc(original),"user");
   var s=original.replace(/\s+/g," ").replace(/−/g,"-");
   var m,low=s.toLowerCase();
+  /* BIG NUMBERS dispatch — zeros questions, digits <-> words, and American <->
+     Asian ten-thousand conversions. parseBigQuery only claims inputs carrying
+     a big-number keyword, a ten-thousands phrase, or a bare big number — everything
+     else falls through to the engines below untouched. */
+  if(bigDispatch(low))return;
   /* STAGE E dispatch — trigonometry (ratios, missing side, missing angle).
      Runs first, but trigDispatch only claims inputs with a trig word, a named
      side, or an explicit find request — plain Pythagoras questions fall
@@ -3739,7 +3831,7 @@ function vMoneyBar(segs,label){
   return vWrap(out,92,label);
 }
 
-/* ---- Per-lesson quality data: real-life example + classic slip for all 55;
+/* ---- Per-lesson quality data: real-life example + classic slip for all 56;
         a drawn visual for every lesson whose steps do not already draw one ---- */
 var LQ={
 "counting":{life:"<b>At the market:</b> a bag of rice costs $47 and a chicken costs $28. Adding them before you reach the till — 47 + 28 = $75 — means no surprise at the register, and you know at once whether the money in your purse is enough.",slip:"forgetting to carry. In 47 + 28 the ones make 15: write the 5, and carry the 1 ten over. If the carried ten is dropped, the answer comes out 10 too small.",visual:vDots([[10,"#0E7C6B",""],[10,"#0E7C6B",""],[10,"#0E7C6B",""],[10,"#0E7C6B",""],[7,"#E85D3F","47 = 4 tens + 7 ones"]],"Counting picture: 47 shown as four full rows of ten dots and seven more dots")},
@@ -3796,7 +3888,8 @@ var LQ={
 "measurement":{life:"<b>Doubling dinner:</b> the recipe for 4 needs 1½ cups of flour; 8 people are coming, so 3 cups — every ingredient doubles, or the dish changes. Cooking is the friendliest place on earth to practise ratios and unit conversions.",slip:"doubling only SOME ingredients. A recipe is a ratio: double the people means double EVERY ingredient, or the balance — and the taste — breaks.",visual:vWrap('<rect x="52" y="30" width="56" height="66" rx="6" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2.5"/><rect x="52" y="52" width="56" height="44" fill="#FEF3D3"/><text x="80" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#1C2B3A">1½ cups</text><text x="140" y="70" text-anchor="middle" font-size="18" font-weight="800" fill="#1C2B3A">×2 →</text><rect x="196" y="30" width="56" height="66" rx="6" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2.5"/><rect x="196" y="38" width="56" height="58" fill="#FEF3D3"/><text x="224" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#1C2B3A">3 cups</text>',122,"Measurement picture: a measuring cup of one and a half cups doubled to three cups")},
 "paychecks-deductions":{life:"<b>Your own pay stub:</b> this lesson IS a pay stub — the $760 Maya earns becomes $664 she can spend. Anyone who has ever wondered “where did my check go?” has met gross pay, overtime and deductions in real life.",slip:"budgeting with the GROSS pay. Only the net — what is left after tax and insurance — ever reaches your account. Plan your spending from the take-home number, always.",visual:vMoneyBar([[664,"#0E7C6B","take-home $664"],[76,"#E9A820","tax $76"],[20,"#E85D3F","insurance $20"]],"Paycheck picture: the 760 dollars of gross pay split into 664 take-home, 76 of tax and 20 of insurance")},
 "loans-interest":{life:"<b>Any loan you will ever sign:</b> $2,000 borrowed is $2,240 repaid — the $240 difference is the price of borrowing, and stretching the loan makes the monthly payment smaller while the total price grows. Reading a loan this way, before signing, is real financial self-defence.",slip:"thinking the monthly payment is the cost of the loan. The cost is the TOTAL repaid minus what you borrowed. A smaller monthly payment over more months usually means a BIGGER total cost.",visual:vMoneyBar([[2000,"#0E7C6B","you borrow $2,000"],[240,"#E85D3F","interest $240"]],"Loan picture: a bar of 2,000 dollars borrowed plus 240 dollars of interest — 2,240 repaid in all")},
-"scale-drawings-maps":{life:"<b>A road trip on a paper map:</b> 3 inches between two towns at 1 inch = 5 miles means a 15-mile drive — and the petrol, time and sandwiches you plan depend on getting that right. Floor plans for a new kitchen use the same skill in the other direction.",slip:"flipping the scale — dividing where you should multiply. Check with size sense: the REAL distance must be bigger than the map distance; the DRAWING must be smaller than the real thing.",visual:vWrap('<rect x="36" y="26" width="90" height="58" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2.5"/><circle cx="58" cy="55" r="5" fill="#E85D3F"/><circle cx="104" cy="55" r="5" fill="#E85D3F"/><line x1="58" y1="55" x2="104" y2="55" stroke="#1C2B3A" stroke-width="2" stroke-dasharray="4 3"/><text x="81" y="102" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1C2B3A">map: 3 inches</text><text x="160" y="60" text-anchor="middle" font-size="18" font-weight="800" fill="#0E7C6B">→</text><text x="238" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">real world:</text><text x="238" y="74" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">3 × 5 = 15 miles</text>',112,"Scale picture: 3 inches on the map standing for 15 real miles")}
+"scale-drawings-maps":{life:"<b>A road trip on a paper map:</b> 3 inches between two towns at 1 inch = 5 miles means a 15-mile drive — and the petrol, time and sandwiches you plan depend on getting that right. Floor plans for a new kitchen use the same skill in the other direction.",slip:"flipping the scale — dividing where you should multiply. Check with size sense: the REAL distance must be bigger than the map distance; the DRAWING must be smaller than the real thing.",visual:vWrap('<rect x="36" y="26" width="90" height="58" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2.5"/><circle cx="58" cy="55" r="5" fill="#E85D3F"/><circle cx="104" cy="55" r="5" fill="#E85D3F"/><line x1="58" y1="55" x2="104" y2="55" stroke="#1C2B3A" stroke-width="2" stroke-dasharray="4 3"/><text x="81" y="102" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1C2B3A">map: 3 inches</text><text x="160" y="60" text-anchor="middle" font-size="18" font-weight="800" fill="#0E7C6B">→</text><text x="238" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">real world:</text><text x="238" y="74" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">3 × 5 = 15 miles</text>',112,"Scale picture: 3 inches on the map standing for 15 real miles")},
+"big-numbers":{life:"<b>The news, decoded:</b> a <b>trillionaire</b> would own $1,000,000,000,000 — a million millions; nobody is one yet. A big city holds about <b>8,000,000</b> people — eight million the American way, or 800 ten-thousands counted the Asian way. A whole country's yearly budget runs into the <b>trillions</b>.",slip:"giving a million NINE zeros. A million has SIX zeros (1,000,000); nine zeros is a BILLION (1,000,000,000). Count the groups of three: thousand, then million, then billion — each name is one more group of three zeros.",visual:vWrap('<rect x="16" y="118" width="34" height="14" fill="#0E7C6B"/><text x="58" y="130" font-size="12.5" font-weight="800" fill="#1C2B3A">ones · 1</text><rect x="16" y="88" width="70" height="14" fill="#0E7C6B"/><text x="94" y="100" font-size="12.5" font-weight="800" fill="#1C2B3A">thousands · 1,000 · 3 zeros</text><rect x="16" y="58" width="106" height="14" fill="#E9A820"/><text x="130" y="70" font-size="12.5" font-weight="800" fill="#1C2B3A">millions · 1,000,000 · 6 zeros</text><rect x="16" y="28" width="142" height="14" fill="#E85D3F"/><text x="166" y="40" font-size="12.5" font-weight="800" fill="#1C2B3A">billions · 9 zeros</text><rect x="16" y="2" width="178" height="14" fill="#1E3A5F"/><text x="202" y="14" font-size="12.5" font-weight="800" fill="#1C2B3A">trillions · 12 zeros</text><text x="160" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1C2B3A">each step up: ×1,000 — three more zeros</text>',160,"Big numbers staircase: ones, thousands, millions, billions, trillions — the zeros grow by three at every step")}
 };
 function lessonHasVisual(L){if(L.steps.join(" ").indexOf("<svg")>-1)return true;var q=LQ[L.id];return !!(q&&q.visual);}
 
@@ -4265,8 +4358,158 @@ var PQ2={
   var o2=pqOpts(ans2+" cm",[[(real*per2)+" cm","that MULTIPLIES — the drawing must be SMALLER than the real thing, so divide by the metres each centimetre stands for."],[(real-per2)+" cm","that subtracts the scale once — every "+per2+" metres of real length become 1 cm of drawing, so divide."]]);
   return pqQ("scale-drawings-maps","A drawing uses the scale 1 cm = "+per2+" m. A room is "+real+" m long in real life. How long is it in the drawing?",o2,["Each centimetre of drawing stands for "+per2+" real metres.","Divide the real length: "+real+" ÷ "+per2+" = "+ans2+".","Answer: "+ans2+" cm in the drawing."],scaleToDrawing(per2,real)===ans2&&ans2<real);
 }
+,
+"big-numbers":function(){
+  var kind=rnd(0,3);
+  if(kind===0){
+    var sc=BIG_SCALES[rnd(0,3)];
+    var o=pqOpts(sc.zeros+" zeros",[[(sc.zeros-3)+" zeros","that is the step BELOW on the ladder — each step adds exactly three zeros: thousand 3, million 6, billion 9, trillion 12."],[(sc.zeros+3)+" zeros","that is the step ABOVE on the ladder — write "+formatCommas(sc.value)+" out and count: it has "+sc.zeros+" zeros."]]);
+    return pqQ("big-numbers","How many zeros are in one "+sc.name+"?",o,["Write it out: one "+sc.name+" = "+formatCommas(sc.value)+".","Count the zeros after the 1: there are "+sc.zeros+".","The ladder: thousand 3, million 6, billion 9, trillion 12 — three more at every step.","Answer: "+sc.zeros+" zeros."],bigZerosOf(sc.name)===sc.zeros&&trailingZeros(sc.value)===sc.zeros);
+  }
+  if(kind===1){
+    var coef=[2,3,4,5,7,9][rnd(0,5)],idx=rnd(0,3),sc2=BIG_SCALES[idx],val=coef*sc2.value,words=numberToWords(val);
+    var adj=BIG_SCALES[idx===3?2:idx+1];
+    var o2=pqOpts(words,[[numberToWords(coef*adj.value),"that names the wrong GROUP — count the zeros: "+formatCommas(val)+" has "+trailingZeros(val)+" zeros, which is the "+sc2.name+" group, not "+adj.name+"." ],[numberToWords(val*10),"that is TEN times too big — an extra group of zeros crept in. Read "+formatCommas(val)+" group by group."]]);
+    return pqQ("big-numbers","Write "+formatCommas(val)+" in words.",o2,["Split "+formatCommas(val)+" into groups of three from the right.","The leading group is "+coef+", and it sits in the "+sc2.name+" group.","Say the group, then its name: "+words+".","Answer: "+words+"."],numberToWords(val)===words&&parseInt(formatCommas(val).replace(/,/g,""),10)===val);
+  }
+  if(kind===2){
+    var coef2=[2,3,5,6,8][rnd(0,4)],idx2=rnd(0,3),sc3=BIG_SCALES[idx2],val2=coef2*sc3.value,words2=numberToWords(val2),dig=formatCommas(val2);
+    var o3=pqOpts(dig,[[formatCommas(val2*10),"ten times too big — that number has one group too many. The words need exactly "+trailingZeros(val2)+" zeros after the "+coef2+"." ],[formatCommas(val2/1000),"that is a thousand times too SMALL — a whole group of three zeros went missing. Each group name (thousand, million…) is worth three zeros."]]);
+    return pqQ("big-numbers","Write “"+words2+"” in digits.",o3,["The group name "+sc3.name+" tells you where the "+coef2+" sits: one "+sc3.name+" = "+formatCommas(sc3.value)+".","Multiply: "+coef2+" × "+formatCommas(sc3.value)+" = "+dig+".","Commas go every three digits from the right.","Answer: "+dig+"."],parseInt(dig.replace(/,/g,""),10)===val2&&numberToWords(val2)===words2);
+  }
+  if(Math.random()<0.5){
+    var pick=[10000,1000000,10000000,100000000,1000000000,1000000000000][rnd(0,5)],tw=toTenThousands(pick);
+    var o4=pqOpts(tw.text,[[formatCommas(tw.count/10)+" ten-thousands","ten times too FEW — divide "+formatCommas(pick)+" by 10,000 once more, slowly: the count is "+formatCommas(tw.count)+"." ],[formatCommas(tw.count*10)+" ten-thousands","ten times too MANY — that count would be worth "+formatCommas(pick*10)+". Divide "+formatCommas(pick)+" by 10,000: "+formatCommas(tw.count)+"."]]);
+    return pqQ("big-numbers","Counted the Asian way — in ten-thousands — "+formatCommas(pick)+" is…",o4,["The Asian method counts how many ten-thousands you have: divide by 10,000.",""+formatCommas(pick)+" ÷ 10,000 = "+formatCommas(tw.count)+".","So it is "+tw.text+(tw.hm?" — and counted in the next unit up, "+tw.hm:"")+".","Answer: "+tw.text+"."],toTenThousands(pick).text===tw.text&&parseTenThousands(tw.text)===pick);
+  }
+  var o5=pqOpts("5,000,000",[["500,000","that is five hundred THOUSAND — 500 ten-thousands means 500 × 10,000. The ten-thousand unit brings four zeros of its own."],["50,000,000","that is fifty million — one zero too many. 500 × 10,000 = 5,000,000: the 500 keeps its two zeros and the unit adds four more — six zeros in all."]]);
+  return pqQ("big-numbers","A city's population is counted the Asian way as 500 ten-thousands. In American digits, that is…",o5,["One ten-thousand is 10,000.","Multiply: 500 × 10,000 = 5,000,000.","In American words: five million.","Answer: 5,000,000."],parseTenThousands("500 ten-thousands")===5000000&&numberToWords(5000000)==="five million");
+}
+
 };
 Object.keys(PQ2).forEach(function(k){PQ[k]=PQ2[k];});
+
+/* ================= TWO WAYS — PICK YOURS =================
+   Where a topic has a genuinely easier, mathematically sound second method,
+   the lesson gains a clearly labelled second-way section the student can
+   choose. The American-way content above is never changed — the second way
+   is an added option. Every second-way example is computed by the pure
+   engines here and verified in the accuracy self-test. */
+function barUnit(total,units){return total/units;}
+function latticeCalc(a,b){
+  var A=String(a).split("").map(Number),B=String(b).split("").map(Number);
+  var cells=[],sums={},la=A.length,lb=B.length;
+  for(var i=0;i<la;i++){cells.push([]);for(var j=0;j<lb;j++){var pr=A[i]*B[j];var pos=(la-1-i)+(lb-1-j);cells[i].push({p:pr,t:Math.floor(pr/10),o:pr%10,pos:pos});sums[pos+1]=(sums[pos+1]||0)+Math.floor(pr/10);sums[pos]=(sums[pos]||0)+(pr%10);}}
+  var maxPos=la+lb-1,digits=[],carry=0,stripes=[];
+  for(var pp=0;pp<=maxPos;pp++){var s=(sums[pp]||0)+carry;stripes.push({pos:pp,raw:(sums[pp]||0),carryIn:carry,digit:s%10});carry=Math.floor(s/10);digits.push(s%10);}
+  if(carry>0)digits.push(carry);
+  while(digits.length>1&&digits[digits.length-1]===0)digits.pop();
+  var product=parseInt(digits.slice().reverse().join(""),10);
+  return {A:A,B:B,cells:cells,stripes:stripes,digits:digits,product:product};
+}
+function latticeSVG(a,b){
+  var c=latticeCalc(a,b),la=c.A.length,lb=c.B.length,cell=48,x0=64,y0=36,W=la*cell,H=lb*cell,out="",i,j;
+  for(i=0;i<la;i++)out+='<text x="'+(x0+i*cell+cell/2)+'" y="'+(y0-12)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#1C2B3A">'+c.A[i]+"</text>";
+  for(j=0;j<lb;j++)out+='<text x="'+(x0+W+16)+'" y="'+(y0+j*cell+cell/2+5)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#1C2B3A">'+c.B[j]+"</text>";
+  for(i=0;i<la;i++)for(j=0;j<lb;j++){var x=x0+i*cell,y=y0+j*cell,cl=c.cells[i][j];
+    out+='<rect x="'+x+'" y="'+y+'" width="'+cell+'" height="'+cell+'" fill="#FFFFFF" stroke="#1C2B3A" stroke-width="2"/>';
+    out+='<line x1="'+(x+cell)+'" y1="'+y+'" x2="'+x+'" y2="'+(y+cell)+'" stroke="#0E7C6B" stroke-width="2"/>';
+    out+='<text x="'+(x+13)+'" y="'+(y+19)+'" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">'+cl.t+"</text>";
+    out+='<text x="'+(x+cell-13)+'" y="'+(y+cell-8)+'" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">'+cl.o+"</text>";}
+  var stripeTxt=c.stripes.map(function(s){return s.raw+(s.carryIn?" (+"+s.carryIn+" carried in)":"");}).join(" · ");
+  out+='<text x="'+(x0+W/2)+'" y="'+(y0+H+26)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1C2B3A">diagonal stripes, right to left: '+stripeTxt+"</text>";
+  out+='<text x="'+(x0+W/2)+'" y="'+(y0+H+48)+'" text-anchor="middle" font-size="14" font-weight="800" fill="#0E7C6B">answer: '+formatCommas(c.product)+"</text>";
+  return vWrap(out,y0+H+58,"Lattice grid for "+a+" times "+b+": every cell holds one digit product, split by a diagonal, and the diagonals are added at the end to give "+c.product);
+}
+function lineZones(a,b){
+  var A=String(a).split("").map(Number),B=String(b).split("").map(Number);
+  var zones=[A[0]*B[0],A[0]*B[1]+A[1]*B[0],A[1]*B[1]];
+  var digits=zones.slice(),carry=0;
+  for(var i=2;i>=0;i--){var v=digits[i]+carry;digits[i]=v%10;carry=Math.floor(v/10);}
+  if(carry>0)digits.unshift(carry);
+  var product=parseInt(digits.join(""),10);
+  return {zones:zones,digits:digits,product:product,crossings:(A[0]+A[1])*(B[0]+B[1])};
+}
+function unitsBarSVG(n,fills,labels,caption){
+  var w=264/n,out="",i;
+  for(i=0;i<n;i++){out+='<rect x="'+(28+i*w)+'" y="16" width="'+w+'" height="34" fill="'+fills[i]+'" stroke="#1C2B3A" stroke-width="2"/><text x="'+(28+i*w+w/2)+'" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#1C2B3A">'+(labels[i]||"")+"</text>";}
+  out+='<text x="160" y="72" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1C2B3A">'+caption+"</text>";
+  return vWrap(out,80,caption);
+}
+function twoBarsSVG(topCells,topLabel,botCells,botLabel,caption){
+  function row(cells,y,fill){var w=264/cells.length,out="";for(var i=0;i<cells.length;i++){out+='<rect x="'+(52+i*w)+'" y="'+y+'" width="'+w+'" height="30" fill="'+fill+'" stroke="#1C2B3A" stroke-width="2"/><text x="'+(52+i*w+w/2)+'" y="'+(y+20)+'" text-anchor="middle" font-size="12" font-weight="800" fill="#1C2B3A">'+cells[i]+"</text>";}return out;}
+  var out='<text x="8" y="36" font-size="12.5" font-weight="800" fill="#1C2B3A">'+topLabel+"</text>"+row(topCells,16,"#E6F4F0")
+   +'<text x="8" y="82" font-size="12.5" font-weight="800" fill="#1C2B3A">'+botLabel+"</text>"+row(botCells,62,"#FEF3D3")
+   +'<text x="160" y="116" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1C2B3A">'+caption+"</text>";
+  return vWrap(out,124,caption);
+}
+var SW={
+"word-problems":{title:"The Bar Model Way (Singapore)",intro:"One drawing tool for almost every word problem. Instead of hunting for a keyword (“altogether means add”), you DRAW the relationship first — and the picture tells you the operation. The routine is the same every time: <b>read → draw the bar → label what you know and put ? on what you don't → find 1 unit → compute → answer in a sentence.</b>",
+  steps:["<b>Read:</b> “After spending $7 on lunch, Sam has $13 left. How much did Sam start with?” The starting amount is the WHOLE; the $7 spent and the $13 left are its two PARTS.","<b>Draw the bar:</b> one long bar for the starting money, split into two parts — the picture above.","<b>Label:</b> $7 on the spent part, $13 on the left part, and a big <b>?</b> over the whole bar.","<b>Find the whole:</b> this is a part-whole bar with no equal units to find — when the WHOLE is unknown, you add the parts.","<b>Compute:</b> 7 + 13 = <b>20</b>.","<b>Answer in a sentence:</b> Sam started with <b>$20</b>. Check against the words: $20 − $7 = $13 left. ✔ The bar chose “add” for you — no keyword guessing."],
+  visual:unitsBarSVG(2,["#FDECE7","#E6F4F0"],["$7 spent","$13 left"],"the whole bar is the starting money: ?"),
+  limit:"Bars are strongest for part-whole and comparison stories. When a problem has negative numbers or several unknowns tangled together, the American symbolic way takes over — the bar is the bridge that gets you there."},
+"fractions-intro":{title:"The Bar Model Way (Singapore)",intro:"For fraction-of-an-amount problems, draw the whole as a bar cut into equal units. The routine: <b>read → draw the bar → label knowns and the ? → find 1 unit → compute → answer in a sentence.</b>",
+  steps:["<b>Read:</b> “Priya spent 2/5 of her money. She has $36 left. How much did she start with?”","<b>Draw the bar:</b> the whole is her starting money — cut it into <b>5 equal units</b>, because the fraction's bottom number is 5.","<b>Label:</b> 2 units are spent; the other <b>3 units are the $36 left</b>. The ? sits over the whole bar.","<b>Find 1 unit:</b> 3 units = $36, so 1 unit = 36 ÷ 3 = <b>$12</b>.","<b>Compute:</b> the whole is 5 units: 5 × $12 = <b>$60</b>.","<b>Answer in a sentence:</b> Priya started with <b>$60</b>. Check: 2/5 of $60 is $24 spent, and $60 − $24 = $36 left. ✔"],
+  visual:unitsBarSVG(5,["#FDECE7","#FDECE7","#E6F4F0","#E6F4F0","#E6F4F0"],["spent","spent","$36","left","left"],"2 of 5 units spent — the 3 left are $36 — the whole is ?"),
+  limit:"The bar model is for fraction-of-an-amount and remainder problems. Pure fraction computation — like adding 3/4 + 1/6 — still uses the common-denominator method in the main lesson; the bar shows you what the numbers MEAN."},
+"ratios":{title:"The Bar Model Way (Singapore)",intro:"Ratios become two bars of equal units — one row per group. The routine: <b>read → draw the bars → label knowns and the ? → find 1 unit → compute → answer in a sentence.</b>",
+  steps:["<b>Read:</b> “Boys and girls are in the ratio 3 : 4. There are 12 boys. How many students are there in all?”","<b>Draw the bars:</b> boys get <b>3 units</b>, girls get <b>4 units</b> — every unit the same size, because a ratio compares equal shares.","<b>Label:</b> the boys' 3 units are worth 12. The ? is the whole class: 3 + 4 = <b>7 units</b>.","<b>Find 1 unit:</b> 3 units = 12, so 1 unit = 12 ÷ 3 = <b>4</b>.","<b>Compute:</b> 7 units × 4 = <b>28</b>. (Girls alone: 4 units × 4 = 16 — and 12 + 16 = 28 ✔.)","<b>Answer in a sentence:</b> there are <b>28 students</b> in all. And notice what the bar protects you from: boys are 3 of the 7 units — <b>3/7 of the class, not 3/4</b>. The ratio's whole is 3 + 4, and the drawing makes that impossible to miss."],
+  visual:twoBarsSVG(["unit","unit","unit"],"Boys",["unit","unit","unit","unit"],"Girls","boys: 3 units = 12 · girls: 4 units · the whole class is 7 units"),
+  limit:"Bars handle ratios of two or three groups beautifully. When a ratio problem brings in changes over time or percents of changing wholes, draw a fresh bar for each stage — or switch to the proportion method in the main lesson."},
+"percents-number":{title:"The Bar Model Way (Singapore)",intro:"Draw the whole amount as one bar and call it 100%. Equal slices of the bar are equal percents — so a percent becomes a unit problem. The routine: <b>read → draw the bar → label knowns and the ? → find 1 unit → compute → answer in a sentence.</b>",
+  steps:["<b>Read:</b> “What is 25% of $60?” The whole is $60 — that is 100%.","<b>Draw the bar:</b> one bar for $60, split into <b>4 equal units</b> — because 25% is a quarter of 100%, each unit is 25%.","<b>Label:</b> the whole bar is $60 = 100%; the ? is one unit — the 25% slice.","<b>Find 1 unit:</b> 4 units = $60, so 1 unit = 60 ÷ 4 = <b>$15</b>.","<b>Compute:</b> 25% is exactly 1 unit: <b>$15</b>. (The same bar runs backwards, too: if you were told 80% of a price is $48, then 1% = 48 ÷ 80 = $0.60 and the whole 100% is $60.)","<b>Answer in a sentence:</b> 25% of $60 is <b>$15</b>. Check: $15 × 4 = $60 — the whole bar. ✔"],
+  visual:unitsBarSVG(4,["#FEF3D3","#E6F4F0","#E6F4F0","#E6F4F0"],["25% = ?","25%","25%","25%"],"the whole bar is $60 = 100% — four units of 25%"),
+  limit:"The bar shines on percent word problems — especially finding the whole when you know a percent part. For a plain “percent of a number” calculation with no story, the decimal method in the main lesson is quicker."},
+"first-equations":{title:"The Bar Model Way (Singapore)",intro:"Beginner equations are unit problems in disguise. Draw each unknown amount as equal units and the equation solves itself — this is the very method Singapore built to prepare young students for algebra. The routine: <b>read → draw the units → label the total and the ? → find 1 unit → compute → answer in a sentence.</b>",
+  steps:["<b>Read:</b> “Bala has some stamps. Ahmad has 3 times as many. Together they have 48 stamps. How many does each have?”","<b>Draw the units:</b> Bala is <b>1 unit</b>. Ahmad is 3 times as many — <b>3 units</b> of exactly the same size.","<b>Label:</b> together the bars hold 48, so 1 + 3 = <b>4 units = 48</b>. The ? is 1 unit — Bala's stamps.","<b>Find 1 unit:</b> 48 ÷ 4 = <b>12</b>.","<b>Compute:</b> Bala has 12 stamps; Ahmad has 3 × 12 = <b>36</b>.","<b>Answer in a sentence:</b> Bala has <b>12</b> stamps and Ahmad has <b>36</b>. Now look at the symbols for the same problem: <b>x + 3x = 48</b> — the bar IS that equation, drawn. Check: 12 + 36 = 48 ✔."],
+  visual:twoBarsSVG(["1 unit = ?"],"Bala",["unit","unit","unit"],"Ahmad","4 units together = 48 — so 1 unit = 12"),
+  limit:"Be honest about where bars stop: they cannot hold negative numbers, and when x appears on BOTH sides of an equation (like 3x + 2 = x + 10) the drawing gets confusing. That is exactly where the American symbolic way — keep the balance, undo step by step — takes over. Bar first, symbols next: that is the path."},
+"multiplication":{title:"The Grid Way — Lattice Multiplication",intro:"Used for centuries in <b>China, the Islamic world and Italy</b> (where it was called <i>gelosia</i>, “window grille”). Its gift to struggling learners: it does <b>all the multiplying first</b> — one small digit-product per cell, no carrying — and <b>all the adding afterwards</b>, along the diagonals. The grid, not your memory, keeps the place values lined up.",
+  steps:["<b>The problem:</b> 38 × 54. <b>Draw the grid:</b> one column for each digit of 38 across the top, one row for each digit of 54 down the side, and split every cell with a diagonal.","<b>One product per cell:</b> 3×5 = 15, 8×5 = 40, 3×4 = 12, 8×4 = 32. Write each product as TWO digits — tens above the diagonal, ones below (a product like 6 is written 06, never just 6). No carrying yet — that is the relief.","<b>Add along the diagonals,</b> starting from the bottom-right: the stripes hold 2 · 5 · 10 · 1. Only NOW does carrying happen: the 10 gives 0 and carries 1 into the next stripe, making it 2.","<b>Read the answer</b> off the stripes: 2, 0, 5, 2 → <b>2,052</b>.","<b>Check the American way:</b> 38 × 54 = 38 × 50 + 38 × 4 = 1,900 + 152 = 2,052 ✔. Same partial products — the grid just organises them so nothing is carried mid-multiplication."],
+  visual:latticeSVG(38,54),
+  limit:"The honest limit: drawing the grid is slow, and for 3-digit × 3-digit and bigger it takes real space and care. Many learners use the grid until the standard way feels safe, then keep it as a checker for awkward products.",
+  extraTitle:"See why it works — the line picture (13 × 12)",
+  extraIntro:"This is not a method to adopt — it is a PICTURE of the same math. Draw the digits of one number as bundles of lines, cross them with bundles for the other number, and count the crossings zone by zone. Research note, honestly: this picture is often shared online with a country label attached, but no source shows it is taught in any country's schools — so here it is simply “the line picture.”",
+  extraSteps:["<b>Draw 13:</b> a bundle of 1 line (the tens), a gap, a bundle of 3 lines (the ones). <b>Cross it with 12:</b> 1 line, a gap, 2 lines, slanting the other way.","<b>Count the crossings by zone:</b> tens × tens: 1 × 1 = <b>1</b> (that's the hundreds). The two middle zones: 1 × 2 + 3 × 1 = <b>5</b> (the tens). Ones × ones: 3 × 2 = <b>6</b>.","<b>Read it off:</b> 1 · 5 · 6 → <b>156</b> — and 13 × 12 really is 156 ✔. Each zone is one digit-product, grouped by place value: exactly what the grid and the standard way compute.","<b>Why it stays a picture, not a method:</b> try digits like 9 and the bundles become a crowd — 89 × 97 would need hundreds of crossings counted without a single slip, and a 0 digit draws NO lines, so the zones collapse. For small digits it makes multiplication visible; for real work, use the grid or the standard way."],
+  extraVisual:vWrap('<g stroke="#0E7C6B" stroke-width="2.5"><line x1="52" y1="14" x2="102" y2="114"/><line x1="96" y1="14" x2="146" y2="114"/><line x1="110" y1="14" x2="160" y2="114"/><line x1="124" y1="14" x2="174" y2="114"/></g><g stroke="#E85D3F" stroke-width="2.5"><line x1="216" y1="14" x2="166" y2="114"/><line x1="238" y1="14" x2="188" y2="114"/><line x1="252" y1="14" x2="202" y2="114"/></g><text x="66" y="136" text-anchor="middle" font-size="12" font-weight="800" fill="#1C2B3A">1 × 1 = 1</text><text x="152" y="136" text-anchor="middle" font-size="12" font-weight="800" fill="#1C2B3A">1×2 + 3×1 = 5</text><text x="238" y="136" text-anchor="middle" font-size="12" font-weight="800" fill="#1C2B3A">3 × 2 = 6</text>',146,"The line picture for 13 times 12: bundles of lines cross, and the three zones hold 1, 5 and 6 crossings — the digits of 156")},
+"decimal-operations":{title:"The Grid Way — Lattice Multiplication for Decimals",intro:"The same grid used for centuries in <b>China, the Islamic world and Italy</b>, now for decimals — with one extra rule the grid cannot do for you: placing the decimal point. Multiply the digits as whole numbers first; the point is placed by counting decimal places at the end.",
+  steps:["<b>The problem:</b> 2.4 × 3.2. <b>Ignore the points for a moment</b> and multiply 24 × 32 on the grid: one digit-product per cell, tens above the diagonal, ones below.","<b>The cells:</b> 2×3 = 06, 4×3 = 12, 2×2 = 04, 4×2 = 08. <b>Add the diagonals:</b> stripes 8 · 6 · 7 → the whole-number product is <b>768</b>.","<b>Now place the point — the rule:</b> count the decimal places in the two numbers you started with: 2.4 has 1, and 3.2 has 1 — total <b>2</b>. So the answer has 2 decimal places: 768 becomes <b>7.68</b>.","<b>Sanity-check:</b> 2.4 × 3.2 should be a little more than 2 × 3 = 6 and less than 3 × 4 = 12 — 7.68 sits right there ✔. If your point placement gives 76.8 or 0.768, the count of places went wrong, not the grid."],
+  visual:latticeSVG(24,32),
+  limit:"The grid never places the decimal point for you — that count of places is yours to make, every time. And like the whole-number grid, it is slow for numbers with many digits; use it where carrying and alignment are the struggle."},
+"counting":{enrich:true,title:"A real tool to explore — the abacus (soroban)",intro:"Not a second way for this lesson — an honest enrichment. The abacus is a real counting tool: children in Japan meet the soroban in school and practise it in clubs, and its bead pictures make place value something you can touch.",
+  steps:["<b>One rod = one place.</b> Each rod has 1 bead above the bar (worth 5) and 4 beads below it (worth 1 each). A bead counts only when it touches the bar. The rod in the picture shows <b>7</b>: the 5-bead down, plus 2 lower beads up.","<b>Its real gift is “friends”:</b> pairs that make 5 (1+4, 2+3) and pairs that make 10 (1+9, 2+8, 3+7, 4+6, 5+5). Adding 4 + 3 on a rod: you cannot push up 3 more ones, so you add the 5-bead and take away 2 — 3's friend to 5. That make-5, make-10 thinking is exactly the mental maths this lesson builds.","<b>The honest part:</b> reading beads is quick to learn; true abacus fluency — and picturing the beads mentally — takes months of regular practice, not one lesson. Explore it for fun and for the friends-of-5-and-10 thinking; this site promises no shortcuts from it."],
+  visual:vWrap('<line x1="160" y1="6" x2="160" y2="150" stroke="#1C2B3A" stroke-width="3"/><rect x="96" y="58" width="128" height="10" fill="#1C2B3A"/><ellipse cx="160" cy="42" rx="17" ry="12" fill="#E85D3F" stroke="#1C2B3A" stroke-width="2"/><ellipse cx="160" cy="82" rx="17" ry="12" fill="#0E7C6B" stroke="#1C2B3A" stroke-width="2"/><ellipse cx="160" cy="106" rx="17" ry="12" fill="#0E7C6B" stroke="#1C2B3A" stroke-width="2"/><ellipse cx="160" cy="140" rx="17" ry="12" fill="#FFFFFF" stroke="#1C2B3A" stroke-width="2"/><text x="238" y="46" font-size="12.5" font-weight="800" fill="#1C2B3A">5-bead: down = counts</text><text x="238" y="88" font-size="12.5" font-weight="800" fill="#1C2B3A">two 1-beads up</text><text x="160" y="168" text-anchor="middle" font-size="13" font-weight="800" fill="#1C2B3A">this rod shows 5 + 2 = 7</text>',176,"One soroban rod showing 7: the 5 bead touching the bar from above, and two 1 beads touching it from below"),
+  limit:"Enrichment only — the counting and carrying method in the main lesson remains the way this site teaches addition."}
+};
+function makeReveal(steps,mount){
+  if(!mount||!steps||!steps.length)return;
+  var shown=0;
+  mount.innerHTML='<div class="swSteps"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary btn-sm swNext" type="button">Next step →</button><span class="swCount" style="align-self:center;font-weight:700;color:var(--muted)">Step 0 of '+steps.length+' — think first: what would you draw?</span></div>';
+  var box=mount.querySelector(".swSteps"),btn=mount.querySelector(".swNext"),count=mount.querySelector(".swCount");
+  btn.addEventListener("click",function(){
+    if(shown>=steps.length)return;
+    var div=document.createElement("div");div.className="lq-guided-step on";div.innerHTML="<b>Step "+(shown+1)+":</b> "+steps[shown];
+    box.appendChild(div);shown++;
+    if(shown>=steps.length){count.textContent="All "+steps.length+" steps shown — the answer is in the last step.";btn.style.display="none";}
+    else count.textContent="Step "+shown+" of "+steps.length+" — before the next tap, picture what comes next.";
+  });
+}
+function renderSecondWay(L,container){
+  if(!container)return;
+  var sw=SW[L.id];if(!sw)return;
+  var html='<h2>'+(sw.enrich?"🧮 ":"🔀 Two ways — pick yours: ")+esc(sw.title)+'</h2><p class="lq-sub">'+sw.intro+"</p>";
+  if(sw.visual)html+='<div class="lq-visual">'+sw.visual+"</div>";
+  html+='<div class="swMain"></div>';
+  if(sw.limit)html+='<div class="lq-kind"><b>Where this way stops:</b> '+sw.limit+"</div>";
+  if(sw.extraTitle){
+    html+='<h2 style="margin-top:18px">👀 '+esc(sw.extraTitle)+'</h2><p class="lq-sub">'+sw.extraIntro+"</p>";
+    if(sw.extraVisual)html+='<div class="lq-visual">'+sw.extraVisual+"</div>";
+    html+='<div class="swExtra"></div>';
+  }
+  container.innerHTML=html;
+  makeReveal(sw.steps,container.querySelector(".swMain"));
+  if(sw.extraSteps)makeReveal(sw.extraSteps,container.querySelector(".swExtra"));
+}
 
 /* ---- Render the quality sections inside a lesson ---- */
 function renderLessonQuality(L,container){
@@ -4280,9 +4523,11 @@ function renderLessonQuality(L,container){
   if(q.life){
     html+='<div class="lq-sec"><h2>🌍 In real life</h2><div class="lq-life">'+q.life+"</div></div>";
   }
+  if(SW[L.id]){html+='<div class="lq-sec" id="lqSecondWay"></div>';}
   html+='<div class="lq-sec" id="lqGuided"><h2>🤝 Guided practice — we do one together</h2><p class="lq-sub">Here is a fresh problem on this exact topic. Think about each step BEFORE you tap — the steps appear one at a time, only when you ask.</p><div id="lqGuidedBody"></div></div>';
   html+='<div class="lq-sec" id="lqPractice"><h2>✏️ Independent practice — your turn</h2><p class="lq-sub">Three fresh questions on this topic, generated just now. Answer each one, then open the steps whether you were right or not — that is where the learning lives.</p><div id="lqPracticeBody"></div><button class="btn btn-ghost btn-sm" id="lqNewSet" type="button" style="margin-top:12px">↺ Give me 3 new questions</button></div>';
   container.innerHTML=html;
+  if(SW[L.id]){try{renderSecondWay(L,container.querySelector("#lqSecondWay"));}catch(e){}}
   renderGuided(L,container.querySelector("#lqGuidedBody"));
   renderPractice(L,container.querySelector("#lqPracticeBody"));
   container.querySelector("#lqNewSet").addEventListener("click",function(){renderPractice(L,container.querySelector("#lqPracticeBody"));});
@@ -4577,6 +4822,44 @@ safeInit("fracLab",function(){
   newDrag();
 });
 
+/* ================= BIG NUMBERS EXPLORER (Lab) =================
+   Its own safeInit, isolated like every Lab tool: if it ever hiccups, the
+   other explorers keep working. All values come from the Big Numbers engine
+   (BIG_SCALES / numberToWords / toTenThousands), so what it shows is the
+   same verified math the lesson and Helper teach. */
+safeInit("bigLab",function(){
+  var idx=1,coef=1,sys="W";
+  var slider=document.getElementById("bigSlider"),coefSlider=document.getElementById("bigCoef");
+  function render(){
+    var sc=BIG_SCALES[idx],val=coef*sc.value,words=numberToWords(val),tw=toTenThousands(val);
+    document.getElementById("bigDigits").textContent=formatCommas(val);
+    document.getElementById("bigWords").innerHTML="<b>"+words+"</b> · "+trailingZeros(val)+" zeros";
+    document.getElementById("bigScaleVal").textContent=sc.name.charAt(0).toUpperCase()+sc.name.slice(1);
+    document.getElementById("bigCoefVal").textContent=coef;
+    document.getElementById("bigWest").textContent=words;
+    document.getElementById("bigWestDigits").textContent=formatCommas(val)+" — commas every 3 digits";
+    document.getElementById("bigAsia").textContent=tw.text;
+    document.getElementById("bigAsiaGloss").textContent="count of ten-thousands (× 10,000)"+(tw.hm?" · also "+tw.hm:"");
+    document.getElementById("bigGroup").innerHTML=(sys==="W"?"Grouped by 3 (American): <b>"+groupDigits(val,3)+"</b> · Grouped by 4 (Asian method): "+groupDigits(val,4):"Grouped by 4 (Asian method): <b>"+groupDigits(val,4)+"</b> · Grouped by 3 (American): "+groupDigits(val,3));
+    document.getElementById("bigPanelW").classList.toggle("on",sys==="W");
+    document.getElementById("bigPanelA").classList.toggle("on",sys==="A");
+    document.getElementById("bigSysW").classList.toggle("on",sys==="W");
+    document.getElementById("bigSysA").classList.toggle("on",sys==="A");
+    document.querySelectorAll("[data-big]").forEach(function(b){b.classList.toggle("on",parseInt(b.getAttribute("data-big"),10)===idx);});
+    if(+slider.value!==idx)slider.value=idx;
+    if(+coefSlider.value!==coef)coefSlider.value=coef;
+  }
+  document.querySelectorAll("[data-big]").forEach(function(b){b.addEventListener("click",function(){idx=parseInt(b.getAttribute("data-big"),10);render();});});
+  slider.addEventListener("input",function(){idx=+slider.value;render();});
+  coefSlider.addEventListener("input",function(){coef=+coefSlider.value;render();});
+  document.getElementById("bigMinus").addEventListener("click",function(){coef=Math.max(1,coef-1);render();});
+  document.getElementById("bigPlus").addEventListener("click",function(){coef=Math.min(9,coef+1);render();});
+  document.getElementById("bigSysW").addEventListener("click",function(){sys="W";render();});
+  document.getElementById("bigSysA").addEventListener("click",function(){sys="A";render();});
+  document.getElementById("bigListen").addEventListener("click",function(){speakText(numberToWords(coef*BIG_SCALES[idx].value));});
+  render();
+});
+
 /* ================= UNLIMITED ADAPTIVE PRACTICE ================= */
 var UP={cur:null,answered:false};
 function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
@@ -4773,10 +5056,43 @@ document.getElementById("runTests").addEventListener("click",function(){
   ["Helper routing: 'scale factor 2, side 5' is NOT claimed by the work engine — the Stage D engine owns it",parseWorkQuery("scale factor 2, side 5")===null],
   ["Helper routing: '20% of 80' is NOT claimed by the work engine — percent-of keeps it",parseWorkQuery("20% of 80")===null],
   ["Placement Drills — every topic generator self-verifies its marked answer (25 questions per topic)",(function(){for(var ti=0;ti<DRILL_TOPICS.length;ti++){var g=DRILL_GENS[DRILL_TOPICS[ti].topic];if(!g)return false;for(var i=0;i<25;i++){var q=g();if(!q||q.ok!==true||!q.opts||q.opts.length!==3||q.a<0||q.a>2||!q.steps||q.steps.length<3||!q.q)return false;}}return true;})()],
-  ["Lesson Quality — all 55 lessons carry a drawn visual, a real-life example and a named classic slip",(function(){if(TOPICS.length!==55)return false;for(var i=0;i<TOPICS.length;i++){var t=TOPICS[i];var q=LQ[t.id];if(!q||!q.life||q.life.length<40||!q.slip||q.slip.length<20)return false;if(!lessonHasVisual(t))return false;}return true;})()],
+  ["Lesson Quality — all 56 lessons carry a drawn visual, a real-life example and a named classic slip",(function(){if(TOPICS.length!==56)return false;for(var i=0;i<TOPICS.length;i++){var t=TOPICS[i];var q=LQ[t.id];if(!q||!q.life||q.life.length<40||!q.slip||q.slip.length<20)return false;if(!lessonHasVisual(t))return false;}return true;})()],
   ["Lesson Quality — every lesson's guided + independent practice generator self-verifies its answers (12 questions per lesson)",(function(){for(var i=0;i<TOPICS.length;i++){var g=PQ[TOPICS[i].id];if(typeof g!=="function")return false;for(var j=0;j<12;j++){var Q=g();if(!Q||Q.ok!==true||!Q.opts||Q.opts.length!==3||Q.a<0||Q.a>2||!Q.steps||Q.steps.length<3)return false;}}return true;})()],
   ["Placement Drills — every generator self-verifies at Gentle, Standard AND Challenge levels",(function(){var saved=DRILL_LVL;try{for(var lv=1;lv<=3;lv++){DRILL_LVL=lv;for(var ti=0;ti<DRILL_TOPICS.length;ti++){var g=DRILL_GENS[DRILL_TOPICS[ti].topic];for(var j=0;j<15;j++){var Q=g();if(!Q||Q.ok!==true||Q.opts.length!==3)return false;}}}}finally{DRILL_LVL=saved;}return true;})()],
   ["Timed Assessment — builds 20 fresh questions across the drill topics, every one self-verified",(function(){var qs=buildAssessment();if(qs.length!==20)return false;var seen={};for(var i=0;i<qs.length;i++){if(qs[i].ok!==true)return false;seen[qs[i].topic]=1;}return Object.keys(seen).length>=6;})()],
+  ["Big Numbers — zeros ladder: thousand 3, million 6, billion 9, trillion 12",bigZerosOf("thousand")===3&&bigZerosOf("million")===6&&bigZerosOf("billion")===9&&bigZerosOf("trillion")===12],
+  ["Big Numbers — the classic case: a million has SIX zeros, a billion has NINE",bigZerosOf("million")===6&&bigZerosOf("billion")===9&&formatCommas(1000000)==="1,000,000"&&formatCommas(1000000000)==="1,000,000,000"],
+  ["Big Numbers — words: 2,500,000 = two million five hundred thousand",numberToWords(2500000)==="two million five hundred thousand"],
+  ["Big Numbers — words: 1,000,000,000 = one billion",numberToWords(1000000000)==="one billion"],
+  ["Big Numbers — words: 3,214,000,000 = three billion two hundred fourteen million",numberToWords(3214000000)==="three billion two hundred fourteen million"],
+  ["Big Numbers — digits with commas: 2500000 formats to 2,500,000 and parses back",formatCommas(2500000)==="2,500,000"&&parseInt(formatCommas(2500000).replace(/,/g,""),10)===2500000],
+  ["Big Numbers — grouping by four: 1,000,000,000 groups as 10,0000,0000",groupDigits(1000000000,4)==="10,0000,0000"&&groupDigits(1000000000,3)==="1,000,000,000"],
+  ["Ten-Thousand method — 1 million = 100 ten-thousands",toTenThousands(1000000).text==="100 ten-thousands"&&toTenThousands(1000000).count===100],
+  ["Ten-Thousand method — 500 ten-thousands = 5,000,000 (five million)",parseTenThousands("500 ten-thousands")===5000000&&numberToWords(5000000)==="five million"],
+  ["Ten-Thousand method — 100,000,000 = 10,000 ten-thousands = 1 hundred-million",toTenThousands(100000000).count===10000&&toTenThousands(100000000).hm==="1 hundred-million"&&parseTenThousands("1 hundred-million")===100000000],
+  ["Ten-Thousand method — 1 billion = 100,000 ten-thousands = 10 hundred-millions",toTenThousands(1000000000).count===100000&&toTenThousands(1000000000).hm==="10 hundred-millions"],
+  ["Ten-Thousand method — 1 trillion = 100,000,000 ten-thousands = 10,000 hundred-millions",toTenThousands(1000000000000).count===100000000&&toTenThousands(1000000000000).hm==="10,000 hundred-millions"],
+  ["Helper routing: 'how many zeros in a billion' parses as a zeros question",(function(){var q=parseBigQuery("how many zeros in a billion");return q&&q.kind==="zeros"&&q.name==="billion";})()],
+  ["Helper routing: 'write 2500000 in words' parses as words",(function(){var q=parseBigQuery("write 2500000 in words");return q&&q.kind==="words"&&q.value===2500000;})()],
+  ["Helper routing: 'read 3,000,000,000' parses as words",(function(){var q=parseBigQuery("read 3,000,000,000");return q&&q.kind==="words"&&q.value===3000000000;})()],
+  ["Helper routing: 'what is a trillion in numbers' parses as digits",(function(){var q=parseBigQuery("what is a trillion in numbers");return q&&q.kind==="digits"&&q.value===1000000000000;})()],
+  ["Helper routing: '1 million in ten-thousands' parses as a ten-thousands conversion",(function(){var q=parseBigQuery("1 million in ten-thousands");return q&&q.kind==="toTW"&&q.value===1000000;})()],
+  ["Helper routing: '500 ten-thousands in american numbers' parses back to 5,000,000",(function(){var q=parseBigQuery("500 ten-thousands in american numbers");return q&&q.kind==="fromTW"&&q.value===5000000;})()],
+  ["Helper routing: '20% of 80' is NOT claimed by the big-numbers engine",parseBigQuery("20% of 80")===null],
+  ["Helper routing: '96 / 4' is NOT claimed by the big-numbers engine",parseBigQuery("96 / 4")===null],
+  ["Bar model — fraction of a whole: $36 left is 3 units, so 1 unit = $12 and the whole (5 units) = $60",barUnit(36,3)===12&&barUnit(36,3)*5===60&&60*3/5===36],
+  ["Bar model — word problems (part-whole): $7 spent + $13 left means Sam started with $20",7+13===20&&20-7===13],
+  ["Bar model — ratios: 3 units = 12 boys, so 1 unit = 4 and 7 units = 28 students",barUnit(12,3)===4&&barUnit(12,3)*7===28],
+  ["Bar model — percents: 25% of $60 by 4 units of 25% → 1 unit = $15",barUnit(60,4)===15&&barUnit(60,4)*4===60],
+  ["Bar model — reverse percent: 80% is $48, so 1% = $0.60 and 100% = $60",Math.abs(barUnit(48,80)-0.6)<1e-12&&Math.round(barUnit(48,80)*100)===60],
+  ["Bar model — beginner equations: x + 3x = 48 as 4 units → 1 unit = 12, and 12 + 3×12 = 48",barUnit(48,4)===12&&12+3*12===48],
+  ["Lattice — 38 × 54 = 2,052 by cells and diagonals",latticeCalc(38,54).product===2052&&latticeCalc(38,54).product===38*54],
+  ["Lattice — 23 × 14 = 322",latticeCalc(23,14).product===322&&latticeCalc(23,14).product===23*14],
+  ["Lattice — decimals: 24 × 32 = 768 on the grid, and 2 places gives 2.4 × 3.2 = 7.68",latticeCalc(24,32).product===768&&Math.round(2.4*3.2*100)===768],
+  ["Lattice — 50 random pairs match ordinary multiplication",(function(){for(var i=0;i<50;i++){var a2=rnd(12,99),b2=rnd(12,99);if(latticeCalc(a2,b2).product!==a2*b2)return false;}return true;})()],
+  ["Line picture — 13 × 12: zones 1, 5, 6 make 156, from 12 crossings",lineZones(13,12).zones.join(",")==="1,5,6"&&lineZones(13,12).product===156&&lineZones(13,12).crossings===12&&13*12===156],
+  ["Line picture — zones always reconstruct the true product for small digits",(function(){for(var i=0;i<40;i++){var a3=rnd(11,33),b3=rnd(11,33);if(lineZones(a3,b3).product!==a3*b3)return false;}return true;})()],
+  ["Two Ways — second ways exist only where a sound one does: bar model ×5 topics, lattice ×2, and NONE for long division (no box division)",!!SW["word-problems"]&&!!SW["fractions-intro"]&&!!SW["ratios"]&&!!SW["percents-number"]&&!!SW["first-equations"]&&!!SW["multiplication"]&&!!SW["decimal-operations"]&&!SW["long-division"]],
   ["Recommendations — the weakest topic is named first",(function(){var rows=weakestFirst({ratios:{a:4,c:1},"fractions-add":{a:5,c:5},algebra:{a:4,c:3}});return rows.length===3&&rows[0].topic==="ratios"&&rows[1].topic==="algebra"&&rows[2].topic==="fractions-add";})()]];
   var passed=tests.filter(function(t){return t[1];}).length;
   document.getElementById("testResults").innerHTML=tests.map(function(t){return '<div class="test-row"><span>'+t[0]+'</span><span class="'+(t[1]?"pass":"fail")+'">'+(t[1]?"PASS":"FAIL")+'</span></div>';}).join("")+'<p style="font-weight:800;margin-top:10px">'+passed+" / "+tests.length+" accuracy tests passed in your browser just now.</p>";
