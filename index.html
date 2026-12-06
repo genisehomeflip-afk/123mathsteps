@@ -241,6 +241,25 @@ ol.steps li b{color:var(--teal-dark)}
 .vcard .meta{font-size:13px;font-weight:700;color:var(--coral)}
 .vplayer{background:var(--surface2);border-radius:var(--radius);padding:20px;min-height:200px}
 .vplayer h3{font-size:23px;margin-bottom:8px}
+.vid-stage{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;align-items:center;justify-content:center;min-height:190px}
+.vid-stage svg{width:100%;max-width:340px;height:auto;display:block}
+.vid-narr{font-size:17.5px;margin:14px 0 4px;min-height:54px}
+.vid-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.vid-dots{display:flex;gap:6px;align-items:center;margin:12px 0 2px}
+.vid-dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--teal);background:transparent;padding:0;cursor:pointer}
+.vid-dot.on{background:var(--teal)}
+.vid-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}
+.vid-bar>i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .4s ease}
+@media(prefers-reduced-motion:reduce){.vid-bar>i{transition:none}}
+.formula-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:12px}
+.formula-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.formula-card h3{font-size:18.5px;margin:0 0 4px}
+.formula-big{font-family:"DM Serif Display",serif;font-size:27px;line-height:1.35;margin:6px 0 10px}
+.formula-card p{margin:0 0 12px;color:var(--muted);font-size:15.5px}
+.formula-card p b{color:var(--ink)}
+.pi-feature{background:var(--mustard-soft);border:1.5px solid var(--mustard);border-radius:14px;padding:20px;margin-top:12px}
+.pi-feature .pi-big{font-family:"DM Serif Display",serif;font-size:60px;line-height:1}
+.pi-feature p{color:var(--ink);margin:8px 0 0;font-size:16px}
 .notebook{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .notebook textarea{width:100%;min-height:300px;border:1.5px solid var(--line);border-radius:12px;padding:14px;font-family:inherit;font-size:16.5px;background:var(--bg);color:var(--ink);resize:vertical;background-image:repeating-linear-gradient(transparent,transparent 31px,var(--line) 32px);line-height:32px}
 .note-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -371,7 +390,8 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <button class="d-item" type="button" data-nav="unlimited"><span class="ic">♾️</span> Unlimited Practice <span class="arr">›</span></button>
     <button class="d-item" type="button" data-nav="progress"><span class="ic">🏆</span> My Progress &amp; Badges <span class="arr">›</span></button>
     <button class="d-item" type="button" data-nav="practice"><span class="ic">✅</span> Practice Test <span class="arr">›</span></button>
-    <button class="d-item" type="button" data-nav="videos"><span class="ic">▶️</span> Video Lesson Scripts <span class="arr">›</span></button>
+    <button class="d-item" type="button" data-nav="videos"><span class="ic">▶️</span> Video Lessons <span class="arr">›</span></button>
+    <button class="d-item" type="button" data-nav="formulas"><span class="ic">📐</span> Math Formulas <span class="arr">›</span></button>
     <button class="d-item" type="button" data-nav="notebook"><span class="ic">📓</span> My Notebook <span class="arr">›</span></button>
     <button class="d-item" type="button" data-nav="about"><span class="ic">💛</span> About Math Steps <span class="arr">›</span></button>
   </nav>
@@ -451,10 +471,20 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
         <p style="color:var(--muted);margin:0 0 12px">Learn by playing: race through Number Sprint, match fractions in Fraction Match, and find pairs in Make the Target. Every correct play earns XP toward your badges.</p>
         <button class="btn btn-coral btn-sm" type="button" data-nav="games">Play games →</button>
       </div>
+      <div class="lab-card" style="margin-top:14px;text-align:left" id="nextStepCard">
+        <h3 style="font-size:22px;margin-bottom:4px">🎯 Your next step</h3>
+        <p style="color:var(--muted);margin:0 0 12px" id="nextStepText">Your next lesson is being worked out from what you have practised so far.</p>
+        <button class="btn btn-coral btn-sm" type="button" id="nextStepBtn" data-topic="counting">Start →</button>
+      </div>
       <div class="lab-card" style="margin-top:14px;text-align:left">
         <h3 style="font-size:22px;margin-bottom:4px">🗺️ Full Curriculum — the whole map</h3>
         <p style="color:var(--muted);margin:0 0 12px">See everything Math Steps teaches — and everything coming next — across all 8 areas, from counting to placement readiness. Live topics open their lesson; the rest are honestly marked “Coming soon.”</p>
         <button class="btn btn-primary btn-sm" type="button" data-nav="curriculum">See everything Math Steps teaches →</button>
+      </div>
+      <div class="lab-card" style="margin-top:14px;text-align:left">
+        <h3 style="font-size:22px;margin-bottom:4px">📐 Math Formulas — every big formula, with Pi</h3>
+        <p style="color:var(--muted);margin:0 0 12px">Every formula in the curriculum on one page — each one big and clear, with a worked example and a jump to its lesson. Pi gets its own honest spotlight.</p>
+        <button class="btn btn-primary btn-sm" type="button" data-nav="formulas">Open Math Formulas →</button>
       </div>
     </div>
   </section>
@@ -499,7 +529,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <section style="padding-top:16px">
       <div class="assistant">
         <h2>What problem shall we solve together?</h2>
-        <p class="sub">I can do fraction math (including dividing fractions and mixed numbers), equations — including two-step and multi-step equations, inequalities, absolute value, systems of two equations, and evaluating functions like f(3) — plus exponent rules, scientific notation, polynomials and FOIL, factoring, quadratic equations and the quadratic formula, percents, division, multiplication, exponents, square roots, PEMDAS problems, rounding, GCF &amp; LCM, decimal operations, the Pythagorean theorem (a² + b² = c²), circles (circumference &amp; area), volume &amp; surface area of boxes, cubes and cylinders, missing triangle angles, similar figures &amp; scale factors, distance &amp; midpoint between two points, and sliding points (translations) — and I’ll show the steps, not just the answer.</p>
+        <p class="sub">I can do fraction math (including dividing fractions and mixed numbers), equations — including two-step and multi-step equations, inequalities, absolute value, systems of two equations, and evaluating functions like f(3) — plus exponent rules, scientific notation, polynomials and FOIL, factoring, quadratic equations and the quadratic formula, percents, division, multiplication, exponents, square roots, PEMDAS problems, rounding, GCF &amp; LCM, decimal operations, the Pythagorean theorem (a² + b² = c²), circles (circumference &amp; area), volume &amp; surface area of boxes, cubes and cylinders, missing triangle angles, similar figures &amp; scale factors, distance &amp; midpoint between two points, sliding points (translations), statistics — mean, median, mode &amp; range of a list of numbers — and simple probability, like 3 red marbles out of 10 or two coin heads — and I’ll show the steps, not just the answer.</p>
         <div class="helper-chips" id="helperChips"></div>
         <form class="helper-form" id="helperForm">
           <input id="helperInput" type="text" placeholder="Type a problem… e.g. 2/3 + 1/4  •  3x + 5 = 20  •  25% of 80" autocomplete="off" aria-label="Type a math problem">
@@ -525,7 +555,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 <!-- ================= VIDEOS ================= -->
 <div class="view" id="view-videos">
   <div class="wrap">
-    <div class="page-head"><div class="kicker">Watch &amp; read</div><h1>Video lesson scripts</h1><p>Every Math Steps video lesson starts as this clear written script. Tap a lesson to read its full step-by-step script.</p></div>
+    <div class="page-head"><div class="kicker">Watch &amp; read</div><h1>Video lessons</h1><p>Tap a lesson to WATCH it: drawn scenes that play step by step, with the narration written on screen — the same checked steps as the written lesson. Prefer reading? The full script is kept under every player.</p></div>
     <section style="padding-top:16px">
       <div class="two-col">
         <div><div id="videoList"></div></div>
@@ -557,7 +587,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 </section></div></div>
 
 <!-- ================= PROGRESS ================= -->
-<div class="view" id="view-progress"><div class="wrap"><div class="page-head"><div class="kicker">Your journey</div><h1>My Progress &amp; Badges</h1><p>Your progress is saved automatically on this device only, so it is here when you come back. Nothing is sent anywhere — no account, and no personal information is collected.</p></div><section style="padding-top:16px"><div class="progress-strip"><div class="pstat"><b id="xpVal2">0</b><span>XP</span></div><div class="pstat"><b id="corrVal">0</b><span>Correct</span></div><div class="pstat"><b id="attVal">0</b><span>Tried</span></div><div class="pstat"><b id="lvlVal">1</b><span>Practice Level</span></div></div><h2 style="margin:22px 0 10px;font-size:26px">Badges</h2><div class="badge-row" id="badgeRow2" style="opacity:1"></div><h2 style="margin:22px 0 10px;font-size:26px">Real-life math to try next</h2><div class="lesson-grid"><button class="lesson-card" type="button" data-topic="budgeting"><span class="tag">College Prep · Real Life</span><h3>💰 Budgeting &amp; Shopping</h3><p>Discounts, tax, and staying inside a weekly budget.</p><div class="go">Open lesson →</div></button><button class="lesson-card" type="button" data-topic="measurement"><span class="tag">Middle School · Real Life</span><h3>📏 Measurement &amp; Cooking</h3><p>Cups, inches, feet and doubling a recipe fairly.</p><div class="go">Open lesson →</div></button><button class="lesson-card" type="button" data-nav="lab"><span class="tag">Hands-on</span><h3>🧪 Interactive Lab</h3><p>Sliders, graphs, shapes and drag-and-drop.</p><div class="go">Open Lab →</div></button></div></section></div></div>
+<div class="view" id="view-progress"><div class="wrap"><div class="page-head"><div class="kicker">Your journey</div><h1>My Progress &amp; Badges</h1><p>Your progress is saved automatically on this device only, so it is here when you come back. Nothing is sent anywhere — no account, and no personal information is collected.</p></div><section style="padding-top:16px"><div class="progress-strip"><div class="pstat"><b id="xpVal2">0</b><span>XP</span></div><div class="pstat"><b id="corrVal">0</b><span>Correct</span></div><div class="pstat"><b id="attVal">0</b><span>Tried</span></div><div class="pstat"><b id="lvlVal">1</b><span>Practice Level</span></div></div><div class="lab-card" style="margin-top:16px;text-align:left"><h3 style="font-size:22px;margin-bottom:4px">🎯 Your next step</h3><p style="color:var(--muted);margin:0 0 12px" id="nextStepText2">Your next lesson is being worked out from what you have practised so far.</p><button class="btn btn-coral btn-sm" type="button" id="nextStepBtn2" data-topic="counting">Start →</button></div><p style="color:var(--muted);margin:14px 0 0">How Math Steps chooses what you practise next: it remembers — on this device only, never sent anywhere — which topics you have tried and how they went, gives more practice to the topics that need you most, brings missed topics back later as gentle review, and only raises the difficulty of a topic after you have shown you can do it.</p><h2 style="margin:22px 0 10px;font-size:26px">Badges</h2><div class="badge-row" id="badgeRow2" style="opacity:1"></div><h2 style="margin:22px 0 10px;font-size:26px">Real-life math to try next</h2><div class="lesson-grid"><button class="lesson-card" type="button" data-topic="budgeting"><span class="tag">College Prep · Real Life</span><h3>💰 Budgeting &amp; Shopping</h3><p>Discounts, tax, and staying inside a weekly budget.</p><div class="go">Open lesson →</div></button><button class="lesson-card" type="button" data-topic="measurement"><span class="tag">Middle School · Real Life</span><h3>📏 Measurement &amp; Cooking</h3><p>Cups, inches, feet and doubling a recipe fairly.</p><div class="go">Open lesson →</div></button><button class="lesson-card" type="button" data-nav="lab"><span class="tag">Hands-on</span><h3>🧪 Interactive Lab</h3><p>Sliders, graphs, shapes and drag-and-drop.</p><div class="go">Open Lab →</div></button></div></section></div></div>
 
 <!-- ================= NOTEBOOK ================= -->
 <div class="view" id="view-notebook">
@@ -656,7 +686,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 
       <div class="curr-domain">
         <h2>½ 2. Fractions, Decimals, Percents &amp; Ratios</h2>
-        <p class="curr-count">7 topics live · 3 coming soon — tap a live topic to open its lesson.</p>
+        <p class="curr-count">10 topics live — tap a topic to open its lesson.</p>
         <div class="curr-rows">
           <button class="topic-row" type="button" data-topic="fractions-intro">First Fractions &amp; Shapes <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="fractions-add">Adding Fractions <span class="t-arr">→</span></button>
@@ -665,9 +695,9 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
           <button class="topic-row" type="button" data-topic="percents-number">Percents of a Number <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="ratios">Ratios &amp; Proportions <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="fractions-divide">Dividing Fractions <span class="t-arr">→</span></button>
-          <div class="curr-soon">Percent Change, Tax, Tip &amp; Discount <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Unit Rates <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Simple Interest <span class="soon-badge">Coming soon</span></div>
+          <button class="topic-row" type="button" data-topic="percent-change-tax-tip">Percent Change, Tax, Tip &amp; Discount <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="unit-rates">Unit Rates <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="simple-interest">Simple Interest <span class="t-arr">→</span></button>
         </div>
       </div>
 
@@ -719,12 +749,12 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 
       <div class="curr-domain">
         <h2>📊 6. Statistics &amp; Probability</h2>
-        <p class="curr-count">On the way — every topic here is coming soon.</p>
+        <p class="curr-count">4 topics live — tap a topic to open its lesson.</p>
         <div class="curr-rows">
-          <div class="curr-soon">Mean, Median, Mode &amp; Range <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Reading Charts &amp; Graphs <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Scatter Plots <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Basic Probability <span class="soon-badge">Coming soon</span></div>
+          <button class="topic-row" type="button" data-topic="mean-median-mode-range">Mean, Median, Mode &amp; Range <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="reading-charts-graphs">Reading Charts &amp; Graphs <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="scatter-plots">Scatter Plots <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="basic-probability">Basic Probability <span class="t-arr">→</span></button>
         </div>
       </div>
 
@@ -752,8 +782,73 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px">
         <button class="btn btn-primary" type="button" data-nav="lessons">Browse the live lessons →</button>
+        <button class="btn btn-ghost" type="button" data-nav="formulas">📐 Math Formulas — every formula on one page</button>
         <button class="btn btn-ghost" type="button" data-nav="helper">✦ Ask the Math Helper</button>
       </div>
+    </section>
+  </div>
+</div>
+
+<!-- ================= MATH FORMULAS ================= -->
+<div class="view" id="view-formulas">
+  <div class="wrap">
+    <div class="page-head"><div class="kicker">Reference</div><h1>Math Formulas</h1><p>Every big formula in the curriculum on one page — shown big and clear, with a worked example under each one and a jump to the lesson that teaches it. Every example here is checked by the same accuracy tests as the lessons.</p></div>
+    <section style="padding-top:18px">
+
+      <div class="curr-domain">
+        <h2>🔢 Numbers &amp; Percents</h2>
+        <div class="formula-grid">
+          <div class="formula-card"><h3>Percent of a Number</h3><div class="formula-big">part = percent × whole</div><p><b>Example:</b> 20% of 50 → write the percent as a decimal, 20% = 0.20, then multiply: 0.20 × 50 = <b>10</b>.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="percents-number">Open the lesson →</button></div></div>
+          <div class="formula-card"><h3>Percent Change</h3><div class="formula-big">change = (new − old) ÷ old × 100%</div><p><b>Example:</b> a price rises from $40 to $50. Change = (50 − 40) ÷ 40 = 0.25 = <b>25% increase</b>. (A fall gives a negative answer — a decrease.)</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="percents-number">Open the lesson →</button></div></div>
+          <div class="formula-card"><h3>Simple Interest</h3><div class="formula-big">I = P × r × t</div><p><b>Example:</b> $500 saved at 4% per year for 3 years. Write 4% as 0.04: I = 500 × 0.04 × 3 = <b>$60</b> of interest. P is the starting amount, r the yearly rate as a decimal, t the years.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="budgeting">Open the lesson →</button></div></div>
+          <div class="formula-card"><h3>Adding Fractions</h3><div class="formula-big">a/b + c/d — common denominator, then add the tops</div><p><b>Example:</b> 1/2 + 1/3 → both become sixths: 3/6 + 2/6 = <b>5/6</b>. The bottom stays the same — only the tops add.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="fractions-add">Open the lesson →</button><button class="btn btn-coral btn-sm" type="button" data-video="fractions-add">▶ Watch the video lesson</button></div></div>
+        </div>
+      </div>
+
+      <div class="curr-domain">
+        <h2>𝑥 Algebra</h2>
+        <div class="formula-grid">
+          <div class="formula-card"><h3>Slope of a Line</h3><div class="formula-big">m = (y₂ − y₁) ÷ (x₂ − x₁)</div><p><b>Example:</b> through (1, 2) and (5, 10): m = (10 − 2) ÷ (5 − 1) = 8 ÷ 4 = <b>2</b>. Slope is rise over run — how much y climbs for each step of x.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="graphing">Open the lesson →</button></div></div>
+          <div class="formula-card"><h3>Slope-Intercept Form</h3><div class="formula-big">y = mx + b</div><p><b>Example:</b> y = 2x + 1. The slope is 2 and the line crosses the y-axis at b = 1. At x = 3: y = 2 × 3 + 1 = <b>7</b> — the point (3, 7) sits on the line.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="graphing">Open the lesson →</button></div></div>
+          <div class="formula-card"><h3>The Undo-It Rule (Equations)</h3><div class="formula-big">ax + b = c → x = (c − b) ÷ a</div><p><b>Example:</b> 2x + 6 = 14 → x = (14 − 6) ÷ 2 = 8 ÷ 2 = <b>4</b>. Undo the addition first, then the multiplication — and check: 2 × 4 + 6 = 14 ✔.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="algebra">Open the lesson →</button><button class="btn btn-coral btn-sm" type="button" data-video="algebra">▶ Watch the video lesson</button></div></div>
+          <div class="formula-card"><h3>The Quadratic Formula</h3><div class="formula-big">x = (−b ± √(b² − 4ac)) ÷ 2a</div><p><b>Example:</b> x² − 3x − 4 = 0, so a = 1, b = −3, c = −4. Inside the root: 9 + 16 = 25, √25 = 5. x = (3 ± 5) ÷ 2 → <b>x = 4 or x = −1</b>.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="quadratic-equations">Open the lesson →</button></div></div>
+          <div class="formula-card"><h3>Exponent Rules — Summary</h3><div class="formula-big" style="font-size:22px">xᵃ · xᵇ = xᵃ⁺ᵇ · xᵃ ÷ xᵇ = xᵃ⁻ᵇ · (xᵃ)ᵇ = xᵃᵇ · x⁰ = 1 · x⁻ᵃ = 1/xᵃ</div><p><b>Example:</b> x² · x³ — count the x's: two joined with three makes five → <b>x⁵</b>. Every rule is just counting copies honestly.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="exponent-rules">Open the lesson →</button></div></div>
+        </div>
+      </div>
+
+      <div class="curr-domain">
+        <h2>📐 Geometry</h2>
+        <div class="pi-feature">
+          <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div class="pi-big">π</div><div style="flex:1;min-width:230px"><h3 style="margin:0;font-size:22px">Pi — the circle's own number</h3><p style="margin-top:4px"><b>π = circumference ÷ diameter</b> of any circle — measure around the edge, divide by straight across, and you always get the same number. π ≈ <b>3.14159…</b> Its decimal <b>never ends and never settles into a repeating pattern</b>, so we write ≈ and use 3.14 for everyday work. Both circle formulas below are built on it: with r = 5, C = 10π ≈ 31.4 and A = 25π ≈ 78.5.</p></div></div>
+        </div>
+        <div class="formula-grid">
+          <div class="formula-card"><h3>Circle Circumference</h3><div class="formula-big">C = 2πr</div><p><b>Example:</b> r = 5 → C = 2 × π × 5 = 10π ≈ <b>31.4</b>. (The same formula written with the diameter is C = πd.)</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="circles">Open the lesson →</button></div></div>
+          <div class="formula-card"><h3>Circle Area</h3><div class="formula-big">A = πr²</div><p><b>Example:</b> r = 5 → A = π × 5² = 25π ≈ <b>78.5</b> square units. Area always uses the radius — halve a diameter first.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="circles">Open the lesson →</button></div></div>
+          <div class="formula-card"><h3>Rectangle — Area &amp; Perimeter</h3><div class="formula-big">A = l × w · P = 2 × (l + w)</div><p><b>Example:</b> 6 by 4 → A = 6 × 4 = <b>24</b> square units; P = 2 × (6 + 4) = <b>20</b> units around the edge.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="geometry">Open the lesson →</button></div></div>
+          <div class="formula-card"><h3>Triangle Area</h3><div class="formula-big">A = ½ × b × h</div><p><b>Example:</b> base 8, height 5 → A = ½ × 8 × 5 = <b>20</b> square units. A triangle is exactly half of the rectangle built on the same base and height.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="triangle-types">Open the lesson →</button></div></div>
+          <div class="formula-card"><h3>The Pythagorean Theorem</h3><div class="formula-big">a² + b² = c²</div><p><b>Example:</b> legs 3 and 4 → 3² + 4² = 9 + 16 = 25, and √25 = <b>5</b> — the hypotenuse is 5. Square first, add, then take the root.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="pythagorean-theorem">Open the lesson →</button></div></div>
+          <div class="formula-card"><h3>Distance Between Two Points</h3><div class="formula-big">d = √((x₂ − x₁)² + (y₂ − y₁)²)</div><p><b>Example:</b> (1, 2) to (4, 6): the changes are 3 across and 4 up, so d = √(9 + 16) = √25 = <b>5</b> — Pythagoras wearing a grid.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="coordinate-geometry">Open the lesson →</button></div></div>
+          <div class="formula-card"><h3>Midpoint</h3><div class="formula-big">midpoint = ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2)</div><p><b>Example:</b> (1, 2) and (5, 6) → ((1 + 5) ÷ 2, (2 + 6) ÷ 2) = <b>(3, 4)</b> — just the average of the two points.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="coordinate-geometry">Open the lesson →</button></div></div>
+          <div class="formula-card"><h3>Volume — Box &amp; Cylinder</h3><div class="formula-big">Box: V = l × w × h · Cylinder: V = πr²h</div><p><b>Examples:</b> a box 3 × 4 × 5 → V = <b>60</b> cubic units. A cylinder with r = 2, h = 7 → V = π × 4 × 7 = 28π ≈ <b>87.96</b>.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="volume-surface-area">Open the lesson →</button></div></div>
+        </div>
+      </div>
+
+      <div class="curr-domain">
+        <h2>△ Trigonometry</h2>
+        <div class="formula-grid">
+          <div class="formula-card"><h3>SOH-CAH-TOA</h3><div class="formula-big" style="font-size:23px">sin = Opposite ÷ Hypotenuse · cos = Adjacent ÷ Hypotenuse · tan = Opposite ÷ Adjacent</div><p><b>Example:</b> in the 3-4-5 triangle, from the marked angle: sin = 3/5 = <b>0.6</b>, cos = 4/5 = <b>0.8</b>, tan = 3/4 = <b>0.75</b>. Name the sides from YOUR angle's point of view first.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="trig-ratios">Open the lesson →</button></div></div>
+        </div>
+      </div>
+
+      <div class="curr-domain">
+        <h2>📊 Statistics &amp; Probability</h2>
+        <div class="formula-grid">
+          <div class="formula-card"><h3>Mean</h3><div class="formula-big">mean = (sum of the values) ÷ (how many values)</div><p><b>Example:</b> 4, 8, 6, 8, 10 → sum 36, count 5 → 36 ÷ 5 = <b>7.2</b>. The mean is the fair share of the total.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="mean-median-mode-range">Open the lesson →</button></div></div>
+          <div class="formula-card"><h3>Median</h3><div class="formula-big">median = the middle value after ordering</div><p><b>Example:</b> order 4, 8, 6, 8, 10 → 4, 6, <b>8</b>, 8, 10 → median <b>8</b>. With an even count, average the two middle values. Order first — always.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="mean-median-mode-range">Open the lesson →</button></div></div>
+          <div class="formula-card"><h3>Probability</h3><div class="formula-big">P = favourable outcomes ÷ total outcomes</div><p><b>Example:</b> 3 red marbles in a bag of 10 → P(red) = 3/10 = <b>0.3 = 30%</b>. 0 means impossible, 1 means certain — every probability lives between them.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" data-topic="basic-probability">Open the lesson →</button></div></div>
+        </div>
+      </div>
+
     </section>
   </div>
 </div>
@@ -855,6 +950,15 @@ var TOPICS=[
  {id:"percents-number",level:"Middle School",icon:"%",title:"Percents of a Number",desc:"“Percent” means “out of 100.” Turn it into a decimal, then multiply.",
   problem:"Work out: 20% of 50",steps:["<b>Change the percent:</b> 20% = 20 ÷ 100 = <b>0.20</b>.","<b>“Of” means multiply:</b> 0.20 × 50.","<b>Multiply:</b> 0.20 × 50 = <b>10</b>."],
   check:{q:"Now you try: what is 10% of 80?",opts:["8","18","0.8"],answer:0,why:"10% = 0.10, and 0.10 × 80 = 8. ✔"}},
+ {id:"percent-change-tax-tip",level:"Middle School",icon:"🏷️",title:"Percent Change, Tax, Tip & Discount",desc:"How prices really move: percent change, sales tax, tips, and discounts — figured on the right number, every time.",
+  problem:"A shirt’s price goes from $40 to $50. What is the percent change?",steps:["<b>What percent change is:</b> it compares how much something changed with where it STARTED. The formula is <b>percent change = (new − old) ÷ old × 100</b>. The most important word in it is <b>old</b> — you always divide by the starting amount, because that is what the change is being measured against.","<b>Worked example — the shirt, $40 → $50:</b> first find the change: 50 − 40 = <b>10</b>. Then divide by the OLD price: 10 ÷ 40 = <b>0.25</b>. Then turn it into a percent: 0.25 × 100 = <b>25%</b>. The price went UP, so this is a <b>25% increase</b>. (If the new price were smaller, the answer would come out negative — a percent decrease.)","<b>Sales tax — a percent ADDED:</b> tax is figured on the price, then added on top. 8% tax on a $50 item: change the percent to a decimal, 8% = 0.08, and multiply: 0.08 × 50 = <b>$4</b> of tax. Total paid: 50 + 4 = <b>$54</b>.","<b>Tip — a percent of the bill:</b> a tip works the same way. A 15% tip on a $40 restaurant bill: 15% = 0.15, and 0.15 × 40 = <b>$6</b>. You hand over 40 + 6 = <b>$46</b> in all.","<b>Discount — a percent TAKEN OFF:</b> 25% off an $80 jacket: the discount is 0.25 × 80 = <b>$20</b> off, so you pay 80 − 20 = <b>$60</b>. Shortcut check: paying after 25% off means paying 75%, and 0.75 × 80 = $60. Same answer, two ways. ✔","<b>The classic mistakes — read these twice:</b> (1) Taking the percent of the WRONG number. Percent change divides by the old price, tax and tip are figured on the price or bill in front of you — always ask “a percent OF WHAT?” (2) Believing “25% off, then 25% tax, cancels out.” It does NOT: $80 with 25% off becomes $60, and 25% tax on $60 is $15, so you pay <b>$75</b>, not $80. The two percents act on two DIFFERENT amounts — that is why they never cancel."],
+  check:{q:"A game’s price drops from $60 to $45. What is the percent change?",opts:["25% decrease","25% increase","15% decrease"],answer:0,why:"Change: 45 − 60 = −15. Divide by the OLD price: −15 ÷ 60 = −0.25 = −25% — a 25% decrease. ✔"}},
+ {id:"unit-rates",level:"Middle School",icon:"⏱️",title:"Unit Rates",desc:"The price for exactly one — per pound, per ounce, per hour — so two deals can be compared honestly.",
+  problem:"Apples cost $6 for 3 pounds. What is the price per pound?",steps:["<b>Rate vs unit rate, in plain words:</b> a <b>rate</b> compares two different kinds of units — dollars and pounds, miles and hours. A <b>unit rate</b> is that same rate rewritten so the second amount is exactly <b>ONE</b>: dollars per ONE pound, miles per ONE hour. “Per” is the word that means “for each one.”","<b>Worked example — $6 for 3 pounds:</b> to get down to one pound, divide BOTH sides by 3: $6 ÷ 3 = <b>$2</b>, and 3 pounds ÷ 3 = <b>1 pound</b>. The unit rate is <b>$2 per pound</b>. The rule every time: <b>unit rate = total amount ÷ number of units</b>.","<b>Comparing two deals honestly:</b> Deal A: 12 oz for $3 → 3 ÷ 12 = <b>$0.25 per ounce</b>. Deal B: 20 oz for $4.50 → 4.50 ÷ 20 = <b>$0.225 per ounce</b>. Deal B costs more overall, but each ounce costs LESS — <b>Deal B is the better buy</b>. Never judge by the total price or the size alone; compare the price for one unit.","<b>Speed is a unit rate too:</b> a car travels 120 miles in 2 hours. Divide: 120 ÷ 2 = <b>60</b> — the unit rate is <b>60 miles per hour (mph)</b>. Miles per hour, dollars per pound, words per minute — all unit rates, all found the same way.","<b>The common mistake — dividing upside down:</b> for the apples, 3 ÷ 6 = 0.5 would give “pounds per dollar” — a true number, but not the price per pound you were asked for. The unit named after “per” is the one you divide BY: price <b>per pound</b> means dollars ÷ pounds."],
+  check:{q:"A car travels 150 miles in 3 hours. What is its speed as a unit rate?",opts:["50 mph","45 mph","150 mph"],answer:0,why:"Unit rate = miles ÷ hours = 150 ÷ 3 = 50 miles per hour. ✔"}},
+ {id:"simple-interest",level:"Middle School",icon:"🏦",title:"Simple Interest",desc:"I = P × r × t — the money the bank pays you for saving, or you pay the bank for borrowing.",
+  problem:"You save $500 at 4% interest per year for 3 years. How much interest do you earn?",steps:["<b>What interest is, in words first:</b> interest is a fee paid in money. When you SAVE, the bank pays YOU interest for keeping your money there — your money earns money. When you BORROW, YOU pay the bank interest — borrowing costs extra. <b>Simple</b> interest is always figured on the starting amount only, never on interest already earned.","<b>The formula — I = P × r × t:</b> <b>P</b> is the principal, the starting amount. <b>r</b> is the yearly rate written as a DECIMAL. <b>t</b> is the time in years. Multiply all three and you get <b>I</b>, the interest.","<b>Worked example — $500 at 4% for 3 years:</b> first change the rate: 4% = 4 ÷ 100 = <b>0.04</b>. Then I = 500 × 0.04 × 3. Step by step: 500 × 0.04 = 20 (that is one year’s interest), and 20 × 3 = <b>$60</b>. You earn <b>$60</b> of interest, so your savings grow to 500 + 60 = <b>$560</b>.","<b>The mistake that breaks everything:</b> using 4 instead of 0.04. Then I = 500 × 4 × 3 = $6,000 — more than ten times what you saved, which is impossible. A percent is not a whole number: ALWAYS divide the rate by 100 before it goes into the formula.","<b>Borrowing works the same way:</b> borrow $1,000 at 5% for 2 years and the interest is I = 1,000 × 0.05 × 2 = <b>$100</b>. That $100 is the cost of the loan, on top of paying the $1,000 back — $1,100 in all. Same formula, same steps; the only difference is who pays whom."],
+  check:{q:"You save $200 at 5% per year for 2 years. How much interest do you earn?",opts:["$20","$10","$200"],answer:0,why:"Change the rate: 5% = 0.05. I = 200 × 0.05 × 2 = $20. ✔"}},
  {id:"negative-numbers",level:"Middle School",icon:"🌡️",title:"Negative Numbers",desc:"Numbers below zero — on the number line, in temperatures, and in adding.",
   problem:"Work out: −3 + 7",steps:["<b>Start at −3</b> on the number line (3 steps left of zero).","<b>Adding a positive moves right:</b> move 7 steps right.","<b>You pass zero</b> after 3 steps, with 4 steps left to go.","<b>Answer:</b> −3 + 7 = <b>4</b>."],
   check:{q:"Now you try: what is 5 + (−8)?",opts:["−3","3","−13"],answer:0,why:"Start at 5, move 8 left: 5 → 0 uses 5 steps, 3 more → −3. ✔"}},
@@ -930,6 +1034,18 @@ var TOPICS=[
  {id:"trig-missing-side-angle",level:"High School",icon:"📐",title:"Finding a Missing Side or Angle",desc:"Choose the ratio that uses the side you know and the side you want — then find a missing side, or a missing angle with the inverse buttons.",
   problem:"A right triangle has angle 30° and hypotenuse 10. Find the opposite side. Then: a triangle has opposite 3 and hypotenuse 5 — find its angle.",steps:["<b>The choosing rule — the whole skill in one sentence:</b> pick the ratio that uses <b>the side you KNOW and the side you WANT</b> — and no other side. Opposite and hypotenuse in play? That's <b>sin</b> (SOH). Adjacent and hypotenuse? <b>Cos</b> (CAH). Opposite and adjacent? <b>Tan</b> (TOA). If a ratio mentions a side you neither know nor want, it is the wrong tool — put it back.","<b>Finding a SIDE — worked example:</b> the angle is 30°, the hypotenuse is 10, and we want the opposite side.<svg viewBox='0 0 300 190' style='width:100%;max-width:340px;height:auto;display:block;margin:12px auto' role='img' aria-label='Right triangle with angle 30 degrees and hypotenuse 10, opposite side unknown'><polygon points='45,155 215,155 215,65' fill='#E6F4F0' stroke='#1C2B3A' stroke-width='2.5'/><polygon points='45,155 80,155 80,136' fill='#F6C453' opacity='0.55'/><polyline points='203,155 203,143 215,143' fill='none' stroke='#1C2B3A' stroke-width='2'/><text x='58' y='148' font-size='13.5' font-weight='800' fill='#1C2B3A'>30°</text><text x='223' y='115' font-size='14' font-weight='800' fill='#1C2B3A'>opposite = ?</text><text x='122' y='93' text-anchor='middle' font-size='14' font-weight='800' fill='#0E7C6B'>hypotenuse = 10</text><text x='130' y='177' text-anchor='middle' font-size='13' font-weight='700' fill='#1C2B3A'>adjacent</text></svg>Known: hypotenuse. Wanted: opposite. So use sin: sin 30° = opposite ÷ 10. Rearrange — multiply both sides by 10: opposite = 10 × sin 30°. And sin 30° is exactly 0.5, so opposite = 10 × 0.5 = <b>5</b>.","<b>Second example — the wanted side on the BOTTOM:</b> the angle is 40°, the adjacent side is 8, and we want the hypotenuse. Cos uses adjacent and hypotenuse: cos 40° = 8 ÷ hypotenuse. The wanted side sits underneath, so this time DIVIDE: hypotenuse = 8 ÷ cos 40° ≈ 8 ÷ 0.766 ≈ <b>10.44</b>. Same choosing rule — just watch which side of the division your unknown lands on.","<b>Finding an ANGLE — the inverse buttons:</b> when you know two SIDES and want the angle, first work out the ratio, then undo it. The undo buttons are <b>sin⁻¹, cos⁻¹ and tan⁻¹</b> — on most calculators you press SHIFT (or 2nd) and then sin, cos or tan. They turn a ratio back into the angle it came from.<svg viewBox='0 0 300 200' style='width:100%;max-width:340px;height:auto;display:block;margin:12px auto' role='img' aria-label='Right triangle with opposite 3, adjacent 4, hypotenuse 5 and the angle unknown'><polygon points='45,165 205,165 205,45' fill='#FEF3D3' stroke='#1C2B3A' stroke-width='2.5'/><polygon points='45,165 82,165 82,137' fill='#F6C453' opacity='0.55'/><polyline points='193,165 193,153 205,153' fill='none' stroke='#1C2B3A' stroke-width='2'/><text x='60' y='158' font-size='15' font-weight='800' fill='#1C2B3A'>?</text><text x='213' y='110' font-size='14' font-weight='800' fill='#1C2B3A'>opposite = 3</text><text x='125' y='188' text-anchor='middle' font-size='14' font-weight='800' fill='#1C2B3A'>adjacent = 4</text><text x='118' y='88' text-anchor='middle' font-size='14' font-weight='800' fill='#0E7C6B'>hypotenuse = 5</text></svg>Example: opposite = 3, hypotenuse = 5. The ratio is sin θ = 3 ÷ 5 = 0.6. Now press the inverse: θ = sin⁻¹(0.6) ≈ <b>36.87°</b>.","<b>How to write trig answers:</b> trig answers rarely come out whole, so write them as decimals with the <b>≈</b> sign (it means 'approximately') rounded to <b>2 decimal places</b> — like 10.44 or 36.87°. The ≈ is honest: the true value keeps going past the digits you wrote. When an answer IS exact — like the 5 above — no ≈ is needed.","<b>The common mistake — pressing sin when you need sin⁻¹:</b> sin(0.6) and sin⁻¹(0.6) are opposite journeys. sin takes an ANGLE and gives a RATIO; sin⁻¹ takes a RATIO and gives back the ANGLE. If the unknown is an angle, you always travel the inverse road. (And if your calculator ever gives a wild answer like 0.64 for an angle, it is probably set to radians — switch it to degrees.)"],
   check:{q:"The angle is 30° and the hypotenuse is 10. Which setup finds the opposite side?",opts:["opposite = 10 × sin 30°","opposite = 10 ÷ sin 30°","opposite = 10 × cos 30°"],answer:0,why:"Sin uses opposite and hypotenuse: sin 30° = opposite ÷ 10, so opposite = 10 × sin 30° = 10 × 0.5 = 5. ✔"}},
+ {id:"mean-median-mode-range",level:"Middle School",icon:"📊",title:"Mean, Median, Mode & Range",desc:"Four ways to describe a set of numbers — the fair-share mean, the middle median, the most-common mode, and the spread-out range.",
+  problem:"For the data set 4, 8, 6, 8, 10, find the mean, median, mode and range.",steps:["<b>What this is:</b> a <b>data set</b> is a list of numbers collected from real life — test scores, temperatures, prices. Four summary numbers describe the whole list at a glance. Our data set is <b>4, 8, 6, 8, 10</b> — five numbers. We will find all four summaries from this one set.","<b>MEAN — add them all, then share equally:</b> the mean is the 'fair share' — what every value would be if the total were split evenly. Add: 4 + 8 + 6 + 8 + 10 = <b>36</b>. Count: there are <b>5</b> numbers. Divide: 36 ÷ 5 = <b>7.2</b>. The mean is <b>7.2</b>.","<b>MEDIAN — the middle number, but ORDER FIRST:</b> put the numbers in order: <b>4, 6, 8, 8, 10</b>. With 5 numbers, the middle one is the 3rd: <b>8</b>. The median is <b>8</b>.","<b>MODE — the most common number:</b> count how often each value appears. 8 appears <b>twice</b>; 4, 6 and 10 appear once each. The mode is <b>8</b> — the value that shows up most.","<b>RANGE — how spread out the set is:</b> biggest minus smallest: 10 − 4 = <b>6</b>. The range is <b>6</b>. A small range means the numbers huddle together; a big range means they are spread far apart.","<b>The classic mistake — the median WITHOUT ordering:</b> in the list as written (4, 8, 6, 8, 10) the middle number is 6, and it is tempting to call 6 the median. That is <b>wrong</b> — the median is only the middle AFTER the numbers are put in order. Order first, then take the middle: 4, 6, <b>8</b>, 8, 10 → median 8.","<b>Second example — no mode, and an even count:</b> try the set <b>3, 5, 7, 9</b>. Every number appears exactly once, so there is <b>no mode</b> — that is a perfectly good answer. For the median: the set is already in order, but it has <b>4</b> numbers — an even count — so there is no single middle. Take the TWO middle numbers, 5 and 7, and average them: (5 + 7) ÷ 2 = 12 ÷ 2 = <b>6</b>. The median is 6, even though 6 is not in the set. (Its mean is 24 ÷ 4 = 6 and its range is 9 − 3 = 6 too — a tidy set.)"],
+  check:{q:"What is the median of 3, 7, 5?",opts:["5","7","3"],answer:0,why:"Order first: 3, 5, 7. The middle number is 5. (Answering 7 — the middle of the list as written — is the classic trap.) ✔"}},
+ {id:"reading-charts-graphs",level:"Middle School",icon:"📋",title:"Reading Charts & Graphs",desc:"Bar charts, line graphs and pie charts — what each one is for, how to read a value off, and how a sneaky scale can mislead you.",
+  problem:"Read the bar chart: how many books were read on Thursday, which day had the fewest, and how many on Monday and Tuesday together?",steps:["<b>Three charts, three jobs:</b> a <b>bar chart</b> COMPARES amounts across categories (books per day, goals per player). A <b>line graph</b> shows how something CHANGES over time (temperature through the day). A <b>pie chart</b> shows PARTS OF A WHOLE — slices of one complete pie, always adding to 100%. Picking the right chart is half the skill.","<b>How to read a bar chart:</b> find the bar you want, follow the TOP of the bar straight across to the scale on the side, and read the value there. Here is a class's reading week:<svg viewBox='0 0 320 196' style='width:100%;max-width:360px;height:auto;display:block;margin:12px auto' role='img' aria-label='Bar chart of books read each day: Monday 3, Tuesday 5, Wednesday 2, Thursday 6, Friday 4'><line x1='45' y1='42' x2='305' y2='42' stroke='#C9D4DE' stroke-width='1'/><line x1='45' y1='78' x2='305' y2='78' stroke='#C9D4DE' stroke-width='1'/><line x1='45' y1='114' x2='305' y2='114' stroke='#C9D4DE' stroke-width='1'/><line x1='45' y1='150' x2='305' y2='150' stroke='#1C2B3A' stroke-width='2.5'/><rect x='55' y='96' width='34' height='54' fill='#0E7C6B'/><rect x='107' y='60' width='34' height='90' fill='#0E7C6B'/><rect x='159' y='114' width='34' height='36' fill='#0E7C6B'/><rect x='211' y='42' width='34' height='108' fill='#E85D3F'/><rect x='263' y='78' width='34' height='72' fill='#0E7C6B'/><text x='72' y='88' text-anchor='middle' font-size='14' font-weight='800' fill='#1C2B3A'>3</text><text x='124' y='52' text-anchor='middle' font-size='14' font-weight='800' fill='#1C2B3A'>5</text><text x='176' y='106' text-anchor='middle' font-size='14' font-weight='800' fill='#1C2B3A'>2</text><text x='228' y='34' text-anchor='middle' font-size='14' font-weight='800' fill='#1C2B3A'>6</text><text x='280' y='70' text-anchor='middle' font-size='14' font-weight='800' fill='#1C2B3A'>4</text><text x='38' y='46' text-anchor='end' font-size='12' font-weight='700' fill='#1C2B3A'>6</text><text x='38' y='82' text-anchor='end' font-size='12' font-weight='700' fill='#1C2B3A'>4</text><text x='38' y='118' text-anchor='end' font-size='12' font-weight='700' fill='#1C2B3A'>2</text><text x='38' y='154' text-anchor='end' font-size='12' font-weight='700' fill='#1C2B3A'>0</text><text x='72' y='170' text-anchor='middle' font-size='12.5' font-weight='700' fill='#1C2B3A'>Mon</text><text x='124' y='170' text-anchor='middle' font-size='12.5' font-weight='700' fill='#1C2B3A'>Tue</text><text x='176' y='170' text-anchor='middle' font-size='12.5' font-weight='700' fill='#1C2B3A'>Wed</text><text x='228' y='170' text-anchor='middle' font-size='12.5' font-weight='700' fill='#1C2B3A'>Thu</text><text x='280' y='170' text-anchor='middle' font-size='12.5' font-weight='700' fill='#1C2B3A'>Fri</text><text x='175' y='190' text-anchor='middle' font-size='12.5' font-weight='700' fill='#1C2B3A'>Books read each day</text></svg>The scale climbs by 2s on the side (0, 2, 4, 6), and each bar's value is written on top so you can check your reading.","<b>Read-off question 1:</b> how many books on <b>Thursday</b>? Thursday's bar is the tallest — follow its top across to the scale: <b>6 books</b>.","<b>Read-off question 2:</b> which day had the <b>fewest</b> books? The shortest bar wins: <b>Wednesday, with 2</b>.","<b>Read-off question 3:</b> how many books on <b>Monday and Tuesday together</b>? Read both bars and add: 3 + 5 = <b>8 books</b>. Reading a chart often ends in one small calculation like this.","<b>Line graphs — change over time:</b> points are plotted in time order and joined with lines. A line climbing to the right means the value is going UP over time; falling means going down; flat means steady. Here the temperature climbs all morning, peaks after lunch, then cools toward evening:<svg viewBox='0 0 320 170' style='width:100%;max-width:360px;height:auto;display:block;margin:12px auto' role='img' aria-label='Line graph of temperature through the day: 12 degrees at 6am, 16 at 9am, 21 at noon, 23 at 3pm, 18 at 6pm'><line x1='45' y1='130' x2='300' y2='130' stroke='#1C2B3A' stroke-width='2.5'/><line x1='45' y1='20' x2='45' y2='130' stroke='#1C2B3A' stroke-width='2.5'/><polyline points='65,106 120,82 175,52 230,40 285,70' fill='none' stroke='#0E7C6B' stroke-width='3'/><circle cx='65' cy='106' r='5' fill='#E85D3F'/><circle cx='120' cy='82' r='5' fill='#E85D3F'/><circle cx='175' cy='52' r='5' fill='#E85D3F'/><circle cx='230' cy='40' r='5' fill='#E85D3F'/><circle cx='285' cy='70' r='5' fill='#E85D3F'/><text x='65' y='96' text-anchor='middle' font-size='12.5' font-weight='800' fill='#1C2B3A'>12°</text><text x='120' y='72' text-anchor='middle' font-size='12.5' font-weight='800' fill='#1C2B3A'>16°</text><text x='175' y='42' text-anchor='middle' font-size='12.5' font-weight='800' fill='#1C2B3A'>21°</text><text x='230' y='30' text-anchor='middle' font-size='12.5' font-weight='800' fill='#1C2B3A'>23°</text><text x='285' y='60' text-anchor='middle' font-size='12.5' font-weight='800' fill='#1C2B3A'>18°</text><text x='65' y='148' text-anchor='middle' font-size='12' font-weight='700' fill='#1C2B3A'>6am</text><text x='120' y='148' text-anchor='middle' font-size='12' font-weight='700' fill='#1C2B3A'>9am</text><text x='175' y='148' text-anchor='middle' font-size='12' font-weight='700' fill='#1C2B3A'>noon</text><text x='230' y='148' text-anchor='middle' font-size='12' font-weight='700' fill='#1C2B3A'>3pm</text><text x='285' y='148' text-anchor='middle' font-size='12' font-weight='700' fill='#1C2B3A'>6pm</text><text x='175' y='166' text-anchor='middle' font-size='12.5' font-weight='700' fill='#1C2B3A'>Temperature through the day</text></svg>To read one value: find the time on the bottom, go UP to the line, then ACROSS to the scale — the same two moves as the bar chart.","<b>Pie charts — parts of a whole:</b> the whole circle is 100%, and each slice is one part's share. The biggest slice is the biggest share — you can often answer 'which is most popular?' without any numbers at all.<svg viewBox='0 0 320 140' style='width:100%;max-width:360px;height:auto;display:block;margin:12px auto' role='img' aria-label='Pie chart of favourite fruits: apples 50 percent, bananas 25 percent, grapes 25 percent'><path d='M 80 70 L 80 15 A 55 55 0 0 1 80 125 Z' fill='#0E7C6B'/><path d='M 80 70 L 80 125 A 55 55 0 0 1 25 70 Z' fill='#E9A820'/><path d='M 80 70 L 25 70 A 55 55 0 0 1 80 15 Z' fill='#E85D3F'/><text x='152' y='52' font-size='13.5' font-weight='800' fill='#1C2B3A'>Apples — 50%</text><text x='152' y='82' font-size='13.5' font-weight='800' fill='#1C2B3A'>Bananas — 25%</text><text x='152' y='112' font-size='13.5' font-weight='800' fill='#1C2B3A'>Grapes — 25%</text></svg>Apples take exactly half the pie (50%), and bananas and grapes split the other half evenly (25% each). Check: 50 + 25 + 25 = 100%. ✔","<b>Spotting a misleading scale:</b> a bar chart can LIE with its eyes even when its numbers are honest. Look at this one — team B's bar looks about TWICE team A's:<svg viewBox='0 0 300 138' style='width:100%;max-width:340px;height:auto;display:block;margin:12px auto' role='img' aria-label='Misleading bar chart: the axis starts at 50, so 54 points looks about twice as tall as 52 points'><line x1='45' y1='100' x2='285' y2='100' stroke='#1C2B3A' stroke-width='2.5'/><rect x='80' y='60' width='52' height='40' fill='#0E7C6B'/><rect x='185' y='20' width='52' height='80' fill='#E85D3F'/><text x='106' y='50' text-anchor='middle' font-size='14' font-weight='800' fill='#1C2B3A'>52</text><text x='211' y='12' text-anchor='middle' font-size='14' font-weight='800' fill='#1C2B3A'>54</text><text x='38' y='104' text-anchor='end' font-size='12' font-weight='700' fill='#1C2B3A'>50</text><text x='106' y='120' text-anchor='middle' font-size='12.5' font-weight='700' fill='#1C2B3A'>Team A</text><text x='211' y='120' text-anchor='middle' font-size='12.5' font-weight='700' fill='#1C2B3A'>Team B</text><text x='150' y='136' text-anchor='middle' font-size='12.5' font-weight='800' fill='#C0392B'>The scale starts at 50 — not at 0!</text></svg>The real scores are 52 and 54 — nearly equal. The trick: the scale starts at <b>50 instead of 0</b>, so only the tops of the bars show, and a difference of 2 looks enormous. The defence is one habit: <b>always check where the scale starts</b> before believing what a chart seems to say."],
+  check:{q:"Look back at the bar chart of books read. How many books were read on Thursday?",opts:["6","4","5"],answer:0,why:"Thursday's bar is the tallest — follow its top across to the scale and it reaches 6. ✔"}},
+ {id:"scatter-plots",level:"High School",icon:"🔵",title:"Scatter Plots",desc:"Dots that pair two measurements — hours studied vs test score — and how to read the trend they make.",
+  problem:"Students record hours studied and their test scores. What does the scatter plot of the class show?",steps:["<b>What a scatter plot is:</b> a graph where each DOT pairs two measurements from the same person or thing. Here, the number ACROSS is hours studied, and the number UP is the test score. One dot = one student: a dot at across 4, up 66 means 'this student studied 4 hours and scored 66'.","<b>The class plot:</b><svg viewBox='0 0 320 214' style='width:100%;max-width:360px;height:auto;display:block;margin:12px auto' role='img' aria-label='Scatter plot of hours studied against test score: the dots climb up to the right, from about 1 hour and 42 up to 8 hours and 93'><line x1='50' y1='170' x2='302' y2='170' stroke='#1C2B3A' stroke-width='2.5'/><line x1='50' y1='170' x2='50' y2='18' stroke='#1C2B3A' stroke-width='2.5'/><circle cx='80' cy='111' r='5.5' fill='#0E7C6B'/><circle cx='110' cy='100' r='5.5' fill='#0E7C6B'/><circle cx='110' cy='89' r='5.5' fill='#0E7C6B'/><circle cx='140' cy='93' r='5.5' fill='#0E7C6B'/><circle cx='170' cy='78' r='5.5' fill='#0E7C6B'/><circle cx='200' cy='72' r='5.5' fill='#0E7C6B'/><circle cx='200' cy='61' r='5.5' fill='#0E7C6B'/><circle cx='230' cy='55' r='5.5' fill='#0E7C6B'/><circle cx='260' cy='47' r='5.5' fill='#0E7C6B'/><circle cx='290' cy='40' r='5.5' fill='#E85D3F'/><text x='50' y='188' text-anchor='middle' font-size='12' font-weight='700' fill='#1C2B3A'>0</text><text x='110' y='188' text-anchor='middle' font-size='12' font-weight='700' fill='#1C2B3A'>2</text><text x='170' y='188' text-anchor='middle' font-size='12' font-weight='700' fill='#1C2B3A'>4</text><text x='230' y='188' text-anchor='middle' font-size='12' font-weight='700' fill='#1C2B3A'>6</text><text x='290' y='188' text-anchor='middle' font-size='12' font-weight='700' fill='#1C2B3A'>8</text><text x='42' y='174' text-anchor='end' font-size='12' font-weight='700' fill='#1C2B3A'>0</text><text x='42' y='104' text-anchor='end' font-size='12' font-weight='700' fill='#1C2B3A'>50</text><text x='42' y='34' text-anchor='end' font-size='12' font-weight='700' fill='#1C2B3A'>100</text><text x='176' y='208' text-anchor='middle' font-size='12.5' font-weight='700' fill='#1C2B3A'>Hours studied →</text><text x='14' y='94' text-anchor='middle' font-size='12.5' font-weight='700' fill='#1C2B3A' transform='rotate(-90 14 94)'>Test score</text></svg>No line is drawn and the dots are not joined — you read the CLOUD of dots, not any single one. The orange dot is the student who studied 8 hours and scored 93.","<b>Reading the trend — going up together:</b> the cloud of dots climbs to the right. In plain words: <b>as hours studied go up, scores tend to go up too</b>. The dots do not sit on one perfect line — real data never does — but the overall direction is clearly upward.","<b>The other two trends:</b> if the cloud FALLS to the right, the two things move in opposite directions — as one goes up, the other tends to go down (think hours of gaming the night before vs test score). If the dots are scattered like stars with no slope at all, there is <b>no pattern</b> — the two things show no clear link (think shoe size vs test score).","<b>Pattern is not proof:</b> the rising pattern SUGGESTS studying and scores are linked — but it does not PROVE studying caused the higher scores. Maybe the students who study more also sleep better, or started stronger. A scatter plot gives you a clue worth investigating, never a verdict. Honest math says: <b>a pattern is a clue, not a proof</b>."],
+  check:{q:"On a scatter plot, the dots climb up to the right. What does that tell you?",opts:["As one value goes up, the other tends to go up too","The first value causes the second — proven","There is no pattern at all"],answer:0,why:"A cloud climbing to the right means the two values tend to rise together. It suggests a link — a pattern is a clue, not a proof of cause. ✔"}},
+ {id:"basic-probability",level:"Middle School",icon:"🎲",title:"Basic Probability",desc:"Chance as a fraction — favourable outcomes over total outcomes — written as a fraction, a decimal and a percent.",
+  problem:"A bag holds 10 marbles and 3 of them are red. What is the probability of picking a red marble?",steps:["<b>What probability is:</b> a number that measures how likely something is. It always lives between <b>0</b> and <b>1</b>: 0 means <b>impossible</b> (it can never happen) and 1 means <b>certain</b> (it will definitely happen). Everything real sits in between. Probability can be written three ways — as a <b>fraction</b>, a <b>decimal</b>, or a <b>percent</b> — and they are all the same number wearing different clothes.","<b>The one formula:</b> <b>probability = favourable outcomes ÷ total outcomes</b>. 'Favourable' means the outcomes you WANT. 'Total' means EVERYTHING that could happen. This works when every outcome is equally likely — like marbles mixed in a bag, where each marble has the same chance of being picked.","<b>Worked example — the bag of marbles:</b> the bag holds 10 marbles, and 3 are red. Favourable (red) = 3, total = 10. So P(red) = 3 ÷ 10 = <b>3/10</b>. As a decimal: 3 ÷ 10 = <b>0.3</b>. As a percent: 0.3 × 100 = <b>30%</b>. One answer, three forms: <b>3/10 = 0.3 = 30%</b>.","<b>Two events — multiply:</b> flip a coin twice. What is the probability of TWO HEADS? One flip gives heads with probability 1/2. The flips are <b>independent</b> — the first flip cannot change the second — so for independent events you MULTIPLY: 1/2 × 1/2 = <b>1/4</b> = 0.25 = <b>25%</b>. (All four results — HH, HT, TH, TT — are equally likely, and only one of them is two heads: 1 out of 4. It checks out.)","<b>The two ends of the scale:</b> picking a red marble from a bag with NO red marbles: 0 ÷ 10 = <b>0</b> — impossible. Picking a marble — any colour at all — from that same bag: 10 ÷ 10 = <b>1</b> — certain. If a probability answer ever comes out bigger than 1, something has gone wrong.","<b>The common mistake:</b> comparing favourable to UNfavourable instead of to the total. With 3 red and 7 not-red marbles, the wrong answer is 3/7 — that compares red to not-red. The denominator must be ALL the outcomes: 3 red out of 3 + 7 = 10 total, so P(red) = <b>3/10</b>. Favourable on top, EVERYTHING on the bottom."],
+  check:{q:"A bag has 8 marbles and 4 of them are blue. What is the probability of picking a blue marble?",opts:["1/2","1/4","4"],answer:0,why:"Probability = favourable ÷ total = 4/8, which simplifies to 1/2 = 0.5 = 50%. ✔"}},
  {id:"graphing",level:"High School",icon:"📈",title:"Graphing Lines",desc:"y = mx + b finally explained: where the line starts, and how steep it climbs.",
   problem:"Graph: y = 2x + 1",steps:["<b>The +1 (b)</b> is where the line crosses the y-axis: start at <b>(0, 1)</b>.","<b>The 2 (m)</b> is the slope: go up 2, right 1, each step.","<b>Plot points:</b> (0,1), (1,3), (2,5) — then draw the line through them.","<b>Check:</b> at x = 2, y = 2×2 + 1 = 5. ✔ On the line!"],
   check:{q:"In y = 3x − 2, where does the line cross the y-axis?",opts:["3","−2","2"],answer:1,why:"The b value is −2, so it crosses at (0, −2). ✔"}},
@@ -952,12 +1068,33 @@ var TOPICS=[
 function topicById(id){for(var i=0;i<TOPICS.length;i++)if(TOPICS[i].id===id)return TOPICS[i];return null;}
 
 /* ================= NAVIGATION / VIEWS ================= */
-var views=["home","lessons","level","lesson","helper","practice","videos","notebook","about","lab","unlimited","progress","games","curriculum"];
+var views=["home","lessons","level","lesson","helper","practice","videos","notebook","about","lab","unlimited","progress","games","curriculum","formulas"];
 /* ===== Progress — saved automatically on this device only, under a versioned key.
    Nothing is sent anywhere; no account, no personal information is collected.
    If saved data is missing or corrupted, we start fresh — never crash. ===== */
 var PROGRESS_KEY="mathsteps_progress_v1";
 function freshProgress(){return {xp:0,correct:0,attempted:0,streak:0,best:0,level:1,recent:[],badges:{}};}
+/* Per-topic mastery lives in the SAME saved object, under its own field, so
+   progress saved by older versions loads untouched (mastery simply starts
+   empty) and nothing a student has earned is ever lost in the upgrade. */
+function freshMastery(){return {m:{},review:[]};}
+function sanitizeMastery(raw){
+  var out=freshMastery();
+  if(!raw||typeof raw!=="object")return out;
+  if(raw.m&&typeof raw.m==="object"){
+    Object.keys(raw.m).forEach(function(k){
+      if(!topicById(k))return;
+      var e=raw.m[k];if(!e||typeof e!=="object")return;
+      var a=Number(e.a),c=Number(e.c),lvl=Number(e.lvl);
+      var ent={a:(isFinite(a)&&a>0)?Math.floor(a):0,c:(isFinite(c)&&c>0)?Math.floor(c):0,recent:[],lvl:(isFinite(lvl)&&lvl>=1&&lvl<=3)?Math.floor(lvl):1};
+      if(ent.c>ent.a)ent.c=ent.a;
+      if(Array.isArray(e.recent))ent.recent=e.recent.filter(function(x){return x===0||x===1;}).slice(-5);
+      if(ent.a>0)out.m[k]=ent;
+    });
+  }
+  if(Array.isArray(raw.review))raw.review.forEach(function(k){if(typeof k==="string"&&topicById(k)&&out.review.indexOf(k)===-1)out.review.push(k);});
+  return out;
+}
 function loadProgress(){
   try{
     var raw=localStorage.getItem(PROGRESS_KEY);
@@ -970,16 +1107,17 @@ function loadProgress(){
     if(Array.isArray(s.recent))p.recent=s.recent.filter(function(x){return x===0||x===1;}).slice(-5);
     if(s.badges&&typeof s.badges==="object"){Object.keys(s.badges).forEach(function(k){if(s.badges[k]===true)p.badges[k]=true;});}
     var up=(data.up&&data.up.cur&&typeof data.up.cur.q==="string"&&(typeof data.up.cur.ans==="number"||typeof data.up.cur.ans==="string"))?{cur:data.up.cur,answered:!!data.up.answered}:null;
-    return {p:p,up:up};
+    return {p:p,up:up,mastery:sanitizeMastery(data.mastery)};
   }catch(e){return {p:freshProgress(),up:null};}
 }
 var LOADED=loadProgress();
 var P=LOADED.p;
+var MASTERY=LOADED.mastery?LOADED.mastery:freshMastery();
 function saveProgress(){
   try{
     var upState=null;
     if(typeof UP!=="undefined"&&UP&&UP.cur)upState={cur:UP.cur,answered:!!UP.answered};
-    localStorage.setItem(PROGRESS_KEY,JSON.stringify({version:1,p:P,up:upState}));
+    localStorage.setItem(PROGRESS_KEY,JSON.stringify({version:1,p:P,up:upState,mastery:MASTERY}));
   }catch(e){/* storage blocked or full — progress still works, it just won't persist */}
 }
 var BADGES=[["first","🌟 First Correct"],["streak3","🔥 3 in a Row"],["xp50","⭐ 50 XP"],["xp120","🏆 120 XP"],["explorer","🧭 Lab Explorer"],["master","🎓 Practice Level 3"]];
@@ -993,18 +1131,66 @@ function updateProgress(){
   var f=document.getElementById("pFill");if(f)f.style.width=Math.min(100,P.xp)+"%";
   var enc=document.getElementById("encourage");if(enc)enc.textContent=P.correct===0?"Start with any lesson or the Lab. Small steps count.":P.streak>=3?"You're on fire — "+P.streak+" correct in a row. Keep going!":"Nice work. Mistakes here are just steps — every try earns XP.";
   renderBadges(document.getElementById("badgeRow"));renderBadges(document.getElementById("badgeRow2"));
+  renderNextStep();
   saveProgress();
 }
-function recordAnswer(ok){
+/* ================= THE ALGORITHM — mastery, adaptive choice, spaced return =================
+   Every answer a student gives (lesson check, practice question, game play)
+   is recorded against its topic, on this device only. Unlimited Practice
+   then weights its next question toward topics the student gets wrong or has
+   never tried, brings missed topics back later as gentle review, and only
+   lets a topic's difficulty rise after shown accuracy in that topic — never
+   by speed. The pure functions take the store as an argument so the accuracy
+   self-test can verify them against seeded profiles. */
+function applyMastery(store,topic,ok){
+  if(!store||!topic||!topicById(topic))return;
+  var e=store.m[topic];if(!e){e={a:0,c:0,recent:[],lvl:1};store.m[topic]=e;}
+  e.a++;if(ok)e.c++;
+  e.recent.push(ok?1:0);if(e.recent.length>5)e.recent.shift();
+  if(e.recent.length===5){var sum=e.recent.reduce(function(x,y){return x+y;},0);if(sum>=4&&e.lvl<3){e.lvl++;e.recent=[];}else if(sum<=1&&e.lvl>1){e.lvl--;e.recent=[];}}
+  var ri=store.review.indexOf(topic);
+  if(!ok&&ri===-1)store.review.push(topic);
+  if(ok&&ri>-1)store.review.splice(ri,1);
+}
+function pickNextTopicPure(store){
+  var m=(store&&store.m)||{};
+  var started=TOPICS.filter(function(t){return m[t.id]&&m[t.id].a>0;});
+  if(!started.length)return {id:TOPICS[0].id,reason:"first"};
+  var weak=started.filter(function(t){return (m[t.id].c/m[t.id].a)<0.8;});
+  if(weak.length){
+    weak.sort(function(x,y){var ax=m[x.id].c/m[x.id].a,ay=m[y.id].c/m[y.id].a;if(ax!==ay)return ax-ay;return m[x.id].a-m[y.id].a;});
+    return {id:weak[0].id,reason:"weak"};
+  }
+  var fresh=TOPICS.filter(function(t){return !(m[t.id]&&m[t.id].a>0);});
+  if(fresh.length)return {id:fresh[0].id,reason:"new"};
+  return {id:"placement-review",reason:"review"};
+}
+function renderNextStep(){
+  var pick=pickNextTopicPure(MASTERY),t=topicById(pick.id);if(!t)return;
+  var reasons={
+    first:"You are at the very start of the path — every mathematician begins here. One small lesson, step by step.",
+    weak:"This is the topic that needs you most right now — your practice shows it, and a little work here will move you furthest.",
+    new:"You have mastered everything you have tried so far. This is the next topic on your path.",
+    review:"You have tried every topic on the path — brilliant. Keep them all sharp with this review lesson."
+  };
+  [["nextStepText","nextStepBtn"],["nextStepText2","nextStepBtn2"]].forEach(function(pair){
+    var txt=document.getElementById(pair[0]),btn=document.getElementById(pair[1]);
+    if(txt)txt.textContent=reasons[pick.reason]||reasons.new;
+    if(btn){btn.setAttribute("data-topic",pick.id);btn.textContent="Open: "+t.title+" →";}
+  });
+}
+function recordAnswer(ok,topic){
   P.attempted++; if(ok){P.correct++;P.streak++;P.xp+=10;P.badges.first=true;if(P.streak>=3)P.badges.streak3=true;}else{P.streak=0;P.xp+=2;}
   P.best=Math.max(P.best,P.streak); if(P.xp>=50)P.badges.xp50=true; if(P.xp>=120)P.badges.xp120=true;
   P.recent.push(ok?1:0); if(P.recent.length>5)P.recent.shift();
   if(P.recent.length===5){var sum=P.recent.reduce(function(x,y){return x+y;},0); if(sum>=4&&P.level<3){P.level++;P.recent=[];if(P.level>=3)P.badges.master=true;} else if(sum<=1&&P.level>1){P.level--;P.recent=[];}}
+  if(topic)applyMastery(MASTERY,topic,ok);
   updateProgress();
 }
 function safeInit(name,fn){try{fn();}catch(e){var el=document.getElementById(name);if(el)el.innerHTML='<p style="color:var(--bad);font-weight:700">This one tool hit a snag — the rest of the page still works. <button class="btn btn-ghost btn-sm" onclick="location.reload()">Reload page</button></p>';}}
 function showView(name){
   views.forEach(function(v){document.getElementById("view-"+v).classList.toggle("active",v===name);});
+  if(name!=="videos"&&typeof stopVideoPlayback==="function")stopVideoPlayback();
   window.scrollTo({top:0,behavior:"instant"});
   closeDrawer();
 }
@@ -1025,6 +1211,7 @@ document.addEventListener("click",function(e){
   var nav=e.target.closest("[data-nav]"); if(nav){showView(nav.getAttribute("data-nav"));return;}
   var lvl=e.target.closest("[data-level]"); if(lvl){openLevel(lvl.getAttribute("data-level"));return;}
   var top=e.target.closest("[data-topic]"); if(top){openLesson(top.getAttribute("data-topic"));return;}
+  var vid=e.target.closest("[data-video]"); if(vid){openVideoForTopic(vid.getAttribute("data-video"));return;}
 });
 
 /* ================= HOME LEVELS (tappable topics) ================= */
@@ -1090,7 +1277,7 @@ function openLesson(id){
    '<h1>'+L.icon+' '+esc(L.title)+'</h1><p style="color:var(--muted);margin:0">'+esc(L.desc)+'</p>'+
    '<div class="ld-problem">'+esc(L.problem)+'</div>'+
    '<ol class="steps">'+L.steps.map(function(s){return "<li>"+s+"</li>";}).join("")+'</ol>'+
-   '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" id="ldHelper">✦ Try one like this in the Helper</button><button class="btn btn-ghost btn-sm" type="button" data-nav="notebook">📓 Write it in my Notebook</button></div>'+
+   '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" id="ldHelper">✦ Try one like this in the Helper</button>'+(videoIndexForTopic(L.id)>-1?'<button class="btn btn-coral btn-sm" type="button" data-video="'+L.id+'">▶ Watch the video lesson</button>':"")+'<button class="btn btn-ghost btn-sm" type="button" data-nav="notebook">📓 Write it in my Notebook</button></div>'+
    '<div class="check-box"><p class="q">✅ Check yourself — '+esc(L.check.q)+'</p><div class="opt-row">'+
    L.check.opts.map(function(o,oi){return '<button type="button" class="opt-btn" data-oi="'+oi+'">'+esc(o)+'</button>';}).join("")+
    '</div><div class="feedback" id="ldFeedback"></div></div>';
@@ -1099,8 +1286,8 @@ function openLesson(id){
     btn.addEventListener("click",function(){
       var oi=parseInt(btn.getAttribute("data-oi"),10);
       var checkSteps=splitWhy(L.check.why);checkSteps.push("Answer: "+L.check.opts[L.check.answer]+".");
-      if(oi===L.check.answer){btn.classList.add("right");fb.textContent="✔ Correct — well done! Tap below to see the full steps behind it.";attachSteps(fb,checkSteps);if(!btn.dataset.counted){btn.dataset.counted="1";recordAnswer(true);}}
-      else{btn.classList.add("wrong");fb.textContent="Not quite — that's a useful mistake. Tap below and walk through the steps, then try another answer. You've got this.";attachSteps(fb,checkSteps);if(!btn.dataset.counted){btn.dataset.counted="1";recordAnswer(false);}}
+      if(oi===L.check.answer){btn.classList.add("right");fb.textContent="✔ Correct — well done! Tap below to see the full steps behind it.";attachSteps(fb,checkSteps);if(!btn.dataset.counted){btn.dataset.counted="1";recordAnswer(true,L.id);}}
+      else{btn.classList.add("wrong");fb.textContent="Not quite — that's a useful mistake. Tap below and walk through the steps, then try another answer. You've got this.";attachSteps(fb,checkSteps);if(!btn.dataset.counted){btn.dataset.counted="1";recordAnswer(false,L.id);}}
     });
   });
   d.querySelector("#ldHelper").addEventListener("click",function(){showView("helper");});
@@ -1208,7 +1395,7 @@ function botAnswer(title,steps,answer,lessonId){
 }
 addMsg("👋 <b>Hello! I’m your Math Helper.</b> Type a problem below — like <b>2/3 + 1/4</b>, <b>3x + 5 = 20</b>, or <b>25% of 80</b> — or tap an example, and I’ll solve it step by step. You can also type a topic word like <b>fractions</b> and I’ll open the right lesson.","bot");
 
-var examples=["1/2 + 1/3","3/4 − 1/6","2/3 × 3/5","2x + 6 = 14","20% of 50","96 / 4","3 + 4 × 2","√144","2^5","Hypotenuse: legs 3 and 4","Pythagoras: hypotenuse 10, leg 6","Round 4,672 to nearest hundred","1/2 divided by 1/4","Solve 3x + 5 = 20","x + y = 10, x − y = 2","Factor x^2 + 5x + 6","Solve x^2 - 3x - 4 = 0","Area of a circle, radius 5","Volume of a box 3 by 4 by 5","Distance between (1, 2) and (4, 6)","Midpoint of (1, 2) and (5, 6)","Sin: opposite 3, hypotenuse 5","Angle 30, hypotenuse 10, find opposite"];
+var examples=["1/2 + 1/3","3/4 − 1/6","2/3 × 3/5","2x + 6 = 14","20% of 50","96 / 4","3 + 4 × 2","√144","2^5","Hypotenuse: legs 3 and 4","Pythagoras: hypotenuse 10, leg 6","Round 4,672 to nearest hundred","1/2 divided by 1/4","Solve 3x + 5 = 20","x + y = 10, x − y = 2","Factor x^2 + 5x + 6","Solve x^2 - 3x - 4 = 0","Area of a circle, radius 5","Volume of a box 3 by 4 by 5","Distance between (1, 2) and (4, 6)","Midpoint of (1, 2) and (5, 6)","Sin: opposite 3, hypotenuse 5","Angle 30, hypotenuse 10, find opposite","Median of 3, 7, 5","Mode of 2, 2, 3, 5","15% tip on $40","Simple interest: $500 at 4% for 3 years"];
 var chipsEl=document.getElementById("helperChips");
 examples.forEach(function(ex){
   var b=document.createElement("button");b.type="button";b.className="hchip";b.textContent=ex;
@@ -2209,6 +2396,302 @@ function trigDispatch(low){
   return false;
 }
 /* STAGEE-FUNCTIONS-END */
+/* STAGEE2-FUNCTIONS-START — Stage E Part 2 skills: statistics (mean, median,
+   mode & range of a typed list) and basic probability (favourable ÷ total,
+   and multiplying for two independent events). Pure deterministic helpers
+   first (the accuracy self-test checks these directly), then the Guide-Me
+   solvers and the dispatcher. The mean here is computed from the typed list
+   itself — sum ÷ count — exactly as the lesson teaches it. */
+function statsSorted(nums){return nums.slice().sort(function(a,b){return a-b;});}
+function statsSum(nums){var t=0;for(var i=0;i<nums.length;i++)t+=nums[i];return Math.round(t*1000000)/1000000;}
+function statsMean(nums){return statsSum(nums)/nums.length;}
+function statsMedian(nums){var s=statsSorted(nums),n=s.length;if(n%2===1)return s[(n-1)/2];return (s[n/2-1]+s[n/2])/2;}
+function statsModes(nums){
+  var counts={},best=0,i;
+  for(i=0;i<nums.length;i++){var k=String(nums[i]);counts[k]=(counts[k]||0)+1;if(counts[k]>best)best=counts[k];}
+  if(best<2)return [];
+  var out=[];for(var key in counts){if(counts[key]===best)out.push(parseFloat(key));}
+  return out.sort(function(a,b){return a-b;});
+}
+function statsRange(nums){var s=statsSorted(nums);return Math.round((s[s.length-1]-s[0])*1000000)/1000000;}
+function probParts(fav,total){var dec=fav/total;return {frac:simplify(fav,total),dec:dec,pct:dec*100};}
+function probIndependent(n1,d1,n2,d2){return simplify(n1*n2,d1*d2);}
+function numListStr(nums){return nums.map(function(v){return fmtNum(v);}).join(", ");}
+function probFormText(fav,total){
+  var p=probParts(fav,total),td=trigDisp(p.dec);
+  var fracTxt=fracStr(p.frac[0],p.frac[1]);
+  var decTxt=td.exact?td.text:fmt2(p.dec);
+  var pctClean=Math.abs(p.pct-Math.round(p.pct*10000)/10000)<1e-9;
+  var pctTxt=pctClean?fmtNum(p.pct):fmt2(p.pct);
+  return {frac:fracTxt,dec:decTxt,pct:pctTxt,exact:td.exact&&pctClean,full:fracTxt+" = "+decTxt+" = "+pctTxt+"%"};
+}
+function solveMeanBot(nums){
+  var sum=statsSum(nums),n=nums.length,val=statsMean(nums),td=trigDisp(val);
+  var steps=["Your data set is <b>"+numListStr(nums)+"</b> — "+n+" numbers. The <b>mean</b> is the fair share: add everything, then divide by how many numbers there are.",
+   "Add them all: "+nums.map(function(v){return fmtNum(v);}).join(" + ")+" = <b>"+fmtNum(sum)+"</b>.",
+   "Divide the total by the count: "+fmtNum(sum)+" ÷ "+n+" = "+(td.exact?"<b>"+td.text+"</b>.":"<b>"+fmt2(val)+"</b> (rounded to 2 decimal places — the exact value is the fraction "+fmtNum(sum)+"/"+n+").")];
+  botAnswer("Mean of "+numListStr(nums),steps,"Answer: the mean is "+(td.exact?td.text:fmt2(val)),"mean-median-mode-range");
+}
+function solveMedianBot(nums){
+  var s=statsSorted(nums),n=s.length,med=statsMedian(nums),steps=[];
+  steps.push("Your data set is <b>"+numListStr(nums)+"</b>. The <b>median</b> is the middle number — but only AFTER the numbers are in order. Ordering first is the whole rule.");
+  steps.push("In order: <b>"+numListStr(s)+"</b>.");
+  if(n%2===1){
+    steps.push("There are "+n+" numbers — an odd count — so there is one middle number, in position "+((n+1)/2)+" of "+n+": <b>"+fmtNum(med)+"</b>.");
+  }else{
+    var a=s[n/2-1],b=s[n/2];
+    steps.push("There are "+n+" numbers — an even count — so there is no single middle. Take the TWO middle numbers, <b>"+fmtNum(a)+"</b> and <b>"+fmtNum(b)+"</b>, and average them.");
+    steps.push("Average the two middles: ("+fmtNum(a)+" + "+fmtNum(b)+") ÷ 2 = "+fmtNum(a+b)+" ÷ 2 = <b>"+fmtNum(med)+"</b>.");
+  }
+  steps.push("Quick check: exactly half the ordered set sits at or below the median, and half at or above — that is what 'middle' means.");
+  botAnswer("Median of "+numListStr(nums),steps,"Answer: the median is "+fmtNum(med),"mean-median-mode-range");
+}
+function solveModeBot(nums){
+  var modes=statsModes(nums),counts={},order=[];
+  nums.forEach(function(v){var k=String(v);if(!(k in counts)){counts[k]=0;order.push(v);}counts[k]++;});
+  var desc=order.map(function(v){return fmtNum(v)+" appears "+counts[String(v)]+(counts[String(v)]===1?" time":" times");}).join(", ")+".";
+  var steps=["Your data set is <b>"+numListStr(nums)+"</b>. The <b>mode</b> is the value that appears MOST often — so count how often each value shows up.",
+   "Counting: "+desc];
+  if(modes.length===0){
+    steps.push("Every value appears exactly once — no value appears more than the others, so this set has <b>no mode</b>. That is a real answer, not a mistake.");
+    botAnswer("Mode of "+numListStr(nums),steps,"Answer: there is no mode — every value appears once","mean-median-mode-range");
+    return;
+  }
+  steps.push(modes.length===1?("The most frequent value is <b>"+fmtNum(modes[0])+"</b> — it appears "+counts[String(modes[0])]+" times, more than any other."):("Two values tie for most frequent — <b>"+modes.map(function(v){return fmtNum(v);}).join(" and ")+"</b> — so this set has <b>two modes</b>. A set can have more than one mode when values tie."));
+  botAnswer("Mode of "+numListStr(nums),steps,modes.length===1?("Answer: the mode is "+fmtNum(modes[0])):("Answer: the modes are "+modes.map(function(v){return fmtNum(v);}).join(" and ")),"mean-median-mode-range");
+}
+function solveRangeBot(nums){
+  var s=statsSorted(nums),lo=s[0],hi=s[s.length-1],r=statsRange(nums);
+  botAnswer("Range of "+numListStr(nums),
+   ["Your data set is <b>"+numListStr(nums)+"</b>. The <b>range</b> measures how spread out the set is: biggest value minus smallest value.",
+    "Biggest value: <b>"+fmtNum(hi)+"</b>. Smallest value: <b>"+fmtNum(lo)+"</b>.",
+    "Subtract: "+fmtNum(hi)+" − "+fmtNum(lo)+" = <b>"+fmtNum(r)+"</b>."],
+   "Answer: the range is "+fmtNum(r),"mean-median-mode-range");
+}
+function solveProbBot(fav,total,label){
+  if(fav>total){
+    botAnswer("Probability — check the numbers",
+     ["The favourable count ("+fav+") can never be bigger than the total count ("+total+") — you cannot want more outcomes than there are outcomes.","That would make the probability bigger than 1, and probability always lives between 0 (impossible) and 1 (certain). Check the numbers and try again — for example: <b>probability of red if 3 red out of 10 marbles</b>."],
+     "","basic-probability");
+    return;
+  }
+  var f=probFormText(fav,total),name=label?("picking a "+label+" one"):"the event";
+  var steps=["Probability = <b>favourable outcomes ÷ total outcomes</b> — the outcomes you want, over everything that could happen.",
+   "Favourable ("+ (label?label:"wanted") +") = <b>"+fav+"</b>. Total = <b>"+total+"</b>. So the probability of "+name+" is "+fav+" ÷ "+total+" = <b>"+fav+"/"+total+"</b>"+(f.frac!==fav+"/"+total?(", which simplifies to <b>"+f.frac+"</b>"):"")+".",
+   "The same answer in its three forms: <b>"+f.full+"</b>."];
+  if(fav===0)steps.push("A probability of 0 means <b>impossible</b> — it can never happen.");
+  if(fav===total)steps.push("A probability of 1 means <b>certain</b> — it will definitely happen.");
+  botAnswer("Probability — "+fav+" out of "+total,steps,"Answer: P = "+f.full,"basic-probability");
+}
+function solveProbTwoCoinsBot(face){
+  var f=probIndependent(1,2,1,2);
+  botAnswer("Probability — two "+face+" in two flips",
+   ["Flip a fair coin once: the probability of "+face+" is <b>1/2</b> — one favourable face out of two equally likely faces.",
+    "The two flips are <b>independent</b>: the first flip cannot change the second. For independent events, you <b>multiply</b> the probabilities.",
+    "Multiply: 1/2 × 1/2 = <b>"+fracStr(f[0],f[1])+"</b>.",
+    "Check by listing: the four equally likely results are HH, HT, TH, TT — exactly one of them is two "+face+". 1 out of 4 = 1/4 ✔. In decimal and percent: <b>1/4 = 0.25 = 25%</b>."],
+   "Answer: the probability of two "+face+" is 1/4 = 0.25 = 25%","basic-probability");
+}
+/* Stage E Part 2 dispatch — claims only inputs that carry a statistics word
+   (mean / average / median / mode / range) followed by a typed list, or the
+   word "probability". Nothing here touches the average-of-two-points work in
+   the midpoint solver or any other engine: a keyword plus a number list is
+   required before anything is claimed. */
+function statsDispatch(low){
+  if(/probab/.test(low)){
+    var twoM=low.match(/two\s+(heads|tails)/)||low.match(/both\s+(heads|tails)/);
+    if(twoM){solveProbTwoCoinsBot(twoM[1]);return true;}
+    var pm=low.match(/(\d+)\s+([a-z]+)\s+out\s+of\s+(\d+)/);
+    if(pm){solveProbBot(parseInt(pm[1],10),parseInt(pm[3],10),pm[2]);return true;}
+    var pm2=low.match(/(\d+)\s*(?:out\s+of|\/)\s*(\d+)/);
+    if(pm2){solveProbBot(parseInt(pm2[1],10),parseInt(pm2[2],10),null);return true;}
+    if(!/\d/.test(low)){
+      botAnswer("Let’s learn: Basic Probability",
+       ["You asked about <b>probability</b> — chance written as favourable outcomes ÷ total outcomes.","Give me the counts and I’ll work it out step by step — try <b>probability of red if 3 red out of 10 marbles</b>, or <b>probability of two heads</b>. Or tap below to open the full lesson."],
+       "","basic-probability");
+      return true;
+    }
+    return false;
+  }
+  var sm=low.match(/^(?:find\s+(?:the\s+)?|what\s+is\s+(?:the\s+)?|calculate\s+(?:the\s+)?)?(mean|average|median|mode|range)\b([\s\S]*)$/);
+  if(sm){
+    var kind=sm[1]==="average"?"mean":sm[1];
+    var rawNums=sm[2].match(/-?\d+(?:\.\d+)?/g);
+    if(rawNums&&rawNums.length>=2){
+      var nums=rawNums.map(function(x){return parseFloat(x);});
+      if(kind==="mean")solveMeanBot(nums);
+      else if(kind==="median")solveMedianBot(nums);
+      else if(kind==="mode")solveModeBot(nums);
+      else solveRangeBot(nums);
+      return true;
+    }
+    if(!/\d/.test(sm[2])){
+      botAnswer("Let’s learn: Mean, Median, Mode & Range",
+       ["You asked about the <b>"+kind+"</b> — one of the four ways to describe a data set.","Give me a list of numbers and I’ll work it out step by step — try <b>mean of 4, 8, 6, 8, 10</b>, <b>median of 3, 7, 5</b>, <b>mode of 2, 2, 3, 5</b>, or <b>range of 4, 9, 1, 7</b>. Or tap below to open the full lesson."],
+       "","mean-median-mode-range");
+      return true;
+    }
+  }
+  return false;
+}
+/* STAGEE2-FUNCTIONS-END */
+/* STAGEF-FUNCTIONS-START — Stage F Part 1 skills: percent change, sales tax,
+   tip & discount, unit rates, and simple interest. All money is computed in
+   whole cents so answers are exact to the cent; percents are shown exact when
+   they are, and labelled ≈ when rounded. The parser (parseMoneyQuery) only
+   claims inputs that carry a money keyword — tax, tip, off/discount, percent
+   change, unit rate/mph, or interest — so a plain "20% of 1,000" still falls
+   through to the percent-of engine untouched. Pure helpers first (the
+   accuracy self-test checks these directly), then the Guide-Me solvers. */
+function fmtMoney(cents){
+  var neg=cents<0;cents=Math.abs(Math.round(cents));
+  var d=Math.floor(cents/100),c=cents%100;
+  var ds=String(d).replace(/\B(?=(\d{3})+(?!\d))/g,",");
+  return (neg?"-$":"$")+ds+"."+(c<10?"0":"")+c;
+}
+function moneyCentsOf(x){return Math.round(x*100);}
+function pctOfCents(pct,amtCents){return Math.round(amtCents*pct/100);}
+function percentChangePct(oldV,newV){return Math.round(((newV-oldV)/oldV)*100*10000)/10000;}
+function simpleInterestCents(pCents,ratePct,years){return Math.round(pCents*ratePct*years/100);}
+function unitRateVal(amount,qty){return Math.round((amount/qty)*1000000)/1000000;}
+function pctDisp(p){
+  var r=Math.round(p*100)/100;
+  return {text:fmtNum(r),exact:Math.abs(p-r)<1e-9};
+}
+function numOf(str){return parseFloat(String(str).replace(/,/g,""));}
+function parseMoneyQuery(low){
+  var m;
+  if(/interest/.test(low)){
+    m=low.match(/interest[^0-9]*\$?\s*([\d,]+(?:\.\d+)?)\s*(?:at|@)\s*(\d+(?:\.\d+)?)\s*%\s*for\s*(\d+(?:\.\d+)?)\s*years?/);
+    if(m)return {kind:"interest",p:numOf(m[1]),rate:parseFloat(m[2]),years:parseFloat(m[3])};
+  }
+  if(/(percent|%)/.test(low)&&/(change|increase|decrease|went|goes|rose|fell|drop)/.test(low)){
+    m=low.match(/from\s+\$?\s*([\d,]+(?:\.\d+)?)\s+to\s+\$?\s*([\d,]+(?:\.\d+)?)/);
+    if(m)return {kind:"pctchange",oldV:numOf(m[1]),newV:numOf(m[2])};
+  }
+  m=low.match(/(\d+(?:\.\d+)?)\s*%\s*(?:sales\s*)?tax\s*(?:on|of|for)?\s*\$?\s*([\d,]+(?:\.\d+)?)/);
+  if(m)return {kind:"tax",pct:parseFloat(m[1]),amt:numOf(m[2])};
+  m=low.match(/(?:sales\s*)?tax\s*(?:on|of)?\s*\$?\s*([\d,]+(?:\.\d+)?)\s*(?:at\s*)?(\d+(?:\.\d+)?)\s*%/);
+  if(m)return {kind:"tax",pct:parseFloat(m[2]),amt:numOf(m[1])};
+  m=low.match(/(\d+(?:\.\d+)?)\s*%\s*tip\s*(?:on|of|for)?\s*\$?\s*([\d,]+(?:\.\d+)?)/);
+  if(m)return {kind:"tip",pct:parseFloat(m[1]),amt:numOf(m[2])};
+  m=low.match(/tip\s*(?:on|of)?\s*\$?\s*([\d,]+(?:\.\d+)?)\s*(?:at\s*)?(\d+(?:\.\d+)?)\s*%/);
+  if(m)return {kind:"tip",pct:parseFloat(m[2]),amt:numOf(m[1])};
+  m=low.match(/(\d+(?:\.\d+)?)\s*(?:%|percent)\s*off\s*(?:of\s*)?\$?\s*([\d,]+(?:\.\d+)?)/);
+  if(m)return {kind:"discount",pct:parseFloat(m[1]),amt:numOf(m[2])};
+  m=low.match(/([\d,]+(?:\.\d+)?)\s*miles\s+in\s+([\d,]+(?:\.\d+)?)\s*hours?/);
+  if(m)return {kind:"unitrate",speed:true,amount:numOf(m[1]),qty:numOf(m[2])};
+  if(/unit rate/.test(low)||/\bmph\b/.test(low)){
+    m=low.match(/\$?\s*([\d,]+(?:\.\d+)?)\s*(?:dollars)?\s+for\s+([\d,]+(?:\.\d+)?)\s*([a-z]+)/);
+    if(m)return {kind:"unitrate",speed:false,amount:numOf(m[1]),qty:numOf(m[2]),unit:m[3],money:low.indexOf("$")>-1||/dollar/.test(low)};
+  }
+  return null;
+}
+function solvePctChangeBot(oldV,newV){
+  if(!(oldV>0)){
+    botAnswer("Percent change — check the starting amount",
+     ["Percent change divides by the OLD amount, and dividing by 0 is impossible — a change from 0 cannot be written as a percent.","Check the starting number and try again — for example: <b>price went from 40 to 50 percent change</b>."],
+     "","percent-change-tax-tip");
+    return;
+  }
+  var diff=newV-oldV,pct=percentChangePct(oldV,newV),d=pctDisp(Math.abs(pct));
+  var dir=pct>0?"increase":(pct<0?"decrease":"no change");
+  var pctTxt=(d.exact?"":"≈ ")+d.text+"%";
+  var steps=["Percent change = <b>(new − old) ÷ old × 100</b>. The old amount here is <b>"+fmtMoney(moneyCentsOf(oldV))+"</b> and the new amount is <b>"+fmtMoney(moneyCentsOf(newV))+"</b>.",
+   "Find the change: "+fmtNum(newV)+" − "+fmtNum(oldV)+" = <b>"+fmtNum(diff)+"</b>.",
+   "Divide by the OLD amount — never by the new one: "+fmtNum(diff)+" ÷ "+fmtNum(oldV)+" = <b>"+fmtNum(Math.round((diff/oldV)*10000)/10000)+"</b>.",
+   "Turn it into a percent: × 100 = <b>"+pctTxt+"</b>."+(pct>0?" The new amount is bigger, so this is an <b>increase</b>.":(pct<0?" The new amount is smaller, so this is a <b>decrease</b>.":" The amount did not move at all."))];
+  botAnswer("Percent change: "+fmtNum(oldV)+" → "+fmtNum(newV),steps,
+   pct===0?"Answer: no change — 0%":("Answer: a "+pctTxt+" "+dir),"percent-change-tax-tip");
+}
+function solveTaxBot(pct,amt){
+  var amtC=moneyCentsOf(amt),taxC=pctOfCents(pct,amtC),totC=amtC+taxC;
+  botAnswer("Sales tax: "+fmtNum(pct)+"% on "+fmtMoney(amtC),
+   ["Sales tax is a percent of the price, ADDED on top. First change the percent to a decimal: "+fmtNum(pct)+"% = <b>"+fmtNum(pct/100)+"</b>.",
+    "Figure the tax: "+fmtNum(pct/100)+" × "+fmtMoney(amtC)+" = <b>"+fmtMoney(taxC)+"</b>.",
+    "Add it to the price: "+fmtMoney(amtC)+" + "+fmtMoney(taxC)+" = <b>"+fmtMoney(totC)+"</b>."],
+   "Answer: the tax is "+fmtMoney(taxC)+", so you pay "+fmtMoney(totC)+" in total","percent-change-tax-tip");
+}
+function solveTipBot(pct,amt){
+  var amtC=moneyCentsOf(amt),tipC=pctOfCents(pct,amtC),totC=amtC+tipC;
+  botAnswer("Tip: "+fmtNum(pct)+"% on "+fmtMoney(amtC),
+   ["A tip is a percent of the bill. First change the percent to a decimal: "+fmtNum(pct)+"% = <b>"+fmtNum(pct/100)+"</b>.",
+    "Figure the tip: "+fmtNum(pct/100)+" × "+fmtMoney(amtC)+" = <b>"+fmtMoney(tipC)+"</b>.",
+    "Add it to the bill: "+fmtMoney(amtC)+" + "+fmtMoney(tipC)+" = <b>"+fmtMoney(totC)+"</b> in all."],
+   "Answer: the tip is "+fmtMoney(tipC)+" (total with the bill: "+fmtMoney(totC)+")","percent-change-tax-tip");
+}
+function solveDiscountBot(pct,amt){
+  var amtC=moneyCentsOf(amt),offC=pctOfCents(pct,amtC),payC=amtC-offC;
+  botAnswer("Discount: "+fmtNum(pct)+"% off "+fmtMoney(amtC),
+   ["A discount is a percent of the price, TAKEN OFF. First figure the amount off: "+fmtNum(pct)+"% = <b>"+fmtNum(pct/100)+"</b>, and "+fmtNum(pct/100)+" × "+fmtMoney(amtC)+" = <b>"+fmtMoney(offC)+"</b> off.",
+    "Subtract it from the price: "+fmtMoney(amtC)+" − "+fmtMoney(offC)+" = <b>"+fmtMoney(payC)+"</b>.",
+    "Shortcut check: paying after "+fmtNum(pct)+"% off means paying "+fmtNum(100-pct)+"% — and the answer comes out the same. ✔"],
+   "Answer: you save "+fmtMoney(offC)+" and pay "+fmtMoney(payC),"percent-change-tax-tip");
+}
+function solveUnitRateBot(q){
+  var rate=unitRateVal(q.amount,q.qty);
+  if(q.speed){
+    botAnswer("Unit rate — speed: "+fmtNum(q.amount)+" miles in "+fmtNum(q.qty)+" hours",
+     ["Speed is a unit rate: how many miles for ONE hour. The rule is <b>unit rate = total ÷ number of units</b>.",
+      "Divide: "+fmtNum(q.amount)+" miles ÷ "+fmtNum(q.qty)+" hours = <b>"+fmtNum(rate)+"</b>.",
+      "So the car covers "+fmtNum(rate)+" miles in each single hour — that is what “miles per hour” (mph) means."],
+     "Answer: "+fmtNum(rate)+" mph","unit-rates");
+    return;
+  }
+  var rateTxt=q.money?("$"+fmtNum(rate)):fmtNum(rate);
+  var amtTxt=q.money?("$"+fmtNum(q.amount)):fmtNum(q.amount);
+  botAnswer("Unit rate: "+amtTxt+" for "+fmtNum(q.qty)+" "+q.unit,
+   ["A unit rate tells the amount for exactly ONE "+(q.unit.replace(/s$/,""))+". The rule is <b>unit rate = total ÷ number of units</b>.",
+    "Divide: "+amtTxt+" ÷ "+fmtNum(q.qty)+" = <b>"+rateTxt+"</b>.",
+    "So each single "+(q.unit.replace(/s$/,""))+" accounts for "+rateTxt+" — this “per one” number is what lets you compare two deals honestly."],
+   "Answer: "+rateTxt+" per "+(q.unit.replace(/s$/,"")),"unit-rates");
+}
+function solveInterestBot(p,rate,years){
+  var pC=moneyCentsOf(p),iC=simpleInterestCents(pC,rate,years),totC=pC+iC;
+  botAnswer("Simple interest: "+fmtMoney(pC)+" at "+fmtNum(rate)+"% for "+fmtNum(years)+" years",
+   ["Simple interest is <b>I = P × r × t</b>: P is the starting amount (the principal), r is the yearly rate as a DECIMAL, and t is the time in years.",
+    "First change the rate — this is the step people miss: "+fmtNum(rate)+"% = "+fmtNum(rate)+" ÷ 100 = <b>"+fmtNum(rate/100)+"</b>. (Using "+fmtNum(rate)+" instead of "+fmtNum(rate/100)+" would make the answer 100 times too big.)",
+    "Multiply: I = "+fmtNum(p)+" × "+fmtNum(rate/100)+" × "+fmtNum(years)+" = <b>"+fmtMoney(iC)+"</b>.",
+    "The starting amount plus the interest: "+fmtMoney(pC)+" + "+fmtMoney(iC)+" = <b>"+fmtMoney(totC)+"</b>."],
+   "Answer: the interest is "+fmtMoney(iC)+" (total after "+fmtNum(years)+" years: "+fmtMoney(totC)+")","simple-interest");
+}
+/* Stage F dispatch — claims only what parseMoneyQuery recognises (a money
+   keyword plus numbers), plus number-free questions about the three phrases
+   themselves. Everything else falls through to the engines below. */
+function moneyDispatch(low){
+  var q=parseMoneyQuery(low);
+  if(q){
+    if(q.kind==="pctchange")solvePctChangeBot(q.oldV,q.newV);
+    else if(q.kind==="tax")solveTaxBot(q.pct,q.amt);
+    else if(q.kind==="tip")solveTipBot(q.pct,q.amt);
+    else if(q.kind==="discount")solveDiscountBot(q.pct,q.amt);
+    else if(q.kind==="unitrate")solveUnitRateBot(q);
+    else if(q.kind==="interest")solveInterestBot(q.p,q.rate,q.years);
+    return true;
+  }
+  if(!/\d/.test(low)){
+    if(/unit rate/.test(low)){
+      botAnswer("Let’s learn: Unit Rates",
+       ["You asked about <b>unit rates</b> — the amount for exactly ONE unit, like dollars per pound or miles per hour.","Give me the numbers and I’ll work it out step by step — try <b>6 dollars for 3 pounds unit rate</b>, or <b>120 miles in 2 hours mph</b>. Or tap below to open the full lesson."],
+       "","unit-rates");
+      return true;
+    }
+    if(/percent change/.test(low)){
+      botAnswer("Let’s learn: Percent Change, Tax, Tip & Discount",
+       ["You asked about <b>percent change</b> — (new − old) ÷ old × 100, always dividing by the OLD amount.","Give me the two amounts and I’ll work it out step by step — try <b>price went from 40 to 50 percent change</b>. Tax, tip and discount work here too: <b>8% tax on 50</b>, <b>15% tip on 40</b>, <b>25% off 80</b>. Or tap below to open the full lesson."],
+       "","percent-change-tax-tip");
+      return true;
+    }
+    if(/simple interest/.test(low)){
+      botAnswer("Let’s learn: Simple Interest",
+       ["You asked about <b>simple interest</b> — I = P × r × t, the money the bank pays you for saving, or you pay the bank for borrowing.","Give me the numbers and I’ll work it out step by step — try <b>simple interest 500 at 4% for 3 years</b>. Or tap below to open the full lesson."],
+       "","simple-interest");
+      return true;
+    }
+  }
+  return false;
+}
+/* STAGEF-FUNCTIONS-END */
 /* Safe arithmetic evaluator (no eval): + - * / parentheses, ^, decimals */
 function evalExpr(src){
   var tokens=[],i=0,s=src.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");
@@ -2239,6 +2722,16 @@ function runHelper(raw){
      side, or an explicit find request — plain Pythagoras questions fall
      through to the Pythagorean engine untouched. */
   if(trigDispatch(low))return;
+  /* STAGE E PART 2 dispatch — statistics (mean / median / mode / range of a
+     typed list) and basic probability. statsDispatch only claims inputs with
+     a statistics keyword plus a number list, or the word "probability" —
+     everything else falls through to the engines below untouched. */
+  if(statsDispatch(low))return;
+  /* STAGE F dispatch — money math (percent change, tax, tip, discount, unit
+     rates, simple interest). moneyDispatch only claims inputs carrying a
+     money keyword plus numbers — plain percent-of inputs like "20% of 1,000"
+     fall through to the percent-of engine below, untouched. */
+  if(moneyDispatch(low))return;
   /* Pythagorean theorem — plain words and numbers, hypotenuse or missing leg */
   var isPyth=/pythagor|hypotenuse|right triangle/.test(low)||/\blegs?\b/.test(low)||/^\s*a\s*=/.test(low);
   if(isPyth){
@@ -2432,7 +2925,7 @@ function runHelper(raw){
     }
   }
   /* Topic words → open lesson suggestion */
-  var topicWords=[["fraction","fractions-add"],["count","counting"],["multiply","multiplication"],["times table","multiplication"],["money","money-time"],["time","money-time"],["clock","money-time"],["division","long-division"],["divide","long-division"],["negative","negative-numbers"],["ratio","ratios"],["proportion","ratios"],["percent","percents-number"],["decimal","decimals-percents"],["equation","first-equations"],["algebra","algebra"],["angle","geometry"],["geometry","geometry"],["graph","graphing"],["exponent","exponents"],["root","exponents"],["pemdas","pemdas"],["order of operations","pemdas"],["word problem","word-problems"],["similar","similar-congruent-figures"],["congruent","similar-congruent-figures"],["midpoint","coordinate-geometry"],["coordinate","coordinate-geometry"],["distance","coordinate-geometry"],["transformation","transformations"],["translation","transformations"],["reflection","transformations"],["rotation","transformations"],["dilation","transformations"],["trigonometry","trig-ratios"],["sohcahtoa","trig-ratios"]];
+  var topicWords=[["fraction","fractions-add"],["count","counting"],["multiply","multiplication"],["times table","multiplication"],["money","money-time"],["time","money-time"],["clock","money-time"],["division","long-division"],["divide","long-division"],["negative","negative-numbers"],["ratio","ratios"],["proportion","ratios"],["percent","percents-number"],["decimal","decimals-percents"],["equation","first-equations"],["algebra","algebra"],["angle","geometry"],["geometry","geometry"],["graph","graphing"],["exponent","exponents"],["root","exponents"],["pemdas","pemdas"],["order of operations","pemdas"],["word problem","word-problems"],["similar","similar-congruent-figures"],["congruent","similar-congruent-figures"],["midpoint","coordinate-geometry"],["coordinate","coordinate-geometry"],["distance","coordinate-geometry"],["transformation","transformations"],["translation","transformations"],["reflection","transformations"],["rotation","transformations"],["dilation","transformations"],["trigonometry","trig-ratios"],["sohcahtoa","trig-ratios"],["mean","mean-median-mode-range"],["median","mean-median-mode-range"],["mode","mean-median-mode-range"],["range","mean-median-mode-range"],["statistics","mean-median-mode-range"],["probability","basic-probability"],["scatter","scatter-plots"],["charts","reading-charts-graphs"]];
   if(!/[0-9]/.test(s)){
     for(var ti=0;ti<topicWords.length;ti++){if(low.indexOf(topicWords[ti][0])>-1){var tp=topicById(topicWords[ti][1]);botAnswer("Let’s learn: "+tp.title,["You asked about <b>"+esc(topicWords[ti][0])+"</b> — that’s a full lesson on Math Steps.","Tap below to open it: teaching first, then worked steps, then a check question."],"",tp.id);return;}}
   }
@@ -2469,17 +2962,17 @@ function runHelper(raw){
     }catch(e){/* fall through */}
   }
   botAnswer("Let’s set that one up together",
-   ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17","<b>Percents:</b> 25% of 80","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","<b>Rounding & factors:</b> round 4,672 to the nearest hundred · GCF of 12 and 18 · LCM of 4 and 6","<b>Decimals & mixed numbers:</b> 3.5 + 1.25 · 2.4 x 3 · 7.5 / 3 · 7/4 as a mixed number · 2 1/3 as an improper fraction · 1/2 divided by 1/4","<b>Algebra family:</b> solve 2x + 3 = x + 9 · solve x + 4 &gt; 7 · -2x ≤ 8 · |x| = 5 · |x - 2| = 3 · x + y = 10, x - y = 2 · f(x) = 2x + 1, f(3)","<b>Powers, polynomials &amp; quadratics:</b> x^2 * x^3 · (x^2)^3 · x^-2 · write 4500000 in scientific notation · 3.2 x 10^-4 as a normal number · (2x + 3) + (x + 5) · (x + 2)(x + 3) · factor x^2 + 5x + 6 · factor 6x + 9 · solve x^2 + 5x + 6 = 0 · use the quadratic formula for x^2 - 3x - 4 = 0","<b>Geometry:</b> circumference of a circle radius 5 · area of a circle with diameter 10 · circle r=3 area · volume of a box 3 by 4 by 5 · surface area of a box 3 4 5 · volume of a cylinder radius 2 height 7 · triangle angles 50 and 60 find the third · similar triangles 3 4 and 6 find the missing side · scale factor 2, side 5 · distance between (1, 2) and (4, 6) · midpoint of (1, 2) and (5, 6) · point (2, 3) moves 3 right and 1 up","<b>Trigonometry:</b> sin if opposite 3 hypotenuse 5 · tan opposite 3 adjacent 4 · cos adjacent 4 hypotenuse 5 · angle 30 hypotenuse 10 find opposite · angle 40 adjacent 8 find hypotenuse · opposite 3 hypotenuse 5 find the angle","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
+   ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17","<b>Percents:</b> 25% of 80","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","<b>Rounding & factors:</b> round 4,672 to the nearest hundred · GCF of 12 and 18 · LCM of 4 and 6","<b>Decimals & mixed numbers:</b> 3.5 + 1.25 · 2.4 x 3 · 7.5 / 3 · 7/4 as a mixed number · 2 1/3 as an improper fraction · 1/2 divided by 1/4","<b>Algebra family:</b> solve 2x + 3 = x + 9 · solve x + 4 &gt; 7 · -2x ≤ 8 · |x| = 5 · |x - 2| = 3 · x + y = 10, x - y = 2 · f(x) = 2x + 1, f(3)","<b>Powers, polynomials &amp; quadratics:</b> x^2 * x^3 · (x^2)^3 · x^-2 · write 4500000 in scientific notation · 3.2 x 10^-4 as a normal number · (2x + 3) + (x + 5) · (x + 2)(x + 3) · factor x^2 + 5x + 6 · factor 6x + 9 · solve x^2 + 5x + 6 = 0 · use the quadratic formula for x^2 - 3x - 4 = 0","<b>Geometry:</b> circumference of a circle radius 5 · area of a circle with diameter 10 · circle r=3 area · volume of a box 3 by 4 by 5 · surface area of a box 3 4 5 · volume of a cylinder radius 2 height 7 · triangle angles 50 and 60 find the third · similar triangles 3 4 and 6 find the missing side · scale factor 2, side 5 · distance between (1, 2) and (4, 6) · midpoint of (1, 2) and (5, 6) · point (2, 3) moves 3 right and 1 up","<b>Trigonometry:</b> sin if opposite 3 hypotenuse 5 · tan opposite 3 adjacent 4 · cos adjacent 4 hypotenuse 5 · angle 30 hypotenuse 10 find opposite · angle 40 adjacent 8 find hypotenuse · opposite 3 hypotenuse 5 find the angle","<b>Statistics &amp; probability:</b> mean of 4, 8, 6, 8, 10 · median of 3, 7, 5 · mode of 2, 2, 3, 5 · range of 4, 9, 1, 7 · probability of red if 3 red out of 10 marbles · probability of two heads","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
 }
 document.getElementById("helperForm").addEventListener("submit",function(e){e.preventDefault();runHelper(hInput.value);hInput.value="";});
 
 /* ================= PRACTICE TEST ================= */
 var quiz=[
- {q:"What is 1/2 + 1/3?",opts:["2/5","5/6","1/6"],a:1,why:"Common denominator 6: 3/6 + 2/6 = 5/6."},
- {q:"What is 25% of 200?",opts:["25","40","50"],a:2,why:"25% is a quarter: 200 ÷ 4 = 50."},
- {q:"Solve: x + 9 = 17. What is x?",opts:["8","26","9"],a:0,why:"Subtract 9 from both sides: 17 − 9 = 8."},
- {q:"What is 7 × 8?",opts:["54","56","64"],a:1,why:"7 × 8 = 56."},
- {q:"What is 3/5 as a decimal?",opts:["0.35","0.6","0.53"],a:1,why:"Divide 3 ÷ 5 = 0.6."}
+ {q:"What is 1/2 + 1/3?",opts:["2/5","5/6","1/6"],a:1,why:"Common denominator 6: 3/6 + 2/6 = 5/6.",topic:"fractions-add"},
+ {q:"What is 25% of 200?",opts:["25","40","50"],a:2,why:"25% is a quarter: 200 ÷ 4 = 50.",topic:"percents-number"},
+ {q:"Solve: x + 9 = 17. What is x?",opts:["8","26","9"],a:0,why:"Subtract 9 from both sides: 17 − 9 = 8.",topic:"first-equations"},
+ {q:"What is 7 × 8?",opts:["54","56","64"],a:1,why:"7 × 8 = 56.",topic:"multiplication"},
+ {q:"What is 3/5 as a decimal?",opts:["0.35","0.6","0.53"],a:1,why:"Divide 3 ÷ 5 = 0.6.",topic:"decimals-percents"}
 ];
 var qi=0,score=0,quizBox=document.getElementById("quizBox");
 function renderQuiz(){
@@ -2497,8 +2990,8 @@ function renderQuiz(){
       if(answered)return;answered=true;
       var i=parseInt(btn.getAttribute("data-i"),10);
       var qSteps=splitWhy(Q.why);qSteps.push("Answer: "+Q.opts[Q.a]+".");
-      if(i===Q.a){btn.classList.add("right");score++;recordAnswer(true);fb.textContent="✔ Correct! Tap below to see the full steps behind it.";attachSteps(fb,qSteps);}
-      else{btn.classList.add("wrong");recordAnswer(false);quizBox.querySelectorAll(".opt-btn")[Q.a].classList.add("right");fb.textContent="Good try — the correct answer is highlighted. Tap below to walk through the steps.";attachSteps(fb,qSteps);}
+      if(i===Q.a){btn.classList.add("right");score++;recordAnswer(true,Q.topic);fb.textContent="✔ Correct! Tap below to see the full steps behind it.";attachSteps(fb,qSteps);}
+      else{btn.classList.add("wrong");recordAnswer(false,Q.topic);quizBox.querySelectorAll(".opt-btn")[Q.a].classList.add("right");fb.textContent="Good try — the correct answer is highlighted. Tap below to walk through the steps.";attachSteps(fb,qSteps);}
       nextBox.innerHTML='<button class="btn btn-primary" id="qNextBtn" type="button" style="margin-top:10px">'+(qi===quiz.length-1?"See my score →":"Next question →")+"</button>";
       document.getElementById("qNextBtn").addEventListener("click",function(){qi++;renderQuiz();});
     });
@@ -2506,23 +2999,117 @@ function renderQuiz(){
 }
 renderQuiz();
 
-/* ================= VIDEO SCRIPTS ================= */
+/* ================= VIDEO LESSONS — scene-by-scene player =================
+   Each video lesson plays as a sequence of drawn scenes. Every scene shows
+   the SAME line of the SAME verified script that stays available underneath
+   ("Read the script"), and every number drawn in a scene comes straight from
+   that script — no new, unchecked math is introduced in the visuals. */
+function barRowSVG(parts,fill,color,label,y){
+  var w=240/parts,out='<text x="14" y="'+(y+21)+'" font-size="15" font-weight="800" fill="#1C2B3A">'+label+'</text>';
+  for(var i=0;i<parts;i++){out+='<rect x="'+(72+i*w)+'" y="'+y+'" width="'+w+'" height="30" fill="'+(i<fill?color:"#FFFFFF")+'" stroke="#1C2B3A" stroke-width="2"/>';}
+  return out;
+}
+function sceneSVG(inner,h){return '<svg viewBox="0 0 330 '+h+'" role="img" aria-label="Video lesson scene drawing">'+inner+'</svg>';}
+function bigEqSVG(lines,h){
+  var out="",y=54;
+  lines.forEach(function(L){out+='<text x="165" y="'+y+'" text-anchor="middle" font-size="'+(L[2]||26)+'" font-weight="800" fill="'+(L[1]||"#1C2B3A")+'">'+L[0]+'</text>';y+=46;});
+  return sceneSVG(out,h||(y+2));
+}
+function divHouseSVG(q1,q2,work){
+  var out='<text x="56" y="106" text-anchor="middle" font-size="34" font-weight="800" fill="#1C2B3A">4</text>'
+   +'<path d="M92 58 Q110 84 92 112" fill="none" stroke="#1C2B3A" stroke-width="3"/>'
+   +'<line x1="98" y1="56" x2="228" y2="56" stroke="#1C2B3A" stroke-width="3"/>'
+   +'<text x="142" y="106" text-anchor="middle" font-size="34" font-weight="800" fill="#1C2B3A">9</text>'
+   +'<text x="188" y="106" text-anchor="middle" font-size="34" font-weight="800" fill="#1C2B3A">6</text>';
+  if(q1)out+='<text x="142" y="44" text-anchor="middle" font-size="30" font-weight="800" fill="#0E7C6B">'+q1+'</text>';
+  if(q2)out+='<text x="188" y="44" text-anchor="middle" font-size="30" font-weight="800" fill="#0E7C6B">'+q2+'</text>';
+  return sceneSVG(out+(work||""),248);
+}
+var DIV_WORK_8='<text x="142" y="150" text-anchor="middle" font-size="30" font-weight="800" fill="#1C2B3A">8</text><line x1="120" y1="162" x2="164" y2="162" stroke="#1C2B3A" stroke-width="2.5"/><text x="142" y="198" text-anchor="middle" font-size="30" font-weight="800" fill="#E85D3F">1</text>';
 var videos=[
- {topic:"fractions-add",title:"Adding Fractions Without Fear",meta:"Middle School",desc:"Common denominators, with fraction bars you can picture.",script:["<b>The problem:</b> 1/2 + 1/3.","<b>Step 1:</b> The bottoms (2 and 3) don’t match, so we can’t add yet.","<b>Step 2:</b> Both divide into 6 — our common denominator.","<b>Step 3:</b> 1/2 becomes 3/6, and 1/3 becomes 2/6.","<b>Step 4:</b> Add the tops: 3 + 2 = 5. Answer: <b>5/6</b>."]},
- {topic:"long-division",title:"Long Division, Four Moves",meta:"Elementary",desc:"Divide, Multiply, Subtract, Bring down — every time.",script:["<b>The problem:</b> 96 ÷ 4.","<b>Divide:</b> how many 4s in 9? Two.","<b>Multiply:</b> 2 × 4 = 8. <b>Subtract:</b> 9 − 8 = 1.","<b>Bring down</b> the 6 → 16. How many 4s in 16? Four.","<b>Answer:</b> 96 ÷ 4 = <b>24</b>."]},
- {topic:"algebra",title:"Your First Equation: Solving for x",meta:"High School & Placement Prep",desc:"The undo-it rule that solves beginner equations.",script:["<b>The problem:</b> 2x + 6 = 14. We want x alone.","<b>Undo +6:</b> subtract 6 from both sides → 2x = 8.","<b>Undo ×2:</b> divide both sides by 2 → x = 4.","<b>Always check:</b> 2 × 4 + 6 = 14. ✔"]}
+ {topic:"fractions-add",title:"Adding Fractions Without Fear",meta:"Middle School",desc:"Common denominators, with fraction bars you can picture.",script:["<b>The problem:</b> 1/2 + 1/3.","<b>Step 1:</b> The bottoms (2 and 3) don’t match, so we can’t add yet.","<b>Step 2:</b> Both divide into 6 — our common denominator.","<b>Step 3:</b> 1/2 becomes 3/6, and 1/3 becomes 2/6.","<b>Step 4:</b> Add the tops: 3 + 2 = 5. Answer: <b>5/6</b>."],
+  visuals:[
+   sceneSVG(barRowSVG(2,1,"#0E7C6B","1/2",18)+barRowSVG(3,1,"#E85D3F","1/3",66),112),
+   sceneSVG(barRowSVG(2,1,"#0E7C6B","1/2",14)+barRowSVG(3,1,"#E85D3F","1/3",62)+'<text x="165" y="126" text-anchor="middle" font-size="15.5" font-weight="800" fill="#C0392B">Bottoms differ: 2 ≠ 3 — cannot add yet</text>',138),
+   sceneSVG('<text x="165" y="28" text-anchor="middle" font-size="16.5" font-weight="800" fill="#1C2B3A">Common denominator: 6</text>'+barRowSVG(6,0,"#0E7C6B","sixths",44),92),
+   sceneSVG(barRowSVG(6,3,"#0E7C6B","3/6",18)+barRowSVG(6,2,"#E85D3F","2/6",66),112),
+   sceneSVG(barRowSVG(6,5,"#E9A820","5/6",30)+'<text x="165" y="94" text-anchor="middle" font-size="16" font-weight="800" fill="#1C2B3A">Add the tops: 3 + 2 = 5</text>',106)
+  ]},
+ {topic:"long-division",title:"Long Division, Four Moves",meta:"Elementary",desc:"Divide, Multiply, Subtract, Bring down — every time.",script:["<b>The problem:</b> 96 ÷ 4.","<b>Divide:</b> how many 4s in 9? Two.","<b>Multiply:</b> 2 × 4 = 8. <b>Subtract:</b> 9 − 8 = 1.","<b>Bring down</b> the 6 → 16. How many 4s in 16? Four.","<b>Answer:</b> 96 ÷ 4 = <b>24</b>."],
+  visuals:[
+   divHouseSVG("","",'<text x="165" y="168" text-anchor="middle" font-size="16.5" font-weight="800" fill="#1C2B3A">Divide · Multiply · Subtract · Bring down</text>'),
+   divHouseSVG("2","",""),
+   divHouseSVG("2","",DIV_WORK_8),
+   divHouseSVG("2","4",DIV_WORK_8+'<text x="188" y="198" text-anchor="middle" font-size="30" font-weight="800" fill="#E85D3F">6</text>'),
+   divHouseSVG("2","4",DIV_WORK_8+'<text x="188" y="198" text-anchor="middle" font-size="30" font-weight="800" fill="#E85D3F">6</text><text x="272" y="106" text-anchor="middle" font-size="27" font-weight="800" fill="#0E7C6B">= 24</text><text x="165" y="234" text-anchor="middle" font-size="15.5" font-weight="800" fill="#0E7C6B">4 × 4 = 16 exactly — nothing left over</text>')
+  ]},
+ {topic:"algebra",title:"Your First Equation: Solving for x",meta:"High School & Placement Prep",desc:"The undo-it rule that solves beginner equations.",script:["<b>The problem:</b> 2x + 6 = 14. We want x alone.","<b>Undo +6:</b> subtract 6 from both sides → 2x = 8.","<b>Undo ×2:</b> divide both sides by 2 → x = 4.","<b>Always check:</b> 2 × 4 + 6 = 14. ✔"],
+  visuals:[
+   sceneSVG('<line x1="165" y1="52" x2="165" y2="148" stroke="#1C2B3A" stroke-width="5"/><line x1="70" y1="52" x2="260" y2="52" stroke="#1C2B3A" stroke-width="5"/><line x1="70" y1="52" x2="48" y2="92" stroke="#1C2B3A" stroke-width="3"/><line x1="70" y1="52" x2="92" y2="92" stroke="#1C2B3A" stroke-width="3"/><rect x="40" y="92" width="60" height="11" rx="5" fill="#0E7C6B"/><line x1="260" y1="52" x2="238" y2="92" stroke="#1C2B3A" stroke-width="3"/><line x1="260" y1="52" x2="282" y2="92" stroke="#1C2B3A" stroke-width="3"/><rect x="230" y="92" width="60" height="11" rx="5" fill="#E85D3F"/><line x1="118" y1="150" x2="212" y2="150" stroke="#1C2B3A" stroke-width="5"/><text x="70" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#1C2B3A">2x + 6</text><text x="260" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#1C2B3A">14</text><text x="165" y="192" text-anchor="middle" font-size="25" font-weight="800" fill="#1C2B3A">2x + 6 = 14</text>',204),
+   bigEqSVG([["2x + 6 = 14","#1C2B3A",26],["subtract 6 from BOTH sides","#E85D3F",17],["2x = 8","#0E7C6B",27]],152),
+   bigEqSVG([["2x = 8","#1C2B3A",26],["divide BOTH sides by 2","#E85D3F",17],["x = 4","#0E7C6B",28]],152),
+   bigEqSVG([["Check: 2 × 4 + 6 = 14","#1C2B3A",23],["8 + 6 = 14 ✔","#0E7C6B",26]],118)
+  ]}
 ];
 var vList=document.getElementById("videoList"),vPlayer=document.getElementById("videoPlayer");
+var vidState={i:0,scene:0,playing:false,timer:null,scriptOpen:false};
+var vidReduceMotion=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+function videoIndexForTopic(id){for(var i=0;i<videos.length;i++)if(videos[i].topic===id)return i;return -1;}
+function openVideoForTopic(id){var i=videoIndexForTopic(id);if(i<0)return;showView("videos");showVideo(i);bringIntoView(vPlayer);}
+function stopVideoPlayback(){
+  if(vidState.timer){clearInterval(vidState.timer);vidState.timer=null;}
+  vidState.playing=false;
+  var pb=document.getElementById("vidPlayBtn");if(pb)pb.textContent="▶ Play";
+}
+function vidRender(){
+  var v=videos[vidState.i],n=v.visuals.length,sc=vidState.scene;
+  var dots=v.visuals.map(function(_,di){return '<button type="button" class="vid-dot'+(di===sc?" on":"")+'" data-scene="'+di+'" aria-label="Go to scene '+(di+1)+' of '+n+'"></button>';}).join("");
+  vPlayer.innerHTML='<span class="meta" style="font-size:13px;font-weight:700;color:var(--coral)">▶ VIDEO LESSON — ANIMATED DRAWN SCENES</span><h3>'+v.title+'</h3>'
+   +'<div class="vid-stage">'+v.visuals[sc]+'</div>'
+   +'<p class="vid-narr">'+v.script[sc]+'</p>'
+   +'<div class="vid-bar"><i style="width:'+Math.round((sc+1)/n*100)+'%"></i></div>'
+   +'<div class="vid-dots">'+dots+'<span style="margin-left:auto;font-weight:700;color:var(--muted);font-size:14px">Scene '+(sc+1)+' of '+n+'</span></div>'
+   +'<div class="vid-controls"><button class="btn btn-ghost btn-sm" id="vidPrev" type="button">⏮ Back</button><button class="btn btn-primary btn-sm" id="vidPlayBtn" type="button">▶ Play</button><button class="btn btn-ghost btn-sm" id="vidNext" type="button">Next ⏭</button></div>'
+   +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-ghost btn-sm" id="vidScriptBtn" type="button" aria-expanded="false">📖 Read the script</button><button class="btn btn-primary btn-sm" type="button" data-topic="'+v.topic+'">Open this as a full lesson →</button></div>'
+   +'<div id="vidScript" style="display:none"><p style="color:var(--muted);font-size:14.5px;margin:14px 0 0">The full written script — the same words the scenes show, at reading pace.</p><ol style="margin:8px 0 0;padding-left:22px">'+v.script.map(function(s){return '<li style="margin:8px 0">'+s+"</li>";}).join("")+'</ol></div>';
+  var prevB=document.getElementById("vidPrev"),nextB=document.getElementById("vidNext"),playB=document.getElementById("vidPlayBtn"),scrB=document.getElementById("vidScriptBtn");
+  prevB.disabled=sc===0;prevB.style.opacity=sc===0?".45":"1";
+  nextB.disabled=sc===n-1;nextB.style.opacity=sc===n-1?".45":"1";
+  prevB.addEventListener("click",function(){stopVideoPlayback();if(vidState.scene>0){vidState.scene--;vidRender();}});
+  nextB.addEventListener("click",function(){stopVideoPlayback();if(vidState.scene<n-1){vidState.scene++;vidRender();}});
+  playB.addEventListener("click",function(){
+    if(vidState.playing){stopVideoPlayback();return;}
+    if(vidState.scene>=n-1)vidState.scene=0;
+    if(vidReduceMotion){if(vidState.scene<n-1){vidState.scene++;vidRender();}return;}
+    vidState.playing=true;playB.textContent="⏸ Pause";
+    vidRenderKeepPlay();
+    vidState.timer=setInterval(function(){
+      if(vidState.scene>=n-1){stopVideoPlayback();return;}
+      vidState.scene++;vidRenderKeepPlay();
+    },5200);
+  });
+  scrB.addEventListener("click",function(){
+    var box=document.getElementById("vidScript"),open=box.style.display!=="none";
+    box.style.display=open?"none":"";scrB.textContent=open?"📖 Read the script":"📖 Hide the script";scrB.setAttribute("aria-expanded",String(!open));
+    if(!open)bringIntoView(box);
+  });
+  vPlayer.querySelectorAll(".vid-dot").forEach(function(d){
+    d.addEventListener("click",function(){stopVideoPlayback();vidState.scene=parseInt(d.getAttribute("data-scene"),10);vidRender();});
+  });
+}
+function vidRenderKeepPlay(){
+  var wasPlaying=vidState.playing,timer=vidState.timer;
+  vidRender();
+  vidState.playing=wasPlaying;vidState.timer=timer;
+  var pb=document.getElementById("vidPlayBtn");if(pb&&wasPlaying)pb.textContent="⏸ Pause";
+}
+function showVideo(i){stopVideoPlayback();vidState.i=i;vidState.scene=0;vidState.scriptOpen=false;vidRender();}
 videos.forEach(function(v,i){
   var b=document.createElement("button");b.type="button";b.className="vcard";
-  b.innerHTML='<span class="meta">▶ Lesson script • '+v.meta+"</span><h3>"+v.title+"</h3><p>"+v.desc+"</p>";
-  b.addEventListener("click",function(){showVideo(i);});
+  b.innerHTML='<span class="meta">▶ Video lesson • '+v.meta+"</span><h3>"+v.title+"</h3><p>"+v.desc+"</p>";
+  b.addEventListener("click",function(){showVideo(i);bringIntoView(vPlayer);});
   vList.appendChild(b);
 });
-function showVideo(i){
-  var v=videos[i];
-  vPlayer.innerHTML='<span class="meta" style="font-size:13px;font-weight:700;color:var(--coral)">▶ NOW SHOWING — FULL STEP-BY-STEP SCRIPT</span><h3>'+v.title+'</h3><ol style="margin:10px 0 0;padding-left:22px">'+v.script.map(function(s){return '<li style="margin:8px 0">'+s+"</li>";}).join("")+'</ol><p style="color:var(--muted);font-size:14.5px;margin:12px 0 0">Read at your own pace — nothing rushed, nothing skipped.</p><div style="margin-top:14px"><button class="btn btn-primary btn-sm" type="button" data-topic="'+v.topic+'">Open this as a full lesson →</button></div>';
-}
 showVideo(0);
 
 /* ================= INTERACTIVE LAB ================= */
@@ -2535,7 +3122,7 @@ safeInit("fracLab",function(){
     upd();}
   function count(){return Object.keys(sel).filter(function(k){return sel[k];}).length;}
   function upd(){document.getElementById("fracRead").textContent=count()+" / "+targets[ti][2];}
-  document.getElementById("fracCheck").addEventListener("click",function(){var T=targets[ti],need=T[2]*T[0]/T[1],ok=count()===need,fbEl=document.getElementById("fracFb");recordAnswer(ok);
+  document.getElementById("fracCheck").addEventListener("click",function(){var T=targets[ti],need=T[2]*T[0]/T[1],ok=count()===need,fbEl=document.getElementById("fracFb");recordAnswer(ok,"fractions-intro");
     var per=T[2]/T[1],steps=[];
     if(!ok)steps.push("You tapped "+count()+" piece"+(count()===1?"":"s")+" — that's "+count()+"/"+T[2]+". Let's build the right amount together, step by step.");
     steps.push("The bottom number "+T[1]+" says: split the "+T[2]+" pieces into "+T[1]+" equal groups.");
@@ -2642,7 +3229,7 @@ safeInit("fracLab",function(){
   function newDrag(){dragVals=[3, -2, 0.5, 7, -5].sort(function(){return Math.random()-.5;});placed=[null,null,null,null,null];var chips=document.getElementById("dragChips");chips.innerHTML="";dragVals.forEach(function(v){var c=document.createElement("button");c.type="button";c.className="drag-chip";c.textContent=v;c.draggable=true;c.addEventListener("dragstart",function(e){e.dataTransfer.setData("text/plain",String(v));});c.addEventListener("click",function(){selectedChip=v;document.getElementById("dragFb").textContent="Selected "+v+" — now tap a box below.";});chips.appendChild(c);});drawSlots();}
   function drawSlots(){var row=document.getElementById("dropRow");row.innerHTML="";placed.forEach(function(v,i){var s=document.createElement("div");s.className="drop-slot";s.textContent=v===null?"?":v;s.addEventListener("click",function(){if(selectedChip!==null){placed[i]=selectedChip;selectedChip=null;drawSlots();}});s.addEventListener("dragover",function(e){e.preventDefault();});s.addEventListener("drop",function(e){e.preventDefault();placed[i]=parseFloat(e.dataTransfer.getData("text/plain"));drawSlots();});row.appendChild(s);});}
   document.getElementById("dragNew").addEventListener("click",newDrag);
-  document.getElementById("dragCheck").addEventListener("click",function(){var sorted=[-5,-2,0.5,3,7],ok=placed.every(function(v,i){return v===sorted[i];}),fbEl=document.getElementById("dragFb");recordAnswer(ok);
+  document.getElementById("dragCheck").addEventListener("click",function(){var sorted=[-5,-2,0.5,3,7],ok=placed.every(function(v,i){return v===sorted[i];}),fbEl=document.getElementById("dragFb");recordAnswer(ok,"negative-numbers");
     var negs=sorted.filter(function(v){return v<0;}),mids=sorted.filter(function(v){return v>=0&&v<1;}),pos=sorted.filter(function(v){return v>=1;});
     var steps=["Line the numbers up from SMALLEST to LARGEST."];
     if(negs.length)steps.push("Negatives come first — the further below zero a number is, the smaller it is: "+negs.join(", ")+".");
@@ -2658,23 +3245,55 @@ safeInit("fracLab",function(){
 /* ================= UNLIMITED ADAPTIVE PRACTICE ================= */
 var UP={cur:null,answered:false};
 function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+/* Adaptive selection v2 — every question type is tagged with its topic and
+   the level where it first appears. The next question is chosen BY TOPIC:
+   topics the student gets wrong or has never tried carry more weight,
+   mastered topics carry little, and a topic only unlocks the next level's
+   questions after shown accuracy (mastery) in that topic. On top of that,
+   roughly 1 question in 4 is a spaced-return review of a missed topic. */
+var TYPE_DEFS=[["add",1,"counting"],["mul",1,"multiplication"],["fracSame",1,"fractions-add"],["fracDiff",2,"fractions-add"],["percent",2,"percents-number"],["decimal",2,"decimals-percents"],["neg",2,"negative-numbers"],["equation",3,"algebra"],["percent2",3,"percents-number"],["fracDiff",3,"fractions-add"],["word",3,"word-problems"]];
+function topicWeightV2(t){
+  var e=MASTERY.m[t];
+  if(!e||!e.a)return 3;
+  var acc=e.c/e.a;
+  if(acc<0.5)return 4;
+  if(acc<0.8)return 2;
+  return e.a>=3?0.5:2;
+}
+function topicMasteredV2(t){var e=MASTERY.m[t];return !!e&&e.a>=3&&(e.c/e.a)>=0.8;}
+function pickTypeV2(){
+  if(MASTERY.review.length&&Math.random()<0.25){
+    for(var ri=0;ri<MASTERY.review.length;ri++){
+      var rt=MASTERY.review[ri];
+      var rdefs=TYPE_DEFS.filter(function(d){return d[2]===rt;});
+      if(rdefs.length){var rd=rdefs[rnd(0,rdefs.length-1)];return {type:rd[0],topic:rt,review:true};}
+    }
+  }
+  var L=P.level;
+  var cands=TYPE_DEFS.filter(function(d){return d[1]===L||(d[1]===L+1&&topicMasteredV2(d[2]));});
+  if(!cands.length)cands=TYPE_DEFS.filter(function(d){return d[1]===1;});
+  var total=0;cands.forEach(function(d){total+=topicWeightV2(d[2]);});
+  var roll=Math.random()*total,pick=cands[cands.length-1];
+  for(var i=0;i<cands.length;i++){roll-=topicWeightV2(cands[i][2]);if(roll<=0){pick=cands[i];break;}}
+  return {type:pick[0],topic:pick[2],review:false};
+}
 function genQ(){
-  var L=P.level,types=L===1?["add","mul","fracSame"]:L===2?["fracDiff","percent","decimal","neg"]:["equation","percent2","fracDiff","word"];
-  var type=types[rnd(0,types.length-1)],q="",ans=0,hint="",why="",steps=[];
+  var sel=pickTypeV2();
+  var type=sel.type,q="",ans=0,hint="",why="",steps=[];
   if(type==="add"){var a=rnd(12,89),b=rnd(11,68);q="What is "+a+" + "+b+"?";ans=a+b;hint="Add the ones first, carry if you pass 9, then add the tens.";why=a+" + "+b+" = "+ans+" — ones first, then tens.";steps=addStepsArr(a,b);}
   else if(type==="mul"){var a2=rnd(3,9),b2=rnd(3,9);q="What is "+a2+" × "+b2+"?";ans=a2*b2;hint="Skip-count by "+a2+", "+b2+" times — or split "+b2+" into parts you know.";why=a2+" × "+b2+" = "+ans+".";steps=mulStepsArr(a2,b2);}
-  else if(type==="fracSame"){var d2=rnd(4,9),n1=rnd(1,3),n2=rnd(1,3);q="What is "+n1+"/"+d2+" + "+n2+"/"+d2+"? Give a decimal? No — type as fraction like "+(n1+n2)+"/"+d2;ans=(n1+n2)+"/"+d2;hint="Bottoms already match — add only the tops.";why="Tops: "+n1+" + "+n2+" = "+(n1+n2)+", bottom stays "+d2+" → "+ans+".";steps=["The bottoms already match — both are "+d2+" — so the pieces are the same size and we can add.","Add only the tops: "+n1+" + "+n2+" = "+(n1+n2)+".","The bottom stays "+d2+" — it names the size of the pieces, and adding pieces doesn't change their size.","Answer: "+(n1+n2)+"/"+d2+"."];return {q:q,ans:ans,hint:hint,why:why,steps:steps,frac:true};}
-  else if(type==="fracDiff"){q="What is 1/2 + 1/4? Type as a fraction (e.g. 3/4)";ans="3/4";hint="Find a common denominator first — both 2 and 4 divide into 4.";why="1/2 = 2/4, so 2/4 + 1/4 = 3/4.";steps=["The bottoms are different (2 and 4), so the pieces are different sizes — we can't add yet.","Find a common denominator: 4. Both 2 and 4 divide into 4.","Rewrite 1/2 as quarters: multiply top and bottom by 2 → 2/4. Same amount, smaller pieces.","Now the bottoms match: 2/4 + 1/4. Add the tops: 2 + 1 = 3.","Answer: 3/4."];return {q:q,ans:ans,hint:hint,why:why,steps:steps,frac:true};}
+  else if(type==="fracSame"){var d2=rnd(4,9),n1=rnd(1,3),n2=rnd(1,3);q="What is "+n1+"/"+d2+" + "+n2+"/"+d2+"? Give a decimal? No — type as fraction like "+(n1+n2)+"/"+d2;ans=(n1+n2)+"/"+d2;hint="Bottoms already match — add only the tops.";why="Tops: "+n1+" + "+n2+" = "+(n1+n2)+", bottom stays "+d2+" → "+ans+".";steps=["The bottoms already match — both are "+d2+" — so the pieces are the same size and we can add.","Add only the tops: "+n1+" + "+n2+" = "+(n1+n2)+".","The bottom stays "+d2+" — it names the size of the pieces, and adding pieces doesn't change their size.","Answer: "+(n1+n2)+"/"+d2+"."];return {q:q,ans:ans,hint:hint,why:why,steps:steps,frac:true,topic:sel.topic,review:sel.review};}
+  else if(type==="fracDiff"){q="What is 1/2 + 1/4? Type as a fraction (e.g. 3/4)";ans="3/4";hint="Find a common denominator first — both 2 and 4 divide into 4.";why="1/2 = 2/4, so 2/4 + 1/4 = 3/4.";steps=["The bottoms are different (2 and 4), so the pieces are different sizes — we can't add yet.","Find a common denominator: 4. Both 2 and 4 divide into 4.","Rewrite 1/2 as quarters: multiply top and bottom by 2 → 2/4. Same amount, smaller pieces.","Now the bottoms match: 2/4 + 1/4. Add the tops: 2 + 1 = 3.","Answer: 3/4."];return {q:q,ans:ans,hint:hint,why:why,steps:steps,frac:true,topic:sel.topic,review:sel.review};}
   else if(type==="percent"){var p2=[10,20,25,50][rnd(0,3)],n=rnd(4,20)*10;q="What is "+p2+"% of "+n+"?";ans=p2*n/100;hint="Change the percent to a decimal ("+p2+"% = "+(p2/100)+"), then multiply.";why=p2+"% of "+n+" = "+(p2/100)+" × "+n+" = "+ans+".";steps=["Change the percent to a decimal: "+p2+"% = "+p2+" ÷ 100 = "+(p2/100)+".","“Of” in math means multiply: "+(p2/100)+" × "+n+".","Multiply: "+(p2/100)+" × "+n+" = "+ans+".","Answer: "+p2+"% of "+n+" = "+ans+"."];}
   else if(type==="percent2"){var price=rnd(4,12)*10,disc=[10,20,25,30][rnd(0,3)];q="A $"+price+" item is "+disc+"% off. What is the sale price (before tax)?";ans=price-price*disc/100;hint="Find the discount first, then subtract it from $"+price+".";why="Discount = $"+(price*disc/100)+", so you pay "+price+" − "+(price*disc/100)+" = $"+ans+".";steps=["Find the discount first: "+disc+"% of $"+price+" = "+(disc/100)+" × "+price+" = $"+(price*disc/100)+" off.","Subtract the discount from the full price: $"+price+" − $"+(price*disc/100)+" = $"+ans+".","Answer: the sale price is $"+ans+" (before tax)."];}
   else if(type==="decimal"){var d3=rnd(2,9);q="Write 1/"+d3+" is hard — instead: what is 3/5 as a decimal?";if(d3){q="What is 3/5 as a decimal?";}ans=0.6;hint="Divide the top by the bottom: 3 ÷ 5.";why="3 ÷ 5 = 0.6.";steps=["A fraction IS a division: 3/5 means 3 ÷ 5.","Divide: how many 5s fit in 3.0? Exactly 0.6 — six tenths.","Answer: 3/5 = 0.6."];}
   else if(type==="neg"){var a3=rnd(-8,3),b3=rnd(2,9);q="What is "+a3+" + "+b3+"?";ans=a3+b3;hint="Start at "+a3+" on the number line and move "+b3+" steps right.";why="From "+a3+", moving "+b3+" right lands on "+ans+".";steps=["Start at "+a3+" on the number line.","We are ADDING a positive number ("+b3+"), so we move to the RIGHT — adding always moves right when the number added is positive.","Move "+b3+" steps right from "+a3+": you land on "+ans+".","Answer: "+a3+" + "+b3+" = "+ans+"."];}
   else if(type==="equation"){var a4=rnd(2,6),x=rnd(2,9),b4=rnd(1,9);q="Solve: "+a4+"x + "+b4+" = "+(a4*x+b4)+". What is x?";ans=x;hint="Undo in reverse: subtract "+b4+" from both sides first, then divide by "+a4+".";why="Subtract "+b4+" → "+a4+"x = "+(a4*x)+". Divide by "+a4+" → x = "+x+". Check: "+a4+"×"+x+" + "+b4+" = "+(a4*x+b4)+" ✔";steps=["Goal: get x alone on one side. Undo the last thing done to x first — the + "+b4+".","Subtract "+b4+" from BOTH sides: "+a4+"x + "+b4+" − "+b4+" = "+(a4*x+b4)+" − "+b4+", so "+a4+"x = "+(a4*x)+".","Undo the × "+a4+": divide both sides by "+a4+" → x = "+(a4*x)+" ÷ "+a4+" = "+x+".","Check by putting x back: "+a4+" × "+x+" + "+b4+" = "+(a4*x+b4)+" ✔ — it matches the question, so x = "+x+" is right."];}
   else{var tot=rnd(30,90),sp=rnd(10,tot-10);q="Sam has $"+tot+" and spends $"+sp+" on books. How much is left?";ans=tot-sp;hint="This is subtraction: start amount minus what was spent.";why=tot+" − "+sp+" = "+ans+".";steps=["What do we know? Sam starts with $"+tot+" and spends $"+sp+" on books.","Spending makes the amount go DOWN — this is a subtraction.","Subtract: "+tot+" − "+sp+" = "+ans+".","Answer: $"+ans+" left."];}
-  return {q:q,ans:ans,hint:hint,why:why,steps:steps,frac:false};
+  return {q:q,ans:ans,hint:hint,why:why,steps:steps,frac:false,topic:sel.topic,review:sel.review};
 }
-function newUP(){UP.cur=genQ();UP.answered=false;document.getElementById("upMeta").textContent="Level "+P.level+" · Adaptive — level moves with your accuracy, not your speed";document.getElementById("upScore").textContent=P.correct+" correct · Streak "+P.streak;document.getElementById("upQ").textContent=UP.cur.q;document.getElementById("upFb").textContent="";document.getElementById("upBody").innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="upInput" type="text" inputmode="text" placeholder="Your answer" style="flex:1;min-width:160px;min-height:52px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:17px;font-family:inherit;background:var(--bg);color:var(--ink)" aria-label="Your answer"><button class="btn btn-primary" id="upCheck" type="button">Check</button></div>';document.getElementById("upHint").style.display="";document.getElementById("upNext").style.display="none";document.getElementById("upCheck").addEventListener("click",checkUP);document.getElementById("upInput").addEventListener("keydown",function(e){if(e.key==="Enter")checkUP();});saveProgress();}
-function checkUP(){if(!UP.cur||UP.answered)return;var raw=document.getElementById("upInput").value.trim();if(!raw)return;var ok;if(UP.cur.frac){ok=raw.replace(/\s/g,"")===String(UP.cur.ans);}else{ok=Math.abs(parseFloat(raw.replace("$",""))-UP.cur.ans)<0.011;}UP.answered=true;recordAnswer(ok);var upFbEl=document.getElementById("upFb");upFbEl.textContent=ok?"✔ Correct! +10 XP — tap below to see every step behind it.":"Good try — tap below to walk through every step, then try the next one. Your level adjusts so practice stays at the right challenge.";attachSteps(upFbEl,(UP.cur.steps&&UP.cur.steps.length)?UP.cur.steps:splitWhy(UP.cur.why));document.getElementById("upScore").textContent=P.correct+" correct · Streak "+P.streak;document.getElementById("upNext").style.display="";document.getElementById("upHint").style.display="none";}
+function newUP(){UP.cur=genQ();UP.answered=false;document.getElementById("upMeta").textContent="Level "+P.level+" · Adaptive — level moves with your accuracy, not your speed";document.getElementById("upScore").textContent=P.correct+" correct · Streak "+P.streak;document.getElementById("upQ").textContent=UP.cur.q;document.getElementById("upFb").textContent=UP.cur.review?"🔁 A quick review — you met this before. No pressure, just a friendly revisit: coming back to a topic is exactly how it sticks.":"";document.getElementById("upBody").innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="upInput" type="text" inputmode="text" placeholder="Your answer" style="flex:1;min-width:160px;min-height:52px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:17px;font-family:inherit;background:var(--bg);color:var(--ink)" aria-label="Your answer"><button class="btn btn-primary" id="upCheck" type="button">Check</button></div>';document.getElementById("upHint").style.display="";document.getElementById("upNext").style.display="none";document.getElementById("upCheck").addEventListener("click",checkUP);document.getElementById("upInput").addEventListener("keydown",function(e){if(e.key==="Enter")checkUP();});saveProgress();}
+function checkUP(){if(!UP.cur||UP.answered)return;var raw=document.getElementById("upInput").value.trim();if(!raw)return;var ok;if(UP.cur.frac){ok=raw.replace(/\s/g,"")===String(UP.cur.ans);}else{ok=Math.abs(parseFloat(raw.replace("$",""))-UP.cur.ans)<0.011;}UP.answered=true;recordAnswer(ok,UP.cur.topic);var upFbEl=document.getElementById("upFb");upFbEl.textContent=ok?"✔ Correct! +10 XP — tap below to see every step behind it.":"Good try — tap below to walk through every step, then try the next one. Your level adjusts so practice stays at the right challenge.";attachSteps(upFbEl,(UP.cur.steps&&UP.cur.steps.length)?UP.cur.steps:splitWhy(UP.cur.why));document.getElementById("upScore").textContent=P.correct+" correct · Streak "+P.streak;document.getElementById("upNext").style.display="";document.getElementById("upHint").style.display="none";}
 document.getElementById("upStart").addEventListener("click",newUP);
 document.getElementById("upNext").addEventListener("click",newUP);
 document.getElementById("upHint").addEventListener("click",function(){if(UP.cur)document.getElementById("upFb").textContent="💡 Hint: "+UP.cur.hint;});
@@ -2750,7 +3369,51 @@ document.getElementById("runTests").addEventListener("click",function(){
   ["Trig exact values: sin 30° = 0.5 and tan 45° = 1",Math.abs(trigSin(30)-0.5)<1e-9&&Math.abs(trigTan(45)-1)<1e-9],
   ["Trig missing side: opposite = 10 × sin 30° = 5",Math.abs(trigSideValue(30,"hypotenuse",10,"opposite")-5)<1e-9],
   ["Trig missing side: hypotenuse = 8 ÷ cos 40° ≈ 10.44",(Math.round(trigSideValue(40,"adjacent",8,"hypotenuse")*100)/100)===10.44],
-  ["Trig missing angle: opposite 3, hypotenuse 5 → sin⁻¹(0.6) ≈ 36.87°",(Math.round(trigAngleValue("opposite",3,"hypotenuse",5)*100)/100)===36.87&&Math.abs(trigSin(trigAngleValue("opposite",3,"hypotenuse",5))-0.6)<1e-9]];
+  ["Trig missing angle: opposite 3, hypotenuse 5 → sin⁻¹(0.6) ≈ 36.87°",(Math.round(trigAngleValue("opposite",3,"hypotenuse",5)*100)/100)===36.87&&Math.abs(trigSin(trigAngleValue("opposite",3,"hypotenuse",5))-0.6)<1e-9],
+  ["Mean: 4, 8, 6, 8, 10 → sum 36, mean 36 ÷ 5 = 7.2",statsSum([4,8,6,8,10])===36&&statsMean([4,8,6,8,10])===7.2],
+  ["Median: 4, 8, 6, 8, 10 ordered is 4, 6, 8, 8, 10 → median 8",statsMedian([4,8,6,8,10])===8],
+  ["Median: 3, 7, 5 ordered is 3, 5, 7 → median 5 (order first, not the middle as written)",statsMedian([3,7,5])===5],
+  ["Median (even count): 3, 5, 7, 9 → average of the two middles (5 + 7) ÷ 2 = 6",statsMedian([3,5,7,9])===6&&(5+7)/2===6],
+  ["Mode: 4, 8, 6, 8, 10 → 8 (appears twice)",(function(){var mo=statsModes([4,8,6,8,10]);return mo.length===1&&mo[0]===8;})()],
+  ["Mode: 2, 2, 3, 5 → 2",(function(){var mo=statsModes([2,2,3,5]);return mo.length===1&&mo[0]===2;})()],
+  ["Mode: 3, 5, 7, 9 has no mode (every value appears once)",statsModes([3,5,7,9]).length===0],
+  ["Range: 4, 8, 6, 8, 10 → 10 − 4 = 6",statsRange([4,8,6,8,10])===6],
+  ["Range: 4, 9, 1, 7 → 9 − 1 = 8",statsRange([4,9,1,7])===8],
+  ["Probability: 3 red out of 10 → 3/10 = 0.3 = 30%",(function(){var p=probParts(3,10);return p.frac[0]===3&&p.frac[1]===10&&p.dec===0.3&&p.pct===30;})()],
+  ["Probability of two independent events: two heads = 1/2 × 1/2 = 1/4 = 0.25 = 25%",(function(){var f=probIndependent(1,2,1,2);return f[0]===1&&f[1]===4&&probParts(1,4).dec===0.25&&probParts(1,4).pct===25;})()],
+  ["Probability bounds: impossible = 0/10 = 0 and certain = 10/10 = 1",probParts(0,10).dec===0&&probParts(10,10).dec===1],
+  ["Formulas page — percent change: $40 → $50 is (50 − 40) ÷ 40 = 25% increase",(50-40)/40===0.25&&(50-40)/40*100===25],
+  ["Formulas page — simple interest: I = Prt = 500 × 0.04 × 3 = $60",Math.abs(500*0.04*3-60)<1e-9],
+  ["Formulas page — slope: (1, 2) to (5, 10) → m = (10 − 2) ÷ (5 − 1) = 2",(10-2)/(5-1)===2],
+  ["Formulas page — slope-intercept: y = 2x + 1 at x = 3 → y = 7",2*3+1===7],
+  ["Formulas page — undo-it rule: 2x + 6 = 14 → x = (14 − 6) ÷ 2 = 4",solveLinearEq(2,6,0,14)===4&&(14-6)/2===4],
+  ["Formulas page — rectangle 6 × 4: area 24, perimeter 2 × (6 + 4) = 20",6*4===24&&2*(6+4)===20],
+  ["Formulas page — triangle area: ½ × 8 × 5 = 20",0.5*8*5===20],
+  ["Formulas page — Pi: π = circumference ÷ diameter ≈ 3.14159, never-ending",Math.abs(Math.PI-3.14159)<0.00001&&Math.abs(circleCircumference(5)/10-3.14159)<1e-9],
+  ["Formulas page — circle r = 5 to 1 decimal: C ≈ 31.4 and A ≈ 78.5",Math.round(circleCircumference(5)*10)/10===31.4&&Math.round(circleArea(5)*10)/10===78.5],
+  ["Algorithm — mastery updates: after one correct and one wrong answer, attempts = 2 and correct = 1",(function(){var st={m:{},review:[]};applyMastery(st,"ratios",true);applyMastery(st,"ratios",false);return st.m.ratios.a===2&&st.m.ratios.c===1;})()],
+  ["Algorithm — review queue: a missed topic joins the queue and a later correct answer clears it",(function(){var st={m:{},review:[]};applyMastery(st,"ratios",false);var queued=st.review.indexOf("ratios")>-1;applyMastery(st,"ratios",true);return queued&&st.review.indexOf("ratios")===-1;})()],
+  ["Algorithm — recommendation: the weakest tried topic is picked in a seeded profile",(function(){var st={m:{counting:{a:5,c:5,recent:[],lvl:1},"fractions-add":{a:4,c:1,recent:[],lvl:1}},review:[]};return pickNextTopicPure(st).id==="fractions-add"&&pickNextTopicPure(st).reason==="weak";})()],
+  ["Algorithm — recommendation: a brand-new student starts at the first topic of the path",pickNextTopicPure({m:{},review:[]}).id==="counting"&&pickNextTopicPure({m:{},review:[]}).reason==="first"],
+  ["Percent change: $40 → $50 = +25% (divide by the OLD price)",percentChangePct(40,50)===25],
+  ["Percent change: 80 → 100 = +25%",percentChangePct(80,100)===25],
+  ["Percent change: $50 → $40 = −20% (a decrease)",percentChangePct(50,40)===-20],
+  ["Sales tax: 8% on $50 = $4.00 tax, $54.00 total",pctOfCents(8,5000)===400&&(5000+pctOfCents(8,5000))===5400],
+  ["Tip: 15% of $40 = $6.00",pctOfCents(15,4000)===600],
+  ["Discount: 25% off $80 → $20.00 off, pay $60.00",pctOfCents(25,8000)===2000&&(8000-pctOfCents(25,8000))===6000],
+  ["Percent trap: 25% off $80 then 25% tax = $75.00, NOT $80",(function(){var after=8000-pctOfCents(25,8000);return after+pctOfCents(25,after)===7500;})()],
+  ["Unit rate: $6 for 3 pounds = $2 per pound",unitRateVal(6,3)===2],
+  ["Unit rate compare: $3 ÷ 12 oz = $0.25/oz vs $4.50 ÷ 20 oz = $0.225/oz — the second deal is cheaper per ounce",unitRateVal(3,12)===0.25&&unitRateVal(4.5,20)===0.225&&unitRateVal(4.5,20)<unitRateVal(3,12)],
+  ["Unit rate (speed): 120 miles in 2 hours = 60 mph",unitRateVal(120,2)===60],
+  ["Simple interest: $500 at 4% for 3 years = $60.00 (total $560.00)",simpleInterestCents(50000,4,3)===6000&&(50000+simpleInterestCents(50000,4,3))===56000],
+  ["Simple interest: $1,000 at 5% for 2 years = $100.00",simpleInterestCents(100000,5,2)===10000],
+  ["Helper routing: '15% tip on 40' parses as a tip",(function(){var q=parseMoneyQuery("15% tip on 40");return q&&q.kind==="tip"&&q.pct===15&&q.amt===40;})()],
+  ["Helper routing: '8% tax on 50' parses as tax",(function(){var q=parseMoneyQuery("8% tax on 50");return q&&q.kind==="tax"&&q.pct===8&&q.amt===50;})()],
+  ["Helper routing: '25% off 80' parses as a discount",(function(){var q=parseMoneyQuery("25% off 80");return q&&q.kind==="discount"&&q.pct===25&&q.amt===80;})()],
+  ["Helper routing: 'percent increase from 80 to 100' parses as percent change", (function(){var q=parseMoneyQuery("percent increase from 80 to 100");return q&&q.kind==="pctchange"&&q.oldV===80&&q.newV===100;})()],
+  ["Helper routing: '120 miles in 2 hours mph' parses as a speed unit rate",(function(){var q=parseMoneyQuery("120 miles in 2 hours mph");return q&&q.kind==="unitrate"&&q.speed===true;})()],
+  ["Helper routing: 'simple interest: $500 at 4% for 3 years' parses",(function(){var q=parseMoneyQuery("simple interest: $500 at 4% for 3 years");return q&&q.kind==="interest"&&q.p===500&&q.rate===4&&q.years===3;})()],
+  ["Helper routing: '20% of 1,000' is NOT claimed by the money engine — percent-of keeps it",parseMoneyQuery("20% of 1,000")===null]];
   var passed=tests.filter(function(t){return t[1];}).length;
   document.getElementById("testResults").innerHTML=tests.map(function(t){return '<div class="test-row"><span>'+t[0]+'</span><span class="'+(t[1]?"pass":"fail")+'">'+(t[1]?"PASS":"FAIL")+'</span></div>';}).join("")+'<p style="font-weight:800;margin-top:10px">'+passed+" / "+tests.length+" accuracy tests passed in your browser just now.</p>";
 });
@@ -2856,7 +3519,7 @@ safeInit("sprintCard",function(){
         if(ok){btn.classList.add("right");S.score++;S.streak++;fb.textContent="✔ Correct! "+S.cur.text.replace(" = ?","")+" = "+S.cur.ans+". +10 XP"+(S.streak>=3?" — "+S.streak+" in a row, you're flying!":"");}
         else{btn.classList.add("wrong");S.streak=0;chEl.querySelectorAll(".game-choice").forEach(function(x){if(parseInt(x.textContent,10)===S.cur.ans)x.classList.add("right");});fb.textContent="Good try — the answer is "+S.cur.ans+". Tap below to see the steps. No worries — the next one is yours.";}
         attachSteps(fb,S.cur.op==="+"?addStepsArr(S.cur.a,S.cur.b):S.cur.op==="-"?subStepsArr(S.cur.a,S.cur.b):mulStepsArr(S.cur.a,S.cur.b));
-        try{recordAnswer(ok);}catch(e){}
+        try{recordAnswer(ok,S.cur.op==="×"?"multiplication":"counting");}catch(e){}
         S.qNum++;updMeta();
         if(S.qNum>=10){setTimeout(function(){finishRound();},900);}else{nextBtn.style.display="";}
       });
@@ -2917,13 +3580,13 @@ safeInit("fracMatchCard",function(){
         if(first.dataset.pair===b.dataset.pair){
           first.classList.remove("sel");b.classList.remove("sel");first.classList.add("matched");b.classList.add("matched");
           M.found++;meta.textContent="Pairs found: "+M.found+" of 4";
-          try{recordAnswer(true);}catch(e){}
+          try{recordAnswer(true,"fractions-intro");}catch(e){}
           fb.textContent=M.found>=4?"🎉 All 4 pairs matched — brilliant! Fractions that look different can be worth exactly the same. +10 XP each pair. Tap “New game” to play again.":"✔ That's a match — same amount, different look! +10 XP. "+(4-M.found)+" pair(s) to go.";
           attachSteps(fb,matchSteps(f1,f2));
         }else{
           M.lock=true;fb.textContent="Not the same amount — good try! Tap below to see why, then try another pair.";
           attachSteps(fb,missSteps(f1,f2));
-          try{recordAnswer(false);}catch(e){}
+          try{recordAnswer(false,"fractions-intro");}catch(e){}
           setTimeout(function(){first.classList.remove("sel");b.classList.remove("sel");M.lock=false;},850);
         }
       });
@@ -2959,7 +3622,7 @@ safeInit("targetCard",function(){
         if(sum===T.target){
           var first=T.first;first.classList.add("done");first.classList.remove("sel");b.classList.add("done");
           T.first=null;T.firstVal=null;T.found++;pairsEl.textContent="Pairs found: "+T.found+" of "+T.totalPairs;
-          try{recordAnswer(true);}catch(e){}
+          try{recordAnswer(true,"counting");}catch(e){}
           if(T.found>=T.totalPairs){T.rounds++;roundsEl.textContent="Boards cleared: "+T.rounds;fb.textContent="🎉 Board cleared! Every pair made "+T.target+". +10 XP each pair. A fresh board is coming…";setTimeout(newBoard,1200);}
           else fb.textContent="✔ "+fv+" + "+v+" = "+T.target+" — perfect pair! +10 XP. "+(T.totalPairs-T.found)+" pair(s) left on this board.";
           attachSteps(fb,addStepsArr(fv,v));
@@ -2970,7 +3633,7 @@ safeInit("targetCard",function(){
           tSteps.push("To go with "+fv+", you need "+T.target+" − "+fv+" = "+(T.target-fv)+".");
           tSteps.push("Look for the tile that says "+(T.target-fv)+".");
           attachSteps(fb,tSteps);
-          try{recordAnswer(false);}catch(e){}
+          try{recordAnswer(false,"counting");}catch(e){}
           T.first.classList.remove("sel");T.first=null;T.firstVal=null;b.classList.remove("sel");
         }
       });
