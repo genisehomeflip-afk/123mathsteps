@@ -473,7 +473,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <section style="padding-top:16px">
       <div class="assistant">
         <h2>What problem shall we solve together?</h2>
-        <p class="sub">I can do fraction math, equations, percents, division, multiplication, exponents, square roots, PEMDAS problems, and the Pythagorean theorem (a² + b² = c²) — and I’ll show the steps, not just the answer.</p>
+        <p class="sub">I can do fraction math (including dividing fractions and mixed numbers), equations, percents, division, multiplication, exponents, square roots, PEMDAS problems, rounding, GCF &amp; LCM, decimal operations, and the Pythagorean theorem (a² + b² = c²) — and I’ll show the steps, not just the answer.</p>
         <div class="helper-chips" id="helperChips"></div>
         <form class="helper-form" id="helperForm">
           <input id="helperInput" type="text" placeholder="Type a problem… e.g. 2/3 + 1/4  •  3x + 5 = 20  •  25% of 80" autocomplete="off" aria-label="Type a math problem">
@@ -613,7 +613,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 
       <div class="curr-domain">
         <h2>🔢 1. Numbers &amp; Operations</h2>
-        <p class="curr-count">6 topics live · 4 coming soon — tap a live topic to open its lesson.</p>
+        <p class="curr-count">10 topics live — tap a topic to open its lesson.</p>
         <div class="curr-rows">
           <button class="topic-row" type="button" data-topic="counting">Counting, Adding &amp; Subtracting <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="multiplication">Multiplication Tables <span class="t-arr">→</span></button>
@@ -621,16 +621,16 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
           <button class="topic-row" type="button" data-topic="negative-numbers">Negative Numbers <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="pemdas">PEMDAS — Order of Operations <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="money-time">Money and Time <span class="t-arr">→</span></button>
-          <div class="curr-soon">Place Value, Rounding &amp; Estimation <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Prime Numbers, Factors, GCF &amp; LCM <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Decimal Operations <span class="soon-badge">Coming soon</span></div>
-          <div class="curr-soon">Mixed Numbers <span class="soon-badge">Coming soon</span></div>
+          <button class="topic-row" type="button" data-topic="place-value-rounding">Place Value, Rounding &amp; Estimation <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="prime-factors">Prime Numbers, Factors, GCF &amp; LCM <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="decimal-operations">Decimal Operations <span class="t-arr">→</span></button>
+          <button class="topic-row" type="button" data-topic="mixed-numbers">Mixed Numbers <span class="t-arr">→</span></button>
         </div>
       </div>
 
       <div class="curr-domain">
         <h2>½ 2. Fractions, Decimals, Percents &amp; Ratios</h2>
-        <p class="curr-count">6 topics live · 4 coming soon — tap a live topic to open its lesson.</p>
+        <p class="curr-count">7 topics live · 3 coming soon — tap a live topic to open its lesson.</p>
         <div class="curr-rows">
           <button class="topic-row" type="button" data-topic="fractions-intro">First Fractions &amp; Shapes <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="fractions-add">Adding Fractions <span class="t-arr">→</span></button>
@@ -638,7 +638,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
           <button class="topic-row" type="button" data-topic="decimals-percents">Fractions, Decimals &amp; Percents <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="percents-number">Percents of a Number <span class="t-arr">→</span></button>
           <button class="topic-row" type="button" data-topic="ratios">Ratios &amp; Proportions <span class="t-arr">→</span></button>
-          <div class="curr-soon">Dividing Fractions <span class="soon-badge">Coming soon</span></div>
+          <button class="topic-row" type="button" data-topic="fractions-divide">Dividing Fractions <span class="t-arr">→</span></button>
           <div class="curr-soon">Percent Change, Tax, Tip &amp; Discount <span class="soon-badge">Coming soon</span></div>
           <div class="curr-soon">Unit Rates <span class="soon-badge">Coming soon</span></div>
           <div class="curr-soon">Simple Interest <span class="soon-badge">Coming soon</span></div>
@@ -788,12 +788,27 @@ var TOPICS=[
  {id:"long-division",level:"Elementary",icon:"➗",title:"Long Division",desc:"Divide big numbers in four repeating moves: Divide, Multiply, Subtract, Bring down.",
   problem:"Work out: 96 ÷ 4",steps:["<b>Divide:</b> how many 4s in 9? <b>2</b>. Write 2 on top.","<b>Multiply:</b> 2 × 4 = 8. Write 8 under the 9.","<b>Subtract:</b> 9 − 8 = 1.","<b>Bring down</b> the 6 → 16. How many 4s in 16? Exactly <b>4</b>.","<b>Answer:</b> 96 ÷ 4 = <b>24</b>."],
   check:{q:"Now you try: what is 84 ÷ 4?",opts:["21","24","20"],answer:0,why:"4 into 8 = 2, remainder 0; bring down 4 → 4 ÷ 4 = 1. Answer: 21. ✔"}},
+ {id:"place-value-rounding",level:"Elementary",icon:"🔟",title:"Place Value, Rounding & Estimation",desc:"What each digit is really worth, rounding to any named place, and estimating to check answers.",
+  problem:"In 4,672, what is each digit worth? And round 4,672 to the nearest hundred.",steps:["<b>What place value means:</b> a digit's value depends on where it sits. In <b>4,672</b>: the 4 is in the thousands place, so it is worth 4,000. The 6 is in the hundreds place → 600. The 7 is in the tens place → 70. The 2 is in the ones place → 2.","<b>The places, big to small:</b> millions, hundred thousands, ten thousands, thousands, hundreds, tens, ones — then the decimal point — then tenths, hundredths, thousandths. In <b>2.475</b>, the 4 is worth 0.4 (4 tenths), the 7 is worth 0.07 (7 hundredths), and the 5 is worth 0.005 (5 thousandths).","<b>Rounding to a named place — the rule:</b> find the digit in that place, then look at the digit just to its right. If it is 5 or more, round UP. If it is 4 or less, the digit stays. Everything after becomes zeros (or drops off, past the point).","<b>Worked example — round 4,672 to the nearest hundred:</b> the hundreds digit is 6. The digit to its right is 7 — that is 5 or more, so the 6 rounds up to 7 and the rest become zeros: <b>4,700</b>.","<b>Estimation — rounding to check your work:</b> round first, then compute with friendly numbers. 48 + 31 ≈ 50 + 30 = <b>80</b>, so an answer near 80 makes sense (the exact answer is 79). For products: 6 × 48 ≈ 6 × 50 = <b>300</b> (exact: 288). If your exact answer is nowhere near your estimate, check your work."],
+  check:{q:"Round 3,458 to the nearest hundred.",opts:["3,400","3,500","3,460"],answer:1,why:"The hundreds digit is 4, and the digit to its right is 5 — 5 or more means round up: 3,500. ✔"}},
  {id:"fractions-add",level:"Middle School",icon:"½",title:"Adding Fractions",desc:"Different bottom numbers? Find a common denominator first — we’ll show you how.",
   problem:"Work out: 3/4 + 1/6",steps:["<b>Look at the denominators:</b> 4 and 6 are different, so we need a common denominator.","<b>Find it:</b> 4 goes 4, 8, 12… and 6 goes 6, 12… First match: <b>12</b>.","<b>Rewrite 3/4:</b> multiply top and bottom by 3 → <b>9/12</b>.","<b>Rewrite 1/6:</b> multiply top and bottom by 2 → <b>2/12</b>.","<b>Add the tops:</b> 9/12 + 2/12 = <b>11/12</b>."],
   check:{q:"Now you try: what is 1/2 + 1/4?",opts:["2/6","3/4","1/6"],answer:1,why:"Common denominator 4: 1/2 = 2/4, so 2/4 + 1/4 = 3/4. ✔"}},
  {id:"fractions-multiply",level:"Middle School",icon:"✖️",title:"Multiplying Fractions",desc:"The friendly one: multiply straight across — tops with tops, bottoms with bottoms.",
   problem:"Work out: 2/3 × 3/5",steps:["<b>Multiply the tops:</b> 2 × 3 = 6.","<b>Multiply the bottoms:</b> 3 × 5 = 15. So far: 6/15.","<b>Simplify:</b> 6 and 15 both divide by 3 → 2/5.","<b>Answer:</b> 2/3 × 3/5 = <b>2/5</b>."],
   check:{q:"Now you try: what is 1/2 × 2/3?",opts:["3/5","1/3","2/5"],answer:1,why:"Tops: 1×2=2. Bottoms: 2×3=6. 2/6 simplifies to 1/3. ✔"}},
+ {id:"prime-factors",level:"Middle School",icon:"🧩",title:"Prime Numbers, Factors, GCF & LCM",desc:"Prime vs composite, factor lists, and the greatest common factor and least common multiple.",
+  problem:"Find the GCF and the LCM of 12 and 18",steps:["<b>Factors</b> are whole numbers that divide a number evenly — no remainder. Factors of 12: 1, 2, 3, 4, 6, 12. Factors of 18: 1, 2, 3, 6, 9, 18.","<b>Prime or composite?</b> A <b>prime</b> number has exactly two factors — 1 and itself: 2, 3, 5, 7, 11, 13… A <b>composite</b> number has more than two: 4, 6, 8, 9, 10, 12… The number 1 is special — it is neither prime nor composite.","<b>GCF — greatest common factor:</b> the factors 12 and 18 share are 1, 2, 3, and 6. The greatest of them is <b>6</b>, so GCF(12, 18) = 6.","<b>LCM — least common multiple:</b> list multiples until they meet. Multiples of 12: 12, 24, 36, 48… Multiples of 18: 18, 36, 54… The first match is <b>36</b>, so LCM(12, 18) = 36. A smaller check: multiples of 4 are 4, 8, 12… and of 6 are 6, 12… so LCM(4, 6) = 12.","<b>Why these two matter:</b> the GCF shrinks fractions — 12/18 ÷ 6/6 = 2/3. The LCM finds common denominators — it is exactly the number the Adding Fractions lesson hunts for."],
+  check:{q:"What is the GCF of 8 and 12?",opts:["2","4","6"],answer:1,why:"Factors of 8: 1, 2, 4, 8. Factors of 12: 1, 2, 3, 4, 6, 12. Shared: 1, 2, 4 — the greatest is 4. ✔"}},
+ {id:"decimal-operations",level:"Middle School",icon:"💲",title:"Decimal Operations",desc:"Add, subtract, multiply and divide decimals — line up the point, count the places.",
+  problem:"Work out: 3.5 + 1.25, and 2.4 × 3",steps:["<b>Adding and subtracting — line up the point:</b> the golden rule is to line up the decimal points so ones sit over ones and tenths over tenths. Fill empty places with zeros: 3.5 becomes 3.50. Then 3.50 + 1.25 = <b>4.75</b>.","<b>Subtraction with money:</b> you pay with $5.00 for something that costs $2.75. Line up the points: 5.00 − 2.75 = <b>$2.25</b> change. Forgetting to line up the points is the number-one decimal mistake.","<b>Multiplying — count the places:</b> first multiply like whole numbers: 24 × 3 = 72. Then count decimal places in the problem: 2.4 has 1 place, 3 has 0 — total 1 place. Put the point 1 place from the right: <b>7.2</b>.","<b>Money check:</b> 3 items at $2.40 each: 24 × 3 = 72, with 2 decimal places → <b>$7.20</b>. The counting rule works for money every time.","<b>Dividing a decimal by a whole number:</b> divide just like whole numbers, and the point in the answer goes straight above the point in the problem. 7.5 ÷ 3 = <b>2.5</b>. Check: 2.5 × 3 = 7.5. ✔"],
+  check:{q:"What is 4.6 + 2.35?",opts:["6.95","6.41","69.5"],answer:0,why:"Line up the points and fill with a zero: 4.60 + 2.35 = 6.95. ✔"}},
+ {id:"mixed-numbers",level:"Middle School",icon:"🎂",title:"Mixed Numbers",desc:"Change mixed numbers to improper fractions and back — and add them with regrouping.",
+  problem:"Write 7/4 as a mixed number, and 2 1/3 as an improper fraction",steps:["<b>Two names for amounts bigger than 1:</b> a <b>mixed number</b> joins a whole part and a fraction part — 1 3/4 means 1 whole and 3/4 more. An <b>improper fraction</b> has a top number as big as or bigger than the bottom — 7/4. They can name the exact same amount.","<b>Improper → mixed: divide.</b> For 7/4: 7 ÷ 4 = 1 with remainder 3. The 1 is the whole part, and the remainder 3 stays over the same bottom 4: 7/4 = <b>1 3/4</b>.","<b>Mixed → improper: multiply and add.</b> For 2 1/3: multiply the whole by the bottom, 2 × 3 = 6, then add the top: 6 + 1 = 7. Keep the same bottom: 2 1/3 = <b>7/3</b>.","<b>Adding mixed numbers:</b> add the wholes, then add the fractions. 1 1/4 + 2 2/4 → wholes 1 + 2 = 3, fractions 1/4 + 2/4 = 3/4 → <b>3 3/4</b>.","<b>Regrouping — when the fraction part reaches 1:</b> try 2 3/4 + 1 2/4. Fractions: 3/4 + 2/4 = 5/4. But 5/4 is a whole (4/4) plus 1/4 — so trade it in: the wholes become 2 + 1 + 1 = 4, and the answer is <b>4 1/4</b>. Never leave a fraction part of 1 or more sitting in a finished mixed number."],
+  check:{q:"Write 9/4 as a mixed number.",opts:["2 1/4","1 5/4","2 3/4"],answer:0,why:"9 ÷ 4 = 2 remainder 1, so 9/4 = 2 1/4. ✔"}},
+ {id:"fractions-divide",level:"Middle School",icon:"🔄",title:"Dividing Fractions",desc:"Keep, change, flip — and the honest reason multiplying by the reciprocal works.",
+  problem:"Work out: 1/2 ÷ 1/4",steps:["<b>First, hear the question:</b> 1/2 ÷ 1/4 asks — how many quarter-pieces fit inside one half? Picture a pizza: a half holds exactly 2 quarters. So the answer should be <b>2</b> — and yes, a division answer can be bigger than what you started with.","<b>Keep, change, flip:</b> KEEP the first fraction (1/2), CHANGE ÷ to ×, FLIP the second fraction (1/4 becomes 4/1). Now multiply straight across: 1/2 × 4/1 = 4/2 = <b>2</b>. It matches the picture. ✔","<b>Why flipping works — honestly:</b> dividing by a fraction asks how many of them fit. The flipped fraction (its <b>reciprocal</b>) tells how many fit in ONE whole: 4 quarters fit in a whole, so in a half, half of 4 fit — 1/2 × 4 = 2. The deep reason: a number times its reciprocal is exactly 1, so multiplying by the reciprocal undoes the division perfectly. Dividing by any number is always the same as multiplying by its reciprocal.","<b>Second example:</b> 3/4 ÷ 2/3 → keep, change, flip → 3/4 × 3/2 = 9/8. As a mixed number, 9/8 = <b>1 1/8</b>.","<b>The common mistake:</b> flipping the FIRST fraction (or flipping both). Only the fraction you are dividing BY flips — the second one. Flip the first and every answer comes out upside down."],
+  check:{q:"What is 2/3 ÷ 1/3?",opts:["2","2/9","1/2"],answer:0,why:"Keep, change, flip: 2/3 × 3/1 = 6/3 = 2. It makes sense too: two thirds hold exactly two one-third pieces. ✔"}},
  {id:"decimals-percents",level:"Middle School",icon:"💯",title:"Fractions, Decimals & Percents",desc:"Three names for the same amount — learn to change between them easily.",
   problem:"Write 3/5 as a decimal and a percent",steps:["<b>Fraction → decimal:</b> divide 3 ÷ 5 = <b>0.6</b>.","<b>Decimal → percent:</b> move the point two places right → <b>60%</b>.","<b>Memory hook:</b> percent means “out of 100” — 0.6 = 60 out of 100.","<b>Answer:</b> 3/5 = 0.6 = <b>60%</b>."],
   check:{q:"What is 1/4 as a percent?",opts:["14%","25%","40%"],answer:1,why:"1 ÷ 4 = 0.25, and 0.25 = 25%. ✔"}},
@@ -1051,7 +1066,7 @@ function botAnswer(title,steps,answer,lessonId){
 }
 addMsg("👋 <b>Hello! I’m your Math Helper.</b> Type a problem below — like <b>2/3 + 1/4</b>, <b>3x + 5 = 20</b>, or <b>25% of 80</b> — or tap an example, and I’ll solve it step by step. You can also type a topic word like <b>fractions</b> and I’ll open the right lesson.","bot");
 
-var examples=["1/2 + 1/3","3/4 − 1/6","2/3 × 3/5","2x + 6 = 14","20% of 50","96 / 4","3 + 4 × 2","√144","2^5","Hypotenuse: legs 3 and 4","Pythagoras: hypotenuse 10, leg 6"];
+var examples=["1/2 + 1/3","3/4 − 1/6","2/3 × 3/5","2x + 6 = 14","20% of 50","96 / 4","3 + 4 × 2","√144","2^5","Hypotenuse: legs 3 and 4","Pythagoras: hypotenuse 10, leg 6","Round 4,672 to nearest hundred","1/2 divided by 1/4"];
 var chipsEl=document.getElementById("helperChips");
 examples.forEach(function(ex){
   var b=document.createElement("button");b.type="button";b.className="hchip";b.textContent=ex;
@@ -1133,6 +1148,124 @@ function solvePythagLeg(c,a){
     "Take the square root to undo the square: b = √"+pn(diff)+(info.exact?" = <b>"+info.text+"</b>.":" ≈ <b>"+info.root.toFixed(2)+"</b> — the exact answer is √"+pn(diff)+", rounded to 2 decimal places here.")],
    info.exact?("Answer: the other leg b = "+info.text):("Answer: b = "+info.text+" (rounded to 2 decimal places)"),"pythagorean-theorem");
 }
+/* STAGEB-FUNCTIONS-START — Stage B skills: rounding, GCF/LCM, decimals, mixed numbers, fraction division.
+   Pure deterministic helpers first (the accuracy self-test checks these directly), then the Guide-Me solvers. */
+function fmtNum(x){return String(Math.round(x*1000000)/1000000);}
+function fmtInt(x){return Number(x).toLocaleString("en-US");}
+function factorsOf(n){var f=[];for(var i=1;i<=n;i++){if(n%i===0)f.push(i);}return f;}
+function roundInfo(n,place){
+  var scaled=n/place,whole=Math.floor(scaled),deciding=Math.floor((scaled-whole)*10+1e-9),up=deciding>=5;
+  var res=(up?whole+1:whole)*place;res=Math.round(res*1000000)/1000000;
+  return {result:res,deciding:deciding,up:up,placeDigit:((whole%10)+10)%10};
+}
+function roundToPlace(n,place){return roundInfo(n,place).result;}
+function decPlacesOf(str){var i=str.indexOf(".");return i<0?0:str.length-i-1;}
+function fmtScaled(v,p){
+  if(p===0)return String(v);
+  var neg=v<0;v=Math.abs(v);var s=String(v);
+  while(s.length<=p)s="0"+s;
+  var ip=s.slice(0,s.length-p),fp=s.slice(s.length-p).replace(/0+$/,"");
+  return (neg?"-":"")+ip+(fp?"."+fp:"");
+}
+function decAddStr(a,b){var p=Math.max(decPlacesOf(a),decPlacesOf(b));var ai=Math.round(parseFloat(a)*Math.pow(10,p)),bi=Math.round(parseFloat(b)*Math.pow(10,p));return fmtScaled(ai+bi,p);}
+function decSubStr(a,b){var p=Math.max(decPlacesOf(a),decPlacesOf(b));var ai=Math.round(parseFloat(a)*Math.pow(10,p)),bi=Math.round(parseFloat(b)*Math.pow(10,p));return fmtScaled(ai-bi,p);}
+function decMulStr(a,b){var pa=decPlacesOf(a),pb=decPlacesOf(b);var ai=Math.round(parseFloat(a)*Math.pow(10,pa)),bi=Math.round(parseFloat(b)*Math.pow(10,pb));return fmtScaled(ai*bi,pa+pb);}
+function mixedFromImproper(n,d){var w=Math.floor(n/d),r=n-w*d;if(r===0)return {w:w,r:0,d:1};var sg=simplify(r,d);return {w:w,r:sg[0],d:sg[1]};}
+function improperFromMixed(w,n,d){return simplify(w*d+n,d);}
+function fracDiv(a,b,c,d){return simplify(a*d,b*c);}
+function mixedStr(n,d){var sg=simplify(n,d);if(sg[1]===1)return String(sg[0]);if(sg[0]>sg[1]){var mf=mixedFromImproper(sg[0],sg[1]);return sg[0]+"/"+sg[1]+" = "+mf.w+" "+mf.r+"/"+mf.d;}return sg[0]+"/"+sg[1];}
+function solveRounding(numStr,placeName){
+  var places={"ten":10,"hundred":100,"thousand":1000,"ten thousand":10000,"hundred thousand":100000,"million":1000000,"one":1,"whole number":1,"tenth":0.1,"hundredth":0.01,"thousandth":0.001};
+  var place=places[placeName];if(!place)return;
+  var n=parseFloat(numStr.replace(/,/g,"")),info=roundInfo(n,place);
+  var disp=function(x){return place>=1?fmtInt(x):fmtNum(x);};
+  botAnswer("Rounding "+fmtNum(n)+" to the nearest "+placeName,
+   ["Find the <b>"+placeName+"</b> place in "+fmtNum(n)+" — the digit there is <b>"+info.placeDigit+"</b>. Now look at the digit just to its right: it is <b>"+info.deciding+"</b>.",
+    info.up?("<b>"+info.deciding+" is 5 or more</b>, so the digit in the "+placeName+" place rounds <b>up</b> by 1, and everything after it becomes zeros (or drops off past the point)."):("<b>"+info.deciding+" is less than 5</b>, so the digit in the "+placeName+" place <b>stays the same</b>, and everything after it becomes zeros (or drops off past the point)."),
+    "That gives <b>"+disp(info.result)+"</b>. Estimation uses this same move — round first, then compute with friendly numbers to check whether an answer makes sense."],
+   "Answer: "+fmtNum(n)+" rounded to the nearest "+placeName+" = "+disp(info.result),"place-value-rounding");
+}
+function solveGCF(a,b){
+  var fa=factorsOf(a),fb=factorsOf(b);
+  var common=fa.filter(function(x){return fb.indexOf(x)>-1;});
+  var g=gcd(a,b);
+  botAnswer("GCF of "+a+" and "+b,
+   ["List the factors of "+a+": <b>"+fa.join(", ")+"</b>.",
+    "List the factors of "+b+": <b>"+fb.join(", ")+"</b>.",
+    "The factors they <b>share</b> are: "+common.join(", ")+".",
+    "The <b>greatest</b> of the shared factors is <b>"+g+"</b>."],
+   "Answer: GCF("+a+", "+b+") = "+g,"prime-factors");
+}
+function solveLCM(a,b){
+  var L=lcm(a,b),ma=[],mb=[],x;
+  for(x=a;x<=L;x+=a)ma.push(x);
+  for(x=b;x<=L;x+=b)mb.push(x);
+  botAnswer("LCM of "+a+" and "+b,
+   ["List multiples of "+a+": <b>"+ma.join(", ")+"</b>.",
+    "List multiples of "+b+": <b>"+mb.join(", ")+"</b>.",
+    "The <b>first</b> multiple they share is <b>"+L+"</b> — that is the least common multiple."],
+   "Answer: LCM("+a+", "+b+") = "+L,"prime-factors");
+}
+function solveToMixed(n,d){
+  if(n<d){
+    var sg0=simplify(n,d);
+    botAnswer("Writing "+n+"/"+d+" as a mixed number",
+     ["A mixed number needs a whole part — but "+n+"/"+d+" is <b>less than 1 whole</b> (the top is smaller than the bottom), so it stays a fraction.","In simplest form it is <b>"+fracStr(sg0[0],sg0[1])+"</b>. Try an improper fraction like 7/4 to see the conversion."],
+     "Answer: "+n+"/"+d+" = "+fracStr(sg0[0],sg0[1])+" (already less than 1 whole)","mixed-numbers");
+    return;
+  }
+  var mf=mixedFromImproper(n,d),rem=n-mf.w*d;
+  botAnswer("Writing "+n+"/"+d+" as a mixed number",
+   ["Divide the top by the bottom: "+n+" ÷ "+d+" = <b>"+mf.w+"</b> with remainder <b>"+rem+"</b>.",
+    "The quotient "+mf.w+" is the <b>whole part</b>. The remainder "+rem+" goes on top, over the same bottom "+d+(mf.r!==rem||mf.d!==d?", and "+rem+"/"+d+" simplifies to "+mf.r+"/"+mf.d:"")+"."],
+   "Answer: "+n+"/"+d+" = "+(mf.r===0?String(mf.w):mf.w+" "+mf.r+"/"+mf.d),"mixed-numbers");
+}
+function solveToImproper(w,n,d){
+  var im=improperFromMixed(w,n,d),top=w*d+n;
+  botAnswer("Writing "+w+" "+n+"/"+d+" as an improper fraction",
+   ["Multiply the whole part by the bottom: "+w+" × "+d+" = <b>"+(w*d)+"</b>.",
+    "Add the top: "+(w*d)+" + "+n+" = <b>"+top+"</b>.",
+    "Keep the same bottom: "+top+"/"+d+(im[0]!==top||im[1]!==d?", then simplify → <b>"+fracStr(im[0],im[1])+"</b>":".")],
+   "Answer: "+w+" "+n+"/"+d+" = "+fracStr(im[0],im[1]),"mixed-numbers");
+}
+function solveFracDiv(a,b,c,d){
+  var res=fracDiv(a,b,c,d),n=a*d,dd=b*c;
+  var steps=["Dividing by "+c+"/"+d+" asks: how many "+c+"/"+d+" pieces fit? Use <b>keep, change, flip</b>: KEEP "+a+"/"+b+", CHANGE ÷ to ×, and FLIP only the second fraction: "+c+"/"+d+" → "+d+"/"+c+".",
+   "Multiply straight across: tops "+a+" × "+d+" = <b>"+n+"</b>, bottoms "+b+" × "+c+" = <b>"+dd+"</b> → "+n+"/"+dd+".",
+   (res[0]!==n||res[1]!==dd)?"Simplify by dividing top and bottom by "+gcd(n,dd)+" → <b>"+fracStr(res[0],res[1])+"</b>.":"That is already in simplest form."];
+  if(res[1]!==1&&res[0]>res[1]){var mf=mixedFromImproper(res[0],res[1]);steps.push("As a mixed number: "+fracStr(res[0],res[1])+" = <b>"+mf.w+" "+mf.r+"/"+mf.d+"</b>.");}
+  steps.push("Why flipping works: the flipped fraction is the <b>reciprocal</b>, and "+c+"/"+d+" × "+d+"/"+c+" = 1 — multiplying by the reciprocal undoes the division exactly.");
+  botAnswer("Dividing fractions: "+a+"/"+b+" ÷ "+c+"/"+d,steps,"Answer: "+a+"/"+b+" ÷ "+c+"/"+d+" = "+mixedStr(res[0],res[1]),"fractions-divide");
+}
+function solveDecimal(aStr,op,bStr){
+  if(op==="+"||op==="-"){
+    var p=Math.max(decPlacesOf(aStr),decPlacesOf(bStr));
+    var ai=Math.round(parseFloat(aStr)*Math.pow(10,p)),bi=Math.round(parseFloat(bStr)*Math.pow(10,p));
+    var res=op==="+"?decAddStr(aStr,bStr):decSubStr(aStr,bStr);
+    botAnswer("Decimals: "+aStr+" "+op+" "+bStr,
+     ["<b>Line up the decimal points</b> — ones over ones, tenths over tenths. Fill empty places with zeros: "+aStr+" becomes <b>"+fmtScaled(ai,p)+"</b>"+(decPlacesOf(bStr)<p?" and "+bStr+" becomes <b>"+fmtScaled(bi,p)+"</b>":"")+".",
+      (op==="+"?"Add":"Subtract")+" column by column, exactly like whole numbers: "+fmtScaled(ai,p)+" "+op+" "+fmtScaled(bi,p)+" = <b>"+res+"</b>.",
+      "The decimal point in the answer sits in the <b>same column</b> — it never moves."],
+     "Answer: "+aStr+" "+op+" "+bStr+" = "+res,"decimal-operations");
+  } else if(op==="*"||op==="x"||op==="×"){
+    var pa=decPlacesOf(aStr),pb=decPlacesOf(bStr);
+    var ai2=Math.round(parseFloat(aStr)*Math.pow(10,pa)),bi2=Math.round(parseFloat(bStr)*Math.pow(10,pb));
+    var wholeProd=ai2*bi2,res2=decMulStr(aStr,bStr);
+    botAnswer("Decimals: "+aStr+" × "+bStr,
+     ["First multiply like whole numbers, ignoring the points: "+ai2+" × "+bi2+" = <b>"+wholeProd+"</b>.",
+      "Now <b>count the decimal places</b> in the problem: "+aStr+" has "+pa+" and "+bStr+" has "+pb+" — total <b>"+(pa+pb)+"</b>.",
+      "Put the point "+(pa+pb)+" place(s) from the right in "+wholeProd+" → <b>"+res2+"</b>."],
+     "Answer: "+aStr+" × "+bStr+" = "+res2,"decimal-operations");
+  } else {
+    var exact=parseFloat(aStr)/parseFloat(bStr),res3=Math.round(exact*10000)/10000,rounded=Math.abs(res3-exact)>1e-9;
+    botAnswer("Decimals: "+aStr+" ÷ "+bStr,
+     ["Divide just like whole numbers, and keep the decimal point in the answer <b>straight above</b> the point in "+aStr+".",
+      "Working through it: "+aStr+" ÷ "+bStr+" = <b>"+fmtNum(res3)+"</b>"+(rounded?" (rounded to 4 decimal places — the exact quotient keeps going)":"")+".",
+      "<b>Check by multiplying back:</b> "+fmtNum(res3)+" × "+bStr+" = "+fmtNum(Math.round(res3*parseFloat(bStr)*10000)/10000)+(rounded?" ≈ "+aStr:" = "+aStr)+". ✔"],
+     "Answer: "+aStr+" ÷ "+bStr+" = "+fmtNum(res3)+(rounded?" (rounded)":""),"decimal-operations");
+  }
+}
+/* STAGEB-FUNCTIONS-END */
 /* Safe arithmetic evaluator (no eval): + - * / parentheses, ^, decimals */
 function evalExpr(src){
   var tokens=[],i=0,s=src.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");
@@ -1183,6 +1316,19 @@ function runHelper(raw){
   if(!/[0-9]/.test(s)){
     for(var ti=0;ti<topicWords.length;ti++){if(low.indexOf(topicWords[ti][0])>-1){var tp=topicById(topicWords[ti][1]);botAnswer("Let’s learn: "+tp.title,["You asked about <b>"+esc(topicWords[ti][0])+"</b> — that’s a full lesson on Math Steps.","Tap below to open it: teaching first, then worked steps, then a check question."],"",tp.id);return;}}
   }
+  /* Stage B skills — rounding, GCF/LCM, mixed-number conversions, fraction division in words, decimal operations */
+  var rmB=s.match(/round\s+(-?[\d,]+(?:\.\d+)?)\s+to\s+(?:the\s+)?nearest\s+(ten thousand|hundred thousand|million|thousand|hundred|ten|tenth|hundredth|thousandth|whole number|one)\b/i);
+  if(rmB){solveRounding(rmB[1],rmB[2].toLowerCase());return;}
+  var gmB=low.match(/(?:gcf|greatest common factor)\s*(?:of\s*)?(\d+)\s*(?:and|,|&)\s*(\d+)/);
+  if(gmB){solveGCF(parseInt(gmB[1],10),parseInt(gmB[2],10));return;}
+  var lmB=low.match(/(?:lcm|least common multiple)\s*(?:of\s*)?(\d+)\s*(?:and|,|&)\s*(\d+)/);
+  if(lmB){solveLCM(parseInt(lmB[1],10),parseInt(lmB[2],10));return;}
+  if(/improper/.test(low)&&(m=s.match(/(\d+)\s+(\d+)\s*\/\s*(\d+)/))){solveToImproper(+m[1],+m[2],+m[3]);return;}
+  if(/mixed/.test(low)&&(m=s.match(/(\d+)\s*\/\s*(\d+)/))){solveToMixed(+m[1],+m[2]);return;}
+  if(m=s.match(/(-?\d+)\s*\/\s*(\d+)\s+divided by\s+(-?\d+)\s*\/\s*(\d+)/i)){solveFracDiv(+m[1],+m[2],+m[3],+m[4]);return;}
+  if((m=s.match(/^(-?\d+(?:\.\d+)?)\s*([+\-*x×\/÷])\s*(-?\d+(?:\.\d+)?)$/))&&(m[1].indexOf(".")>-1||m[3].indexOf(".")>-1)){
+    if(!((m[2]==="/"||m[2]==="÷")&&m[3].indexOf(".")>-1)){solveDecimal(m[1],m[2],m[3]);return;}
+  }
   if(m=s.match(/^(-?\d+)\/(\d+)\s*([+\-*x×\/÷])\s*(-?\d+)\/(\d+)$/)){solveFrac(+m[1],+m[2],m[3]==="/"?"÷":m[3],+m[4],+m[5]);return;}
   if(m=s.match(/^(-?\d+(?:\.\d+)?)x\s*([+\-])\s*(\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?)$/)){solveEquation(parseFloat(m[1]),parseFloat(m[3]),parseFloat(m[4]),m[2]);return;}
   if(m=s.match(/^(-?\d+(?:\.\d+)?)x\s*=\s*(-?\d+(?:\.\d+)?)$/)){var a=parseFloat(m[1]),c=parseFloat(m[2]);botAnswer("Solving "+a+"x = "+c,["x is multiplied by "+a+" — undo it by dividing both sides by "+a+".",c+" ÷ "+a+" = <b>"+(c/a)+"</b>."],"Answer: x = "+(c/a),"first-equations");return;}
@@ -1203,7 +1349,7 @@ function runHelper(raw){
     }catch(e){/* fall through */}
   }
   botAnswer("Let’s set that one up together",
-   ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17","<b>Percents:</b> 25% of 80","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
+   ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17","<b>Percents:</b> 25% of 80","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","<b>Rounding & factors:</b> round 4,672 to the nearest hundred · GCF of 12 and 18 · LCM of 4 and 6","<b>Decimals & mixed numbers:</b> 3.5 + 1.25 · 2.4 x 3 · 7.5 / 3 · 7/4 as a mixed number · 2 1/3 as an improper fraction · 1/2 divided by 1/4","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
 }
 document.getElementById("helperForm").addEventListener("submit",function(e){e.preventDefault();runHelper(hInput.value);hInput.value="";});
 
@@ -1311,7 +1457,18 @@ document.getElementById("upStart").addEventListener("click",newUP);
 document.getElementById("upNext").addEventListener("click",newUP);
 document.getElementById("upHint").addEventListener("click",function(){if(UP.cur)document.getElementById("upFb").textContent="💡 Hint: "+UP.cur.hint;});
 document.getElementById("runTests").addEventListener("click",function(){
-  var tests=[["gcd(12,18)=6",gcd(12,18)===6],["lcm(4,6)=12",lcm(4,6)===12],["1/2+1/3 engine = 5/6",(function(){var s=simplify(3+2,6);return s[0]===5&&s[1]===6;})()],["20% of 50 = 10",20*50/100===10],["PEMDAS 3+4×2 = 11",evalExpr("3+4*2")===11],["(2+3)×4 = 20",evalExpr("(2+3)*4")===20],["2^5 = 32",evalExpr("2^5")===32],["Equation check 3·7−5=16",3*7-5===16],["Pythagoras 3-4-5: √(3²+4²) = 5",Math.sqrt(3*3+4*4)===5],["Pythagoras missing leg: √(10²−6²) = 8",Math.sqrt(10*10-6*6)===8],["Pythagoras 2-3: √13 ≈ 3.61",Math.sqrt(2*2+3*3).toFixed(2)==="3.61"],["Generator answers validate (50 tries)",(function(){for(var i=0;i<50;i++){var g=genQ();if(g.ans===null||g.ans===undefined||(typeof g.ans==="number"&&isNaN(g.ans)))return false;}return true;})()]];
+  var tests=[["gcd(12,18)=6",gcd(12,18)===6],["lcm(4,6)=12",lcm(4,6)===12],["1/2+1/3 engine = 5/6",(function(){var s=simplify(3+2,6);return s[0]===5&&s[1]===6;})()],["20% of 50 = 10",20*50/100===10],["PEMDAS 3+4×2 = 11",evalExpr("3+4*2")===11],["(2+3)×4 = 20",evalExpr("(2+3)*4")===20],["2^5 = 32",evalExpr("2^5")===32],["Equation check 3·7−5=16",3*7-5===16],["Pythagoras 3-4-5: √(3²+4²) = 5",Math.sqrt(3*3+4*4)===5],["Pythagoras missing leg: √(10²−6²) = 8",Math.sqrt(10*10-6*6)===8],["Pythagoras 2-3: √13 ≈ 3.61",Math.sqrt(2*2+3*3).toFixed(2)==="3.61"],["Generator answers validate (50 tries)",(function(){for(var i=0;i<50;i++){var g=genQ();if(g.ans===null||g.ans===undefined||(typeof g.ans==="number"&&isNaN(g.ans)))return false;}return true;})()],
+  ["Rounding: 4,672 to nearest hundred = 4,700",roundToPlace(4672,100)===4700],
+  ["Rounding: 3,458 to nearest hundred = 3,500",roundToPlace(3458,100)===3500],
+  ["GCF(12,18) = 6 (Stage B)",gcd(12,18)===6],
+  ["LCM(4,6) = 12 (Stage B)",lcm(4,6)===12],
+  ["Decimal add: 3.5 + 1.25 = 4.75",decAddStr("3.5","1.25")==="4.75"],
+  ["Decimal subtract: 5 − 2.75 = 2.25",decSubStr("5","2.75")==="2.25"],
+  ["Decimal multiply: 2.4 × 3 = 7.2",decMulStr("2.4","3")==="7.2"],
+  ["Mixed conversion: 7/4 = 1 3/4",(function(){var mf=mixedFromImproper(7,4);return mf.w===1&&mf.r===3&&mf.d===4;})()],
+  ["Mixed conversion: 2 1/3 = 7/3",(function(){var im=improperFromMixed(2,1,3);return im[0]===7&&im[1]===3;})()],
+  ["Fraction division: 1/2 ÷ 1/4 = 2",(function(){var d=fracDiv(1,2,1,4);return d[0]===2&&d[1]===1;})()],
+  ["Fraction division: 3/4 ÷ 2/3 = 9/8",(function(){var d=fracDiv(3,4,2,3);return d[0]===9&&d[1]===8;})()]];
   var passed=tests.filter(function(t){return t[1];}).length;
   document.getElementById("testResults").innerHTML=tests.map(function(t){return '<div class="test-row"><span>'+t[0]+'</span><span class="'+(t[1]?"pass":"fail")+'">'+(t[1]?"PASS":"FAIL")+'</span></div>';}).join("")+'<p style="font-weight:800;margin-top:10px">'+passed+" / "+tests.length+" accuracy tests passed in your browser just now.</p>";
 });
