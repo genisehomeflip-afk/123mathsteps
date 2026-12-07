@@ -305,6 +305,7 @@ ol.steps li b{color:var(--teal-dark)}
 .vcard .meta{font-size:13px;font-weight:700;color:var(--coral)}
 .vplayer{background:var(--surface2);border-radius:var(--radius);padding:20px;min-height:200px}
 .vplayer h3{font-size:23px;margin-bottom:8px}
+.vplayer video.real-video{width:100%;border-radius:12px;background:#000;display:block}
 .vid-stage{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;align-items:center;justify-content:center;min-height:190px}
 .vid-stage svg{width:100%;max-width:340px;height:auto;display:block}
 .vid-narr{font-size:17.5px;margin:14px 0 4px;min-height:54px}
@@ -702,7 +703,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 <!-- ================= VIDEOS ================= -->
 <div class="view" id="view-videos">
   <div class="wrap">
-    <div class="page-head"><div class="kicker">Watch &amp; read</div><h1>Video lessons</h1><p>Tap a lesson to WATCH it: drawn scenes that play step by step, with the narration written on screen — the same checked steps as the written lesson. Prefer reading? The full script is kept under every player.</p></div>
+    <div class="page-head"><div class="kicker">Watch &amp; learn</div><h1>Video lessons</h1><p>These video lessons now play as real narrated videos — tap any card below to load it in the player, then press play and watch each problem worked step by step, with a teacher's voice explaining as it goes.</p></div>
     <section style="padding-top:16px">
       <div class="two-col">
         <div><div id="videoList"></div></div>
@@ -2338,7 +2339,7 @@ function openLesson(id){
    '<div class="ld-problem">'+esc(L.problem)+'</div><div style="margin:4px 0 2px">'+listenBtn(L.problem,"Listen — hear the problem said")+'</div>'+
    (L.id==="big-numbers"?BN_PLAYER_HTML:"")+
    '<ol class="steps">'+L.steps.map(function(s){return "<li>"+s+"</li>";}).join("")+'</ol>'+
-   '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" id="ldHelper">✦ Try one like this in the Helper</button>'+(SW[L.id]&&!SW[L.id].enrich?'<button class="btn btn-ghost btn-sm" type="button" id="ldAnotherWay">🔀 Show me another way</button>':"")+(videoIndexForTopic(L.id)>-1?'<button class="btn btn-coral btn-sm" type="button" data-video="'+L.id+'">▶ Watch the video lesson</button>':"")+'<button class="btn btn-ghost btn-sm" type="button" data-nav="notebook">📓 Write it in my Notebook</button></div>'+
+   '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" id="ldHelper">✦ Try one like this in the Helper</button>'+(SW[L.id]&&!SW[L.id].enrich?'<button class="btn btn-ghost btn-sm" type="button" id="ldAnotherWay">🔀 Show me another way</button>':"")+videoBtnHTML(L.id)+'<button class="btn btn-ghost btn-sm" type="button" data-nav="notebook">📓 Write it in my Notebook</button></div>'+
    '<div class="check-box"><p class="q">✅ Check yourself — '+esc(L.check.q)+'</p><div style="margin-bottom:10px">'+listenBtn(L.check.q,"Listen to the question")+'</div><div class="opt-row">'+
    L.check.opts.map(function(o,oi){return '<button type="button" class="opt-btn" data-oi="'+oi+'">'+esc(o)+'</button>';}).join("")+
    '</div><div class="feedback" id="ldFeedback"></div></div><div id="ldQuality"></div>';
@@ -5961,8 +5962,40 @@ var videos=[
 var vList=document.getElementById("videoList"),vPlayer=document.getElementById("videoPlayer");
 var vidState={i:0,scene:0,playing:false,timer:null,scriptOpen:false};
 var vidReduceMotion=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+/* ================= REAL NARRATED VIDEOS (MP4) =================
+   The six finished narrated films. The MP4 files live in a "videos/"
+   folder next to index.html on the hosted site. A topic with a real
+   video always opens the MP4; the drawn-scene player above stays
+   available for any topic that has no MP4. */
+var realVideos=[
+ {topic:"fractions-add",src:"videos/adding-fractions.mp4",title:"Adding Fractions with Different Bottoms",meta:"Middle School",desc:"Common denominators made clear — two fractions become sixths and add, narrated step by step."},
+ {topic:"percents-number",src:"videos/what-is-a-percent.mp4",title:"What Is a Percent?",meta:"Middle School",desc:"The hundred-grid fills square by square — what percent really means, and how to find a percent of a number."},
+ {topic:"long-division",src:"videos/long-division.mp4",title:"Long Division — Four Moves",meta:"Elementary",desc:"Divide, multiply, subtract, bring down — 96 ÷ 4 worked in the division house, move by move."},
+ {topic:"big-numbers",src:"videos/big-numbers.mp4",title:"Big Numbers: Read, Write & Say",meta:"Middle School",desc:"The zeros staircase — thousand, million, billion, trillion — and reading a big number group by group."},
+ {topic:"graphing",src:"videos/perpendicular-lines.mp4",title:"Perpendicular Lines",meta:"High School",desc:"Count the little squares for slope, flip and change the sign, and draw a line at a perfect right angle.",btnLabel:"▶ Watch the video lesson: Perpendicular Lines"},
+ {topic:"first-equations",src:"videos/first-equation.mp4",title:"Your First Equation: Solving for x",meta:"Middle School",desc:"A balance scale that tips and levels — solve for x by undoing the same thing on both sides."}
+];
+var realByTopic={};
+realVideos.forEach(function(rv){realByTopic[rv.topic]=rv;});
+realByTopic["algebra"]=realByTopic["first-equations"];
+function realVideoForTopic(id){return realByTopic[id]||null;}
+function videoBtnHTML(id){
+  var r=realVideoForTopic(id);
+  if(r)return '<button class="btn btn-coral btn-sm" type="button" data-video="'+id+'">'+(r.btnLabel||"▶ Watch the video lesson")+"</button>";
+  if(videoIndexForTopic(id)>-1)return '<button class="btn btn-coral btn-sm" type="button" data-video="'+id+'">▶ Watch the video lesson</button>';
+  return "";
+}
+function pauseRealVideo(){if(!vPlayer)return;var el=vPlayer.querySelector("video");if(el){try{el.pause();}catch(e){}}}
+function showRealVideo(rv){
+  stopVideoPlayback();pauseRealVideo();
+  vPlayer.innerHTML='<span class="meta" style="font-size:13px;font-weight:700;color:var(--coral)">▶ REAL VIDEO • WITH VOICE</span><h3>'+rv.title+'</h3>'
+   +'<p style="margin:0 0 12px;color:var(--muted)">'+rv.desc+'</p>'
+   +'<video class="real-video" controls preload="metadata" playsinline src="'+rv.src+'"></video>'
+   +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-primary btn-sm" type="button" data-topic="'+rv.topic+'">Open this as a full lesson →</button></div>';
+}
+function openRealVideoForTopic(id){var r=realVideoForTopic(id);if(!r)return false;showView("videos");showRealVideo(r);bringIntoView(vPlayer);return true;}
 function videoIndexForTopic(id){for(var i=0;i<videos.length;i++)if(videos[i].topic===id)return i;return -1;}
-function openVideoForTopic(id){var i=videoIndexForTopic(id);if(i<0)return;showView("videos");showVideo(i);bringIntoView(vPlayer);}
+function openVideoForTopic(id){if(openRealVideoForTopic(id))return;var i=videoIndexForTopic(id);if(i<0)return;showView("videos");showVideo(i);bringIntoView(vPlayer);}
 function stopVideoPlayback(){
   if(vidState.timer){clearInterval(vidState.timer);vidState.timer=null;}
   vidState.playing=false;
@@ -6010,14 +6043,19 @@ function vidRenderKeepPlay(){
   vidState.playing=wasPlaying;vidState.timer=timer;
   var pb=document.getElementById("vidPlayBtn");if(pb&&wasPlaying)pb.textContent="⏸ Pause";
 }
-function showVideo(i){stopVideoPlayback();vidState.i=i;vidState.scene=0;vidState.scriptOpen=false;vidRender();}
-videos.forEach(function(v,i){
+function showVideo(i){stopVideoPlayback();pauseRealVideo();vidState.i=i;vidState.scene=0;vidState.scriptOpen=false;vidRender();}
+/* The gallery leads with the six real narrated videos. The three
+   drawn-scene entries (Adding Fractions, Long Division, Your First
+   Equation) are superseded here by their real videos above — the
+   scene player and its scripts stay in the code for any topic
+   that has no MP4. */
+realVideos.forEach(function(rv){
   var b=document.createElement("button");b.type="button";b.className="vcard";
-  b.innerHTML='<span class="meta">▶ Video lesson • '+v.meta+"</span><h3>"+v.title+"</h3><p>"+v.desc+"</p>";
-  b.addEventListener("click",function(){showVideo(i);bringIntoView(vPlayer);});
+  b.innerHTML='<span class="meta">▶ Real video • with voice • '+rv.meta+"</span><h3>"+rv.title+"</h3><p>"+rv.desc+"</p>";
+  b.addEventListener("click",function(){showRealVideo(rv);bringIntoView(vPlayer);});
   vList.appendChild(b);
 });
-showVideo(0);
+showRealVideo(realVideos[0]);
 
 /* ================= INTERACTIVE LAB ================= */
 safeInit("fracLab",function(){
