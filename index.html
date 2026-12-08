@@ -22,6 +22,9 @@
 <meta name="twitter:title" content="Math Steps — Math, One Step at a Time">
 <meta name="twitter:description" content="Free step-by-step math help for kids, teens and adults — fractions, decimals, percents, algebra, geometry and college placement test prep. Every lesson shows every step, free.">
 <meta name="twitter:image" content="https://123mathsteps.com/og-image.png">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Math Steps">
+<meta property="og:locale" content="en_US">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","name":"Math Steps","url":"https://123mathsteps.com/","logo":"https://123mathsteps.com/apple-touch-icon.png","description":"Free step-by-step math help for kids, teens and adults."},
@@ -6782,13 +6785,13 @@ function barRowSVG(parts,fill,color,label,y){
   for(var i=0;i<parts;i++){out+='<rect x="'+(72+i*w)+'" y="'+y+'" width="'+w+'" height="30" fill="'+(i<fill?color:"#FFFFFF")+'" stroke="#1C2B3A" stroke-width="2"/>';}
   return out;
 }
-function sceneSVG(inner,h){return '<svg viewBox="0 0 330 '+h+'" role="img" aria-label="Video lesson scene drawing"><rect x="0" y="0" width="330" height="'+h+'" fill="#FFFBF3"/>'+inner+'</svg>';}
-function bigEqSVG(lines,h){
+function sceneSVG(inner,h,label){return '<svg viewBox="0 0 330 '+h+'" role="img" aria-label="'+(label||"Video lesson scene drawing")+'"><rect x="0" y="0" width="330" height="'+h+'" fill="#FFFBF3"/>'+inner+'</svg>';}
+function bigEqSVG(lines,h,label){
   var out="",y=54;
   lines.forEach(function(L){out+='<text x="165" y="'+y+'" text-anchor="middle" font-size="'+(L[2]||26)+'" font-weight="800" fill="'+(L[1]||"#1C2B3A")+'">'+L[0]+'</text>';y+=46;});
-  return sceneSVG(out,h||(y+2));
+  return sceneSVG(out,h||(y+2),label);
 }
-function divHouseSVG(q1,q2,work){
+function divHouseSVG(q1,q2,work,label){
   var out='<text x="56" y="106" text-anchor="middle" font-size="34" font-weight="800" fill="#1C2B3A">4</text>'
    +'<path d="M92 58 Q110 84 92 112" fill="none" stroke="#1C2B3A" stroke-width="3"/>'
    +'<line x1="98" y1="56" x2="228" y2="56" stroke="#1C2B3A" stroke-width="3"/>'
@@ -6796,32 +6799,32 @@ function divHouseSVG(q1,q2,work){
    +'<text x="188" y="106" text-anchor="middle" font-size="34" font-weight="800" fill="#1C2B3A">6</text>';
   if(q1)out+='<text x="142" y="44" text-anchor="middle" font-size="30" font-weight="800" fill="#0E7C6B">'+q1+'</text>';
   if(q2)out+='<text x="188" y="44" text-anchor="middle" font-size="30" font-weight="800" fill="#0E7C6B">'+q2+'</text>';
-  return sceneSVG(out+(work||""),248);
+  return sceneSVG(out+(work||""),248,label);
 }
 var DIV_WORK_8='<text x="142" y="150" text-anchor="middle" font-size="30" font-weight="800" fill="#1C2B3A">8</text><line x1="120" y1="162" x2="164" y2="162" stroke="#1C2B3A" stroke-width="2.5"/><text x="142" y="198" text-anchor="middle" font-size="30" font-weight="800" fill="#E85D3F">1</text>';
 var videos=[
  {topic:"fractions-add",title:"Adding Fractions Without Fear",meta:"Middle School",desc:"Common denominators, with fraction bars you can picture.",script:["<b>The problem:</b> 1/2 + 1/3.","<b>Step 1:</b> The bottoms (2 and 3) don’t match, so we can’t add yet.","<b>Step 2:</b> Both divide into 6 — our common denominator.","<b>Step 3:</b> 1/2 becomes 3/6, and 1/3 becomes 2/6.","<b>Step 4:</b> Add the tops: 3 + 2 = 5. Answer: <b>5/6</b>."],
   visuals:[
-   sceneSVG(barRowSVG(2,1,"#0E7C6B","1/2",18)+barRowSVG(3,1,"#E85D3F","1/3",66),112),
-   sceneSVG(barRowSVG(2,1,"#0E7C6B","1/2",14)+barRowSVG(3,1,"#E85D3F","1/3",62)+'<text x="165" y="126" text-anchor="middle" font-size="15.5" font-weight="800" fill="#C0392B">Bottoms differ: 2 ≠ 3 — cannot add yet</text>',138),
-   sceneSVG('<text x="165" y="28" text-anchor="middle" font-size="16.5" font-weight="800" fill="#1C2B3A">Common denominator: 6</text>'+barRowSVG(6,0,"#0E7C6B","sixths",44),92),
-   sceneSVG(barRowSVG(6,3,"#0E7C6B","3/6",18)+barRowSVG(6,2,"#E85D3F","2/6",66),112),
-   sceneSVG(barRowSVG(6,5,"#E9A820","5/6",30)+'<text x="165" y="94" text-anchor="middle" font-size="16" font-weight="800" fill="#1C2B3A">Add the tops: 3 + 2 = 5</text>',106)
+   sceneSVG(barRowSVG(2,1,"#0E7C6B","1/2",18)+barRowSVG(3,1,"#E85D3F","1/3",66),112,"Fraction bars showing one half and one third side by side — the problem: add 1/2 + 1/3"),
+   sceneSVG(barRowSVG(2,1,"#0E7C6B","1/2",14)+barRowSVG(3,1,"#E85D3F","1/3",62)+'<text x="165" y="126" text-anchor="middle" font-size="15.5" font-weight="800" fill="#C0392B">Bottoms differ: 2 ≠ 3 — cannot add yet</text>',138,"Fraction bars showing one half and one third — the pieces are different sizes because the bottoms differ, 2 is not 3, so they cannot be added yet"),
+   sceneSVG('<text x="165" y="28" text-anchor="middle" font-size="16.5" font-weight="800" fill="#1C2B3A">Common denominator: 6</text>'+barRowSVG(6,0,"#0E7C6B","sixths",44),92,"A fraction bar split into six equal pieces labelled sixths — both 2 and 3 divide into 6, so 6 is the common denominator"),
+   sceneSVG(barRowSVG(6,3,"#0E7C6B","3/6",18)+barRowSVG(6,2,"#E85D3F","2/6",66),112,"Fraction bars in sixths: three sixths shaded on top and two sixths shaded below — 1/2 becomes 3/6 and 1/3 becomes 2/6"),
+   sceneSVG(barRowSVG(6,5,"#E9A820","5/6",30)+'<text x="165" y="94" text-anchor="middle" font-size="16" font-weight="800" fill="#1C2B3A">Add the tops: 3 + 2 = 5</text>',106,"A fraction bar with five of six pieces shaded — add the tops, 3 + 2 = 5, so the answer is 5/6")
   ]},
  {topic:"long-division",title:"Long Division, Four Moves",meta:"Elementary",desc:"Divide, Multiply, Subtract, Bring down — every time.",script:["<b>The problem:</b> 96 ÷ 4.","<b>Divide:</b> how many 4s in 9? Two.","<b>Multiply:</b> 2 × 4 = 8. <b>Subtract:</b> 9 − 8 = 1.","<b>Bring down</b> the 6 → 16. How many 4s in 16? Four.","<b>Answer:</b> 96 ÷ 4 = <b>24</b>."],
   visuals:[
-   divHouseSVG("","",'<text x="165" y="168" text-anchor="middle" font-size="16.5" font-weight="800" fill="#1C2B3A">Divide · Multiply · Subtract · Bring down</text>'),
-   divHouseSVG("2","",""),
-   divHouseSVG("2","",DIV_WORK_8),
-   divHouseSVG("2","4",DIV_WORK_8+'<text x="188" y="198" text-anchor="middle" font-size="30" font-weight="800" fill="#E85D3F">6</text>'),
-   divHouseSVG("2","4",DIV_WORK_8+'<text x="188" y="198" text-anchor="middle" font-size="30" font-weight="800" fill="#E85D3F">6</text><text x="272" y="106" text-anchor="middle" font-size="27" font-weight="800" fill="#0E7C6B">= 24</text><text x="165" y="234" text-anchor="middle" font-size="15.5" font-weight="800" fill="#0E7C6B">4 × 4 = 16 exactly — nothing left over</text>')
+   divHouseSVG("","",'<text x="165" y="168" text-anchor="middle" font-size="16.5" font-weight="800" fill="#1C2B3A">Divide · Multiply · Subtract · Bring down</text>',"A long division house set up for 96 divided by 4 — the 4 outside, 96 inside — with the four moves listed underneath: divide, multiply, subtract, bring down"),
+   divHouseSVG("2","","","Long division house for 96 divided by 4, divide move: a 2 is written above the 9, because there are two 4s in 9"),
+   divHouseSVG("2","",DIV_WORK_8,"Long division house for 96 divided by 4, multiply and subtract moves: 2 times 4 equals 8 written under the 9, then 9 minus 8 leaves 1"),
+   divHouseSVG("2","4",DIV_WORK_8+'<text x="188" y="198" text-anchor="middle" font-size="30" font-weight="800" fill="#E85D3F">6</text>',"Long division house for 96 divided by 4, bring down move: the 6 comes down next to the 1 to make 16, and a 4 is written above the 6 because there are four 4s in 16"),
+   divHouseSVG("2","4",DIV_WORK_8+'<text x="188" y="198" text-anchor="middle" font-size="30" font-weight="800" fill="#E85D3F">6</text><text x="272" y="106" text-anchor="middle" font-size="27" font-weight="800" fill="#0E7C6B">= 24</text><text x="165" y="234" text-anchor="middle" font-size="15.5" font-weight="800" fill="#0E7C6B">4 × 4 = 16 exactly — nothing left over</text>',"Long division house finished: 96 divided by 4 equals 24, with the answer 24 on top of the house and 4 times 4 equals 16 exactly — nothing left over")
   ]},
  {topic:"algebra",title:"Your First Equation: Solving for x",meta:"High School & Placement Prep",desc:"The undo-it rule that solves beginner equations.",script:["<b>The problem:</b> 2x + 6 = 14. We want x alone.","<b>Undo +6:</b> subtract 6 from both sides → 2x = 8.","<b>Undo ×2:</b> divide both sides by 2 → x = 4.","<b>Always check:</b> 2 × 4 + 6 = 14. ✔"],
   visuals:[
-   sceneSVG('<line x1="165" y1="52" x2="165" y2="148" stroke="#1C2B3A" stroke-width="5"/><line x1="70" y1="52" x2="260" y2="52" stroke="#1C2B3A" stroke-width="5"/><line x1="70" y1="52" x2="48" y2="92" stroke="#1C2B3A" stroke-width="3"/><line x1="70" y1="52" x2="92" y2="92" stroke="#1C2B3A" stroke-width="3"/><rect x="40" y="92" width="60" height="11" rx="5" fill="#0E7C6B"/><line x1="260" y1="52" x2="238" y2="92" stroke="#1C2B3A" stroke-width="3"/><line x1="260" y1="52" x2="282" y2="92" stroke="#1C2B3A" stroke-width="3"/><rect x="230" y="92" width="60" height="11" rx="5" fill="#E85D3F"/><line x1="118" y1="150" x2="212" y2="150" stroke="#1C2B3A" stroke-width="5"/><text x="70" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#1C2B3A">2x + 6</text><text x="260" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#1C2B3A">14</text><text x="165" y="192" text-anchor="middle" font-size="25" font-weight="800" fill="#1C2B3A">2x + 6 = 14</text>',204),
-   bigEqSVG([["2x + 6 = 14","#1C2B3A",26],["subtract 6 from BOTH sides","#E85D3F",17],["2x = 8","#0E7C6B",27]],152),
-   bigEqSVG([["2x = 8","#1C2B3A",26],["divide BOTH sides by 2","#E85D3F",17],["x = 4","#0E7C6B",28]],152),
-   bigEqSVG([["Check: 2 × 4 + 6 = 14","#1C2B3A",23],["8 + 6 = 14 ✔","#0E7C6B",26]],118)
+   sceneSVG('<line x1="165" y1="52" x2="165" y2="148" stroke="#1C2B3A" stroke-width="5"/><line x1="70" y1="52" x2="260" y2="52" stroke="#1C2B3A" stroke-width="5"/><line x1="70" y1="52" x2="48" y2="92" stroke="#1C2B3A" stroke-width="3"/><line x1="70" y1="52" x2="92" y2="92" stroke="#1C2B3A" stroke-width="3"/><rect x="40" y="92" width="60" height="11" rx="5" fill="#0E7C6B"/><line x1="260" y1="52" x2="238" y2="92" stroke="#1C2B3A" stroke-width="3"/><line x1="260" y1="52" x2="282" y2="92" stroke="#1C2B3A" stroke-width="3"/><rect x="230" y="92" width="60" height="11" rx="5" fill="#E85D3F"/><line x1="118" y1="150" x2="212" y2="150" stroke="#1C2B3A" stroke-width="5"/><text x="70" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#1C2B3A">2x + 6</text><text x="260" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#1C2B3A">14</text><text x="165" y="192" text-anchor="middle" font-size="25" font-weight="800" fill="#1C2B3A">2x + 6 = 14</text>',204,"A balance scale in balance: 2x + 6 on the left pan and 14 on the right pan — the problem 2x + 6 = 14, and we want x alone"),
+   bigEqSVG([["2x + 6 = 14","#1C2B3A",26],["subtract 6 from BOTH sides","#E85D3F",17],["2x = 8","#0E7C6B",27]],152,"Solving 2x + 6 = 14 on the board: subtract 6 from both sides, giving 2x = 8"),
+   bigEqSVG([["2x = 8","#1C2B3A",26],["divide BOTH sides by 2","#E85D3F",17],["x = 4","#0E7C6B",28]],152,"Solving 2x = 8 on the board: divide both sides by 2, giving x = 4"),
+   bigEqSVG([["Check: 2 × 4 + 6 = 14","#1C2B3A",23],["8 + 6 = 14 ✔","#0E7C6B",26]],118,"Checking the answer on the board: 2 times 4 plus 6 equals 14, and 8 + 6 = 14, so x = 4 checks out")
   ]}
 ];
 var vList=document.getElementById("videoList"),vPlayer=document.getElementById("videoPlayer");
@@ -6833,12 +6836,12 @@ var vidReduceMotion=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-mo
    video always opens the MP4; the drawn-scene player above stays
    available for any topic that has no MP4. */
 var realVideos=[
- {topic:"fractions-add",src:"videos/adding-fractions.mp4",title:"Adding Fractions with Different Bottoms",meta:"Middle School",desc:"Common denominators made clear — two fractions become sixths and add, narrated step by step."},
- {topic:"percents-number",src:"videos/what-is-a-percent.mp4",title:"What Is a Percent?",meta:"Middle School",desc:"The hundred-grid fills square by square — what percent really means, and how to find a percent of a number."},
- {topic:"long-division",src:"videos/long-division.mp4",title:"Long Division — Four Moves",meta:"Elementary",desc:"Divide, multiply, subtract, bring down — 96 ÷ 4 worked in the division house, move by move."},
- {topic:"big-numbers",src:"videos/big-numbers.mp4",title:"Big Numbers: Read, Write & Say",meta:"Middle School",desc:"The zeros staircase — thousand, million, billion, trillion — and reading a big number group by group."},
- {topic:"graphing",src:"videos/perpendicular-lines.mp4",title:"Perpendicular Lines",meta:"High School",desc:"Count the little squares for slope, flip and change the sign, and draw a line at a perfect right angle.",btnLabel:"▶ Watch the video lesson: Perpendicular Lines"},
- {topic:"first-equations",src:"videos/first-equation.mp4",title:"Your First Equation: Solving for x",meta:"Middle School",desc:"A balance scale that tips and levels — solve for x by undoing the same thing on both sides."}
+ {topic:"fractions-add",src:"videos/adding-fractions.mp4",poster:"videos/poster-adding-fractions.jpg",title:"Adding Fractions with Different Bottoms",meta:"Middle School",desc:"Common denominators made clear — two fractions become sixths and add, narrated step by step."},
+ {topic:"percents-number",src:"videos/what-is-a-percent.mp4",poster:"videos/poster-what-is-a-percent.jpg",title:"What Is a Percent?",meta:"Middle School",desc:"The hundred-grid fills square by square — what percent really means, and how to find a percent of a number."},
+ {topic:"long-division",src:"videos/long-division.mp4",poster:"videos/poster-long-division.jpg",title:"Long Division — Four Moves",meta:"Elementary",desc:"Divide, multiply, subtract, bring down — 96 ÷ 4 worked in the division house, move by move."},
+ {topic:"big-numbers",src:"videos/big-numbers.mp4",poster:"videos/poster-big-numbers.jpg",title:"Big Numbers: Read, Write & Say",meta:"Middle School",desc:"The zeros staircase — thousand, million, billion, trillion — and reading a big number group by group."},
+ {topic:"graphing",src:"videos/perpendicular-lines.mp4",poster:"videos/poster-perpendicular-lines.jpg",title:"Perpendicular Lines",meta:"High School",desc:"Count the little squares for slope, flip and change the sign, and draw a line at a perfect right angle.",btnLabel:"▶ Watch the video lesson: Perpendicular Lines"},
+ {topic:"first-equations",src:"videos/first-equation.mp4",poster:"videos/poster-first-equation.jpg",title:"Your First Equation: Solving for x",meta:"Middle School",desc:"A balance scale that tips and levels — solve for x by undoing the same thing on both sides."}
 ];
 var realByTopic={};
 realVideos.forEach(function(rv){realByTopic[rv.topic]=rv;});
@@ -6855,7 +6858,7 @@ function showRealVideo(rv){
   stopVideoPlayback();pauseRealVideo();
   vPlayer.innerHTML='<span class="meta" style="font-size:13px;font-weight:700;color:var(--coral)">▶ REAL VIDEO • WITH VOICE</span><h3>'+rv.title+'</h3>'
    +'<p style="margin:0 0 12px;color:var(--muted)">'+rv.desc+'</p>'
-   +'<video class="real-video" controls preload="metadata" playsinline src="'+rv.src+'"></video>'
+   +'<video class="real-video" controls preload="metadata" playsinline src="'+rv.src+'" poster="'+rv.poster+'" aria-label="Video lesson: '+rv.title+'"></video>'
    +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-primary btn-sm" type="button" data-topic="'+rv.topic+'">Open this as a full lesson →</button></div>';
 }
 function openRealVideoForTopic(id){var r=realVideoForTopic(id);if(!r)return false;showView("videos");showRealVideo(r);bringIntoView(vPlayer);return true;}
