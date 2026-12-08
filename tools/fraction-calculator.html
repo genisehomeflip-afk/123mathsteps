@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraction Calculator — With Steps Shown Free | Math Steps</title>
+<meta name="description" content="Free fraction calculator that shows every step: add, subtract, multiply and divide fractions with full working — renaming to a common denominator, adding the tops, simplifying. Teachers can embed it free.">
+<link rel="canonical" href="https://123mathsteps.com/tools/fraction-calculator.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#111922">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Steps">
+<meta property="og:title" content="Fraction Calculator — With Steps Shown Free | Math Steps">
+<meta property="og:description" content="Add, subtract, multiply and divide fractions — and see every step of the working, free.">
+<meta property="og:url" content="https://123mathsteps.com/tools/fraction-calculator.html">
+<meta property="og:image" content="https://123mathsteps.com/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://123mathsteps.com/"},
+{"@type":"ListItem","position":2,"name":"Learn","item":"https://123mathsteps.com/learn/"},
+{"@type":"ListItem","position":3,"name":"Fraction Calculator","item":"https://123mathsteps.com/tools/fraction-calculator.html"}
+]}
+</script>
+<style>
+:root{--bg:#111922;--surface:#1B2836;--surface2:#22344A;--ink:#F2EDE3;--muted:#B9C4CE;--line:#33465C;--teal:#3EC6AE;--teal-btn:#0E7C6B;--mustard:#F2C14E;--coral:#FF8A6B}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.2}
+a{color:var(--teal)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+header.site{border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:8px}
+header.site .wrap{padding-bottom:0;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-family:Georgia,serif;font-size:24px}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;background:var(--teal-btn);color:#fff;font-size:26px;font-family:Georgia,serif}
+nav.crumbs{font-size:14px;color:var(--muted);margin:18px 0 6px}
+nav.crumbs a{color:var(--muted)}
+h1{font-size:36px;margin:8px 0 12px}
+h2{font-size:27px;margin:36px 0 10px}
+.lede{color:var(--muted);font-size:19px}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;margin:22px 0}
+.calcrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fracin{display:flex;flex-direction:column;align-items:center;gap:6px}
+.fracin input{width:76px;height:52px;font-size:22px;text-align:center;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)}
+.fracin .bar{width:76px;border-top:3px solid var(--ink)}
+select{height:52px;font-size:24px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);padding:0 10px}
+.btn{background:var(--teal-btn);color:#fff;border:none;font-weight:700;font-size:17px;padding:14px 26px;border-radius:999px;min-height:52px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#0a5e51}
+.frac{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.frac .top{display:block;padding:0 6px}
+.frac .bot{display:block;border-top:2px solid currentColor;padding:0 6px}
+.steps{margin-top:18px}
+.steps .st{background:var(--surface2);border-radius:12px;padding:12px 18px;margin:0 0 10px}
+.result{font-size:22px;background:#173D36;border:2px solid var(--teal-btn);border-radius:14px;padding:16px 20px;margin-top:14px}
+.err{color:var(--coral);font-weight:700;margin-top:12px}
+textarea{width:100%;min-height:92px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-family:ui-monospace,Menlo,monospace;font-size:13.5px;padding:12px}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:22px 0;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><span class="badge">Σ</span> Math Steps</a>
+</div></header>
+<div class="wrap">
+<nav class="crumbs"><a href="/">Home</a> › <a href="/learn/">Learn</a> › Fraction Calculator</nav>
+<h1>Fraction Calculator — With Steps</h1>
+<p class="lede">Most calculators only give the answer. This one shows <strong>every step of the working</strong> — the same steps we teach in our lessons — so you can see <em>how</em> the answer happens. Free, no sign-up.</p>
+
+<div class="calc">
+<div class="calcrow">
+  <div class="fracin"><input id="n1" type="number" value="1" aria-label="First numerator"><div class="bar"></div><input id="d1" type="number" value="2" aria-label="First denominator"></div>
+  <select id="op" aria-label="Operation">
+    <option value="add" selected>+</option>
+    <option value="sub">−</option>
+    <option value="mul">×</option>
+    <option value="div">÷</option>
+  </select>
+  <div class="fracin"><input id="n2" type="number" value="1" aria-label="Second numerator"><div class="bar"></div><input id="d2" type="number" value="3" aria-label="Second denominator"></div>
+  <button class="btn" id="go" type="button">Show the steps →</button>
+</div>
+<div id="err" class="err" role="alert"></div>
+<div id="out" class="steps" aria-live="polite"></div>
+</div>
+
+<h2>How the steps work</h2>
+<p><strong>Adding and subtracting.</strong> Fractions can only be added when the pieces are the same size — that means the bottom numbers (denominators) must match. If they don't, the calculator finds the smallest common bottom (the least common multiple), renames each fraction by multiplying its top and bottom by the same number, then adds or subtracts the tops and keeps the bottom. Renaming never changes the amount: cutting a pie into smaller pieces doesn't make more pie.</p>
+<p><strong>Multiplying.</strong> Multiply the tops together and the bottoms together. There is no need for a common bottom when multiplying — you are taking a piece of a piece.</p>
+<p><strong>Dividing.</strong> Keep the first fraction, change the division to multiplication, and flip the second fraction upside down ("keep, change, flip"), then multiply. Flipping works because dividing by a fraction is the same as multiplying by its reciprocal — the flipped fraction is exactly what undoes it.</p>
+<p><strong>Simplifying.</strong> If the top and bottom share a common factor, the calculator divides both by the largest one (the greatest common factor) so the answer is in its simplest form, and if the answer is an improper fraction it also shows it as a mixed number.</p>
+
+<h3>Worked example</h3>
+<p><span class="frac"><span class="top">3</span><span class="bot">4</span></span> ÷ <span class="frac"><span class="top">2</span><span class="bot">3</span></span>: keep <span class="frac"><span class="top">3</span><span class="bot">4</span></span>, flip <span class="frac"><span class="top">2</span><span class="bot">3</span></span> to <span class="frac"><span class="top">3</span><span class="bot">2</span></span>, multiply: <span class="frac"><span class="top">3 × 3</span><span class="bot">4 × 2</span></span> = <span class="frac"><span class="top">9</span><span class="bot">8</span></span> = 1 <span class="frac"><span class="top">1</span><span class="bot">8</span></span>. Try it above and watch the calculator produce exactly these steps.</p>
+<p>New to adding fractions? Read the full lesson first: <a href="/learn/fractions/adding-fractions-with-unlike-denominators.html">Adding Fractions with Unlike Denominators — Step by Step</a>, or browse <a href="/learn/fractions/">all the fraction lessons</a>.</p>
+
+<h2>Teachers: embed this calculator free</h2>
+<p>You are welcome to put this calculator on your class page or school site — free, no account, no permission needed. Copy this code:</p>
+<textarea id="embed" readonly>&lt;iframe src="https://123mathsteps.com/tools/fraction-calculator.html" width="100%" height="560" style="border:1px solid #ccc;border-radius:12px" title="Fraction Calculator with Steps — Math Steps" loading="lazy"&gt;&lt;/iframe&gt;</textarea>
+<p><button class="btn" id="copy" type="button">Copy the embed code</button></p>
+
+<footer class="site">
+<p>Math Steps — math, one step at a time. Free step-by-step math help for kids, teens and adults at <a href="/">123MathSteps.com</a>. No account, nothing collected, nothing shared. More: <a href="/learn/">all topics</a> · <a href="/learn/fractions/">fractions hub</a> · <a href="/learn/fractions/adding-fractions-with-unlike-denominators.html">adding fractions lesson</a>.</p>
+</footer>
+</div>
+
+<script>
+// Fraction calculator logic — pure functions, verified math, step-by-step working.
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+function lcm(a, b) { return Math.abs(a * b) / gcd(a, b); }
+function norm(n, d) { // sign lives on the numerator; denominator positive
+  if (d < 0) { n = -n; d = -d; }
+  return { n: n, d: d };
+}
+function simplify(n, d) {
+  var g = gcd(n, d);
+  return { n: n / g, d: d / g, g: g };
+}
+function calcFrac(n1, d1, op, n2, d2) {
+  var steps = [];
+  var a = norm(n1, d1), b = norm(n2, d2);
+  n1 = a.n; d1 = a.d; n2 = b.n; d2 = b.d;
+  var rn, rd;
+  if (op === 'add' || op === 'sub') {
+    var L, m1 = n1, m2 = n2;
+    if (d1 === d2) {
+      L = d1;
+      steps.push({ t: 'same', L: L });
+    } else {
+      L = lcm(d1, d2);
+      steps.push({ t: 'lcm', d1: d1, d2: d2, L: L });
+      m1 = n1 * (L / d1); m2 = n2 * (L / d2);
+      steps.push({ t: 'rename', n1: n1, d1: d1, m1: m1, k1: L / d1, n2: n2, d2: d2, m2: m2, k2: L / d2, L: L });
+    }
+    var top = (op === 'add') ? m1 + m2 : m1 - m2;
+    steps.push({ t: op, m1: m1, m2: m2, top: top, L: L });
+    rn = top; rd = L;
+  } else if (op === 'mul') {
+    rn = n1 * n2; rd = d1 * d2;
+    steps.push({ t: 'mul', n1: n1, n2: n2, rn: rn, d1: d1, d2: d2, rd: rd });
+  } else if (op === 'div') {
+    steps.push({ t: 'flip', n2: n2, d2: d2 });
+    rn = n1 * d2; rd = d1 * n2;
+    var r = norm(rn, rd); rn = r.n; rd = r.d;
+    steps.push({ t: 'mulafterflip', n1: n1, d2: d2, rn: rn, d1: d1, n2: n2, rd: rd });
+  }
+  var s = simplify(rn, rd);
+  if (s.g > 1) steps.push({ t: 'simplify', rn: rn, rd: rd, g: s.g, sn: s.n, sd: s.d });
+  var res = { n: s.n, d: s.d };
+  var mixed = null;
+  if (Math.abs(res.n) > res.d && res.d > 1) {
+    var whole = Math.trunc(res.n / res.d);
+    var rem = Math.abs(res.n) % res.d;
+    if (rem !== 0) mixed = { whole: whole, n: rem, d: res.d };
+  }
+  if (mixed) steps.push({ t: 'mixed', mixed: mixed, res: res });
+  return { steps: steps, result: res, mixed: mixed };
+}
+if (typeof module !== 'undefined') module.exports = { gcd: gcd, lcm: lcm, calcFrac: calcFrac };
+
+
+function F(n, d) { return '<span class="frac"><span class="top">' + n + '</span><span class="bot">' + d + '</span></span>'; }
+function renderStep(s, ctx) {
+  switch (s.t) {
+    case 'same': return 'The bottom numbers are already the same (' + s.L + '), so the pieces are already the same size. We can work with the tops right away.';
+    case 'lcm': return 'The bottom numbers are different (' + s.d1 + ' and ' + s.d2 + '), so the pieces are different sizes. The smallest bottom that both divide into is <strong>' + s.L + '</strong>.';
+    case 'rename': return 'Rename both fractions as ' + s.L + 'ths: ' + F(s.n1, s.d1) + ' = ' + F(s.m1, s.L) + ' (top and bottom × ' + s.k1 + '), and ' + F(s.n2, s.d2) + ' = ' + F(s.m2, s.L) + ' (top and bottom × ' + s.k2 + '). Now the pieces are the same size.';
+    case 'add': return 'Add the tops, keep the bottom: ' + s.m1 + ' + ' + s.m2 + ' = ' + s.top + ', so we get ' + F(s.top, s.L) + '.';
+    case 'sub': return 'Subtract the tops, keep the bottom: ' + s.m1 + ' − ' + s.m2 + ' = ' + s.top + ', so we get ' + F(s.top, s.L) + '.';
+    case 'mul': return 'Multiply the tops and multiply the bottoms: ' + F(s.n1, s.d1) + ' × ' + F(s.n2, s.d2) + ' = ' + F(s.rn, s.rd) + '.';
+    case 'flip': return 'Keep the first fraction, change ÷ to ×, and flip the second fraction: ' + F(s.n2, s.d2) + ' becomes ' + F(s.d2, s.n2) + '.';
+    case 'mulafterflip': return 'Now multiply: ' + F(s.n1, s.d1) + ' × ' + F(s.d2, s.n2) + ' = ' + F(s.rn, s.rd) + '.';
+    case 'simplify': return 'Simplify: the top and bottom share the factor ' + s.g + '. Divide both by ' + s.g + ': ' + F(s.rn, s.rd) + ' = ' + F(s.sn, s.sd) + '.';
+    case 'mixed': return 'As a mixed number: ' + F(s.res.n, s.res.d) + ' = ' + s.mixed.whole + ' ' + F(s.mixed.n, s.mixed.d) + '.';
+  }
+  return '';
+}
+function run() {
+  var err = document.getElementById('err'), out = document.getElementById('out');
+  err.textContent = ''; out.innerHTML = '';
+  var ids = ['n1', 'd1', 'n2', 'd2'], v = {};
+  for (var i = 0; i < ids.length; i++) {
+    var raw = document.getElementById(ids[i]).value;
+    v[ids[i]] = Number(raw);
+    if (raw === '' || !isFinite(v[ids[i]]) || Math.floor(v[ids[i]]) !== v[ids[i]]) {
+      err.textContent = 'Please enter whole numbers in all four boxes.'; return;
+    }
+  }
+  if (v.d1 === 0 || v.d2 === 0) { err.textContent = 'The bottom number of a fraction cannot be 0 — a whole cannot be cut into zero pieces.'; return; }
+  var op = document.getElementById('op').value;
+  if (op === 'div' && v.n2 === 0) { err.textContent = 'You cannot divide by a fraction whose top number is 0.'; return; }
+  var r = calcFrac(v.n1, v.d1, op, v.n2, v.d2);
+  var sym = { add: '+', sub: '−', mul: '×', div: '÷' }[op];
+  var html = '<div class="st">Our question: ' + F(v.n1, v.d1) + ' ' + sym + ' ' + F(v.n2, v.d2) + '</div>';
+  r.steps.forEach(function (s, i) { html += '<div class="st"><strong>Step ' + (i + 1) + '.</strong> ' + renderStep(s) + '</div>'; });
+  var res = (r.result.d === 1) ? String(r.result.n) : F(r.result.n, r.result.d);
+  var mixedTxt = r.mixed ? ' &nbsp;=&nbsp; ' + r.mixed.whole + ' ' + F(r.mixed.n, r.mixed.d) : '';
+  html += '<div class="result"><strong>Answer:</strong> ' + F(v.n1, v.d1) + ' ' + sym + ' ' + F(v.n2, v.d2) + ' = ' + res + mixedTxt + '</div>';
+  out.innerHTML = html;
+}
+document.getElementById('go').addEventListener('click', run);
+document.getElementById('copy').addEventListener('click', function () {
+  var t = document.getElementById('embed'); t.select();
+  if (navigator.clipboard) navigator.clipboard.writeText(t.value);
+  this.textContent = 'Copied ✓';
+});
+run();
+</script>
+</body>
+</html>
