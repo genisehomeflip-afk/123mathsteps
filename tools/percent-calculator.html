@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percent Calculator — With Steps Shown Free | Math Steps</title>
+<meta name="description" content="Free percent calculator that shows every step: what is X% of Y, X is what percent of Y, and percent change from A to B — with full working, not just the answer. Teachers can embed it free.">
+<link rel="canonical" href="https://123mathsteps.com/tools/percent-calculator.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#111922">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Steps">
+<meta property="og:title" content="Percent Calculator — With Steps Shown Free | Math Steps">
+<meta property="og:description" content="Percent of a number, percent of a whole, and percent change — and see every step of the working, free.">
+<meta property="og:url" content="https://123mathsteps.com/tools/percent-calculator.html">
+<meta property="og:image" content="https://123mathsteps.com/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://123mathsteps.com/"},
+{"@type":"ListItem","position":2,"name":"Learn","item":"https://123mathsteps.com/learn/"},
+{"@type":"ListItem","position":3,"name":"Percent Calculator","item":"https://123mathsteps.com/tools/percent-calculator.html"}
+]}
+</script>
+<style>
+:root{--bg:#111922;--surface:#1B2836;--surface2:#22344A;--ink:#F2EDE3;--muted:#B9C4CE;--line:#33465C;--teal:#3EC6AE;--teal-btn:#0E7C6B;--mustard:#F2C14E;--coral:#FF8A6B}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.2}
+a{color:var(--teal)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+header.site{border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:8px}
+header.site .wrap{padding-bottom:0;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-family:Georgia,serif;font-size:24px}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;background:var(--teal-btn);color:#fff;font-size:26px;font-family:Georgia,serif}
+nav.crumbs{font-size:14px;color:var(--muted);margin:18px 0 6px}
+nav.crumbs a{color:var(--muted)}
+h1{font-size:36px;margin:8px 0 12px}
+h2{font-size:27px;margin:36px 0 10px}
+.lede{color:var(--muted);font-size:19px}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;margin:22px 0}
+.calcrow{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:700;color:var(--muted)}
+.field input{width:130px;height:52px;font-size:22px;text-align:center;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)}
+select{height:52px;font-size:17px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);padding:0 10px;max-width:100%}
+.btn{background:var(--teal-btn);color:#fff;border:none;font-weight:700;font-size:17px;padding:14px 26px;border-radius:999px;min-height:52px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#0a5e51}
+.qline{font-size:20px;margin:0 0 16px}
+.steps{margin-top:18px}
+.steps .st{background:var(--surface2);border-radius:12px;padding:12px 18px;margin:0 0 10px}
+.result{font-size:22px;background:#173D36;border:2px solid var(--teal-btn);border-radius:14px;padding:16px 20px;margin-top:14px}
+.err{color:var(--coral);font-weight:700;margin-top:12px}
+textarea{width:100%;min-height:92px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-family:ui-monospace,Menlo,monospace;font-size:13.5px;padding:12px}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:22px 0;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><span class="badge">Σ</span> Math Steps</a>
+</div></header>
+<div class="wrap">
+<nav class="crumbs"><a href="/">Home</a> › <a href="/learn/">Learn</a> › Percent Calculator</nav>
+<h1>Percent Calculator — With Steps</h1>
+<p class="lede">Most calculators only give the answer. This one shows <strong>every step of the working</strong> — the same steps we teach in our lessons — for all three percent questions. Free, no sign-up.</p>
+
+<div class="calc">
+<p class="qline" id="qline">What is 30% of 80?</p>
+<div class="calcrow">
+  <div class="field"><label for="mode">Question</label>
+  <select id="mode" aria-label="Which percent question">
+    <option value="of" selected>What is X% of Y?</option>
+    <option value="what">X is what % of Y?</option>
+    <option value="change">Percent change from A to B</option>
+  </select></div>
+  <div class="field"><label for="a" id="la">Percent (X)</label><input id="a" type="number" value="30" step="any"></div>
+  <div class="field"><label for="b" id="lb">Number (Y)</label><input id="b" type="number" value="80" step="any"></div>
+  <button class="btn" id="go" type="button">Show the steps →</button>
+</div>
+<div id="err" class="err" role="alert"></div>
+<div id="out" class="steps" aria-live="polite"></div>
+</div>
+
+<h2>How the steps work</h2>
+<p><strong>What is X% of Y?</strong> A percent means out of 100, so first turn the percent into a decimal by moving the point two places to the left (30% → 0.30), then multiply by the number. The calculator also checks the answer with 10%: 10% of a number is just the point moved one place, and every other percent is built from that.</p>
+<p><strong>X is what % of Y?</strong> Divide the part by the whole to get a decimal (45 ÷ 50 = 0.9), then move the point two places to the <em>right</em> to turn the decimal back into a percent (0.9 → 90%). It is the first question run backwards.</p>
+<p><strong>Percent change from A to B.</strong> Find how much the value changed (new − old), divide that change by the <em>starting</em> value — always the starting value, never the new one — and turn the decimal into a percent. A positive answer is an increase, a negative answer is a decrease.</p>
+<p><strong>Rounding.</strong> When an answer does not come out exact, the calculator rounds it to two decimal places and marks it with ≈ so you always know whether you are looking at an exact answer or a rounded one.</p>
+
+<h3>Worked examples</h3>
+<p><strong>30% of 80:</strong> 30% = 0.30, and 0.30 × 80 = <strong>24</strong>. <strong>45 out of 50:</strong> 45 ÷ 50 = 0.9, so 45 is <strong>90%</strong> of 50. <strong>From 80 to 100:</strong> the change is +20, and 20 ÷ 80 = 0.25, a <strong>25% increase</strong>. Try each one above and watch the calculator produce exactly these steps.</p>
+<p>New to percents? Read the full lesson first: <a href="/learn/percents/what-is-a-percent.html">What Is a Percent? — Step by Step</a>, or browse <a href="/learn/percents/">all the percent lessons</a>.</p>
+
+<h2>Teachers: embed this calculator free</h2>
+<p>You are welcome to put this calculator on your class page or school site — free, no account, no permission needed. Copy this code:</p>
+<textarea id="embed" readonly>&lt;iframe src="https://123mathsteps.com/tools/percent-calculator.html" width="100%" height="560" style="border:1px solid #ccc;border-radius:12px" title="Percent Calculator with Steps — Math Steps" loading="lazy"&gt;&lt;/iframe&gt;</textarea>
+<p><button class="btn" id="copy" type="button">Copy the embed code</button></p>
+
+<footer class="site">
+<p>Math Steps — math, one step at a time. Free step-by-step math help for kids, teens and adults at <a href="/">123MathSteps.com</a>. No account, nothing collected, nothing shared. More: <a href="/learn/">all topics</a> · <a href="/learn/percents/">percents hub</a> · <a href="/learn/percents/what-is-a-percent.html">what is a percent lesson</a>.</p>
+</footer>
+</div>
+
+<script>
+// Percent calculator logic — pure functions, verified math, step-by-step working.
+function clean(x) { return Math.round(x * 1e10) / 1e10; }
+function trimNum(x, dp) {
+  var s = clean(x).toFixed(dp);
+  if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+  return s;
+}
+function fmt(x) { return trimNum(x, 4); } // intermediate values, up to 4 dp
+function fmt2(x) { // final answers: 2 dp, flagged when rounded
+  var r = Math.round(clean(x) * 100) / 100;
+  return { txt: trimNum(r, 2), approx: Math.abs(clean(x) - r) > 1e-9 };
+}
+function fmt4(x) { // ratios/decimals before they become percents
+  var r = Math.round(clean(x) * 10000) / 10000;
+  return { txt: trimNum(r, 4), approx: Math.abs(clean(x) - r) > 1e-9 };
+}
+function calcPercent(mode, a, b) {
+  var steps = [], value, answer;
+  if (mode === 'of') {
+    var dec = a / 100, raw = dec * b, res = fmt2(raw);
+    var ten = fmt2(b / 10);
+    steps.push(a + '% means ' + a + ' out of 100. As a decimal that is ' + a + ' ÷ 100 = ' + fmt(dec) + '.');
+    steps.push('Multiply the decimal by the number: ' + fmt(dec) + ' × ' + fmt(b) + ' = ' + (res.approx ? '≈ ' : '') + res.txt + '.');
+    steps.push('Check with 10%: 10% of ' + fmt(b) + ' is ' + ten.txt + ' (move the point one place). ' + a + '% is ' + fmt(a / 10) + ' lots of 10%, and ' + fmt(a / 10) + ' × ' + ten.txt + ' = ' + (res.approx ? '≈ ' : '') + res.txt + '. ✓');
+    value = raw;
+    answer = fmt(a) + '% of ' + fmt(b) + ' = ' + (res.approx ? '≈ ' : '') + res.txt;
+  } else if (mode === 'what') {
+    var d = a / b, df = fmt4(d), pct = d * 100, pres = fmt2(pct);
+    steps.push('Divide the part by the whole: ' + fmt(a) + ' ÷ ' + fmt(b) + ' = ' + (df.approx ? '≈ ' : '') + df.txt + '. This decimal is the share of the whole we have.');
+    steps.push('Turn the decimal into a percent — move the point two places to the right (× 100): ' + df.txt + ' × 100 = ' + (pres.approx ? '≈ ' : '') + pres.txt + '%.');
+    steps.push('Check: ' + (pres.approx ? '≈ ' : '') + pres.txt + '% of ' + fmt(b) + ' should give back ' + fmt(a) + '. ' + (pres.approx ? 'It lands within rounding of it. ✓' : 'It does exactly. ✓'));
+    value = pct;
+    answer = fmt(a) + ' is ' + (pres.approx ? '≈ ' : '') + pres.txt + '% of ' + fmt(b);
+  } else { // change
+    var diff = b - a, ratio = diff / a, rf = fmt4(ratio), cpct = ratio * 100, cres = fmt2(cpct);
+    var dir = diff > 0 ? 'increase' : (diff < 0 ? 'decrease' : 'no change');
+    steps.push('Find the change: new − old = ' + fmt(b) + ' − ' + fmt(a) + ' = ' + fmt(diff) + '.');
+    steps.push('Divide the change by the STARTING value (always the start, never the new value): ' + fmt(diff) + ' ÷ ' + fmt(a) + ' = ' + (rf.approx ? '≈ ' : '') + rf.txt + '.');
+    steps.push('Turn the decimal into a percent: ' + rf.txt + ' × 100 = ' + (cres.approx ? '≈ ' : '') + cres.txt + '%. The sign tells the story: ' + (diff > 0 ? 'positive means the value went UP.' : (diff < 0 ? 'negative means the value went DOWN.' : 'zero means nothing changed.')));
+    value = cpct;
+    answer = 'From ' + fmt(a) + ' to ' + fmt(b) + ' is ' + (diff === 0 ? 'no change (0%)' : 'a ' + (cres.approx ? '≈ ' : '') + cres.txt + '% ' + dir);
+  }
+  return { steps: steps, value: value, answer: answer };
+}
+if (typeof module !== 'undefined') module.exports = { calcPercent: calcPercent, fmt: fmt, fmt2: fmt2 };
+
+var MODES = {
+  of:     { la: 'Percent (X)', lb: 'Number (Y)', da: 30, db: 80, q: function (a, b) { return 'What is ' + a + '% of ' + b + '?'; } },
+  what:   { la: 'Part (X)', lb: 'Whole (Y)', da: 45, db: 50, q: function (a, b) { return a + ' is what % of ' + b + '?'; } },
+  change: { la: 'From (A)', lb: 'To (B)', da: 80, db: 100, q: function (a, b) { return 'Percent change from ' + a + ' to ' + b; } }
+};
+function run() {
+  var err = document.getElementById('err'), out = document.getElementById('out');
+  err.textContent = ''; out.innerHTML = '';
+  var mode = document.getElementById('mode').value;
+  var ra = document.getElementById('a').value, rb = document.getElementById('b').value;
+  var a = Number(ra), b = Number(rb);
+  if (ra === '' || rb === '' || !isFinite(a) || !isFinite(b)) { err.textContent = 'Please enter a number in both boxes.'; return; }
+  if (mode === 'what' && b === 0) { err.textContent = 'The whole cannot be 0 — "out of" needs a whole to be out of.'; return; }
+  if (mode === 'change' && a === 0) { err.textContent = 'The starting value cannot be 0 — percent change measures against where you started, and you cannot divide by where you started if it is 0.'; return; }
+  document.getElementById('qline').textContent = MODES[mode].q(fmt(a), fmt(b));
+  var r = calcPercent(mode, a, b);
+  var html = '';
+  r.steps.forEach(function (s, i) { html += '<div class="st"><strong>Step ' + (i + 1) + '.</strong> ' + s + '</div>'; });
+  html += '<div class="result"><strong>Answer:</strong> ' + r.answer + '</div>';
+  out.innerHTML = html;
+}
+document.getElementById('mode').addEventListener('change', function () {
+  var m = MODES[this.value];
+  document.getElementById('la').textContent = m.la;
+  document.getElementById('lb').textContent = m.lb;
+  document.getElementById('a').value = m.da;
+  document.getElementById('b').value = m.db;
+  run();
+});
+document.getElementById('go').addEventListener('click', run);
+document.getElementById('copy').addEventListener('click', function () {
+  var t = document.getElementById('embed'); t.select();
+  if (navigator.clipboard) navigator.clipboard.writeText(t.value);
+  this.textContent = 'Copied ✓';
+});
+run();
+</script>
+</body>
+</html>
