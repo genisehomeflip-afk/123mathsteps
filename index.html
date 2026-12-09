@@ -1782,6 +1782,7 @@ var P=LOADED.p;
 updateVoiceUI();
 var MASTERY=LOADED.mastery?LOADED.mastery:freshMastery();
 function saveProgress(){
+  try{if(typeof BADGES!=="undefined"){Object.keys(P.badges).forEach(function(k){if(!BADGES.some(function(b){return b[0]===k;}))delete P.badges[k];});}}catch(eB){}
   try{
     var upState=null;
     if(typeof UP!=="undefined"&&UP&&UP.cur)upState={cur:UP.cur,answered:!!UP.answered};
@@ -2774,6 +2775,7 @@ caps.forEach(function(c){
 function simplify(n,d){var g=gcd(n,d);return [n/g,d/g];}
 function fracStr(n,d){if(d===1)return String(n);return n+"/"+d;}
 function solveFrac(a,b,op,c,d){
+  if(b===0||d===0||((op==="÷"||op==="/")&&c===0)){botAnswer("Fractions: a bottom of 0",["A fraction's bottom says how many equal parts the whole was cut into — 0 parts is impossible, so a fraction with a bottom of 0 is <b>undefined</b>.","Dividing BY a fraction whose top is 0 has no answer for the same reason."],"Answer: undefined — the bottom of a fraction can never be 0","fractions-add");return;}
   if(op==="+"||op==="-"){
     var L=lcm(b,d),na=a*(L/b),nc=c*(L/d),res=op==="+"?na+nc:na-nc,sg=simplify(res,L);
     botAnswer("Fractions: "+a+"/"+b+" "+op+" "+c+"/"+d,
@@ -3031,6 +3033,7 @@ function solveToImproper(w,n,d){
    "Answer: "+w+" "+n+"/"+d+" = "+fracStr(im[0],im[1]),"mixed-numbers");
 }
 function solveFracDiv(a,b,c,d){
+  if(b===0||d===0||c===0){botAnswer("Dividing fractions: a bottom of 0",["A fraction's bottom says how many equal parts the whole was cut into — 0 parts is impossible, so a fraction with a bottom of 0 is <b>undefined</b>."],"Answer: undefined — the bottom of a fraction can never be 0","fractions-divide");return;}
   var res=fracDiv(a,b,c,d),n=a*d,dd=b*c;
   var steps=["Dividing by "+c+"/"+d+" asks: how many "+c+"/"+d+" pieces fit? Use <b>keep, change, flip</b>: KEEP "+a+"/"+b+", CHANGE ÷ to ×, and FLIP only the second fraction: "+c+"/"+d+" → "+d+"/"+c+".",
    "Multiply straight across: tops "+a+" × "+d+" = <b>"+n+"</b>, bottoms "+b+" × "+c+" = <b>"+dd+"</b> → "+n+"/"+dd+".",
@@ -3059,6 +3062,7 @@ function solveDecimal(aStr,op,bStr){
       "Put the point "+(pa+pb)+" place(s) from the right in "+wholeProd+" → <b>"+res2+"</b>."],
      "Answer: "+aStr+" × "+bStr+" = "+res2,"decimal-operations");
   } else {
+    if(parseFloat(bStr)===0){botAnswer("Decimals: "+aStr+" ÷ 0",["Division by zero has no answer: no number multiplied by 0 gives back "+aStr+".","Mathematicians call it <b>undefined</b>."],"Answer: "+aStr+" ÷ 0 is undefined","decimal-operations");return;}
     var exact=parseFloat(aStr)/parseFloat(bStr),res3=Math.round(exact*10000)/10000,rounded=Math.abs(res3-exact)>1e-9;
     botAnswer("Decimals: "+aStr+" ÷ "+bStr,
      ["Divide just like whole numbers, and keep the decimal point in the answer <b>straight above</b> the point in "+aStr+".",
@@ -4376,7 +4380,7 @@ function evalExpr(src){
   var pos=0;
   function peek(){return tokens[pos];}
   function parseExpr(){var v=parseTerm();while(peek()&&(peek().t==="+"||peek().t==="-")){var op=tokens[pos++].t;var r=parseTerm();v=op==="+"?v+r:v-r;}return v;}
-  function parseTerm(){var v=parsePow();while(peek()&&(peek().t==="*"||peek().t==="/")){var op=tokens[pos++].t;var r=parsePow();v=op==="*"?v*r:v/r;}return v;}
+  function parseTerm(){var v=parsePow();while(peek()&&(peek().t==="*"||peek().t==="/")){var op=tokens[pos++].t;var r=parsePow();if(op==="/"&&r===0)throw new Error("div0");v=op==="*"?v*r:v/r;}return v;}
   function parsePow(){var v=parseUnary();if(peek()&&peek().t==="^"){pos++;var r=parsePow();v=Math.pow(v,r);}return v;}
   function parseUnary(){if(peek()&&peek().t==="-"){pos++;return -parseUnary();}if(peek()&&peek().t==="+"){pos++;return parseUnary();}return parseAtom();}
   function parseAtom(){var tk=tokens[pos++];if(!tk)throw new Error("end");if(tk.t==="n")return tk.v;if(tk.t==="("){var v=parseExpr();if(!peek()||peek().t!==")")throw new Error("paren");pos++;return v;}throw new Error("atom");}
@@ -4799,7 +4803,7 @@ function expansionDispatch(low,s){
    else{botAnswer("◐ Circles Deeper — arcs & sectors", ["Every slice is a fraction of the whole circle: central angle ÷ 360.","Arc = (θ/360) × 2πr. Sector = (θ/360) × πr².","Try ‘sector radius 6 angle 90’."],"Arc = (θ/360)·2πr · Sector = (θ/360)·πr².","circles-deeper");}
    return true;}
  /* Circle equation */
- if(/circle/.test(low)&&/equation|center|centre|radius/.test(low)){
+ if(/circle/.test(low)&&/equation|center|centre|radius/.test(low)&&!/area|circumference/.test(low)){
    var cm=s.match(/\((-?\d+)\s*,\s*(-?\d+)\)/);var rm=low.match(/radius\s*(?:is|=)?\s*(\d+\.?\d*)/);
    if(cm&&rm){var h=Number(cm[1]),k=Number(cm[2]),rr=Number(rm[1]);
      var tx="(x "+(h>0?"− "+h:"+ "+Math.abs(h))+")²",ty="(y "+(k>0?"− "+k:"+ "+Math.abs(k))+")²";
@@ -4854,10 +4858,11 @@ function expansionDispatch(low,s){
  /* Law of sines & cosines */
  if(/law of sines|law of cosines/.test(low)){
    var la=low.match(/\ba\s*=\s*(\d+\.?\d*)/),lb=low.match(/\bb\s*=\s*(\d+\.?\d*)/),lA=low.match(/\bangle a\s*=\s*(\d+\.?\d*)|\ba\s*=\s*(\d+\.?\d*)\s*°/),lB=low.match(/\bangle b\s*=\s*(\d+\.?\d*)/),lC=low.match(/\bangle c\s*=\s*(\d+\.?\d*)|\bc\s*=\s*(\d+\.?\d*)\s*°/);
-   if(/cosines/.test(low)&&la&&lb&&lC){var av=Number(la[1]),bv2=Number(lb[1]),Cv=Number(lC[1]||lC[2]);var c2v=xpLawCosC2(av,bv2,Math.cos(Cv*Math.PI/180));
+   var capA=s.match(/\bA\s*=\s*(\d+\.?\d*)/),capB=s.match(/\bB\s*=\s*(\d+\.?\d*)/),capC=s.match(/\bC\s*=\s*(\d+\.?\d*)/);
+   if(/cosines/.test(low)&&la&&lb&&(lC||capC)){var av=Number(la[1]),bv2=Number(lb[1]),Cv=Number(lC?(lC[1]||lC[2]):capC[1]);var c2v=xpLawCosC2(av,bv2,Math.cos(Cv*Math.PI/180));
      botAnswer("🔭 Law of Cosines", ["c² = a² + b² − 2ab·cos C = "+(av*av)+" + "+(bv2*bv2)+" − "+(2*av*bv2)+" × cos "+Cv+"°.","cos "+Cv+"° ≈ "+Math.cos(Cv*Math.PI/180).toFixed(4)+", so c² ≈ "+c2v.toFixed(2)+"."],"c ≈ "+Math.sqrt(Math.max(c2v,0)).toFixed(2)+".","law-of-sines-cosines");}
-   else if(/sines/.test(low)&&la&&lB){var av2=Number(la[1]);var Am=low.match(/angle a\s*=\s*(\d+\.?\d*)/);var Bv=Number(lB[1]);
-     if(Am){var Av=Number(Am[1]);var bAns=av2*Math.sin(Bv*Math.PI/180)/Math.sin(Av*Math.PI/180);
+   else if(/sines/.test(low)&&la&&(lB||capB)){var av2=Number(la[1]);var Am=low.match(/angle a\s*=\s*(\d+\.?\d*)/);var Bv=Number(lB?lB[1]:capB[1]);
+     if(Am||capA){var Av=Number(Am?Am[1]:capA[1]);var bAns=av2*Math.sin(Bv*Math.PI/180)/Math.sin(Av*Math.PI/180);
        botAnswer("🔭 Law of Sines", ["b = a × sin B ÷ sin A = "+av2+" × sin "+Bv+"° ÷ sin "+Av+"°.","Honest check: with two sides and a non-included angle (SSA), a second triangle can sometimes fit — the ambiguous case. Here B is given directly, so this b is the one for angle B."],"b ≈ "+bAns.toFixed(2)+".","law-of-sines-cosines");}
      else{botAnswer("🔭 Law of Sines", ["The Law of Sines needs a side AND its opposite angle to start: a/sin A = b/sin B.","Tell me a, A and B — try ‘law of sines a = 10 angle A = 30 angle B = 45’."],"a/sin A = b/sin B = c/sin C.","law-of-sines-cosines");}}
    else{botAnswer("🔭 Law of Sines & Law of Cosines", ["No right angle? SOH-CAH-TOA cannot start — these two laws can.","Side + opposite angle known → Law of Sines. Two sides + the angle between them (or all three sides) → Law of Cosines: c² = a² + b² − 2ab·cos C.","Try ‘law of cosines a = 5 b = 7 angle C = 60’."],"Choose by what you know: opposite pair → Sines; included angle → Cosines.","law-of-sines-cosines");}
@@ -4961,7 +4966,7 @@ function expansionDispatch(low,s){
 }
 
 function batch1Dispatch(low,s){
-  var t=s.replace(/\s+/g,"").replace(/−/g,"-");
+  var t=s.replace(/\s+/g,"").replace(/−/g,"-").replace(/^solve/i,"");
   if(/domain|range/.test(low)&&solveDomainInput(low,s,t))return true;
   if(/log/.test(low)&&solveLogInput(low,s))return true;
   if(/what power of \d+/.test(low)&&solveLogInput(low,s))return true;
@@ -5232,7 +5237,13 @@ function runHelper(raw){
   if(m=s.match(/^(-?\d+(?:\.\d+)?)x\s*([+\-])\s*(\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?)$/)){solveEquation(parseFloat(m[1]),parseFloat(m[3]),parseFloat(m[4]),m[2]);return;}
   if(m=s.match(/^(-?\d+(?:\.\d+)?)x\s*=\s*(-?\d+(?:\.\d+)?)$/)){var a=parseFloat(m[1]),c=parseFloat(m[2]);botAnswer("Solving "+a+"x = "+c,["x is multiplied by "+a+" — undo it by dividing both sides by "+a+".",c+" ÷ "+a+" = <b>"+(c/a)+"</b>."],"Answer: x = "+(c/a),"first-equations");return;}
   if(m=s.match(/^x\s*([+\-])\s*(\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?)$/)){var b2=parseFloat(m[2]),c2=parseFloat(m[3]),x2=m[1]==="+"?c2-b2:c2+b2;botAnswer("Solving x "+m[1]+" "+b2+" = "+c2,["Undo the "+m[1]+" "+b2+" by doing the opposite to both sides.","x = "+x2+".","Check: "+x2+" "+m[1]+" "+b2+" = "+c2+". ✔"],"Answer: x = "+x2,"first-equations");return;}
-  if(m=s.match(/^(\d+(?:\.\d+)?)%\s*of\s*(\d+(?:\.\d+)?)$/i)){var p=parseFloat(m[1]),n=parseFloat(m[2]);botAnswer("Finding "+p+"% of "+n,[p+"% = "+p+" ÷ 100 = <b>"+(p/100)+"</b> as a decimal.","“Of” means multiply: "+(p/100)+" × "+n+".","Multiply: = <b>"+(p*n/100)+"</b>."],"Answer: "+p+"% of "+n+" = "+(p*n/100),"percents-number",[altPctCrossZeros(p,n),altPctBenchmark(p,n),altPctUnitary(p,n),altPctFraction(p,n)]);return;}
+  /* Bare-arithmetic branches below read sNum — the question with TRUE
+     thousands commas removed (a comma is stripped only when exactly three
+     digits follow it, so "(3, 4)" points and lists like "4, 8, 6" are
+     untouched), one leading question phrase removed, trailing "?" removed. */
+  var sNum=s.replace(/(\d),(?=\d{3}(?:\D|$))/g,"$1");
+  sNum=sNum.replace(/(\d),(?=\d{3}(?:\D|$))/g,"$1").replace(/^(?:what(?:'s| is)|solve|find|calculate|compute)\s+/i,"").replace(/\?+\s*$/,"").trim();
+  if(m=sNum.match(/^(\d+(?:\.\d+)?)%\s*of\s*(\d+(?:\.\d+)?)$/i)){var p=parseFloat(m[1]),n=parseFloat(m[2]);botAnswer("Finding "+p+"% of "+n,[p+"% = "+p+" ÷ 100 = <b>"+(p/100)+"</b> as a decimal.","“Of” means multiply: "+(p/100)+" × "+n+".","Multiply: = <b>"+(p*n/100)+"</b>."],"Answer: "+p+"% of "+n+" = "+(p*n/100),"percents-number",[altPctCrossZeros(p,n),altPctBenchmark(p,n),altPctUnitary(p,n),altPctFraction(p,n)]);return;}
   /* Square roots — the symbol forms (√144, sqrt(72), sqrt 72) AND the word
      forms students actually type: "square root of 72", "square root 72",
      "sqrt of 72", "root of 72", "what is the square root of 144", with
@@ -5242,19 +5253,22 @@ function runHelper(raw){
      (Prime Factorization / Estimation / Babylonian) as the symbol form. */
   var sqrtAsk=s.replace(/^(?:what(?:'s| is)|find|calculate|compute|evaluate|please)\s+/i,"").replace(/\?+\s*$/,"").trim();
   if((m=sqrtAsk.match(/^(?:the\s+)?(?:square\s+root|sqrt|root)(?:\s+of)?\s*\(?\s*([\d,]+(?:\.\d+)?)\s*\)?$/i))||(m=s.match(/^√\s*([\d,]+(?:\.\d+)?)$/))){solveSqrt(parseFloat(m[1].replace(/,/g,"")));return;}
-  if(m=s.match(/^(\d+)\s*(?:\/|÷)\s*(\d+)$/)){var dn=+m[1],dd2=+m[2],q=Math.floor(dn/dd2),r=dn%dd2;botAnswer("Dividing "+dn+" ÷ "+dd2,["How many whole groups of "+dd2+" fit in "+dn+"?",""+dd2+" × "+q+" = "+(dd2*q)+(r===0?" — exact fit, no remainder.":", with "+r+" left over, so the exact answer is "+(dn/dd2)+".")],"Answer: "+dn+" ÷ "+dd2+" = "+(dn/dd2),"long-division",[altDivChunks(dn,dd2),altDiv5(dn,dd2)]);return;}
-  if(m=s.match(/^(\d{1,4})\s*[x×\*]\s*(\d{1,4})$/)){var ma=parseInt(m[1],10),mb=parseInt(m[2],10);if(ma>=3&&mb>=3&&(ma>=10||mb>=10)){solveMult(ma,mb);return;}}
+  if(m=sNum.match(/^(\d+)\s*(?:\/|÷)\s*(\d+)$/)){var dn=+m[1],dd2=+m[2];if(dd2===0){botAnswer("Dividing "+dn+" ÷ 0",["How many whole groups of 0 fit in "+dn+"? That is what division asks.","But 0 × anything is 0 — no number of zero-groups ever adds up to "+dn+", so no answer exists.","Mathematicians call this <b>undefined</b>: division by zero is not 0 and not infinity — it simply has no answer."],"Answer: "+dn+" ÷ 0 is undefined","long-division");return;}var q=Math.floor(dn/dd2),r=dn%dd2;botAnswer("Dividing "+dn+" ÷ "+dd2,["How many whole groups of "+dd2+" fit in "+dn+"?",""+dd2+" × "+q+" = "+(dd2*q)+(r===0?" — exact fit, no remainder.":", with "+r+" left over, so the exact answer is "+(dn/dd2)+".")],"Answer: "+dn+" ÷ "+dd2+" = "+(dn/dd2),"long-division",[altDivChunks(dn,dd2),altDiv5(dn,dd2)]);return;}
+  if(m=sNum.match(/^(\d{1,4})\s*[x×\*]\s*(\d{1,4})$/)){var ma=parseInt(m[1],10),mb=parseInt(m[2],10);if(ma>=3&&mb>=3&&(ma>=10||mb>=10)){solveMult(ma,mb);return;}}
   /* General arithmetic with PEMDAS explanation */
-  if(/^[0-9+\-\s\*\/\^\(\)\.×÷√]+$/.test(s)&&/[+\-\*\/\^×÷]/.test(s)){
+  var pex=sNum.replace(/(\d)\s*x\s*(\d)/gi,"$1*$2");
+  if(/^[0-9+\-\s\*\/\^\(\)\.×÷√]+$/.test(pex)&&/[+\-\*\/\^×÷]/.test(pex)){
     try{
-      var expr=s.replace(/√\s*(\d+(?:\.\d+)?)/g,function(_,num){return "("+Math.sqrt(parseFloat(num))+")";});
+      var expr=pex.replace(/√\s*(\d+(?:\.\d+)?)/g,function(_,num){return "("+Math.sqrt(parseFloat(num))+")";});
       var val=evalExpr(expr);
-      var hasMul=/[*×]/.test(s)&&/[+\-]/.test(s.replace(/^\-/,""));
+      var hasMul=/[*×]/.test(pex)&&/[+\-]/.test(pex.replace(/^\-/,""));
       var steps=["Follow <b>PEMDAS</b>: Parentheses first, then Exponents, then Multiply/Divide (left to right), then Add/Subtract (left to right)."];
       if(hasMul)steps.push("That’s why in a problem like 3 + 4 × 2, the multiplication (4 × 2 = 8) happens <b>before</b> the addition.");
       steps.push("Working through <b>"+esc(s)+"</b> in that order gives the result below. Try the PEMDAS lesson for more practice like this.");
       botAnswer("Working out: "+s,steps,"Answer: "+s+" = "+val,"pemdas");return;
-    }catch(e){/* fall through */}
+    }catch(e){
+      if(e&&e.message==="div0"){botAnswer("Working out: "+s,["This one divides by zero — and division by zero has <b>no answer</b>: no number of zero-groups ever adds up to the amount being shared, so no result exists.","Mathematicians call it <b>undefined</b>. Change the 0 being divided by into any other number, and I will work it through step by step."],"Answer: undefined — division by zero","pemdas");return;}
+    }
   }
   botAnswer("Let’s set that one up together",
    ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17","<b>Percents:</b> 25% of 80","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","<b>Rounding & factors:</b> round 4,672 to the nearest hundred · GCF of 12 and 18 · LCM of 4 and 6","<b>Decimals & mixed numbers:</b> 3.5 + 1.25 · 2.4 x 3 · 7.5 / 3 · 7/4 as a mixed number · 2 1/3 as an improper fraction · 1/2 divided by 1/4","<b>Algebra family:</b> solve 2x + 3 = x + 9 · solve x + 4 &gt; 7 · -2x ≤ 8 · |x| = 5 · |x - 2| = 3 · x + y = 10, x - y = 2 · f(x) = 2x + 1, f(3)","<b>Powers, polynomials &amp; quadratics:</b> x^2 * x^3 · (x^2)^3 · x^-2 · write 4500000 in scientific notation · 3.2 x 10^-4 as a normal number · (2x + 3) + (x + 5) · (x + 2)(x + 3) · factor x^2 + 5x + 6 · factor 6x + 9 · solve x^2 + 5x + 6 = 0 · use the quadratic formula for x^2 - 3x - 4 = 0","<b>Geometry:</b> circumference of a circle radius 5 · area of a circle with diameter 10 · circle r=3 area · volume of a box 3 by 4 by 5 · surface area of a box 3 4 5 · volume of a cylinder radius 2 height 7 · triangle angles 50 and 60 find the third · similar triangles 3 4 and 6 find the missing side · scale factor 2, side 5 · distance between (1, 2) and (4, 6) · midpoint of (1, 2) and (5, 6) · point (2, 3) moves 3 right and 1 up","<b>Trigonometry:</b> sin if opposite 3 hypotenuse 5 · tan opposite 3 adjacent 4 · cos adjacent 4 hypotenuse 5 · angle 30 hypotenuse 10 find opposite · angle 40 adjacent 8 find hypotenuse · opposite 3 hypotenuse 5 find the angle","<b>Statistics &amp; probability:</b> mean of 4, 8, 6, 8, 10 · median of 3, 7, 5 · mode of 2, 2, 3, 5 · range of 4, 9, 1, 7 · probability of red if 3 red out of 10 marbles · probability of two heads","<b>Paychecks, loans &amp; scale:</b> 45 hours at $16 an hour with overtime · gross pay 760 minus 10% tax · borrow 2000 at 6% for 2 years · monthly payment on 2400 for 24 months · map scale 1 inch = 5 miles, 3 inches","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
@@ -5320,7 +5334,15 @@ function drillOpts(correct,wrongs){
   var all=[String(correct)],seen={};seen[String(correct)]=1;
   wrongs.forEach(function(w){var s=String(w);if(!seen[s]){seen[s]=1;all.push(s);}});
   if(all.length>3)all.length=3;
-  if(all.length<3)all.push("None of these");
+  if(all.length<3&&!seen["None of these"]){seen["None of these"]=1;all.push("None of these");}
+  while(all.length<3){
+    var cs2=String(correct),pad2=null,fm3=cs2.match(/^(-?\d+)\/(\d+)$/),nm3=Number(cs2);
+    if(fm3)pad2=(parseInt(fm3[1],10)+1)+"/"+fm3[2];
+    else if(cs2.trim()!==""&&isFinite(nm3))pad2=String(nm3+1);
+    if(pad2===null||seen[pad2])pad2="No other answer fits";
+    if(seen[pad2])break;
+    seen[pad2]=1;all.push(pad2);
+  }
   drillShuffle(all);
   return {opts:all,a:all.indexOf(String(correct))};
 }
@@ -5879,7 +5901,15 @@ function pqOpts(correct,wrongs){
   var all=[{t:String(correct),slip:""}],seen={};seen[String(correct)]=1;
   wrongs.forEach(function(w){var s=String(w[0]);if(!seen[s]){seen[s]=1;all.push({t:s,slip:w[1]||""});}});
   if(all.length>3)all.length=3;
-  while(all.length<3)all.push({t:"None of these",slip:""});
+  if(all.length<3&&!seen["None of these"]){seen["None of these"]=1;all.push({t:"None of these",slip:""});}
+  while(all.length<3){
+    var cs=String(correct),pad=null,fm2=cs.match(/^(-?\d+)\/(\d+)$/),nm2=Number(cs);
+    if(fm2)pad=(parseInt(fm2[1],10)+1)+"/"+fm2[2];
+    else if(cs.trim()!==""&&isFinite(nm2))pad=String(nm2+1);
+    if(pad===null||seen[pad])pad="No other answer fits";
+    if(seen[pad])break;
+    seen[pad]=1;all.push({t:pad,slip:""});
+  }
   drillShuffle(all);
   var opts=[],slips={},a=-1;
   all.forEach(function(o,i){opts.push(o.t);if(o.slip)slips[o.t]=o.slip;if(o.t===String(correct))a=i;});
@@ -6969,6 +6999,7 @@ function makeReveal(steps,mount){
 function renderSecondWay(L,container){
   if(!container)return;
   var sw=SW[L.id];if(!sw)return;
+  if(/^Show me another way\s*—\s*/.test(sw.title)){var swN={};for(var swk in sw)swN[swk]=sw[swk];swN.title=sw.title.replace(/^Show me another way\s*—\s*/,"");sw=swN;}
   var altBody="";
   if(sw.title==="Visual Method — Bar Model")altBody+='<p class="lq-sub"><b>Where this method comes from:</b> bar models were developed in Singapore\u2019s schools in the 1980s, as a drawing that leads students into algebra. What matters is the mathematics in the drawing — anyone, anywhere, can use it.</p>';
   altBody+='<p class="lq-sub">'+sw.intro+"</p>";
