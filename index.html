@@ -174,6 +174,23 @@ section{padding:40px 0}
 @media (prefers-color-scheme: dark){ .soon-badge{color:var(--mustard)} }
 @media(max-width:640px){ .curr-rows{grid-template-columns:1fr} }
 
+/* Subject tiles (2026-12-10) — one big symbol, one clean card per subject, our navy/teal/gold */
+.subj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.subj-tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px 14px 16px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);color:var(--ink);font-family:inherit;cursor:pointer;min-height:198px;box-shadow:var(--shadow)}
+.subj-tile:hover{border-color:var(--teal);background:var(--teal-soft)}
+.subj-glyph{width:120px;height:84px;display:grid;place-items:center}
+.subj-glyph svg{width:120px;height:84px;display:block}
+.gl-ink{stroke:var(--ink)} .gl-teal{stroke:var(--teal)} .gl-coral{stroke:var(--coral)} .gl-must{stroke:var(--mustard)}
+.gl-fink{fill:var(--ink)} .gl-fteal{fill:var(--teal)} .gl-fcoral{fill:var(--coral)} .gl-fmust{fill:var(--mustard)} .gl-fteals{fill:var(--teal-soft)}
+.subj-name{font-size:17.5px;font-weight:800;line-height:1.25}
+.subj-meta{font-size:13px;font-weight:600;color:var(--muted)}
+.subj-hero{display:flex;justify-content:center;margin-bottom:8px}
+.subj-hero .subj-glyph{width:168px;height:118px}
+.subj-hero .subj-glyph svg{width:168px;height:118px}
+.subj-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media (max-width:900px){ .subj-grid{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:420px){ .subj-grid{gap:10px} .subj-tile{min-height:0;padding:14px 8px 12px} .subj-glyph{width:96px;height:68px} .subj-glyph svg{width:96px;height:68px} .subj-name{font-size:15.5px} }
+
 /* Lesson cards */
 .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .fbtn{min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14.5px}
@@ -605,6 +622,13 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 
   <section>
     <div class="wrap">
+      <div class="sec-head"><div class="kicker">Browse by subject</div><h2>Every subject, one clean tile</h2><p>Tap a subject tile to step inside it — its topics in order, where to start, what you have finished, plus practice and games for that subject. One clear thing at a time, nothing crowded.</p></div>
+      <div class="subj-grid" id="homeSubjects"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
       <div class="sec-head"><div class="kicker">The Math Steps way</div><h2>Teach first. Practice second. Never guess.</h2></div>
       <div class="how-grid">
         <button class="how" type="button" data-nav="lessons"><div class="num">1</div><h3>Learn the idea</h3><p>Every lesson teaches first, in plain words, before any question is asked.</p><span class="how-go">Browse lessons →</span></button>
@@ -669,6 +693,23 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <div class="crumb"><button type="button" data-nav="home">🏠 Home</button> <span>›</span> <button type="button" data-levels="1">All levels</button> <span>›</span> <span id="levelCrumb">Level</span></div>
     <div class="page-head" style="padding-top:4px"><h1 id="levelTitle">Level</h1><p id="levelDesc"></p></div>
     <section style="padding-top:18px"><div class="path-banner" id="levelBanner"></div><div class="path-list" id="levelPath"></div><div style="height:30px"></div></section>
+  </div>
+</div>
+
+<!-- ================= SUBJECT PAGE — INSIDE ONE SUBJECT ================= -->
+<div class="view" id="view-subject">
+  <div class="wrap">
+    <div class="crumb"><button type="button" data-nav="home">🏠 Home</button> <span>›</span> <button type="button" data-nav="curriculum">Full Curriculum</button> <span>›</span> <span id="subjectCrumb">Subject</span></div>
+    <div class="page-head" style="padding-top:4px"><div class="subj-hero" id="subjectGlyph"></div><h1 id="subjectTitle">Subject</h1><p id="subjectDesc"></p></div>
+    <section style="padding-top:6px">
+      <div class="subj-actions">
+        <button class="btn btn-coral" type="button" id="subjectPracticeBtn">♾️ Practice this subject →</button>
+        <span id="subjectGames" style="display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center"></span>
+      </div>
+      <div class="path-banner" id="subjectBanner" style="margin-top:14px"></div>
+      <div class="path-list" id="subjectPath"></div>
+      <div style="height:30px"></div>
+    </section>
   </div>
 </div>
 
@@ -893,6 +934,9 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
   <div class="wrap">
     <div class="page-head"><div class="kicker">Full Curriculum</div><h1>Everything Math Steps teaches</h1><p>Everything Math Steps teaches, organised by subject — every topic taught step by step, and every topic on this page is live: tap any one to open its lesson. Each topic shows its level, its grade band, and whether it is Foundational, Intermediate or Advanced. The step-by-step level paths on the Home page work exactly as before.</p></div>
     <section style="padding-top:18px">
+<h2 style="font-size:24px;margin:0 0 4px">Tap a subject to step inside it</h2>
+<p style="color:var(--muted);margin:0 0 14px">Inside each subject: its topics in order as a guided path, practice questions from that subject only, and its games.</p>
+<div class="subj-grid" id="curriculumSubjects" style="margin-bottom:22px"></div>
 <div id="subjectGroups"></div>
 </section>
   </div>
@@ -1840,7 +1884,7 @@ function bigDispatch(low){
 
 
 /* ================= NAVIGATION / VIEWS ================= */
-var views=["home","lessons","levels","level","lesson","helper","practice","videos","notebook","about","lab","unlimited","progress","games","curriculum","formulas"];
+var views=["home","lessons","levels","level","subject","lesson","helper","practice","videos","notebook","about","lab","unlimited","progress","games","curriculum","formulas"];
 /* ===== Progress — saved automatically on this device only, under a versioned key.
    Nothing is sent anywhere; no account, no personal information is collected.
    If saved data is missing or corrupted, we start fresh — never crash. ===== */
@@ -2084,6 +2128,105 @@ function renderSubjects(){
   host.innerHTML=html;
 }
 renderSubjects();
+
+/* ================= SUBJECT TILES (2026-12-10) =================
+   Every subject as one professional tile: a big drawn symbol + the subject
+   name, in our own navy/teal/gold — crayon-precision geometry (exact
+   figures, soft round strokes, crisp type). Tapping a tile opens the
+   SUBJECT VIEW: that subject's topics in order as a guided path (the same
+   Start here / ✓ Finished / Your next step states as the level paths),
+   a "Practice this subject" button that scopes Unlimited Practice to the
+   subject's topics, and that subject's games. Nothing here replaces the
+   level paths or the curriculum lists — it is a new way in, not a move. */
+var SUBJECT_GLYPHS={
+"Numbers & Operations":'<svg viewBox="0 0 120 84" role="img" aria-label="The number 1,234 — digits grouped by a comma"><text x="60" y="55" text-anchor="middle" font-size="33" font-weight="800" class="gl-fink">1,234</text><rect x="32" y="66" width="56" height="5" rx="2.5" class="gl-fteal"/></svg>',
+"Fractions, Percents & Ratios":'<svg viewBox="0 0 120 84" role="img" aria-label="The fraction one half, and a percent sign"><text x="33" y="33" text-anchor="middle" font-size="25" font-weight="800" class="gl-fink">1</text><rect x="17" y="39" width="32" height="4.5" rx="2.25" class="gl-fteal"/><text x="33" y="73" text-anchor="middle" font-size="25" font-weight="800" class="gl-fink">2</text><text x="89" y="58" text-anchor="middle" font-size="36" font-weight="800" class="gl-fcoral">%</text></svg>',
+"Algebra Foundations":'<svg viewBox="0 0 120 84" role="img" aria-label="The equation x plus 5 equals 12"><text x="60" y="50" text-anchor="middle" font-size="23" font-weight="800" class="gl-fink">x + 5 = 12</text><rect x="26" y="60" width="68" height="5" rx="2.5" class="gl-fmust"/></svg>',
+"Advanced Algebra & Functions":'<svg viewBox="0 0 120 84" role="img" aria-label="f of x, and the circle equation x squared plus y squared equals 1"><text x="60" y="33" text-anchor="middle" font-size="24" font-weight="800" class="gl-fteal">f(x)</text><text x="60" y="66" text-anchor="middle" font-size="18" font-weight="800" class="gl-fink">x² + y² = 1</text></svg>',
+"Geometry":'<svg viewBox="0 0 120 84" role="img" aria-label="A right triangle with sides a, b and c and a true square corner"><polygon points="24,66 96,66 24,22" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round"/><path d="M24 54 H36 V66" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="52" y="36" font-size="14" font-weight="800" class="gl-fink">a</text><text x="56" y="80" font-size="14" font-weight="800" class="gl-fink">b</text><text x="8" y="48" font-size="14" font-weight="800" class="gl-fink">c</text></svg>',
+"Trigonometry":'<svg viewBox="0 0 120 84" role="img" aria-label="The unit circle with a radius drawn at a 40 degree angle"><line x1="14" y1="44" x2="106" y2="44" stroke="var(--ink)" stroke-width="1.8"/><line x1="56" y1="6" x2="56" y2="80" stroke="var(--ink)" stroke-width="1.8"/><circle cx="56" cy="44" r="27" fill="none" stroke="var(--teal)" stroke-width="3"/><line x1="56" y1="44" x2="77" y2="27" stroke="var(--coral)" stroke-width="3"/><path d="M67 44 A11 11 0 0 0 64.4 36.9" fill="none" stroke="var(--mustard)" stroke-width="2.5"/><circle cx="56" cy="44" r="2.6" class="gl-fink"/><text x="82" y="22" font-size="13" font-weight="800" class="gl-fcoral">1</text><text x="71" y="41" font-size="12" font-weight="800" class="gl-fink">θ</text></svg>',
+"Data & Probability":'<svg viewBox="0 0 120 84" role="img" aria-label="A bar chart and two overlapping circles"><line x1="6" y1="70" x2="56" y2="70" stroke="var(--ink)" stroke-width="2.5"/><rect x="11" y="46" width="9" height="24" rx="2" class="gl-fteal"/><rect x="24" y="32" width="9" height="38" rx="2" class="gl-fmust"/><rect x="37" y="54" width="9" height="16" rx="2" class="gl-fcoral"/><circle cx="79" cy="42" r="17" fill="var(--teal-soft)" fill-opacity="0.6" stroke="var(--ink)" stroke-width="2.5"/><circle cx="96" cy="42" r="17" fill="var(--teal-soft)" fill-opacity="0.6" stroke="var(--ink)" stroke-width="2.5"/></svg>',
+"Calculus Foundations":'<svg viewBox="0 0 120 84" role="img" aria-label="The integral sign: integral of dx"><text x="60" y="59" text-anchor="middle" font-size="37" font-weight="800" class="gl-fteal">∫ dx</text></svg>'
+};
+function subjectDoneCount(sub){var n=0;sub.topics.forEach(function(tp){if(topicDone(tp[0]))n++;});return n;}
+function subjectNextTopic(sub){for(var i=0;i<sub.topics.length;i++){var T=topicById(sub.topics[i][0]);if(T&&!topicDone(T.id))return T;}return null;}
+function subjectTileHTML(sub,idx){
+  var done=subjectDoneCount(sub);
+  return '<button type="button" class="subj-tile" data-subject="'+idx+'" aria-label="Open the subject '+esc(sub.name)+'"><span class="subj-glyph">'+SUBJECT_GLYPHS[sub.name]+'</span><span class="subj-name">'+esc(sub.name)+'</span><span class="subj-meta">'+sub.topics.length+" topics"+(done?" · ✓ "+done+" finished":" · tap to step inside")+'</span></button>';
+}
+function renderSubjectTiles(){
+  var h="";SUBJECTS.forEach(function(sub,i){h+=subjectTileHTML(sub,i);});
+  var a=document.getElementById("homeSubjects");if(a)a.innerHTML=h;
+  var b=document.getElementById("curriculumSubjects");if(b)b.innerHTML=h;
+}
+renderSubjectTiles();
+/* Games that belong to a subject (the two general games are added to every subject) */
+var SUBJECT_GAMES={
+ "Numbers & Operations":[["bnc","🔢 Big Number Challenge"]],
+ "Fractions, Percents & Ratios":[["fracmatch","½ Fraction Match"],["colorfrac","🎨 Color the Fraction"]]
+};
+var GAME_TARGETS={bnc:["games","bncCard"],fracmatch:["games","fracMatchCard"],sprint:["games","sprintCard"],target:["games","targetCard"],colorfrac:["lab","colorFracLab"]};
+function openGameLink(id){
+  var g=GAME_TARGETS[id];if(!g)return;
+  showView(g[0]);
+  var el=document.getElementById(g[1]);
+  if(el)setTimeout(function(){bringIntoView(el);},60);
+}
+var currentSubject=-1;
+function openSubject(idx){
+  var sub=SUBJECTS[idx];if(!sub)return;currentSubject=idx;
+  document.getElementById("subjectCrumb").textContent=sub.name;
+  document.getElementById("subjectGlyph").innerHTML='<span class="subj-glyph">'+SUBJECT_GLYPHS[sub.name]+"</span>";
+  document.getElementById("subjectTitle").textContent=sub.icon+" "+sub.name;
+  document.getElementById("subjectDesc").textContent=sub.blurb;
+  var done=subjectDoneCount(sub),next=subjectNextTopic(sub);
+  var banner=document.getElementById("subjectBanner");
+  if(!next){banner.innerHTML="<b>You finished every topic in this subject — well done! 🎉</b> Tap any topic below to revisit it, use <b>Practice this subject</b> to keep it fresh, or pick another subject from the tiles.";}
+  else if(done===0){banner.innerHTML="<b>New here? Start at the top.</b> This subject's topics are below, in order — tap <b>“"+esc(next.title)+"”</b>, marked <b>Start here</b>. One topic at a time; there is no rush and no timer.";}
+  else{banner.innerHTML="<b>You have finished "+done+" of "+sub.topics.length+" topics in this subject.</b> Your next step is highlighted below: <b>“"+esc(next.title)+"”</b>. Tap it to keep going — or tap any other topic to jump to it.";}
+  var list=document.getElementById("subjectPath");list.innerHTML="";
+  sub.topics.forEach(function(tp,i){
+    var T=topicById(tp[0]);if(!T)return;
+    var dn=topicDone(T.id),isNext=next&&T.id===next.id,isFirst=i===0;
+    var row=document.createElement("button");row.type="button";row.className="path-row"+(dn?" done":"")+(isNext?" next":"")+(isFirst&&!dn?" first":"");
+    row.setAttribute("data-topic",T.id);
+    var tag=dn?'<span class="p-tag">✓ Finished</span>':(isNext&&done>0?'<span class="p-tag">Your next step</span>':(isFirst?'<span class="p-tag">Start here →</span>':(isNext?'<span class="p-tag">Your next step</span>':"")));
+    row.innerHTML='<span class="p-num">'+(dn?"✓":(i+1))+'</span><span class="p-main">'+T.icon+" "+esc(T.title)+"<small>"+esc(T.level)+" · "+tp[1]+" · "+tp[2]+"</small></span>"+tag+'<span class="p-arr">→</span>';
+    list.appendChild(row);
+  });
+  document.getElementById("subjectPracticeBtn").onclick=function(){startSubjectPractice(idx);};
+  var gl=(SUBJECT_GAMES[sub.name]||[]).concat([["sprint","⚡ Number Sprint"],["target","🎯 Make the Target"]]);
+  var gh='<span style="font-weight:700;color:var(--muted);font-size:14.5px">Play:</span>';
+  gl.forEach(function(g){gh+='<button type="button" class="btn btn-ghost btn-sm" data-game-link="'+g[0]+'">'+g[1]+"</button>";});
+  document.getElementById("subjectGames").innerHTML=gh;
+  showView("subject");
+}
+/* "Practice this subject" — Unlimited Practice scoped to the subject's
+   topics. UP_SCOPE is read by pickTypeV2 (see the practice engine); when
+   it is null, practice is the usual all-subjects adaptive mix. The scope
+   is always visible in the practice view, with a one-tap way back. */
+var UP_SCOPE=null,UP_SCOPE_NAME="";
+function startSubjectPractice(idx){
+  var sub=SUBJECTS[idx];if(!sub)return;
+  UP_SCOPE=sub.topics.map(function(tp){return tp[0];});
+  UP_SCOPE_NAME=sub.name;
+  showView("unlimited");renderUpScope();newUP();
+}
+function clearSubjectPractice(){UP_SCOPE=null;UP_SCOPE_NAME="";renderUpScope();newUP();}
+function renderUpScope(){
+  var quiz=document.querySelector("#view-unlimited .quiz");if(!quiz)return;
+  var bar=document.getElementById("upScope");
+  if(!UP_SCOPE){if(bar&&bar.parentNode)bar.parentNode.removeChild(bar);return;}
+  if(!bar){bar=document.createElement("div");bar.id="upScope";bar.className="path-banner";bar.style.marginBottom="12px";quiz.parentNode.insertBefore(bar,quiz);}
+  bar.innerHTML="<b>Practising one subject:</b> "+esc(UP_SCOPE_NAME)+" — every question comes from this subject's topics. ";
+  var btn=document.createElement("button");btn.type="button";btn.className="btn btn-ghost btn-sm";btn.textContent="✕ Back to all-subjects practice";
+  btn.addEventListener("click",clearSubjectPractice);bar.appendChild(btn);
+}
+document.addEventListener("click",function(e){
+  var st=e.target.closest("[data-subject]");if(st){openSubject(parseInt(st.getAttribute("data-subject"),10));return;}
+  var gl2=e.target.closest("[data-game-link]");if(gl2){openGameLink(gl2.getAttribute("data-game-link"));return;}
+  var nv=e.target.closest("[data-nav]");if(nv&&(nv.getAttribute("data-nav")==="home"||nv.getAttribute("data-nav")==="curriculum")){renderSubjectTiles();}
+});
 
 /* ================= HOME LEVELS (tappable topics) ================= */
 var homeLevels=document.getElementById("homeLevels");
@@ -7767,6 +7910,15 @@ function topicWeightV2(t){
 }
 function topicMasteredV2(t){var e=MASTERY.m[t];return !!e&&e.a>=3&&(e.c/e.a)>=0.8;}
 function pickTypeV2(){
+  if(typeof UP_SCOPE!=="undefined"&&UP_SCOPE&&UP_SCOPE.length){
+    var scDefs=TYPE_DEFS.filter(function(d){return UP_SCOPE.indexOf(d[2])>-1;});
+    if(scDefs.length){
+      var sTot=0;scDefs.forEach(function(d){sTot+=topicWeightV2(d[2]);});
+      var sRoll=Math.random()*sTot,sPick=scDefs[scDefs.length-1];
+      for(var si2=0;si2<scDefs.length;si2++){sRoll-=topicWeightV2(scDefs[si2][2]);if(sRoll<=0){sPick=scDefs[si2];break;}}
+      return {type:sPick[0],topic:sPick[2],review:false};
+    }
+  }
   if(MASTERY.review.length&&Math.random()<0.25){
     for(var ri=0;ri<MASTERY.review.length;ri++){
       var rt=MASTERY.review[ri];
@@ -7858,7 +8010,7 @@ else if(type==="trigq"){var tb=[2,3,4,6][rnd(0,3)],ta2=[2,3,4,5][rnd(0,3)];ans=3
   else{var tot=rnd(30,90),sp=rnd(10,tot-10);q="Sam has $"+tot+" and spends $"+sp+" on books. How much is left?";ans=tot-sp;hint="This is subtraction: start amount minus what was spent.";why=tot+" − "+sp+" = "+ans+".";steps=["What do we know? Sam starts with $"+tot+" and spends $"+sp+" on books.","Spending makes the amount go DOWN — this is a subtraction.","Subtract: "+tot+" − "+sp+" = "+ans+".","Answer: $"+ans+" left."];}
   return {q:q,ans:ans,hint:hint,why:why,steps:steps,frac:false,topic:sel.topic,review:sel.review};
 }
-function newUP(){UP.cur=genQ();UP.answered=false;document.getElementById("upMeta").textContent="Level "+P.level+" · Adaptive — level moves with your accuracy, not your speed";document.getElementById("upScore").textContent=P.correct+" correct · Streak "+P.streak;document.getElementById("upQ").textContent=UP.cur.q;document.getElementById("upFb").textContent=UP.cur.review?"🔁 A quick review — you met this before. No pressure, just a friendly revisit: coming back to a topic is exactly how it sticks.":"";document.getElementById("upBody").innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="upInput" type="text" inputmode="text" placeholder="Your answer" style="flex:1;min-width:160px;min-height:52px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:17px;font-family:inherit;background:var(--bg);color:var(--ink)" aria-label="Your answer"><button class="btn btn-primary" id="upCheck" type="button">Check</button></div>';document.getElementById("upHint").style.display="";document.getElementById("upNext").style.display="none";document.getElementById("upCheck").addEventListener("click",checkUP);document.getElementById("upInput").addEventListener("keydown",function(e){if(e.key==="Enter")checkUP();});saveProgress();}
+function newUP(){UP.cur=genQ();UP.answered=false;document.getElementById("upMeta").textContent="Level "+P.level+" · Adaptive — level moves with your accuracy, not your speed";if(typeof UP_SCOPE!=="undefined"&&UP_SCOPE){document.getElementById("upMeta").textContent="📚 "+UP_SCOPE_NAME+" — practice this subject: questions cycle through its topics";}document.getElementById("upScore").textContent=P.correct+" correct · Streak "+P.streak;document.getElementById("upQ").textContent=UP.cur.q;document.getElementById("upFb").textContent=UP.cur.review?"🔁 A quick review — you met this before. No pressure, just a friendly revisit: coming back to a topic is exactly how it sticks.":"";document.getElementById("upBody").innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="upInput" type="text" inputmode="text" placeholder="Your answer" style="flex:1;min-width:160px;min-height:52px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:17px;font-family:inherit;background:var(--bg);color:var(--ink)" aria-label="Your answer"><button class="btn btn-primary" id="upCheck" type="button">Check</button></div>';document.getElementById("upHint").style.display="";document.getElementById("upNext").style.display="none";document.getElementById("upCheck").addEventListener("click",checkUP);document.getElementById("upInput").addEventListener("keydown",function(e){if(e.key==="Enter")checkUP();});saveProgress();}
 function checkUP(){if(!UP.cur||UP.answered)return;var raw=document.getElementById("upInput").value.trim();if(!raw)return;var ok;if(UP.cur.frac){ok=raw.replace(/\s/g,"")===String(UP.cur.ans);}else{ok=Math.abs(parseFloat(raw.replace("$",""))-UP.cur.ans)<0.011;}UP.answered=true;recordAnswer(ok,UP.cur.topic);var upFbEl=document.getElementById("upFb");upFbEl.textContent=ok?"✔ Correct! +10 XP — tap below to see every step behind it.":"Good try — tap below to walk through every step, then try the next one. Your level adjusts so practice stays at the right challenge.";attachSteps(upFbEl,(UP.cur.steps&&UP.cur.steps.length)?UP.cur.steps:splitWhy(UP.cur.why));document.getElementById("upScore").textContent=P.correct+" correct · Streak "+P.streak;document.getElementById("upNext").style.display="";document.getElementById("upHint").style.display="none";}
 document.getElementById("upStart").addEventListener("click",newUP);
 document.getElementById("upNext").addEventListener("click",newUP);
@@ -8113,7 +8265,11 @@ document.getElementById("runTests").addEventListener("click",function(){
 ["Domain: 1/(x − 5) breaks exactly at x = 5",!isFinite(1/(5-5))&&isFinite(1/(4-5))],
 ["Domain: √(x − 2) starts at x = 2",Math.sqrt(2-2)===0&&isNaN(Math.sqrt(1-2))],
 ["Range of x²: squares are never negative, and 0 is attained",(function(){for(var i=-5;i<=5;i++){if(i*i<0)return false;}return 0*0===0;})()],
-["Recommendations — the weakest topic is named first",(function(){var rows=weakestFirst({ratios:{a:4,c:1},"fractions-add":{a:5,c:5},algebra:{a:4,c:3}});return rows.length===3&&rows[0].topic==="ratios"&&rows[1].topic==="algebra"&&rows[2].topic==="fractions-add";})()]];
+["Recommendations — the weakest topic is named first",(function(){var rows=weakestFirst({ratios:{a:4,c:1},"fractions-add":{a:5,c:5},algebra:{a:4,c:3}});return rows.length===3&&rows[0].topic==="ratios"&&rows[1].topic==="algebra"&&rows[2].topic==="fractions-add";})()],
+["Subject Tiles — all 8 subjects carry a drawn glyph, and both tile grids (Home + Full Curriculum) render 8 tappable tiles",(function(){if(Object.keys(SUBJECT_GLYPHS).length!==8)return false;for(var i=0;i<SUBJECTS.length;i++){var g=SUBJECT_GLYPHS[SUBJECTS[i].name];if(!g||g.indexOf("<svg")!==0)return false;}var a=document.getElementById("homeSubjects"),b=document.getElementById("curriculumSubjects");if(!a||!b)return false;var ah=a.innerHTML,bh=b.innerHTML;if((ah.match(/data-subject=/g)||[]).length!==8||(bh.match(/data-subject=/g)||[]).length!==8)return false;return ah.indexOf('data-subject="0"')>-1&&ah.indexOf('data-subject="7"')>-1&&ah.indexOf("subj-tile")>-1&&bh.indexOf("subj-tile")>-1;})()],
+["Subject Tiles — the subject view exists, and each subject's next-step helper names one of its own topics (or none, when finished)",(function(){if(!document.getElementById("view-subject")||views.indexOf("subject")<0)return false;for(var i=0;i<SUBJECTS.length;i++){var nx=subjectNextTopic(SUBJECTS[i]);if(nx===null)continue;var ok=false;SUBJECTS[i].topics.forEach(function(tp){if(tp[0]===nx.id)ok=true;});if(!ok)return false;}return true;})()],
+["Subject Practice — scoped practice asks ONLY that subject's topics (40 draws on Calculus Foundations), then unscoped practice is untouched",(function(){var keep=UP_SCOPE;try{UP_SCOPE=["limits-idea","derivatives-idea","integrals-idea"];for(var i=0;i<40;i++){var q=genQ();if(UP_SCOPE.indexOf(q.topic)<0||q.review)return false;}}finally{UP_SCOPE=keep;}var q2=genQ();return !!q2&&typeof q2.q==="string"&&q2.q.length>0;})()],
+["Subject Practice — every one of the 8 subjects has practice questions to cycle (no empty subject)",(function(){for(var i=0;i<SUBJECTS.length;i++){var ids=SUBJECTS[i].topics.map(function(tp){return tp[0];});var has=TYPE_DEFS.some(function(d){return ids.indexOf(d[2])>-1;});if(!has)return false;}return true;})()]];
   var passed=tests.filter(function(t){return t[1];}).length;
   document.getElementById("testResults").innerHTML=tests.map(function(t){return '<div class="test-row"><span>'+t[0]+'</span><span class="'+(t[1]?"pass":"fail")+'">'+(t[1]?"PASS":"FAIL")+'</span></div>';}).join("")+'<p style="font-weight:800;margin-top:10px">'+passed+" / "+tests.length+" accuracy tests passed in your browser just now.</p>";
 });
