@@ -9,6 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="canonical" href="https://123mathsteps.com/">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFBF3">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111922">
@@ -66,6 +67,13 @@ button{font-family:inherit;cursor:pointer}
 
 /* ===== TOP BAR — slim, never covers the page ===== */
 .topbar{position:sticky;top:0;z-index:80;background:var(--bg);border-bottom:1px solid var(--line)}
+/* ===== HOME-SCREEN INVITATION — one quiet card, shown once, after the first badge ===== */
+.hs-card{display:flex;gap:14px;align-items:flex-start;background:var(--teal-soft);border:1.5px solid var(--teal);border-radius:var(--radius);padding:14px 18px;margin:14px 0 2px;box-shadow:var(--shadow)}
+.hs-card .hs-txt{flex:1;font-size:15.5px}
+.hs-card .hs-steps{color:var(--muted);font-size:14.5px;margin-top:4px}
+.hs-card .hs-btns{display:flex;gap:8px;align-items:center;flex:none}
+.hs-x{background:transparent;border:none;color:var(--muted);font-size:17px;min-width:44px;min-height:44px;border-radius:999px}
+.hs-x:hover{color:var(--ink)}
 .topbar-in{display:flex;align-items:center;gap:12px;height:62px}
 .burger{width:48px;height:48px;flex:0 0 48px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
 .burger span{display:block;width:22px;height:2.5px;border-radius:99px;background:var(--ink)}
@@ -568,6 +576,15 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 </aside>
 
 <main>
+<!-- ===== HOME-SCREEN INVITATION — hidden until the first badge is earned; shown once, ever ===== -->
+<div class="wrap" id="hsInvite" style="display:none">
+  <div class="hs-card">
+    <div class="hs-txt"><strong>🏠 You earned your first badge — keep Math Steps on your home screen.</strong> It opens like an app, with no address to type.
+      <div class="hs-steps">On <b>Android (Chrome)</b>: tap the ⋮ menu, then <b>Add to Home screen</b>. On <b>iPhone (Safari)</b>: tap the Share button, then <b>Add to Home Screen</b>.</div>
+    </div>
+    <div class="hs-btns"><button class="btn btn-ghost btn-sm" id="hsNotNow" type="button">Not now</button><button class="hs-x" id="hsClose" type="button" aria-label="Close this message">✕</button></div>
+  </div>
+</div>
 <!-- ================= HOME ================= -->
 <div class="view active" id="view-home">
   <div class="wrap hero">
@@ -1889,7 +1906,7 @@ var views=["home","lessons","levels","level","subject","lesson","helper","practi
    Nothing is sent anywhere; no account, no personal information is collected.
    If saved data is missing or corrupted, we start fresh — never crash. ===== */
 var PROGRESS_KEY="mathsteps_progress_v1";
-function freshProgress(){return {xp:0,correct:0,attempted:0,streak:0,best:0,level:1,recent:[],badges:{},voice:null,calcBig:false};}
+function freshProgress(){return {xp:0,correct:0,attempted:0,streak:0,best:0,level:1,recent:[],badges:{},voice:null,calcBig:false,hsInvite:false};}
 /* Per-topic mastery lives in the SAME saved object, under its own field, so
    progress saved by older versions loads untouched (mastery simply starts
    empty) and nothing a student has earned is ever lost in the upgrade. */
@@ -1924,6 +1941,7 @@ function loadProgress(){
     if(s.badges&&typeof s.badges==="object"){Object.keys(s.badges).forEach(function(k){if(s.badges[k]===true)p.badges[k]=true;});}
     if(typeof s.voice==="string"&&VOICE_IDS.indexOf(s.voice)>-1)p.voice=s.voice;
     if(s.calcBig===true)p.calcBig=true;
+    if(s.hsInvite===true)p.hsInvite=true;
     var up=(data.up&&data.up.cur&&typeof data.up.cur.q==="string"&&(typeof data.up.cur.ans==="number"||typeof data.up.cur.ans==="string"))?{cur:data.up.cur,answered:!!data.up.answered}:null;
     return {p:p,up:up,mastery:sanitizeMastery(data.mastery)};
   }catch(e){return {p:freshProgress(),up:null};}
@@ -2004,8 +2022,30 @@ function updateProgress(){
   var enc=document.getElementById("encourage");if(enc)enc.textContent=P.correct===0?"Start with any lesson or the Lab. Small steps count.":P.streak>=3?"You're on fire — "+P.streak+" correct in a row. Keep going!":"Nice work. Mistakes here are just steps — every try earns XP.";
   renderBadges(document.getElementById("badgeRow"));renderBadges(document.getElementById("badgeRow2"));
   renderNextStep();
+  maybeShowHsInvite();
   saveProgress();
 }
+/* ===== Home-screen invitation — shown ONCE, right after the first badge.
+   Every badge in the app is awarded through paths that end in updateProgress()
+   (recordAnswer for answers, the Lab handlers for the Explorer badge), so this
+   check rides the real award flow: the first time any badge exists and the
+   invitation has never been shown, the card appears and P.hsInvite is set in
+   the same save — it can never appear again, dismissed or not. The card sits
+   in the normal page flow under the top bar: it never overlays a lesson, and
+   it has no animation, so reduced-motion students see it simply appear. ===== */
+function maybeShowHsInvite(){
+  try{
+    if(P.hsInvite)return;
+    var earned=Object.keys(P.badges).some(function(k){return P.badges[k];});
+    if(!earned)return;
+    P.hsInvite=true;
+    var card=document.getElementById("hsInvite");
+    if(card)card.style.display="";
+  }catch(e){}
+}
+function dismissHsInvite(){var card=document.getElementById("hsInvite");if(card)card.style.display="none";}
+document.getElementById("hsNotNow").addEventListener("click",dismissHsInvite);
+document.getElementById("hsClose").addEventListener("click",dismissHsInvite);
 /* ================= THE ALGORITHM — mastery, adaptive choice, spaced return =================
    Every answer a student gives (lesson check, practice question, game play)
    is recorded against its topic, on this device only. Unlimited Practice
