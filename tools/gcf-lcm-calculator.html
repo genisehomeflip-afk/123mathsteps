@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCF &amp; LCM Calculator — With Steps Shown Free | Math Steps</title>
+<meta name="description" content="Free GCF and LCM calculator that shows every step: prime factorization of each number, the shared primes for the greatest common factor, every prime for the least common multiple, and a check that GCF × LCM = the two numbers multiplied. Teachers can embed it free.">
+<link rel="canonical" href="https://123mathsteps.com/tools/gcf-lcm-calculator.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#111922">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Steps">
+<meta property="og:title" content="GCF &amp; LCM Calculator — With Steps Shown Free | Math Steps">
+<meta property="og:description" content="Find the greatest common factor and least common multiple — and see every step of the prime factorization working, free.">
+<meta property="og:url" content="https://123mathsteps.com/tools/gcf-lcm-calculator.html">
+<meta property="og:image" content="https://123mathsteps.com/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://123mathsteps.com/"},
+{"@type":"ListItem","position":2,"name":"Learn","item":"https://123mathsteps.com/learn/"},
+{"@type":"ListItem","position":3,"name":"GCF & LCM Calculator","item":"https://123mathsteps.com/tools/gcf-lcm-calculator.html"}
+]}
+</script>
+<style>
+:root{--bg:#111922;--surface:#1B2836;--surface2:#22344A;--ink:#F2EDE3;--muted:#B9C4CE;--line:#33465C;--teal:#3EC6AE;--teal-btn:#0E7C6B;--mustard:#F2C14E;--coral:#FF8A6B}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.2}
+a{color:var(--teal)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+header.site{border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:8px}
+header.site .wrap{padding-bottom:0;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-family:Georgia,serif;font-size:24px}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;background:var(--teal-btn);color:#fff;font-size:26px;font-family:Georgia,serif}
+nav.crumbs{font-size:14px;color:var(--muted);margin:18px 0 6px}
+nav.crumbs a{color:var(--muted)}
+h1{font-size:36px;margin:8px 0 12px}
+h2{font-size:27px;margin:36px 0 10px}
+.lede{color:var(--muted);font-size:19px}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;margin:22px 0}
+.calcrow{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:700;color:var(--muted)}
+.field input{width:130px;height:52px;font-size:22px;text-align:center;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)}
+.btn{background:var(--teal-btn);color:#fff;border:none;font-weight:700;font-size:17px;padding:14px 26px;border-radius:999px;min-height:52px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#0a5e51}
+.qline{font-size:20px;margin:0 0 16px}
+.steps{margin-top:18px}
+.steps .st{background:var(--surface2);border-radius:12px;padding:12px 18px;margin:0 0 10px}
+.result{font-size:22px;background:#173D36;border:2px solid var(--teal-btn);border-radius:14px;padding:16px 20px;margin-top:14px}
+.err{color:var(--coral);font-weight:700;margin-top:12px}
+textarea{width:100%;min-height:92px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-family:ui-monospace,Menlo,monospace;font-size:13.5px;padding:12px}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:22px 0;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><span class="badge">Σ</span> Math Steps</a>
+</div></header>
+<div class="wrap">
+<nav class="crumbs"><a href="/">Home</a> › <a href="/learn/">Learn</a> › GCF &amp; LCM Calculator</nav>
+<h1>GCF &amp; LCM Calculator — With Steps</h1>
+<p class="lede">Most calculators only give the answer. This one shows <strong>every step of the working</strong> — each number broken into its prime factors, the shared primes that make the GCF, and every prime that builds the LCM — the same steps we teach in our lessons. Free, no sign-up.</p>
+
+<div class="calc">
+<p class="qline" id="qline">Find the GCF and LCM of 12 and 18</p>
+<div class="calcrow">
+  <div class="field"><label for="n1">First number</label><input id="n1" type="number" value="12" step="1"></div>
+  <div class="field"><label for="n2">Second number</label><input id="n2" type="number" value="18" step="1"></div>
+  <div class="field"><label for="n3">Third number (optional)</label><input id="n3" type="number" step="1" placeholder="—"></div>
+  <button class="btn" id="go" type="button">Show the steps →</button>
+</div>
+<div id="err" class="err" role="alert"></div>
+<div id="out" class="steps" aria-live="polite"></div>
+</div>
+
+<h2>How the steps work</h2>
+<p><strong>Prime factorization first.</strong> Every whole number bigger than 1 is built from prime numbers multiplied together. The calculator breaks each of your numbers down, one small division at a time, until only primes are left — 12 becomes 2 × 2 × 3, written as 2² × 3.</p>
+<p><strong>The GCF (greatest common factor)</strong> is the biggest number that divides evenly into all of your numbers. From the factorizations, it uses only the primes that appear in <em>every</em> number, and takes each one the <em>fewer</em> number of times it appears — because a shared factor cannot use a prime more times than the number that has it least. If the numbers share no prime at all, the GCF is honestly 1.</p>
+<p><strong>The LCM (least common multiple)</strong> is the smallest number that all of your numbers divide into. It takes <em>every</em> prime that appears anywhere, each one the <em>greatest</em> number of times it appears — the LCM has to contain each number whole, so it needs every prime at full strength.</p>
+<p><strong>The check.</strong> For two numbers there is a beautiful check: GCF × LCM always equals the two numbers multiplied together. The calculator shows it, so you can see the two answers confirm each other.</p>
+<p><strong>What about 1?</strong> The number 1 has no prime factors, so GCF(1, any number) = 1 and LCM(1, any number) = that number itself. The calculator handles 1 honestly, exactly that way.</p>
+
+<h3>Worked examples</h3>
+<p><strong>12 and 18:</strong> 12 = 2² × 3 and 18 = 2 × 3². Shared primes at their weakest: 2 × 3, so <strong>GCF = 6</strong>. Every prime at its strongest: 2² × 3², so <strong>LCM = 36</strong>. Check: 6 × 36 = 216 = 12 × 18 ✓. <strong>7 and 13:</strong> both prime, sharing nothing, so <strong>GCF = 1</strong> and <strong>LCM = 91</strong>. <strong>1 and 9:</strong> <strong>GCF = 1</strong>, <strong>LCM = 9</strong>. Try each one above and watch the calculator produce exactly these steps.</p>
+<p>New to factors? Learn it first, step by step, in the free Math Steps app: the <a href="/">Prime Numbers, Factors, GCF &amp; LCM lesson</a> (open the app, then Numbers &amp; Operations), or browse <a href="/learn/">all the lesson topics</a>.</p>
+
+<h2>Teachers: embed this calculator free</h2>
+<p>You are welcome to put this calculator on your class page or school site — free, no account, no permission needed. Copy this code:</p>
+<textarea id="embed" readonly>&lt;iframe src="https://123mathsteps.com/tools/gcf-lcm-calculator.html" width="100%" height="560" style="border:1px solid #ccc;border-radius:12px" title="GCF and LCM Calculator with Steps — Math Steps" loading="lazy"&gt;&lt;/iframe&gt;</textarea>
+<p><button class="btn" id="copy" type="button">Copy the embed code</button></p>
+
+<footer class="site">
+<p>Math Steps — math, one step at a time. Free step-by-step math help for kids, teens and adults at <a href="/">123MathSteps.com</a>. No account, nothing collected, nothing shared. More: <a href="/learn/">all topics</a> · <a href="/tools/fraction-calculator.html">fraction calculator</a> · <a href="/tools/percent-calculator.html">percent calculator</a> · <a href="/tools/quadratic-formula-calculator.html">quadratic formula calculator</a>.</p>
+</footer>
+</div>
+
+<script>
+// GCF & LCM calculator logic — pure functions, verified math, step-by-step working.
+function smallestPrimeFactor(n) {
+  for (var i = 2; i * i <= n; i++) { if (n % i === 0) return i; }
+  return n;
+}
+// Break n (>= 2) into primes. Returns the division chain and the prime->count map.
+function factorize(n) {
+  var factors = {}, chain = [], cur = n;
+  while (cur > 1) {
+    var p = smallestPrimeFactor(cur);
+    chain.push([cur, p, cur / p]);
+    factors[p] = (factors[p] || 0) + 1;
+    cur = cur / p;
+  }
+  return { factors: factors, chain: chain };
+}
+function primePow(p, e) { return e === 1 ? String(p) : p + '<sup>' + e + '</sup>'; }
+function factorStr(factors) {
+  var primes = Object.keys(factors).map(Number).sort(function (x, y) { return x - y; });
+  if (!primes.length) return '';
+  return primes.map(function (p) { return primePow(p, factors[p]); }).join(' × ');
+}
+function powVal(p, e) { var v = 1; for (var i = 0; i < e; i++) v *= p; return v; }
+function productOf(factors) {
+  var v = 1;
+  Object.keys(factors).forEach(function (p) { v *= powVal(Number(p), factors[p]); });
+  return v;
+}
+// Narrate one number's factorization.
+function factorStep(n, fz) {
+  if (n === 1) return '<strong>1</strong> is special: it has no prime factors at all — it is the empty product. That is why 1 behaves the way it does in the steps below.';
+  if (fz.chain.length === 1) return '<strong>' + n + '</strong> cannot be broken down — it is a prime number itself. So ' + n + ' = ' + n + '.';
+  var parts = fz.chain.map(function (step, i) {
+    if (step[2] === 1) return 'and ' + step[1] + ' is prime';
+    return (i === 0 ? '' : 'then ') + step[0] + ' = ' + step[1] + ' × ' + step[2];
+  });
+  return 'Break down <strong>' + n + '</strong>: ' + parts.join(', ') + '. So ' + n + ' = ' + factorStr(fz.factors) + '.';
+}
+// Main solver. nums: array of 2 or 3 positive integers (already validated).
+function calcGcfLcm(nums) {
+  var steps = [];
+  var fzs = nums.map(function (n) { return n === 1 ? { factors: {}, chain: [] } : factorize(n); });
+  nums.forEach(function (n, i) { steps.push(factorStep(n, fzs[i])); });
+
+  var allPrimes = {};
+  fzs.forEach(function (fz) { Object.keys(fz.factors).forEach(function (p) { allPrimes[p] = true; }); });
+  var primes = Object.keys(allPrimes).map(Number).sort(function (x, y) { return x - y; });
+
+  var gcfF = {}, lcmF = {};
+  primes.forEach(function (p) {
+    var counts = fzs.map(function (fz) { return fz.factors[p] || 0; });
+    var mn = Math.min.apply(null, counts), mx = Math.max.apply(null, counts);
+    if (mn > 0) gcfF[p] = mn;
+    if (mx > 0) lcmF[p] = mx;
+  });
+  var gcf = productOf(gcfF), lcm = productOf(lcmF);
+  var list = nums.join(', ');
+
+  if (Object.keys(gcfF).length) {
+    var gParts = Object.keys(gcfF).map(Number).sort(function (x, y) { return x - y; }).map(function (p) { return primePow(p, gcfF[p]); }).join(' × ');
+    var gVals = Object.keys(gcfF).map(Number).sort(function (x, y) { return x - y; }).map(function (p) { return powVal(p, gcfF[p]); }).join(' × ');
+    steps.push('<strong>GCF</strong> — take only the primes that appear in <em>every</em> number, each the <em>fewer</em> number of times it appears anywhere: ' + gParts + '. Multiply them: ' + gVals + ' = <strong>' + gcf + '</strong>. So ' + gcf + ' is the greatest factor that divides evenly into ' + (nums.length === 2 ? 'both' : 'all') + ' of ' + list + '.');
+  } else {
+    steps.push('<strong>GCF</strong> — the numbers share <em>no</em> prime factor at all, so no number bigger than 1 divides evenly into ' + (nums.length === 2 ? 'both' : 'all') + ' of them. The greatest common factor is honestly <strong>1</strong>. (Numbers like this are sometimes called "relatively prime" — they are strangers, sharing nothing.)');
+  }
+
+  var lParts = Object.keys(lcmF).map(Number).sort(function (x, y) { return x - y; }).map(function (p) { return primePow(p, lcmF[p]); }).join(' × ');
+  var lVals = Object.keys(lcmF).map(Number).sort(function (x, y) { return x - y; }).map(function (p) { return powVal(p, lcmF[p]); }).join(' × ');
+  if (Object.keys(lcmF).length) {
+    steps.push('<strong>LCM</strong> — take <em>every</em> prime that appears anywhere, each the <em>greatest</em> number of times it appears anywhere (the LCM must contain each of your numbers whole): ' + lParts + '. Multiply them: ' + lVals + ' = <strong>' + lcm + '</strong>. So ' + lcm + ' is the smallest number that ' + list + ' all divide into evenly.');
+  } else {
+    steps.push('<strong>LCM</strong> — all the numbers are 1, and every number is a multiple of 1, the smallest being <strong>1</strong> itself.');
+  }
+
+  if (nums.length === 2) {
+    steps.push('<strong>Check</strong> — for two numbers, GCF × LCM always equals the two numbers multiplied together: ' + gcf + ' × ' + lcm + ' = ' + (gcf * lcm) + ', and ' + nums[0] + ' × ' + nums[1] + ' = ' + (nums[0] * nums[1]) + (gcf * lcm === nums[0] * nums[1] ? ' ✓ — they match, so the two answers confirm each other.' : ''));
+  }
+
+  return { steps: steps, gcf: gcf, lcm: lcm, gcfFactors: gcfF, lcmFactors: lcmF,
+    answer: 'GCF(' + list + ') = ' + gcf + ' &nbsp;·&nbsp; LCM(' + list + ') = ' + lcm };
+}
+if (typeof module !== 'undefined') module.exports = { calcGcfLcm: calcGcfLcm, factorize: factorize };
+
+function readNum(id) {
+  var raw = document.getElementById(id).value;
+  if (raw === '') return { blank: true };
+  var v = Number(raw);
+  if (!isFinite(v)) return { bad: 'nan' };
+  if (Math.floor(v) !== v) return { bad: 'decimal' };
+  if (v === 0) return { bad: 'zero' };
+  if (v < 0) return { bad: 'negative' };
+  if (v > 1000000) return { bad: 'big' };
+  return { value: v };
+}
+function run() {
+  var err = document.getElementById('err'), out = document.getElementById('out');
+  err.textContent = ''; out.innerHTML = '';
+  var r1 = readNum('n1'), r2 = readNum('n2'), r3 = readNum('n3');
+  var badMsgs = {
+    nan: 'Please enter whole numbers — the boxes need numbers, not letters or symbols.',
+    decimal: 'Please use whole numbers, with no decimal point — GCF and LCM are about whole numbers.',
+    zero: '0 does not work here: every number divides 0, so there is no "greatest" shared factor for 0. Please use numbers from 1 upwards.',
+    negative: 'Please use positive numbers, from 1 upwards — GCF and LCM are taught with counting numbers.',
+    big: 'That number is bigger than this calculator can factor step by step — please keep each number at or below 1,000,000.'
+  };
+  var rs = [r1, r2, r3];
+  for (var i = 0; i < rs.length; i++) {
+    if (rs[i].bad) { err.textContent = badMsgs[rs[i].bad]; return; }
+    if (rs[i].blank && i < 2) { err.textContent = 'Please enter a whole number in the first two boxes — the third box is the only one that can stay empty.'; return; }
+  }
+  var nums = [r1.value, r2.value];
+  if (!r3.blank) nums.push(r3.value);
+  document.getElementById('qline').textContent = 'Find the GCF and LCM of ' + nums.join(', ');
+  var r = calcGcfLcm(nums);
+  var html = '';
+  r.steps.forEach(function (s, i) { html += '<div class="st"><strong>Step ' + (i + 1) + '.</strong> ' + s + '</div>'; });
+  html += '<div class="result"><strong>Answer:</strong> ' + r.answer + '</div>';
+  out.innerHTML = html;
+}
+document.getElementById('go').addEventListener('click', run);
+document.getElementById('copy').addEventListener('click', function () {
+  var t = document.getElementById('embed'); t.select();
+  if (navigator.clipboard) navigator.clipboard.writeText(t.value);
+  this.textContent = 'Copied ✓';
+});
+run();
+</script>
+</body>
+</html>
