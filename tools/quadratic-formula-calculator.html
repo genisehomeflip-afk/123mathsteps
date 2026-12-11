@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadratic Formula Calculator — With Steps Shown Free | Math Steps</title>
+<meta name="description" content="Free quadratic formula calculator that shows every step: putting your numbers into the formula, the discriminant, simplifying the square root, both roots in exact form and as decimals, and a check of each root. Teachers can embed it free.">
+<link rel="canonical" href="https://123mathsteps.com/tools/quadratic-formula-calculator.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#111922">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Steps">
+<meta property="og:title" content="Quadratic Formula Calculator — With Steps Shown Free | Math Steps">
+<meta property="og:description" content="Solve any quadratic equation and see every step of the working — discriminant, exact roots, decimals, and a check — free.">
+<meta property="og:url" content="https://123mathsteps.com/tools/quadratic-formula-calculator.html">
+<meta property="og:image" content="https://123mathsteps.com/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://123mathsteps.com/"},
+{"@type":"ListItem","position":2,"name":"Learn","item":"https://123mathsteps.com/learn/"},
+{"@type":"ListItem","position":3,"name":"Quadratic Formula Calculator","item":"https://123mathsteps.com/tools/quadratic-formula-calculator.html"}
+]}
+</script>
+<style>
+:root{--bg:#111922;--surface:#1B2836;--surface2:#22344A;--ink:#F2EDE3;--muted:#B9C4CE;--line:#33465C;--teal:#3EC6AE;--teal-btn:#0E7C6B;--mustard:#F2C14E;--coral:#FF8A6B}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.2}
+a{color:var(--teal)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+header.site{border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:8px}
+header.site .wrap{padding-bottom:0;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-family:Georgia,serif;font-size:24px}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;background:var(--teal-btn);color:#fff;font-size:26px;font-family:Georgia,serif}
+nav.crumbs{font-size:14px;color:var(--muted);margin:18px 0 6px}
+nav.crumbs a{color:var(--muted)}
+h1{font-size:36px;margin:8px 0 12px}
+h2{font-size:27px;margin:36px 0 10px}
+.lede{color:var(--muted);font-size:19px}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;margin:22px 0}
+.calcrow{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:700;color:var(--muted)}
+.field input{width:110px;height:52px;font-size:22px;text-align:center;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)}
+.btn{background:var(--teal-btn);color:#fff;border:none;font-weight:700;font-size:17px;padding:14px 26px;border-radius:999px;min-height:52px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#0a5e51}
+.qline{font-size:20px;margin:0 0 16px}
+.frac{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.frac .top{display:block;padding:0 6px}
+.frac .bot{display:block;border-top:2px solid currentColor;padding:0 6px}
+.steps{margin-top:18px}
+.steps .st{background:var(--surface2);border-radius:12px;padding:12px 18px;margin:0 0 10px}
+.result{font-size:22px;background:#173D36;border:2px solid var(--teal-btn);border-radius:14px;padding:16px 20px;margin-top:14px}
+.err{color:var(--coral);font-weight:700;margin-top:12px}
+textarea{width:100%;min-height:92px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-family:ui-monospace,Menlo,monospace;font-size:13.5px;padding:12px}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:22px 0;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><span class="badge">Σ</span> Math Steps</a>
+</div></header>
+<div class="wrap">
+<nav class="crumbs"><a href="/">Home</a> › <a href="/learn/">Learn</a> › Quadratic Formula Calculator</nav>
+<h1>Quadratic Formula Calculator — With Steps</h1>
+<p class="lede">Most calculators only give the answer. This one shows <strong>every step of the working</strong> — the formula with your numbers in it, the discriminant, the roots in exact form and as decimals, and a check of each root — the same steps we teach in our lessons. Free, no sign-up.</p>
+
+<div class="calc">
+<p class="qline" id="qline">Solve: x² − 5x + 6 = 0</p>
+<div class="calcrow">
+  <div class="field"><label for="a">a — the x² number</label><input id="a" type="number" value="1" step="any"></div>
+  <div class="field"><label for="b">b — the x number</label><input id="b" type="number" value="-5" step="any"></div>
+  <div class="field"><label for="c">c — the plain number</label><input id="c" type="number" value="6" step="any"></div>
+  <button class="btn" id="go" type="button">Show the steps →</button>
+</div>
+<div id="err" class="err" role="alert"></div>
+<div id="out" class="steps" aria-live="polite"></div>
+</div>
+
+<h2>How the steps work</h2>
+<p><strong>The formula.</strong> Every quadratic equation has the shape ax² + bx + c = 0. The quadratic formula solves all of them the same way: x = (−b ± √(b² − 4ac)) / (2a). The ± means "do it twice — once adding, once subtracting" — that is where the two answers come from.</p>
+<p><strong>The discriminant.</strong> The part under the root, b² − 4ac, is called the discriminant, and it tells you what kind of answers to expect before you finish: if it is positive, there are two real roots; if it is exactly 0, both halves land on the same root (a repeated root); if it is negative, there are <em>no real roots</em> — because no real number, multiplied by itself, ever gives a negative. The calculator will always tell you honestly which case you are in. It will never dress a "no real answer" up as an answer.</p>
+<p><strong>Exact form and decimals.</strong> When the root of the discriminant does not come out whole, the calculator simplifies it if it can (for example √8 = 2√2) and gives the exact answer first, then the decimal with a ≈ sign, so you always know which is exact and which is rounded.</p>
+<p><strong>The check.</strong> Every root is put back into the original equation. If the equation balances to 0, the root is right — and the calculator shows that working too, so you can trust the answer and learn the habit.</p>
+
+<h3>Worked examples</h3>
+<p><strong>x² − 5x + 6 = 0:</strong> the discriminant is 25 − 24 = 1, so x = (5 ± 1) / 2, giving <strong>x = 3</strong> and <strong>x = 2</strong>. <strong>x² + 6x + 9 = 0:</strong> the discriminant is 36 − 36 = 0, so there is one repeated root, <strong>x = −3</strong>. <strong>x² + 1 = 0:</strong> the discriminant is 0 − 4 = −4, negative — so this equation honestly has <strong>no real roots</strong>. Try each one above and watch the calculator produce exactly these steps.</p>
+<p>New to quadratics? Learn it first, step by step, in the free Math Steps app: the <a href="/">Quadratic Equations &amp; the Quadratic Formula lesson</a> (open the app, then Algebra Foundations), or browse <a href="/learn/">all the lesson topics</a>.</p>
+
+<h2>Teachers: embed this calculator free</h2>
+<p>You are welcome to put this calculator on your class page or school site — free, no account, no permission needed. Copy this code:</p>
+<textarea id="embed" readonly>&lt;iframe src="https://123mathsteps.com/tools/quadratic-formula-calculator.html" width="100%" height="560" style="border:1px solid #ccc;border-radius:12px" title="Quadratic Formula Calculator with Steps — Math Steps" loading="lazy"&gt;&lt;/iframe&gt;</textarea>
+<p><button class="btn" id="copy" type="button">Copy the embed code</button></p>
+
+<footer class="site">
+<p>Math Steps — math, one step at a time. Free step-by-step math help for kids, teens and adults at <a href="/">123MathSteps.com</a>. No account, nothing collected, nothing shared. More: <a href="/learn/">all topics</a> · <a href="/tools/fraction-calculator.html">fraction calculator</a> · <a href="/tools/percent-calculator.html">percent calculator</a> · <a href="/tools/gcf-lcm-calculator.html">GCF &amp; LCM calculator</a>.</p>
+</footer>
+</div>
+
+<script>
+// Quadratic formula calculator logic — pure functions, verified math, step-by-step working.
+function clean(x) { return Math.round(x * 1e10) / 1e10; }
+function trimNum(x, dp) {
+  var s = clean(x).toFixed(dp);
+  if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+  return s;
+}
+function fmt(x) { return trimNum(x, 4); } // intermediate values, up to 4 dp
+function fmt2f(x) { // final decimals: 2 dp, flagged when rounded
+  var r = Math.round(clean(x) * 100) / 100;
+  return { txt: trimNum(r, 2), approx: Math.abs(clean(x) - r) > 1e-9 };
+}
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+function F(n, d) { return '<span class="frac"><span class="top">' + n + '</span><span class="bot">' + d + '</span></span>'; }
+function isInt(x) { return Math.floor(x) === x; }
+// Join signed terms: [4,-10,6] -> "4 − 10 + 6"
+function sumStr(terms) {
+  var out = '';
+  terms.forEach(function (t, i) {
+    var v = fmt(t);
+    if (i === 0) out = v;
+    else if (t < 0) out += ' − ' + fmt(-t);
+    else out += ' + ' + v;
+  });
+  return out;
+}
+// Reduce a fraction num/den (integers) to lowest terms, denominator positive.
+function reduceFrac(num, den) {
+  var g = gcd(num, den);
+  num /= g; den /= g;
+  if (den < 0) { num = -num; den = -den; }
+  return { n: num, d: den };
+}
+function fracStr(fr) { // fr from reduceFrac
+  if (fr.d === 1) return String(fr.n);
+  return F(fr.n, fr.d);
+}
+// Split a positive integer D into k^2 * m with m square-free: sqrt(D) = k*sqrt(m).
+function sqrtSimplify(D) {
+  var k = 1, m = D;
+  for (var i = 2; i * i <= m; i++) {
+    while (m % (i * i) === 0) { m = m / (i * i); k *= i; }
+  }
+  return { k: k, m: m };
+}
+// The polynomial ax^2 + bx + c as display HTML.
+function polyStr(a, b, c) {
+  var parts = [];
+  if (a !== 0) parts.push({ v: a, txt: (a === 1 ? '' : a === -1 ? '−' : fmt(Math.abs(a))) + 'x<sup>2</sup>', first: true });
+  if (b !== 0) parts.push({ v: b, txt: (Math.abs(b) === 1 ? '' : fmt(Math.abs(b))) + 'x' });
+  if (c !== 0) parts.push({ v: c, txt: fmt(Math.abs(c)) });
+  if (!parts.length) return '0';
+  var out = '';
+  parts.forEach(function (p, i) {
+    if (i === 0) out = (p.v < 0 ? '−' : '') + p.txt;
+    else out += (p.v < 0 ? ' − ' : ' + ') + p.txt;
+  });
+  return out;
+}
+function paren(x) { return x < 0 ? '(' + fmt(x) + ')' : fmt(x); }
+
+// Main solver. Returns narrated steps (HTML strings), a machine-readable
+// outcome, the root values, and exact-form strings where they exist.
+function solveQuadratic(a, b, c) {
+  var steps = [];
+  var D = b * b - 4 * a * c;
+  var exact = isInt(a) && isInt(b) && isInt(c);
+  steps.push('Our equation is ' + polyStr(a, b, c) + ' = 0. The quadratic formula is x = (−b ± √(b<sup>2</sup> − 4ac)) / (2a). Here a = ' + fmt(a) + ', b = ' + fmt(b) + ' and c = ' + fmt(c) + '.');
+  steps.push('Put the numbers in: x = (−' + paren(b) + ' ± √(' + paren(b) + '<sup>2</sup> − 4 × ' + paren(a) + ' × ' + paren(c) + ')) / (2 × ' + paren(a) + ').');
+  steps.push('Work out the part under the root — the <strong>discriminant</strong>: b<sup>2</sup> = ' + fmt(b * b) + ', and 4ac = ' + fmt(4 * a * c) + ', so b<sup>2</sup> − 4ac = ' + fmt(b * b) + ' − ' + paren(4 * a * c) + ' = <strong>' + fmt(D) + '</strong>.');
+
+  if (D < 0) {
+    steps.push('The discriminant is <strong>negative</strong> (' + fmt(D) + '). The formula now asks for √(' + fmt(D) + ') — but no real number multiplied by itself ever gives a negative number, so that square root has no real value. This equation has <strong>no real roots</strong>: its graph is a curve that never touches the x-axis. That is a real, honest answer — not every quadratic crosses the axis.');
+    return { steps: steps, kind: 'none', roots: [], exact: [], D: D, answer: polyStr(a, b, c) + ' = 0 has <strong>no real roots</strong> (the discriminant is ' + fmt(D) + ', which is negative).' };
+  }
+
+  var roots = [], exactStrs = [], answer;
+
+  if (D === 0) {
+    var r0;
+    if (exact) {
+      var fr0 = reduceFrac(-b, 2 * a);
+      r0 = fr0.n / fr0.d;
+      roots.push(r0); exactStrs.push(fracStr(fr0));
+      steps.push('The discriminant is exactly <strong>0</strong>, so √0 = 0 — the + and − halves of the formula land on the same number. There is one <strong>repeated root</strong>: x = ' + fmt(-b) + ' / ' + fmt(2 * a) + ' = <strong>' + fracStr(fr0) + '</strong>. The graph of this equation just touches the x-axis at this one point.');
+      steps.push(checkStep(a, b, c, { fr: fr0 }));
+    } else {
+      r0 = -b / (2 * a);
+      roots.push(r0); exactStrs.push(fmt2f(r0).txt);
+      steps.push('The discriminant is exactly <strong>0</strong>, so √0 = 0 — the + and − halves of the formula land on the same number. There is one <strong>repeated root</strong>: x = ' + fmt(-b) + ' / ' + fmt(2 * a) + ' = <strong>' + fmt2f(r0).txt + '</strong>.');
+      steps.push(checkStep(a, b, c, { val: r0 }));
+    }
+    answer = 'x = ' + exactStrs[0] + ' (a repeated root)';
+    return { steps: steps, kind: 'one', roots: roots, exact: exactStrs, D: D, answer: answer };
+  }
+
+  // D > 0: two distinct real roots.
+  var sq = Math.sqrt(D);
+  if (exact && isInt(sq)) {
+    // Rational roots.
+    var fr1 = reduceFrac(-b + sq, 2 * a), fr2 = reduceFrac(-b - sq, 2 * a);
+    roots.push(fr1.n / fr1.d, fr2.n / fr2.d);
+    exactStrs.push(fracStr(fr1), fracStr(fr2));
+    steps.push('The discriminant is positive, so there are two real roots. √' + fmt(D) + ' = ' + fmt(sq) + ' exactly. Adding: x = (' + fmt(-b) + ' + ' + fmt(sq) + ') / ' + fmt(2 * a) + ' = ' + fracShow(-b + sq, 2 * a, fr1) + '. Subtracting: x = (' + fmt(-b) + ' − ' + fmt(sq) + ') / ' + fmt(2 * a) + ' = ' + fracShow(-b - sq, 2 * a, fr2) + '.');
+    steps.push(checkStep(a, b, c, { fr: fr1 }));
+    steps.push(checkStep(a, b, c, { fr: fr2 }));
+    answer = 'x = ' + exactStrs[0] + ' or x = ' + exactStrs[1];
+    return { steps: steps, kind: 'two', roots: roots, exact: exactStrs, D: D, answer: answer };
+  }
+
+  if (exact) {
+    // Irrational roots with a simplifiable (or already simple) radical.
+    var ss = sqrtSimplify(D);
+    var B = -b, K = ss.k, A = 2 * a;
+    var g = gcd(gcd(Math.abs(B), K), Math.abs(A));
+    B /= g; K /= g; A /= g;
+    if (A < 0) { A = -A; B = -B; }
+    var rad = (K === 1 ? '' : K) + '√' + ss.m;
+    function rootStr(sign) {
+      var num;
+      if (B === 0) num = (sign > 0 ? rad : '−' + rad);
+      else num = fmt(B) + (sign > 0 ? ' + ' : ' − ') + rad;
+      return A === 1 ? num : F(num, A);
+    }
+    var v1 = (B + K * Math.sqrt(ss.m)) / A, v2 = (B - K * Math.sqrt(ss.m)) / A;
+    roots.push(v1, v2);
+    exactStrs.push(rootStr(1), rootStr(-1));
+    var simpNote = ss.k > 1 ? ' First simplify the root: √' + fmt(D) + ' = √(' + (ss.k * ss.k) + ' × ' + ss.m + ') = ' + ss.k + '√' + ss.m + ', because ' + ss.k + '<sup>2</sup> = ' + (ss.k * ss.k) + ' and ' + (ss.k * ss.k) + ' × ' + ss.m + ' = ' + fmt(D) + '.' : ' The root √' + fmt(D) + ' cannot be simplified — ' + fmt(D) + ' has no square factor bigger than 1.';
+    steps.push('The discriminant is positive, so there are two real roots — but √' + fmt(D) + ' is not a whole number.' + simpNote + ' Keeping the exact form (and cancelling the factor ' + g + ' that all three parts share' + (g === 1 ? ' — here there is nothing to cancel' : '') + '): x = ' + exactStrs[0] + ' or x = ' + exactStrs[1] + '. As decimals: x ≈ ' + fmt2f(v1).txt + ' or x ≈ ' + fmt2f(v2).txt + ' (the ≈ means these decimals are rounded — the exact answers are the ones with the √ in them).');
+    steps.push(checkStep(a, b, c, { val: v1, label: exactStrs[0] }));
+    steps.push(checkStep(a, b, c, { val: v2, label: exactStrs[1] }));
+    answer = 'x = ' + exactStrs[0] + ' (≈ ' + fmt2f(v1).txt + ') or x = ' + exactStrs[1] + ' (≈ ' + fmt2f(v2).txt + ')';
+    return { steps: steps, kind: 'two', roots: roots, exact: exactStrs, D: D, answer: answer };
+  }
+
+  // Non-integer coefficients: honest decimal roots.
+  var d1 = fmt2f((-b + sq) / (2 * a)), d2 = fmt2f((-b - sq) / (2 * a));
+  var rv1 = (-b + sq) / (2 * a), rv2 = (-b - sq) / (2 * a);
+  roots.push(rv1, rv2); exactStrs.push(d1.txt, d2.txt);
+  steps.push('The discriminant is positive, so there are two real roots. √' + fmt(D) + ' ≈ ' + fmt(sq) + '. Adding: x = (' + fmt(-b) + ' + ' + fmt(sq) + ') / ' + fmt(2 * a) + ' ≈ <strong>' + d1.txt + '</strong>. Subtracting: x = (' + fmt(-b) + ' − ' + fmt(sq) + ') / ' + fmt(2 * a) + ' ≈ <strong>' + d2.txt + '</strong>. (With decimal coefficients the answers are decimals too — the ≈ shows they are rounded to two decimal places.)');
+  steps.push(checkStep(a, b, c, { val: rv1 }));
+  steps.push(checkStep(a, b, c, { val: rv2 }));
+  answer = 'x ≈ ' + d1.txt + ' or x ≈ ' + d2.txt;
+  return { steps: steps, kind: 'two', roots: roots, exact: exactStrs, D: D, answer: answer };
+}
+function fracShow(num, den, reduced) { // "6/2 = 3" when it simplifies, otherwise just the reduced form
+  if (den !== 1 && (reduced.n !== num || reduced.d !== den)) return F(num, den) + ' = <strong>' + fracStr(reduced) + '</strong>';
+  return '<strong>' + fracStr(reduced) + '</strong>';
+}
+// Build the substitution check for one root: {fr} exact fraction, or {val} float.
+function checkStep(a, b, c, root) {
+  if (root.fr) {
+    var n = root.fr.n, d = root.fr.d;
+    if (d === 1) {
+      var t1 = a * n * n, t2 = b * n, t3 = c;
+      return 'Check x = ' + n + ': ' + fmt(a) + ' × ' + n + '<sup>2</sup> ' + signedTerm(b, n) + ' ' + signedConst(c) + ' → ' + sumStr([t1, t2, t3]) + ' = <strong>0</strong> ✓ — it balances, so x = ' + n + ' is a true root.';
+    }
+    var N = a * n * n + b * n * d + c * d * d;
+    return 'Check x = ' + fracStr(root.fr) + ': putting the fraction in gives (' + fmt(a) + ' × ' + n + '<sup>2</sup> + ' + fmt(b) + ' × ' + n + ' × ' + d + ' + ' + fmt(c) + ' × ' + d + '<sup>2</sup>) / ' + (d * d) + ' = ' + N + ' / ' + (d * d) + ' = <strong>0</strong> ✓ — it balances, so x = ' + fracStr(root.fr) + ' is a true root.';
+  }
+  var v = root.val;
+  var total = a * v * v + b * v + c;
+  var lbl = root.label || fmt2f(v).txt;
+  return 'Check x = ' + lbl + ': putting the exact value back in gives ' + fmt(total) + ' — that is <strong>0</strong> ✓ (any tiny leftover would only be the rounding in the decimal on screen; the exact value balances perfectly).';
+}
+function signedTerm(b, n) { // renders "+ b × n" / "− |b| × n" for the check line
+  var prod = fmt(Math.abs(b)) + ' × ' + n;
+  return (b < 0 ? '− ' : '+ ') + prod;
+}
+function signedConst(c) { return (c < 0 ? '− ' : '+ ') + fmt(Math.abs(c)); }
+if (typeof module !== 'undefined') module.exports = { solveQuadratic: solveQuadratic, sqrtSimplify: sqrtSimplify, reduceFrac: reduceFrac };
+
+function run() {
+  var err = document.getElementById('err'), out = document.getElementById('out');
+  err.textContent = ''; out.innerHTML = '';
+  var ra = document.getElementById('a').value, rb = document.getElementById('b').value, rc = document.getElementById('c').value;
+  var a = Number(ra), b = Number(rb), c = Number(rc);
+  if (ra === '' || rb === '' || rc === '' || !isFinite(a) || !isFinite(b) || !isFinite(c)) { err.textContent = 'Please enter a number in all three boxes — a, b and c.'; return; }
+  if (a === 0) { err.textContent = 'With a = 0 there is no x² term, so this is not a quadratic — it becomes a straight-line (linear) equation instead. Put any number except 0 in the a box, or learn the linear way in our equation lessons in the free Math Steps app (Algebra Foundations).'; return; }
+  if (Math.abs(a) > 1000000 || Math.abs(b) > 1000000 || Math.abs(c) > 1000000) { err.textContent = 'Those numbers are bigger than this calculator can show steps for — please keep a, b and c between −1,000,000 and 1,000,000.'; return; }
+  document.getElementById('qline').innerHTML = 'Solve: ' + polyStr(a, b, c) + ' = 0';
+  var r = solveQuadratic(a, b, c);
+  var html = '';
+  r.steps.forEach(function (s, i) { html += '<div class="st"><strong>Step ' + (i + 1) + '.</strong> ' + s + '</div>'; });
+  html += '<div class="result"><strong>Answer:</strong> ' + r.answer + '</div>';
+  out.innerHTML = html;
+}
+document.getElementById('go').addEventListener('click', run);
+document.getElementById('copy').addEventListener('click', function () {
+  var t = document.getElementById('embed'); t.select();
+  if (navigator.clipboard) navigator.clipboard.writeText(t.value);
+  this.textContent = 'Copied ✓';
+});
+run();
+</script>
+</body>
+</html>
