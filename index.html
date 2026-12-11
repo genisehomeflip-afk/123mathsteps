@@ -229,8 +229,8 @@ ol.steps li b{color:var(--teal-dark)}
 .struggle-box{background:var(--mustard-soft);border:1.5px solid var(--mustard);border-radius:14px;padding:14px 16px;margin-top:16px;font-size:16.5px}
 .life-extra{margin-top:10px;font-size:16px;background:var(--surface2);border-radius:12px;padding:12px 14px}
 .life-extra p{margin:6px 0}
-.listen-btn,.bn-listen-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--teal);background:var(--teal-soft);color:var(--ink);font-weight:800;font-size:14.5px;font-family:inherit;cursor:pointer;vertical-align:middle;margin:4px 2px}
-.listen-btn:active,.bn-listen-btn:active{transform:scale(.97)}
+.rec-listen-btn,.bn-listen-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--teal);background:var(--teal-soft);color:var(--ink);font-weight:800;font-size:14.5px;font-family:inherit;cursor:pointer;vertical-align:middle;margin:4px 2px}
+.rec-listen-btn:active,.bn-listen-btn:active{transform:scale(.97)}
 .bn-words-panel{background:var(--teal-soft);border:1.5px solid var(--teal);border-radius:14px;padding:14px 16px;margin:10px 0;font-size:16.5px;line-height:1.6}
 .bn-reader{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
 .bn-reader h3{margin:0 0 4px;font-size:21px}
@@ -785,7 +785,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 <input type="range" id="bigSlider" min="0" max="3" step="1" value="1" aria-label="Size: thousand, million, billion, trillion">
 <div class="big-read" id="bigDigits" style="word-break:break-word">1,000,000</div>
 <div style="text-align:center;font-size:17px" id="bigWords"><b>one million</b> · 6 zeros</div>
-<div style="text-align:center;margin:10px 0"><button class="listen-btn" id="bigListen" type="button">🔊 Listen — hear it said</button></div>
+<div style="text-align:center;margin:10px 0"><button class="bn-listen-btn" id="bigListen" type="button">🔊 Listen — hear it said</button></div>
 <div class="bn-reader"><h3>🔢 Big Number Reader</h3><p>Type any big number — the site will write it in words and say it out loud in our own recorded voice.</p><div class="bn-reader-row"><input type="text" class="bn-reader-input" inputmode="numeric" placeholder="Type a number — e.g. 3,214,000,000" aria-label="Type a big number"><button type="button" class="bn-reader-btn">Write it &amp; say it →</button></div><div class="bn-reader-result" role="status" aria-live="polite"></div></div>
 <div class="drill-ctl" role="group" aria-label="Counting system" style="justify-content:center"><span class="ctl-label">System:</span><button class="pill-btn on" id="bigSysW" type="button">Standard Counting (groups of 3)</button><button class="pill-btn" id="bigSysA" type="button">Ten-Thousand Counting (groups of 4)</button></div>
 <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
@@ -992,7 +992,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <section style="padding-top:14px">
       <div class="about"><h2>Built by a learner, for learners</h2><p>Math Steps was created by <b>Genise B</b> — a learner who knows exactly how it feels when math moves too fast and nobody slows down to explain. She built the help she wished she had: a patient teacher that shows every step, never makes you feel behind, and believes that with the right steps, <b>everyone</b> can learn math — at any age, at any level.</p></div>
       <div style="height:24px"></div>
-      <div class="about"><h2>🔊 Voice &amp; listening</h2><p>Every Listen button on Math Steps speaks with your device's own free speech — no account, nothing to pay, and the written words are always on screen too. You can choose the voice it sounds like:</p><div class="voice-row" style="margin:10px 0"><button type="button" class="voice-pill" aria-label="Choose the reading voice">🔊 Voice: <span class="vp-name">Female Teacher</span> <span class="vp-caret">▾</span></button></div><p>Some lessons — Big Numbers is the first — are recorded in our own voices, the same on every device, and in those lessons the Listen buttons play our recordings instead of your device's voice; more recorded lessons are on the way.</p><p style="margin:0">Tap the pill to hear all six voices and pick yours. Your choice is saved on this device and used everywhere — lessons, practice and the Helper. The same small pill sits at the top of every lesson, so you can change voices the moment you start listening.</p></div>
+      <div class="about"><h2>🔊 Voice &amp; listening</h2><p>Every lesson on Math Steps is recorded in our own voices — the Female Teacher and the Male Teacher — so every student hears the same calm, human teachers on every device, never a robot voice from the device itself. Every Listen button plays a real recording, and the words being read are always on screen too.</p><div class="voice-row" style="margin:10px 0"><button type="button" class="voice-pill" aria-label="Choose the reading voice">🔊 Voice: <span class="vp-name">Female Teacher</span> <span class="vp-caret">▾</span></button></div><p>Tap the pill to pick your teacher. The Female Teacher and the Male Teacher are recorded; the other voices honestly say “Not recorded yet” — we will never fake a voice with your device’s robot speech. If you pick a voice that is not recorded yet, lessons play the Female Teacher recording, and the lesson tells you so.</p><p style="margin:0">Questions made fresh for you — in the Helper and in practice — are new every time, so they cannot be recorded in advance. Rather than read those in a robot voice, those screens simply show you the words; every lesson behind them is fully recorded. Your voice choice is saved on this device only.</p></div>
       <div style="height:24px"></div>
       <h2 style="font-size:30px;margin-bottom:14px">Questions people ask</h2>
       <details><summary>Who is Math Steps for?</summary><p>Children in elementary school, middle and high school students, and adults — especially adults returning to school who need to refresh math for a college placement test.</p></details>
@@ -1409,6 +1409,8 @@ function playVoicePreview(id){
   var src=VOICE_PREVIEWS[id];if(!src)return;
   try{if("speechSynthesis" in window)window.speechSynthesis.cancel();}catch(e){}
   try{if(typeof bnStopChunks==="function")bnStopChunks();}catch(e){}
+  try{if(typeof recHalt==="function")recHalt();}catch(e){}
+  try{if(typeof bnHalt==="function")bnHalt();if(typeof bnRender==="function"&&document.getElementById("bnPlayer"))bnRender();}catch(e){}
   if(voicePreviewAudio){try{voicePreviewAudio.pause();voicePreviewAudio.currentTime=0;}catch(e){}voicePreviewAudio=null;}
   var a=new Audio(src);voicePreviewAudio=a;
   var pr=null;try{pr=a.play();}catch(e){}
@@ -1416,30 +1418,12 @@ function playVoicePreview(id){
 }
 function voiceById(id){for(var i=0;i<VOICES.length;i++)if(VOICES[i].id===id)return VOICES[i];return VOICES[0];}
 function currentVoiceId(){return (typeof P!=="undefined"&&P&&VOICE_IDS.indexOf(P.voice)>-1)?P.voice:"female";}
-var DEVICE_VOICES=[];
-function refreshDeviceVoices(){try{if("speechSynthesis" in window){var vs=window.speechSynthesis.getVoices();if(vs&&vs.length)DEVICE_VOICES=vs;}}catch(e){}}
-function matchDeviceVoice(v){
-  var en=DEVICE_VOICES.filter(function(x){return /^en([-_]|$)/i.test(x.lang||"");});
-  var pool=en.length?en:DEVICE_VOICES;
-  for(var k=0;k<v.keys.length;k++){for(var i=0;i<pool.length;i++){var nm=(pool[i].name||"").toLowerCase();if(v.id==="male"&&nm.indexOf("female")>-1)continue;if(nm.indexOf(v.keys[k])>-1)return pool[i];}}
-  return null;
-}
-function speakText(text,voiceOverride){
-  try{
-    if(!("speechSynthesis" in window))return false;
-    window.speechSynthesis.cancel();
-    refreshDeviceVoices();
-    var v=voiceById(voiceOverride||currentVoiceId());
-    var u=new SpeechSynthesisUtterance(text);
-    var mv=matchDeviceVoice(v);
-    if(mv)u.voice=mv;
-    u.pitch=v.pitch;u.rate=v.rate;u.lang="en-US";
-    window.speechSynthesis.speak(u);
-    return true;
-  }catch(e){return false;}
-}
-if(typeof window!=="undefined"&&"speechSynthesis" in window){refreshDeviceVoices();try{window.speechSynthesis.onvoiceschanged=refreshDeviceVoices;}catch(e){}}
-var VOICE_SAMPLE="Let's take it one step at a time. Three quarters means three parts out of four equal parts — and you can do this.";
+/* There is deliberately NO device-speech (speechSynthesis) reader anywhere
+   on this site. Genise's rule: our voice is our own recorded voice (Kokoro
+   af_bella / am_michael) or an honest "Not recorded yet" — never the
+   device's robot voice standing in for ours. Lesson Listen buttons play
+   recordings; dynamic text that cannot be pre-recorded (Helper answers,
+   fresh practice questions) has no Listen button at all. */
 function setVoice(id){
   if(VOICE_IDS.indexOf(id)<0||typeof P==="undefined"||!P)return;
   P.voice=id;saveProgress();updateVoiceUI();renderVoiceRows();
@@ -1452,13 +1436,12 @@ function updateVoiceUI(){
 }
 function renderVoiceRows(){
   var box=document.getElementById("voiceRows");if(!box)return;
-  refreshDeviceVoices();
   var cur=currentVoiceId();
   box.innerHTML="";
   VOICES.forEach(function(v){
     var row=document.createElement("div");row.className="voice-opt"+(v.id===cur?" on":"");
     var main=document.createElement("button");main.type="button";main.className="voice-opt-main";main.setAttribute("data-voice-pick",v.id);
-    var descText=VOICE_PREVIEWS[v.id]?v.desc:(v.desc+" — recorded voice coming; lessons currently read in the Female Teacher recording or your device voice.");
+    var descText=VOICE_PREVIEWS[v.id]?v.desc:(v.desc+" — not recorded yet; every lesson plays in the Female Teacher recording.");
     main.innerHTML="<b>"+v.name+(v.id===cur?' <span class="voice-check">✓ in use</span>':"")+"</b><span>"+descText+"</span>";
     var prev=document.createElement("button");prev.type="button";prev.className="btn btn-ghost btn-sm";
     if(VOICE_PREVIEWS[v.id]){prev.setAttribute("data-voice-preview",v.id);prev.textContent="▶ Hear it";}
@@ -1483,15 +1466,14 @@ if(typeof document!=="undefined"){
   var vsc=document.getElementById("voiceSheetClose");if(vsc)vsc.addEventListener("click",closeVoiceSheet);
   var vsh=document.getElementById("voiceSheet");if(vsh)vsh.addEventListener("click",function(e){if(e.target===this)closeVoiceSheet();});
 }
-if(typeof document!=="undefined")document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest(".listen-btn"):null;if(b)speakText(b.getAttribute("data-say")||"");});
 /* ================= BIG NUMBERS — RECORDED NUMBER-CHUNK VOICE =================
    Our own recorded voice (Kokoro, af_bella) saying ANY whole number: one
    short clip per word lives in audio/chunks/<word>.mp3 (zero…nineteen,
    twenty…ninety, hundred, thousand, million, billion, trillion). The
    sequencer stitches the clips for exactly the words numberToWords()
    returns, so what a student hears can never disagree with the words on
-   screen. Buttons using it carry class "bn-listen-btn" (never
-   "listen-btn"), so the device-speech handler never fires for them. */
+   screen. Buttons using it carry class "bn-listen-btn" and speak only
+   these recorded clips. */
 var BN_READER_HTML='<div class="bn-reader"><h3>🔢 Big Number Reader</h3><p>Type any big number — the site will write it in words and say it out loud in our own recorded voice.</p><div class="bn-reader-row"><input type="text" class="bn-reader-input" inputmode="numeric" placeholder="Type a number — e.g. 3,214,000,000" aria-label="Type a big number"><button type="button" class="bn-reader-btn">Write it &amp; say it →</button></div><div class="bn-reader-result" role="status" aria-live="polite"></div></div>';
 var bnChunkSeq=0,bnChunkAudio=null,bnChunkTimer=null;
 function bnStopChunks(){
@@ -1572,8 +1554,8 @@ if(typeof document!=="undefined"){
    chooses the recording: Female Teacher -> the bella files, Male Teacher ->
    the michael files. Any other persona has no recording yet, so the player
    uses the Female Teacher recording and says so honestly on screen — and in
-   this lesson's voice pill. If a recording cannot load, that scene is read
-   by the device's own speech instead: the button never goes dead. The small
+   this lesson's voice pill. If a recording cannot load, the player shows
+   a note and the words stay on screen — never the device's robot voice. The small
    🔊 Listen buttons inside the lesson steps now speak single numbers with
    the recorded chunk voice (audio/chunks/), never the device voice.
    The scene texts below are the recorded scripts themselves (n1–n10). */
@@ -1628,6 +1610,7 @@ function bnHalt(){
 function bnStop(){bnHalt();}
 function bnPlayCurrent(){
   bnStopChunks();
+  if(typeof recHalt==="function")recHalt();
   var i=bnState.scene;bnState.mode="audio";
   var a=bnAudio();
   try{a.pause();}catch(e){}
@@ -1637,25 +1620,13 @@ function bnPlayCurrent(){
   if(p&&typeof p.catch==="function")p.catch(function(){if(bnState.playing&&bnState.mode==="audio"&&bnState.scene===i&&(a.error||a.readyState===0))bnFallbackSpeak(i);});
 }
 function bnFallbackSpeak(i){
-  if(bnState.mode==="speech")return;
-  bnState.mode="speech";
-  var E=bnEls(),hasSpeech=("speechSynthesis" in window);
-  if(E.fb){E.fb.style.display="";E.fb.textContent=hasSpeech?"That recording could not load just now, so your device's own voice will read this part instead — the same words, and they are on screen above too.":"That recording could not load just now — the words for this part are on screen above, so you can read along here.";}
-  if(!hasSpeech){bnState.playing=false;bnRender();return;}
-  try{
-    window.speechSynthesis.cancel();
-    refreshDeviceVoices();
-    var v=voiceById(currentVoiceId());
-    var u=new SpeechSynthesisUtterance(BN_SCENES[i]);
-    var mv=matchDeviceVoice(v);if(mv)u.voice=mv;
-    u.pitch=v.pitch;u.rate=v.rate;u.lang="en-US";
-    u.onend=function(){
-      if(!bnState.playing||bnState.mode!=="speech")return;
-      if(bnState.scene<BN_SCENES.length-1){bnState.scene++;bnRender();bnPlayCurrent();}
-      else{bnState.playing=false;bnState.done=true;bnRender();}
-    };
-    window.speechSynthesis.speak(u);
-  }catch(e){bnState.playing=false;bnRender();}
+  /* A recording that cannot load NEVER falls back to the device's robot
+     voice (Genise's rule). The player shows a note instead, and the words
+     for this scene stay on screen above, where they always are. */
+  bnState.mode="note";
+  var E=bnEls();
+  if(E.fb){E.fb.style.display="";E.fb.textContent="That recording could not load just now — the words for this part are on screen above, so you can read along here.";}
+  bnState.playing=false;bnRender();
 }
 function bnRender(){
   var E=bnEls();if(!E.box)return;
@@ -1706,6 +1677,142 @@ if(typeof document!=="undefined")document.addEventListener("click",function(e){
   if(!e.target.closest)return;
   var pk=e.target.closest("[data-voice-pick]");
   if(pk&&document.getElementById("bnPlayer")){bnHalt();bnRender();bnSyncPill();}
+});
+/* ================= RECORDED LESSON PLAYER — EVERY LESSON =================
+   Every lesson on Math Steps is now read aloud in our own recorded voices
+   (Kokoro: af_bella = Female Teacher, am_michael = Male Teacher), generated
+   from the lesson's own words: scene 1 is the problem, then one scene per
+   step, and the last scene is the Check-yourself question. Files live in
+   audio/lessons/<topic-id>/s01-bella.mp3, s02-bella.mp3, ... The narration
+   text comes from narrText() — the very function that generated the
+   recordings — so the words on screen are exactly the words being read.
+   The student's saved voice pick chooses the recording (Female Teacher ->
+   bella, Male Teacher -> michael; any other persona has no recording of
+   its own yet, so lessons play the Female Teacher recording and the player
+   says so honestly). If a recording cannot load, the player shows a note
+   and the words stay on screen — it NEVER falls back to the device's robot
+   voice. Dynamic text that cannot be pre-recorded (Helper answers, fresh
+   practice questions) has no Listen button at all, for the same reason. */
+function narrText(str){
+  var t=String(str==null?"":str).replace(/<svg[\s\S]*?<\/svg>/gi," ");
+  t=speakMath(t);
+  t=t.replace(/°/g," degrees").replace(/¢/g," cents").replace(/≤/g," less than or equal to ").replace(/≥/g," greater than or equal to ").replace(/≈/g," about ").replace(/±/g," plus or minus ").replace(/→/g,", ").replace(/✔/g,"").replace(/·/g," ").replace(/…/g,"...").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/</g," less than ").replace(/>/g," greater than ");
+  t=t.replace(/\s+/g," ").trim();
+  return t;
+}
+function recScenes(L){
+  var sc=[narrText(L.problem)];
+  for(var i=0;i<L.steps.length;i++)sc.push(narrText(L.steps[i]));
+  sc.push(narrText("Check yourself. "+L.check.q));
+  return sc;
+}
+var REC_PLAYER_HTML='<div class="rec-box" id="recPlayer">'
+ +'<span class="meta" style="font-size:13px;font-weight:700;color:var(--coral)">🎙 RECORDED LESSON — OUR OWN VOICES, THE SAME ON EVERY DEVICE</span>'
+ +'<h3 style="margin:6px 0 2px">Hear the whole lesson</h3>'
+ +'<p style="color:var(--muted);margin:0;font-size:14.5px">Recorded voice: <b id="recRecVoice">Female Teacher</b></p>'
+ +'<p class="vid-narr" id="recNarr"></p>'
+ +'<div class="vid-bar"><i id="recBar" style="width:10%"></i></div>'
+ +'<div class="vid-dots" id="recDots"></div>'
+ +'<div class="vid-controls"><button class="btn btn-ghost btn-sm" id="recPrev" type="button">⏮ Back</button><button class="btn btn-primary btn-sm" id="recPlay" type="button">▶ Listen to the lesson</button><button class="btn btn-ghost btn-sm" id="recNext" type="button">Next ⏭</button></div>'
+ +'<p class="rec-note" id="recVoiceNote"></p>'
+ +'<p class="rec-note" id="recFb" style="display:none"></p>'
+ +'</div>';
+var recState={id:null,scene:0,playing:false,done:false};
+var recAudioEl=null;
+function recVoiceKey(){return currentVoiceId()==="male"?"michael":"bella";}
+function recVoiceName(){return recVoiceKey()==="michael"?"Male Teacher":"Female Teacher";}
+function recSceneSrc(id,i){var n=i+1;return "audio/lessons/"+id+"/s"+(n<10?"0":"")+n+"-"+recVoiceKey()+".mp3";}
+function recEls(){return {box:document.getElementById("recPlayer"),narr:document.getElementById("recNarr"),bar:document.getElementById("recBar"),dots:document.getElementById("recDots"),play:document.getElementById("recPlay"),prev:document.getElementById("recPrev"),next:document.getElementById("recNext"),note:document.getElementById("recVoiceNote"),fb:document.getElementById("recFb"),voice:document.getElementById("recRecVoice"),lbl:document.getElementById("recSceneLbl")};}
+function recScenesNow(){var L=recState.id?topicById(recState.id):null;return L?recScenes(L):[];}
+function recAudio(){
+  if(recAudioEl)return recAudioEl;
+  var a=new Audio();a.preload="auto";
+  a.addEventListener("ended",function(){
+    if(!recState.playing)return;
+    var n=recScenesNow().length;
+    if(recState.scene<n-1){recState.scene++;recRender();recPlayCurrent();}
+    else{recState.playing=false;recState.done=true;recRender();}
+  });
+  a.addEventListener("error",function(){if(recState.playing)recShowFb();});
+  recAudioEl=a;return a;
+}
+function recHalt(){
+  recState.playing=false;
+  if(recAudioEl){try{recAudioEl.pause();}catch(e){}}
+}
+function recStop(){recHalt();}
+function recPlayCurrent(){
+  if(typeof bnStopChunks==="function")bnStopChunks();
+  if(typeof bnHalt==="function")bnHalt();
+  var i=recState.scene;
+  var a=recAudio();
+  try{a.pause();}catch(e){}
+  a.src=recSceneSrc(recState.id,i);
+  var p=null;
+  try{p=a.play();}catch(e){recShowFb();return;}
+  if(p&&typeof p.catch==="function")p.catch(function(){if(recState.playing&&recState.scene===i&&(a.error||a.readyState===0))recShowFb();});
+}
+function recShowFb(){
+  var E=recEls();
+  if(E.fb){E.fb.style.display="";E.fb.textContent="That recording could not load just now — the words for this part are on screen above, so you can read along here.";}
+  recState.playing=false;recRender();
+}
+function recRender(){
+  var E=recEls();if(!E.box||!recState.id)return;
+  var sc=recScenesNow(),n=sc.length,s=recState.scene;
+  if(E.narr)E.narr.textContent=sc[s]||"";
+  if(E.bar)E.bar.style.width=Math.round((s+1)/n*100)+"%";
+  if(E.voice)E.voice.textContent=recVoiceName();
+  E.play.textContent=recState.playing?"⏸ Pause":"▶ Listen to the lesson";
+  E.prev.disabled=s===0;E.prev.style.opacity=s===0?".45":"1";
+  E.next.disabled=s===n-1;E.next.style.opacity=s===n-1?".45":"1";
+  if(E.lbl)E.lbl.textContent="Part "+(s+1)+" of "+n;
+  var dots=E.dots?E.dots.querySelectorAll(".vid-dot"):[];
+  dots.forEach(function(d,di){d.className="vid-dot"+(di===s?" on":"");});
+  var id=currentVoiceId();
+  E.note.textContent=(id!=="female"&&id!=="male")?BN_RECORDED_NOTE:"";
+}
+function recGo(i){
+  var was=recState.playing;
+  recHalt();recState.scene=i;recState.done=false;recRender();
+  if(was){recState.playing=true;recRender();recPlayCurrent();}
+}
+function recToggle(){
+  if(recState.playing){recHalt();recRender();return;}
+  if(recState.done){recState.scene=0;recState.done=false;}
+  recState.playing=true;recRender();recPlayCurrent();recRender();
+}
+function recPlayScene(i){
+  if(!recState.id)return;
+  recHalt();recState.scene=i;recState.done=false;recState.playing=true;recRender();recPlayCurrent();recRender();
+}
+function recSyncPill(){
+  var view=document.getElementById("view-lesson");if(!view)return;
+  var sp=view.querySelector(".vp-name");if(!sp)return;
+  var id=currentVoiceId(),inRec=!!document.getElementById("recPlayer");
+  if(inRec&&id!=="female"&&id!=="male")sp.textContent=voiceById(id).name+" · recorded: "+recVoiceName();
+  else sp.textContent=voiceById(id).name;
+}
+function recInit(id){
+  var E=recEls();if(!E.box)return;
+  recState.id=id;recState.scene=0;recState.playing=false;recState.done=false;
+  if(E.fb)E.fb.style.display="none";
+  var sc=recScenesNow();
+  E.dots.innerHTML=sc.map(function(_,di){return '<button type="button" class="vid-dot" data-rec-dot="'+di+'" aria-label="Go to part '+(di+1)+' of '+sc.length+'"></button>';}).join("")+'<span id="recSceneLbl" style="margin-left:auto;font-weight:700;color:var(--muted);font-size:14px"></span>';
+  E.dots.querySelectorAll(".vid-dot").forEach(function(d){
+    d.addEventListener("click",function(){recGo(parseInt(d.getAttribute("data-rec-dot"),10));});
+  });
+  E.play.addEventListener("click",recToggle);
+  E.prev.addEventListener("click",function(){if(recState.scene>0)recGo(recState.scene-1);});
+  E.next.addEventListener("click",function(){if(recState.scene<recScenesNow().length-1)recGo(recState.scene+1);});
+  recRender();recSyncPill();
+}
+if(typeof document!=="undefined")document.addEventListener("click",function(e){
+  if(!e.target.closest)return;
+  var b=e.target.closest(".rec-listen-btn");
+  if(b){recPlayScene(parseInt(b.getAttribute("data-rec-scene")||"0",10));return;}
+  var pk=e.target.closest("[data-voice-pick]");
+  if(pk&&document.getElementById("recPlayer")){recHalt();recRender();recSyncPill();}
 });
 function parseBigQuery(low){
   if(!low)return null;
@@ -1913,6 +2020,7 @@ function showView(name){
   views.forEach(function(v){document.getElementById("view-"+v).classList.toggle("active",v===name);});
   if(name!=="videos"&&typeof stopVideoPlayback==="function")stopVideoPlayback();
   if(name!=="lesson"&&typeof bnStop==="function")bnStop();
+  if(name!=="lesson"&&typeof recStop==="function")recStop();
   window.scrollTo({top:0,behavior:"instant"});
   closeDrawer();
 }
@@ -2071,9 +2179,11 @@ function openLevel(name){
    Part D: typed answers — parseTypedValue/typedAccept accept mathematically
    equivalent forms (0.5 = 1/2 = 50%), keep exact answers exact, and accept
    rounded answers only within the stated rounding.
-   Part E: speakMath turns written math into speakable words for the device
-   speech behind every Listen button (fractions as "three quarters", x² as
-   "x squared", √ as "the square root of…", % as "percent"). */
+   Part E: speakMath turns written math into speakable words (fractions as
+   "three quarters", x² as "x squared", √ as "the square root of…", % as
+   "percent"). It is the wording engine behind the recorded lesson
+   narration: narrText() builds every lesson's recording script from it,
+   so the words a student hears are the words on screen. */
 var OBJ={
 "counting":"add and subtract two-digit numbers — carrying and borrowing included — and check a subtraction by adding back.",
 "multiplication":"recall times tables up to 9 × 9, and use doubles and skip-counting when a fact will not come.",
@@ -2245,9 +2355,6 @@ function speakMath(str){
   t=t.replace(/×/g," multiplied by ").replace(/÷/g," divided by ").replace(/−/g," minus ").replace(/\+/g," plus ").replace(/=/g," equals ").replace(/%/g," percent").replace(/π/g," pi ");
   t=t.replace(/\s+/g," ").trim();
   return t;
-}
-function listenBtn(say,label){
-  return '<button type="button" class="listen-btn" data-say="'+esc(speakMath(say)).replace(/"/g,"&quot;")+'">🔊 '+(label||"Listen")+'</button>';
 }
 /* ---- Part D: typed-answer parsing with equivalence ----
    Returns a number for anything the student might honestly type — a whole
@@ -2577,17 +2684,18 @@ function solveMult(a,b){
 function openLesson(id){
   var L=topicById(id); if(!L)return;
   if(typeof bnStop==="function")bnStop();
+  if(typeof recStop==="function")recStop();
   document.getElementById("lessonCrumb").textContent=L.title;
   var d=document.getElementById("lessonDetail");
   d.innerHTML='<span class="tag" style="font-size:12.5px;font-weight:800;color:var(--teal-dark);text-transform:uppercase;letter-spacing:.06em">'+esc(L.level)+'</span>'+
    '<h1>'+L.icon+' '+esc(L.title)+'</h1><p style="color:var(--muted);margin:0">'+esc(L.desc)+'</p>'+
    (OBJ[L.id]?'<div class="obj-box">🎯 <b>By the end, you will be able to</b> '+OBJ[L.id]+'</div>':"")+
-   '<div class="ld-problem">'+esc(L.problem)+'</div><div style="margin:4px 0 2px">'+(L.id==="big-numbers"?'<button type="button" class="bn-listen-btn" data-bn-nums="3214000000,2500000">🔊 Listen — hear the numbers said</button>':listenBtn(L.problem,"Listen — hear the problem said"))+'</div>'+
+   '<div class="ld-problem">'+esc(L.problem)+'</div><div style="margin:4px 0 2px">'+(L.id==="big-numbers"?'<button type="button" class="bn-listen-btn" data-bn-nums="3214000000,2500000">🔊 Listen — hear the numbers said</button>':'<button type="button" class="rec-listen-btn" data-rec-scene="0">🔊 Listen — hear the problem said</button>')+'</div>'+
    (L.id==="big-numbers"?'<div class="bn-words-panel"><div><b>'+formatCommas(3214000000)+' in words:</b> '+esc(numberToWords(3214000000))+'</div><div><b>'+formatCommas(2500000)+' in words:</b> '+esc(numberToWords(2500000))+'</div></div>':"")+
-   (L.id==="big-numbers"?BN_PLAYER_HTML+BN_READER_HTML:"")+
-   '<ol class="steps">'+L.steps.map(function(s){return "<li>"+s+"</li>";}).join("")+'</ol>'+
+   (L.id==="big-numbers"?BN_PLAYER_HTML+BN_READER_HTML:REC_PLAYER_HTML)+
+   '<ol class="steps">'+L.steps.map(function(s,si){return "<li>"+s+(L.id==="big-numbers"?"":' <button type="button" class="rec-listen-btn" data-rec-scene="'+(si+1)+'">🔊 Listen</button>')+"</li>";}).join("")+'</ol>'+
    '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" id="ldHelper">✦ Try one like this in the Helper</button>'+(SW[L.id]&&!SW[L.id].enrich?'<button class="btn btn-ghost btn-sm" type="button" id="ldAnotherWay">🔀 Show me another way</button>':"")+videoBtnHTML(L.id)+'<button class="btn btn-ghost btn-sm" type="button" data-nav="notebook">📓 Write it in my Notebook</button></div>'+
-   '<div class="check-box"><p class="q">✅ Check yourself — '+esc(L.check.q)+'</p>'+(L.id==="big-numbers"?"":'<div style="margin-bottom:10px">'+listenBtn(L.check.q,"Listen to the question")+'</div>')+'<div class="opt-row">'+
+   '<div class="check-box"><p class="q">✅ Check yourself — '+esc(L.check.q)+'</p>'+(L.id==="big-numbers"?"":'<div style="margin-bottom:10px"><button type="button" class="rec-listen-btn" data-rec-scene="'+(L.steps.length+1)+'">🔊 Listen to the question</button></div>')+'<div class="opt-row">'+
    L.check.opts.map(function(o,oi){return '<button type="button" class="opt-btn" data-oi="'+oi+'">'+esc(o)+'</button>';}).join("")+
    '</div><div class="feedback" id="ldFeedback"></div></div><div id="ldQuality"></div>';
   var fb=d.querySelector("#ldFeedback");
@@ -2601,6 +2709,7 @@ function openLesson(id){
   });
   try{renderLessonQuality(L,d.querySelector("#ldQuality"));}catch(e){/* the quality sections enrich the lesson — if they ever hiccup, the lesson itself still stands */}
   if(L.id==="big-numbers"){try{bnInit();}catch(e){/* the recorded player enriches this lesson — if it ever hiccups, the lesson itself still stands */}}
+  else{try{recInit(L.id);}catch(e){/* the recorded player enriches this lesson — if it ever hiccups, the lesson itself still stands */}}
   if(L.id==="fractions-intro"||L.id==="fractions-add"){try{cfLessonMount(d);}catch(e){}}
   if(typeof bnSyncPill==="function")bnSyncPill();
   var awBtn=d.querySelector("#ldAnotherWay");
@@ -2700,7 +2809,6 @@ function methodPanelHTML(m){
   if(m.why)html+='<p class="quick-why">'+m.why+"</p>";
   if(m.limit)html+='<p class="quick-limit">'+m.limit+"</p>";
   if(m.answer)html+='<div class="ans">'+esc(m.answer)+"</div>";
-  html+='<div style="margin-top:8px">'+listenBtn((m.label||"Method")+". "+(m.answer||""))+"</div>";
   return html;
 }
 /* The method switcher: every method that genuinely solves THIS problem is a
@@ -2734,7 +2842,6 @@ function botAnswer(title,steps,answer,lessonId,alt){
   var full="<b>"+esc(title)+"</b><ol>"+steps.map(function(s2){return "<li>"+s2+"</li>";}).join("")+"</ol>";
   if(answer)full+='<div class="ans">'+esc(answer)+"</div>";
   full+=switcher;
-  full+='<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'+listenBtn(title+". "+(answer||""))+'</div>';
   if(lessonId)full+='<div class="try-lesson"><button class="btn btn-primary btn-sm" type="button" data-topic="'+lessonId+'">Open the full lesson →</button></div>';
   if(helperMode==="guide"&&steps.length>1&&answer){
     var hintHtml="<b>"+esc(title)+"</b><p>💡 <b>Hint first — try before you peek:</b></p><ol><li>"+steps[0]+"</li></ol><p>Think it through, write a try in your Notebook, then tap below when you're ready to see every step.</p>"+switcher+"<div style='margin-top:10px'><button class='btn btn-primary btn-sm revealBtn' type='button'>Show me the steps →</button></div>";
@@ -7106,7 +7213,7 @@ function renderGuided(L,body){
   if(!body||!PQ[L.id])return;
   var Q=PQ[L.id]();
   var shown=0;
-  body.innerHTML='<div class="ld-problem" style="margin-top:4px">'+esc(Q.q)+'</div><div style="margin:4px 0">'+listenBtn(Q.q,"Listen to the problem")+'</div><div id="gSteps"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary btn-sm" id="gNext" type="button">Next step →</button><span id="gCount" style="align-self:center;font-weight:700;color:var(--muted)">Step 0 of '+Q.steps.length+' — think first: what is the first move?</span></div>';
+  body.innerHTML='<div class="ld-problem" style="margin-top:4px">'+esc(Q.q)+'</div><div id="gSteps"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary btn-sm" id="gNext" type="button">Next step →</button><span id="gCount" style="align-self:center;font-weight:700;color:var(--muted)">Step 0 of '+Q.steps.length+' — think first: what is the first move?</span></div>';
   var stepsBox=body.querySelector("#gSteps"),nextBtn=body.querySelector("#gNext"),count=body.querySelector("#gCount");
   nextBtn.addEventListener("click",function(){
     if(shown>=Q.steps.length){
@@ -7138,7 +7245,7 @@ function renderSummary(L,container){
   if(!body||!PQ[L.id])return;
   var Q=PQ[L.id]();
   var box=document.createElement("div");box.className="lq-practice-q";
-  box.innerHTML='<p class="q">'+esc(Q.q)+' '+listenBtn(Q.q)+'</p><div class="opt-row">'+Q.opts.map(function(o,oi){return '<button type="button" class="opt-btn" data-oi="'+oi+'">'+esc(o)+"</button>";}).join("")+'</div><div class="feedback"></div>';
+  box.innerHTML='<p class="q">'+esc(Q.q)+'</p><div class="opt-row">'+Q.opts.map(function(o,oi){return '<button type="button" class="opt-btn" data-oi="'+oi+'">'+esc(o)+"</button>";}).join("")+'</div><div class="feedback"></div>';
   var fb=box.querySelector(".feedback");
   box.querySelectorAll(".opt-btn").forEach(function(btn){
     btn.addEventListener("click",function(){
@@ -7173,7 +7280,7 @@ function renderPractice(L,body){
       var approx=/≈|round/i.test(Q.q);
       var typeable=(idx===0&&typedTargetOf(correctStr)!==null);
       if(typeable){
-        box.innerHTML='<p class="q">Question '+(idx+1)+" of 3 — type your answer: "+esc(Q.q)+' '+listenBtn(Q.q)+'</p>'+(formHint(correctStr,Q.q)?'<div class="form-hint">'+formHint(correctStr,Q.q)+"</div>":"")+'<div class="typed-row"><input type="text" inputmode="text" autocomplete="off" aria-label="Type your answer" placeholder="Type your answer — e.g. 12, 0.5, 1/2, 50%"><button type="button" class="btn btn-primary btn-sm tq-check">Check</button></div><div class="feedback"></div>';
+        box.innerHTML='<p class="q">Question '+(idx+1)+" of 3 — type your answer: "+esc(Q.q)+'</p>'+(formHint(correctStr,Q.q)?'<div class="form-hint">'+formHint(correctStr,Q.q)+"</div>":"")+'<div class="typed-row"><input type="text" inputmode="text" autocomplete="off" aria-label="Type your answer" placeholder="Type your answer — e.g. 12, 0.5, 1/2, 50%"><button type="button" class="btn btn-primary btn-sm tq-check">Check</button></div><div class="feedback"></div>';
         fb=box.querySelector(".feedback");
         var inp=box.querySelector("input"),chk=box.querySelector(".tq-check");
         var doCheck=function(){
@@ -7192,7 +7299,7 @@ function renderPractice(L,body){
         chk.addEventListener("click",doCheck);
         inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();doCheck();}});
       }else{
-        box.innerHTML='<p class="q">Question '+(idx+1)+" of 3 — "+esc(Q.q)+' '+listenBtn(Q.q)+'</p><div class="opt-row">'+Q.opts.map(function(o,oi){return '<button type="button" class="opt-btn" data-oi="'+oi+'">'+esc(o)+"</button>";}).join("")+'</div><div class="feedback"></div>';
+        box.innerHTML='<p class="q">Question '+(idx+1)+" of 3 — "+esc(Q.q)+'</p><div class="opt-row">'+Q.opts.map(function(o,oi){return '<button type="button" class="opt-btn" data-oi="'+oi+'">'+esc(o)+"</button>";}).join("")+'</div><div class="feedback"></div>';
         fb=box.querySelector(".feedback");
         box.querySelectorAll(".opt-btn").forEach(function(btn){
           btn.addEventListener("click",function(){
@@ -7942,7 +8049,10 @@ document.getElementById("runTests").addEventListener("click",function(){
   ["Big Numbers — grouping by four: 1,000,000,000 groups as 10,0000,0000",groupDigits(1000000000,4)==="10,0000,0000"&&groupDigits(1000000000,3)==="1,000,000,000"],
   ["Big Numbers recorded player — ten scenes of narration, each a real script passage",BN_SCENES.length===10&&BN_SCENES.every(function(s){return typeof s==="string"&&s.length>40;})],
   ["Big Numbers recorded player — voice mapping: Female Teacher→bella files, Male Teacher→michael files, any other voice→bella",(function(){var keep=P.voice;P.voice="female";var a=bnSceneSrc(0)==="audio/big-numbers/scene-01-bella.mp3"&&bnSceneSrc(9)==="audio/big-numbers/scene-10-bella.mp3";P.voice="male";var b=bnSceneSrc(0)==="audio/big-numbers/scene-01-michael.mp3"&&bnSceneSrc(9)==="audio/big-numbers/scene-10-michael.mp3";P.voice="kid";var c=bnSceneSrc(4)==="audio/big-numbers/scene-05-bella.mp3";P.voice=keep;return a&&b&&c;})()],
-  ["Big Numbers recorded player — a recording that fails to load falls back to device speech, never a dead button",typeof bnFallbackSpeak==="function"&&typeof bnPlayCurrent==="function"&&typeof speakText==="function"],
+  ["Recorded players — a recording that fails to load shows the words on screen, never the device robot voice",typeof bnFallbackSpeak==="function"&&typeof bnPlayCurrent==="function"&&typeof recPlayCurrent==="function"&&bnFallbackSpeak.toString().indexOf("SpeechSynthesisUtterance")<0&&typeof speakText==="undefined"&&typeof listenBtn==="undefined"],
+  ["Recorded lessons — every lesson has a full narration script (problem, one scene per step, check question)",(function(){for(var i=0;i<TOPICS.length;i++){var t=TOPICS[i];if(t.id==="big-numbers")continue;var sc=recScenes(t);if(sc.length!==t.steps.length+2)return false;for(var j=0;j<sc.length;j++){if(!sc[j]||sc[j].length<8||sc[j].indexOf("<svg")>-1)return false;}}return true;})()],
+  ["Recorded lessons — voice mapping: Female Teacher→bella files, Male Teacher→michael files, any other voice→bella",(function(){var keep=P.voice;P.voice="female";var a=recSceneSrc("counting",0)==="audio/lessons/counting/s01-bella.mp3";P.voice="male";var b=recSceneSrc("counting",1)==="audio/lessons/counting/s02-michael.mp3";P.voice="kid";var c=recSceneSrc("algebra",0)==="audio/lessons/algebra/s01-bella.mp3";P.voice=keep;return a&&b&&c;})()],
+  ["Recorded lessons — narration wording: symbols become spoken words and pictures are never read aloud",narrText("90°")==="90 degrees"&&narrText("3/4")==="three quarters"&&narrText("<svg viewBox='0 0 10 10'><text>secret</text></svg>Done.")==="Done."],
   ["Ten-Thousand method — 1 million = 100 ten-thousands",toTenThousands(1000000).text==="100 ten-thousands"&&toTenThousands(1000000).count===100],
   ["Ten-Thousand method — 500 ten-thousands = 5,000,000 (five million)",parseTenThousands("500 ten-thousands")===5000000&&numberToWords(5000000)==="five million"],
   ["Ten-Thousand method — 100,000,000 = 10,000 ten-thousands = 1 hundred-million",toTenThousands(100000000).count===10000&&toTenThousands(100000000).hm==="1 hundred-million"&&parseTenThousands("1 hundred-million")===100000000],
