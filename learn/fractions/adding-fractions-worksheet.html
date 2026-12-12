@@ -66,13 +66,18 @@ footer.site{border-top:1px solid var(--line);margin-top:44px;padding:22px 0;colo
   .answerkey{page-break-before:always}
   a{color:#000;text-decoration:none}
 }
+
+.skip-link{position:absolute;left:16px;top:-64px;z-index:50;background:var(--teal-btn);color:#fff;padding:12px 20px;border-radius:0 0 12px 12px;font-weight:700;text-decoration:none}
+.skip-link:focus{top:0}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="/"><span class="badge">Σ</span> Math Steps</a>
 </div></header>
-<div class="wrap">
+<div class="wrap" id="mainContent" tabindex="-1">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/learn/">Learn</a> › <a href="/learn/fractions/">Fractions</a> › Adding Fractions Worksheet</nav>
 
 <h1>Adding Fractions Worksheet</h1>
