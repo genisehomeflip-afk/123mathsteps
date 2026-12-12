@@ -40,7 +40,7 @@
   svg [stroke]{stroke-linecap:round;stroke-linejoin:round}
 :root{
   --bg:#FFFBF3; --surface:#FFFFFF; --surface2:#FFF6E9; --ink:#1C2B3A; --muted:#5B6B7A;
-  --line:#EADFCB; --teal:#0E7C6B; --teal-dark:#0A5E51; --teal-soft:#E6F4F0; --coral:#E85D3F; --coral-soft:#FDECE7;
+  --line:#EADFCB; --teal:#0E7C6B; --teal-dark:#0A5E51; --teal-soft:#E6F4F0; --coral:#C2401F; --coral-soft:#FDECE7;
   --mustard:#E9A820; --mustard-soft:#FEF3D3; --navy:#1E3A5F; --good:#0E7C6B; --bad:#C0392B;
   --radius:18px; --shadow:0 8px 28px rgba(28,43,58,.09);
 }
@@ -319,7 +319,7 @@ ol.steps li b{color:var(--teal-dark)}
 .calc-key{background:var(--surface2);border:1px solid var(--line);color:var(--ink);border-radius:11px;min-height:46px;font-size:18px;font-weight:700;font-family:inherit;cursor:pointer}
 .calc-key:active{transform:scale(.96)}
 .calc-key.op{background:var(--teal);color:#fff;border-color:var(--teal)}
-.calc-key.eq{background:#E85D3F;color:#fff;border-color:#E85D3F}
+.calc-key.eq{background:var(--coral);color:#fff;border-color:var(--coral)}
 .calc-key.wide{grid-column:span 2}
 .calc-panel.big{width:392px}
 .calc-panel.big .calc-disp{font-size:38px;min-height:76px}
@@ -378,8 +378,9 @@ ol.steps li b{color:var(--teal-dark)}
 .vid-narr{font-size:17.5px;margin:14px 0 4px;min-height:54px}
 .vid-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .vid-dots{display:flex;gap:6px;align-items:center;margin:12px 0 2px}
-.vid-dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--teal);background:transparent;padding:0;cursor:pointer}
-.vid-dot.on{background:var(--teal)}
+.vid-dot{width:24px;height:24px;border:none;border-radius:50%;background:transparent;padding:0;cursor:pointer;position:relative;flex:0 0 auto}
+.vid-dot::after{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid var(--teal);background:transparent}
+.vid-dot.on::after{background:var(--teal)}
 .vid-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}
 .vid-bar>i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .4s ease}
 @media(prefers-reduced-motion:reduce){.vid-bar>i{transition:none}}
@@ -473,7 +474,8 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 .chipdrag{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .drag-chip{padding:12px 16px;border-radius:12px;border:2px solid var(--teal);background:var(--teal-soft);font-weight:800;cursor:grab;min-height:48px}
 .drop-row{display:flex;gap:8px;flex-wrap:wrap}
-.drop-slot{min-width:64px;min-height:52px;border:2px dashed var(--muted);border-radius:12px;display:grid;place-items:center;font-weight:800;padding:8px}
+.drop-slot{min-width:64px;min-height:52px;border:2px dashed var(--muted);border-radius:12px;display:grid;place-items:center;font-weight:800;padding:8px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:16px;cursor:pointer}
+.drag-chip[aria-pressed="true"]{background:var(--mustard-soft);border-color:var(--mustard);box-shadow:0 0 0 2px var(--mustard)}
 .test-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .pass{color:var(--good);font-weight:800}.fail{color:var(--bad);font-weight:800}
 .mode-toggle{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -523,9 +525,21 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
   .how-grid{grid-template-columns:1fr} .quiz-opts{grid-template-columns:1fr} .cap-grid{grid-template-columns:1fr}
   .next-lessons{grid-template-columns:1fr} body{font-size:16.5px} .searchbar{flex-direction:column} .searchbar .btn{width:100%}
 }
+/* ===== Stage 3 — navigation & accessibility (Option A, approved 2026-12-11) ===== */
+.skip-link{position:absolute;left:16px;top:-64px;z-index:200;background:var(--teal);color:#fff;padding:12px 20px;border-radius:0 0 12px 12px;font-weight:800;font-size:15.5px;text-decoration:none;transition:top .15s ease}
+.skip-link:focus{top:0}
+@media (prefers-reduced-motion: reduce){ .skip-link{transition:none} }
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.typed-row input:focus-visible,.bn-reader-input:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+@media (prefers-color-scheme: dark){
+  .skip-link{color:#1C2B3A}
+  /* Option A: bright teal/coral fills keep their colour — the words on them turn dark ink to pass WCAG AA */
+  .btn-primary,.btn-coral,.brand-mark,.fbtn.on,.pill-btn.on,.bn-reader-btn,.calc-open,.calc-key.op,.calc-key.eq,.msg.user,.path-row.done .p-num,.path-row.next .p-tag,.frac-cell.on,.mode-toggle button.on{color:#1C2B3A}
+}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
 
 <!-- ===== TOP BAR ===== -->
 <header class="topbar">
@@ -575,7 +589,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
   <div class="drawer-foot">Teach first. Practice second.<br>Every topic below is tappable — it opens its own lesson page.</div>
 </aside>
 
-<main>
+<main id="mainContent" tabindex="-1">
 <!-- ===== HOME-SCREEN INVITATION — hidden until the first badge is earned; shown once, ever ===== -->
 <div class="wrap" id="hsInvite" style="display:none">
   <div class="hs-card">
@@ -825,7 +839,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 
 <div class="lab-card"><h3>Number Line Explorer</h3><p><b>Drag the big marker on the line itself</b> with your finger (the slider works too). Negative numbers live left of zero — adding moves right, subtracting moves left.</p><label style="font-weight:700">Marker: <span id="nlVal">-3</span></label><input type="range" id="nlSlider" min="-10" max="10" step="1" value="-3" aria-label="Number line marker"><svg id="nlSvg" class="drag-surface" viewBox="0 0 400 64" style="width:100%" role="img" aria-label="Draggable number line from -10 to 10"><line x1="10" y1="30" x2="390" y2="30" stroke="currentColor" stroke-width="2"/><g id="nlTicks" font-size="11" fill="currentColor" text-anchor="middle"></g><circle id="nlHit" cx="146" cy="30" r="27" fill="transparent"/><circle id="nlDot" class="drag-handle" cx="146" cy="30" r="18" fill="#E85D3F" stroke="#fff" stroke-width="3"/><text id="nlDotT" x="146" y="35" text-anchor="middle" fill="#fff" font-weight="800" font-size="13" style="pointer-events:none">-3</text></svg><div class="big-read" id="nlRead">-3 + 7 = 4 — try it: start at -3, move 7 right</div></div>
 
-<div class="lab-card"><h3>Drag &amp; Drop: Put in Order</h3><p>Drag each number into the boxes from smallest to largest — or tap a number, then tap a box (best on phones).</p><div class="chipdrag" id="dragChips"></div><div class="drop-row" id="dropRow"></div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" id="dragCheck" type="button">Check order</button><button class="btn btn-ghost btn-sm" id="dragNew" type="button">Shuffle new set</button></div><div class="feedback" id="dragFb" role="status"></div></div>
+<div class="lab-card"><h3>Drag &amp; Drop: Put in Order</h3><p>Drag each number into the boxes from smallest to largest — or tap a number, then tap a box (best on phones). Keyboard: Tab to a number and press Enter to pick it up, Tab to a box and press Enter to drop it there; with a box focused, the ← and → arrow keys swap it with the box beside it.</p><div class="chipdrag" id="dragChips"></div><div class="drop-row" id="dropRow"></div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" id="dragCheck" type="button">Check order</button><button class="btn btn-ghost btn-sm" id="dragNew" type="button">Shuffle new set</button></div><div class="feedback" id="dragFb" role="status"></div></div>
 
 <div class="lab-card wide"><h3>📈 Graph Explorer — y = mx + b</h3><p><b>Drag right on the graph:</b> pull the teal <b>m</b> handle up or down to change the slope, drag the orange <b>b</b> handle (or the line itself) up or down to move the line — the sliders below move with you. <b>m</b> is steepness, <b>b</b> is where it crosses the y-axis.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="graph-controls"><div><label style="font-weight:700">Slope m: <span id="gmVal">2</span></label><input type="range" id="gmSlider" min="-3" max="3" step="1" value="2"></div><div><label style="font-weight:700">Start b: <span id="gbVal">1</span></label><input type="range" id="gbSlider" min="-5" max="5" step="1" value="1"></div></div><div class="big-read" id="gEq">y = 2x + 1</div><svg id="graphSvg" class="drag-surface" viewBox="0 0 400 260" style="width:100%;background:var(--surface2);border-radius:14px" role="img" aria-label="Interactive line graph — drag the m and b handles"></svg></div>
 
@@ -7740,7 +7754,7 @@ function showRealVideo(rv){
   stopVideoPlayback();pauseRealVideo();
   vPlayer.innerHTML='<span class="meta" style="font-size:13px;font-weight:700;color:var(--coral)">▶ REAL VIDEO • WITH VOICE</span><h3>'+rv.title+'</h3>'
    +'<p style="margin:0 0 12px;color:var(--muted)">'+rv.desc+'</p>'
-   +'<video class="real-video" controls preload="metadata" playsinline src="'+rv.src+'" poster="'+rv.poster+'" aria-label="Video lesson: '+rv.title+'"></video>'
+   +'<video class="real-video" controls preload="metadata" playsinline src="'+rv.src+'" poster="'+rv.poster+'" aria-label="Video lesson: '+rv.title+'"><track kind="captions" srclang="en" label="English" src="'+rv.src.replace(/\.mp4$/,".vtt")+'"></video>'
    +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-primary btn-sm" type="button" data-topic="'+rv.topic+'">Open this as a full lesson →</button></div>';
 }
 function openRealVideoForTopic(id){var r=realVideoForTopic(id);if(!r)return false;showView("videos");showRealVideo(r);bringIntoView(vPlayer);return true;}
@@ -8029,8 +8043,8 @@ safeInit("fracLab",function(){
     geoDragMove);
   /* Drag & drop ordering */
   var dragVals=[],placed=[],selectedChip=null;
-  function newDrag(){dragVals=[3, -2, 0.5, 7, -5].sort(function(){return Math.random()-.5;});placed=[null,null,null,null,null];var chips=document.getElementById("dragChips");chips.innerHTML="";dragVals.forEach(function(v){var c=document.createElement("button");c.type="button";c.className="drag-chip";c.textContent=v;c.draggable=true;c.addEventListener("dragstart",function(e){e.dataTransfer.setData("text/plain",String(v));});c.addEventListener("click",function(){selectedChip=v;document.getElementById("dragFb").textContent="Selected "+v+" — now tap a box below.";});chips.appendChild(c);});drawSlots();}
-  function drawSlots(){var row=document.getElementById("dropRow");row.innerHTML="";placed.forEach(function(v,i){var s=document.createElement("div");s.className="drop-slot";s.textContent=v===null?"?":v;s.addEventListener("click",function(){if(selectedChip!==null){placed[i]=selectedChip;selectedChip=null;drawSlots();}});s.addEventListener("dragover",function(e){e.preventDefault();});s.addEventListener("drop",function(e){e.preventDefault();placed[i]=parseFloat(e.dataTransfer.getData("text/plain"));drawSlots();});row.appendChild(s);});}
+  function newDrag(){dragVals=[3, -2, 0.5, 7, -5].sort(function(){return Math.random()-.5;});placed=[null,null,null,null,null];selectedChip=null;var chips=document.getElementById("dragChips");chips.innerHTML="";dragVals.forEach(function(v){var c=document.createElement("button");c.type="button";c.className="drag-chip";c.textContent=v;c.draggable=true;c.setAttribute("aria-pressed","false");c.setAttribute("aria-label","Number "+v+". Select it, then choose a box.");c.addEventListener("dragstart",function(e){e.dataTransfer.setData("text/plain",String(v));});c.addEventListener("click",function(){selectedChip=v;chips.querySelectorAll(".drag-chip").forEach(function(x){x.setAttribute("aria-pressed",x===c?"true":"false");});document.getElementById("dragFb").textContent="Selected "+v+" — now tap a box below.";});chips.appendChild(c);});drawSlots();}
+  function drawSlots(focusIdx){var row=document.getElementById("dropRow");row.innerHTML="";placed.forEach(function(v,i){var s=document.createElement("button");s.type="button";s.className="drop-slot";s.textContent=v===null?"?":v;s.setAttribute("aria-label","Box "+(i+1)+" of "+placed.length+(v===null?", empty":", holds "+v)+". Arrow keys swap with a neighbour box.");s.addEventListener("click",function(){if(selectedChip!==null){var val=selectedChip;placed[i]=val;selectedChip=null;document.querySelectorAll(".drag-chip").forEach(function(x){x.setAttribute("aria-pressed","false");});drawSlots(i);document.getElementById("dragFb").textContent="Placed "+val+" in box "+(i+1)+".";}});s.addEventListener("keydown",function(e){if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;var j=i+(e.key==="ArrowLeft"?-1:1);if(j<0||j>=placed.length)return;e.preventDefault();var t=placed[i];placed[i]=placed[j];placed[j]=t;drawSlots(j);document.getElementById("dragFb").textContent="Swapped boxes "+(i+1)+" and "+(j+1)+". Box "+(j+1)+" now holds "+(placed[j]===null?"nothing yet":placed[j])+".";});s.addEventListener("dragover",function(e){e.preventDefault();});s.addEventListener("drop",function(e){e.preventDefault();placed[i]=parseFloat(e.dataTransfer.getData("text/plain"));drawSlots();});row.appendChild(s);if(focusIdx===i&&s.focus)s.focus();});}
   document.getElementById("dragNew").addEventListener("click",newDrag);
   document.getElementById("dragCheck").addEventListener("click",function(){var sorted=[-5,-2,0.5,3,7],ok=placed.every(function(v,i){return v===sorted[i];}),fbEl=document.getElementById("dragFb");recordAnswer(ok,"negative-numbers");
     var negs=sorted.filter(function(v){return v<0;}),mids=sorted.filter(function(v){return v>=0&&v<1;}),pos=sorted.filter(function(v){return v>=1;});
