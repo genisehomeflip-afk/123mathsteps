@@ -56,13 +56,18 @@ h2{font-size:27px;margin:36px 0 10px}
 .err{color:var(--coral);font-weight:700;margin-top:12px}
 textarea{width:100%;min-height:92px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-family:ui-monospace,Menlo,monospace;font-size:13.5px;padding:12px}
 footer.site{border-top:1px solid var(--line);margin-top:44px;padding:22px 0;color:var(--muted);font-size:15px}
+
+.skip-link{position:absolute;left:16px;top:-64px;z-index:50;background:var(--teal-btn);color:#fff;padding:12px 20px;border-radius:0 0 12px 12px;font-weight:700;text-decoration:none}
+.skip-link:focus{top:0}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
 <header class="site"><div class="wrap">
 <a class="logo" href="/"><span class="badge">Σ</span> Math Steps</a>
 </div></header>
-<div class="wrap">
+<div class="wrap" id="mainContent" tabindex="-1">
 <nav class="crumbs"><a href="/">Home</a> › <a href="/learn/">Learn</a> › Quadratic Formula Calculator</nav>
 <h1>Quadratic Formula Calculator — With Steps</h1>
 <p class="lede">Most calculators only give the answer. This one shows <strong>every step of the working</strong> — the formula with your numbers in it, the discriminant, the roots in exact form and as decimals, and a check of each root — the same steps we teach in our lessons. Free, no sign-up.</p>
