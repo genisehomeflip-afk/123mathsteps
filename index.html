@@ -47,7 +47,7 @@
 @media (prefers-color-scheme: dark){
   :root{ --bg:#111922; --surface:#1B2836; --surface2:#22344A; --ink:#F2EDE3; --muted:#B9C4CE;
   --line:#33465C; --teal:#3EC6AE; --teal-dark:#7FE3CC; --teal-soft:#173D36; --coral:#FF8A6B; --coral-soft:#3A2A26;
-  --mustard:#F2C14E; --mustard-soft:#3A3320; --navy:#A9C6E8; --shadow:0 10px 30px rgba(0,0,0,.35); }
+  --mustard:#F2C14E; --mustard-soft:#3A3320; --navy:#A9C6E8; --good:#3EC6AE; --bad:#FF8A6B; --shadow:0 10px 30px rgba(0,0,0,.35); }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -348,7 +348,7 @@ ol.steps li b{color:var(--teal-dark)}
 @media (prefers-color-scheme: dark){ .hchip{border-color:var(--line);color:var(--ink)} }
 .hchip:hover{background:rgba(255,255,255,.14)}
 .helper-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.helper-form input{flex:1;min-width:200px;min-height:54px;border-radius:14px;border:none;padding:12px 16px;font-size:17px;font-family:inherit;color:#1C2B3A}
+.helper-form input{flex:1;min-width:200px;min-height:54px;border-radius:14px;border:1.5px solid var(--line);padding:12px 16px;font-size:17px;font-family:inherit;background:var(--surface);color:var(--ink)}
 .cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
 .cap{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;width:100%;color:var(--ink)}
 .cap:hover{border-color:var(--teal)}
@@ -419,7 +419,7 @@ footer button{background:none;border:none;color:var(--teal-dark);font-weight:600
 .progress-strip{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;box-shadow:var(--shadow)}
 .pstat{text-align:center;min-width:78px}.pstat b{display:block;font-size:24px;line-height:1}.pstat span{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .pbar{flex:1;min-width:180px}.pbar-track{height:12px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden}.pbar-fill{height:100%;background:var(--teal);width:0%;transition:width .4s}
-.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.badge{font-size:13px;font-weight:700;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);opacity:.55;font-family:inherit;color:var(--ink);cursor:pointer;min-height:38px}.badge:hover{border-color:var(--teal);opacity:1}.badge.on{opacity:1;background:var(--mustard-soft);border-color:var(--mustard)}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.badge{font-size:13px;font-weight:700;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);opacity:.7;font-family:inherit;color:var(--ink);cursor:pointer;min-height:38px}.badge:hover{border-color:var(--teal);opacity:1}.badge.on{opacity:1;background:var(--mustard-soft);border-color:var(--mustard)}
 /* Guided path (level pages + chooser) */
 .level-head{display:block;width:100%;text-align:left;background:none;border:none;padding:0;margin:0 0 4px;color:var(--ink);cursor:pointer}
 .level-head:hover h3{color:var(--teal-dark)}
@@ -631,7 +631,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <div class="wrap">
       <div class="sec-head"><div class="kicker">See how Math Steps teaches</div><h2>One real lesson, step by step</h2><p>Tap “Next step” and watch the problem solve itself — slowly, clearly, with nothing skipped.</p></div>
       <div class="demo" aria-live="polite">
-        <div class="demo-problem"><span class="frac"><span class="top">1</span><span class="bot">2</span></span> + <span class="frac"><span class="top">1</span><span class="bot">3</span></span> = ?</div>
+        <div class="demo-problem"><span class="frac" role="img" aria-label="one half"><span class="top" aria-hidden="true">1</span><span class="bot" aria-hidden="true">2</span></span> + <span class="frac" role="img" aria-label="one third"><span class="top" aria-hidden="true">1</span><span class="bot" aria-hidden="true">3</span></span> = ?</div>
         <div class="demo-step" id="demoStep"></div>
         <div class="demo-nav">
           <button class="btn btn-ghost btn-sm" id="demoPrev" type="button">← Back</button>
@@ -7888,13 +7888,14 @@ function mountColorFraction(host,opts){
     taskEl.textContent="Color "+fracStr(state.target[0],state.target[1])+" of the shape.";
     var svg='<svg viewBox="'+bd.view+'" style="width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#FFFBF3;border-radius:12px" role="img" aria-label="A shape split into unequal pieces — tap pieces to color '+fracStr(state.target[0],state.target[1])+' of it">';
     bd.pieces.forEach(function(p,i){
-      svg+='<path class="cf-piece" data-pi="'+i+'" d="'+p.d+'" fill="'+(state.sel[i]?"#0E7C6B":"#FFFFFF")+'" stroke="#1C2B3A" stroke-width="2.5" stroke-linejoin="round" style="cursor:pointer"/>';
+      svg+='<path class="cf-piece" data-pi="'+i+'" d="'+p.d+'" fill="'+(state.sel[i]?"#0E7C6B":"#FFFFFF")+'" stroke="#1C2B3A" stroke-width="2.5" stroke-linejoin="round" style="cursor:pointer" tabindex="0" role="button" aria-pressed="'+(state.sel[i]?"true":"false")+'" aria-label="Piece worth '+p.label+(state.sel[i]?", colored":", not colored")+'"/>';
       svg+='<text x="'+p.lx+'" y="'+p.ly+'" text-anchor="middle" font-size="13" font-weight="800" fill="'+(state.sel[i]?"#FFFFFF":"#1C2B3A")+'" style="pointer-events:none">'+p.label+'</text>';
     });
     svg+="</svg>";
     stage.innerHTML=svg;
     stage.querySelectorAll(".cf-piece").forEach(function(el){
       el.addEventListener("click",function(){var i=el.getAttribute("data-pi");state.sel[i]=!state.sel[i];fb.textContent="";fb.className="feedback cf-fb";render();});
+      el.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;e.preventDefault();var i=el.getAttribute("data-pi");state.sel[i]=!state.sel[i];fb.textContent="";fb.className="feedback cf-fb";render();var n=stage.querySelector('.cf-piece[data-pi="'+i+'"]');if(n)n.focus();});
     });
     var sum=cfSum(bd.pieces,state.sel),parts=[];
     bd.pieces.forEach(function(p,i){if(state.sel[i])parts.push(p.label);});
