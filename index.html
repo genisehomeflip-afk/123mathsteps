@@ -1127,6 +1127,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <a href="/tools/pythagorean-theorem-calculator">Pythagorean theorem calculator</a>
     <a href="/learn/worksheets/">Worksheets</a>
     <a href="/learn/for-teachers">For teachers</a>
+    <a href="/learn/placement-preparation">Placement preparation</a>
   </div>
 </nav>
 
@@ -3672,6 +3673,244 @@ function solveLinearBot(a,b,c,d,display,hadLikeTerms){
   steps.push("<b>Check by substituting back:</b> left side = "+fmtNum(a*x+b)+", right side = "+fmtNum(c*x+d)+". They match. ✔");
   botAnswer("Solving "+display,steps,"Answer: x = "+fmtNum(x),"two-step-equations");
 }
+/* BATCH8-FUNCTIONS-START — Helper fraction-coefficient equations
+   (curriculum audit: the two-step lesson page teaches (2/3)x + 4 = 10 and
+   x/3 + 2 = 6, but the Helper returned no answer for them). Exact rational
+   arithmetic throughout — coefficients, constants and the answer are kept
+   as reduced [numerator, denominator] pairs (reusing the Batch 2 exact
+   fraction helpers), so an answer like 9/2 is printed as 9/2, never as a
+   rounded decimal. The dispatch in runHelper only claims a single equation
+   in x that contains a fraction slash and parses completely under the
+   strict grammar in linSideParseFrac; integer/decimal-only equations keep
+   their existing engines (solveEquation / solveLinearBot) untouched, and
+   fraction arithmetic, slope, percent and quadratic inputs never reach
+   this code. A bottom of 0 is refused as undefined, equal coefficients
+   give the honest no-solution / every-number answers, and any product
+   that would leave the safe-integer range is refused rather than printed
+   with digits that cannot be stood behind. */
+function b8AddFrac(a,b){
+  if(!b2SafeProd(a[0],b[1])||!b2SafeProd(b[0],a[1])||!b2SafeProd(a[1],b[1]))return null;
+  return b2Reduce(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
+}
+function b8NegFrac(a){return [-a[0],a[1]];}
+/* Answer-line text: ASCII hyphen, so the printed answer stays machine-
+   readable exactly like the existing equation answers ("x = -15"). */
+function b8RatText(f){return f[1]===1?String(f[0]):f[0]+"/"+f[1];}
+/* Coefficient alone, for "undo the ×(2/3)" wording. */
+function b8CoefText(coef){
+  if(coef[1]===1)return b2FracText(coef);
+  return (coef[0]<0?"−":"")+"("+Math.abs(coef[0])+"/"+coef[1]+")";
+}
+function b8TermText(coef){
+  if(coef[0]===0)return "0";
+  if(coef[0]===1&&coef[1]===1)return "x";
+  if(coef[0]===-1&&coef[1]===1)return "−x";
+  if(coef[1]===1)return (coef[0]<0?"−"+Math.abs(coef[0]):coef[0])+"x";
+  return b8CoefText(coef)+"x";
+}
+function b8SideText(coef,cons){
+  var out="";
+  if(coef[0]!==0)out=b8TermText(coef);
+  if(cons[0]!==0){
+    var ct=b2FracText([Math.abs(cons[0]),cons[1]]);
+    out+=out?(cons[0]>0?" + ":" − ")+ct:b2FracText(cons);
+  }
+  return out||"0";
+}
+function b8NumFrac(txt){
+  if(txt.replace(".","").length>12)return null;
+  return b2FracFromText(txt);
+}
+/* Unsigned fraction pair from typed digits: [n,d] reduced, or the string
+   "div0" / "tooBig" so the caller can refuse honestly. */
+function b8FracPair(nTxt,dTxt){
+  if(nTxt.length>12||dTxt.length>12)return "tooBig";
+  var n=parseInt(nTxt,10),d=parseInt(dTxt,10);
+  if(d===0)return "div0";
+  return b2Reduce(n,d);
+}
+function b8TermResult(kind,val,form,formText){
+  if(val==="div0")return {div0:true,hasX:kind==="x"};
+  if(val==="tooBig"||val===null)return {tooBig:true,hasX:kind==="x"};
+  return {kind:kind,val:val,form:form,formText:formText};
+}
+/* One unsigned term body (its leading + or - already removed). Returns
+   {kind:"x"|"cons", val:[n,d], form, formText}, a refusal marker
+   {div0|tooBig, hasX}, or null when the shape is not claimed at all —
+   so 3/x, (x+1)/3 and friends fall through to the existing fallback
+   instead of being guessed at. */
+function b8TermParse(body){
+  var m,v;
+  if(m=body.match(/^(\d*)[xX]\/(\d+)$/)){ /* x/3 and 2x/3 */
+    v=b8FracPair(m[1]===""?"1":m[1],m[2]);
+    return b8TermResult("x",v,"xover",(m[1]===""||m[1]==="1")?m[2]:null);
+  }
+  if(m=body.match(/^\((-?)(\d+)\/(\d+)\)[*×]?[xX]$/)){ /* (2/3)x, (-1/2)x */
+    v=b8FracPair(m[2],m[3]);
+    if(Array.isArray(v)&&m[1]==="-")v=b8NegFrac(v);
+    return b8TermResult("x",v,"paren",null);
+  }
+  if(m=body.match(/^(\d+)\/(\d+)[*×]?[xX]$/)){ /* 2/3x, read as (2/3)x */
+    v=b8FracPair(m[1],m[2]);
+    return b8TermResult("x",v,"bare",m[1]+"/"+m[2]);
+  }
+  if(m=body.match(/^\((-?)(\d+(?:\.\d+)?)\)[*×]?[xX]$/)){ /* (0.5)x */
+    v=b8NumFrac(m[2]);
+    if(v&&m[1]==="-")v=b8NegFrac(v);
+    return b8TermResult("x",v,"paren",null);
+  }
+  if(m=body.match(/^(\d+(?:\.\d+)?)?[xX]$/)){ /* 3x, 0.5x, x */
+    return b8TermResult("x",m[1]===undefined?[1,1]:b8NumFrac(m[1]),"plain",null);
+  }
+  if(m=body.match(/^\((-?)(\d+)\/(\d+)\)$/)){ /* constant (1/2), (-1/2) */
+    v=b8FracPair(m[2],m[3]);
+    if(Array.isArray(v)&&m[1]==="-")v=b8NegFrac(v);
+    return b8TermResult("cons",v,"paren",null);
+  }
+  if(m=body.match(/^(\d+)\/(\d+)$/)){ /* constant 1/2 */
+    return b8TermResult("cons",b8FracPair(m[1],m[2]),"bare",null);
+  }
+  if(/^\d+(?:\.\d+)?$/.test(body)){ /* constant 4, 0.5 */
+    return b8TermResult("cons",b8NumFrac(body),"plain",null);
+  }
+  return null;
+}
+/* Parse one side of a linear equation in x with fraction coefficients:
+   returns {coef, cons, hasX, forms, xTerms} with coef/cons exact reduced
+   pairs, a refusal marker {div0|tooBig, hasX, forms}, or null. Spaced
+   digits ("1 1/2", a mixed number) are never claimed, so removing spaces
+   can never silently turn a mixed number into a different fraction. */
+function linSideParseFrac(str){
+  var raw=String(str);
+  if(/\d\s+\d/.test(raw))return null;
+  var t=raw.replace(/\s+/g,"").replace(/÷/g,"/");
+  if(!t||/[^0-9xX+\-.()\/\*×]/.test(t))return null;
+  var terms=[],depth=0,start=0,i,ch;
+  for(i=0;i<t.length;i++){
+    ch=t.charAt(i);
+    if(ch==="(")depth++;
+    else if(ch===")"){depth--;if(depth<0)return null;}
+    else if((ch==="+"||ch==="-")&&depth===0&&i>0){terms.push(t.slice(start,i));start=i;}
+  }
+  if(depth!==0)return null;
+  terms.push(t.slice(start));
+  var coef=[0,1],cons=[0,1],hasX=false,forms={},xTerms=0;
+  for(i=0;i<terms.length;i++){
+    var body=terms[i],sign=1;
+    if(body.charAt(0)==="+")body=body.slice(1);
+    else if(body.charAt(0)==="-"){sign=-1;body=body.slice(1);}
+    if(!body)return null;
+    var p=b8TermParse(body);
+    if(!p)return null;
+    if(p.div0||p.tooBig)return {div0:!!p.div0,tooBig:!!p.tooBig,hasX:hasX||!!p.hasX,forms:forms};
+    if(sign<0)p.val=b8NegFrac(p.val);
+    if(p.kind==="x"){
+      hasX=true;xTerms++;
+      if(p.formText&&!forms[p.form])forms[p.form]=p.formText;
+      coef=b8AddFrac(coef,p.val);
+    }else{
+      cons=b8AddFrac(cons,p.val);
+    }
+    if(!coef||!cons)return {tooBig:true,hasX:hasX,forms:forms};
+  }
+  return {coef:coef,cons:cons,hasX:hasX,forms:forms,xTerms:xTerms};
+}
+function b8TooBigBot(display){
+  botAnswer("Solving "+display+" — too big to keep exact here",
+   ["Those numbers are so large that I cannot keep every fraction in this equation exact digit for digit here, so I will not print an answer I cannot stand behind.",
+    "Try smaller numbers — for example: <b>(2/3)x + 4 = 10</b> — and I will work it through step by step."],
+   "","two-step-equations");
+}
+function solveFracDiv0Bot(display){
+  botAnswer("Solving "+display,
+   ["Look at the fraction first: its bottom is <b>0</b>. A fraction's bottom says how many equal parts the whole was cut into — 0 parts is impossible, so a fraction with a bottom of 0 is <b>undefined</b>.",
+    "That makes the whole equation undefined as written: there is no value of x to find, because one side of the equation has no value at all. It is not 0 and not infinity.",
+    "Check the bottom of the fraction and try again — for example: <b>(2/3)x + 4 = 10</b>."],
+   "Answer: undefined — the bottom of a fraction can never be 0","fractions-add");
+}
+/* Plug It Back expression for one side at the found x: the product, the
+   constant, and the exact total, e.g. "(2/3) × 9 + 4 = 6 + 4 = 10". */
+function b8EvalText(coef,cons,prod,val,x){
+  if(coef[0]===0)return b2FracText(val);
+  var xTxt=b2FracText(x);
+  if(x[0]<0||x[1]!==1)xTxt="("+xTxt+")";
+  var term;
+  if(coef[0]===1&&coef[1]===1)term=xTxt;
+  else if(coef[0]===-1&&coef[1]===1)term="−"+xTxt;
+  else term=b8CoefText(coef)+" × "+xTxt;
+  if(cons[0]===0)return term+" = "+b2FracText(val);
+  var ct=b2FracText([Math.abs(cons[0]),cons[1]]),sep=cons[0]>0?" + ":" − ";
+  return term+sep+ct+" = "+b2FracText(prod)+sep+ct+" = "+b2FracText(val);
+}
+/* Another way: clear the fractions first. Offered only when there is a
+   denominator to clear and every scaled term stays exact. */
+function altClearFracEq(a,b,c,d,x){
+  var dens=[a[1],b[1],c[1],d[1]],L=1,i;
+  for(i=0;i<dens.length;i++)L=lcm(L,dens[i]);
+  if(L<=1||!b2SafeProd(L,L))return null;
+  var scaled=[a,b,c,d].map(function(f){
+    var mult=L/f[1];
+    return b2SafeProd(f[0],mult)?f[0]*mult:null;
+  });
+  if(scaled.indexOf(null)>-1)return null;
+  var A=scaled[0],B=scaled[1],C=scaled[2],D=scaled[3],E=A-C,F=D-B;
+  var steps=["Multiply <b>every term on both sides</b> by <b>"+L+"</b> — the lowest common multiple of the denominators — and the fractions clear in one move: <b>"+b8SideText([A,1],[B,1])+" = "+b8SideText([C,1],[D,1])+"</b>. Nothing was added or taken away; both sides grew by the same factor, so the balance still holds."];
+  if(C!==0||B!==0)steps.push("Now it is a whole-number equation: gather the x-terms on one side and undo the number term → <b>"+b8TermText([E,1])+" = "+b2FracText([F,1])+"</b>.");
+  if(E!==1)steps.push("Divide both sides by "+b2FracText([E,1])+": x = "+b2FracText([F,1])+" ÷ "+(E<0?"("+b2FracText([E,1])+")":E)+" = <b>"+b2FracText(x)+"</b> — the same answer, reached by clearing the fractions first instead of multiplying by a reciprocal.");
+  else steps.push("So x = <b>"+b2FracText(x)+"</b> — the same answer, reached by clearing the fractions first instead of multiplying by a reciprocal.");
+  return {label:"Alternative Method — Clear the Fractions First",steps:steps,
+   answer:"Answer (another way): x = "+b8RatText(x)};
+}
+function solveFracLinearBot(L,R,display){
+  var a=L.coef,b=L.cons,c=R.coef,d=R.cons;
+  var e=b2SubFrac(a,c),f=b2SubFrac(d,b);
+  if(!e||!f){b8TooBigBot(display);return;}
+  if(e[0]===0){
+    var same=(b[0]===d[0]&&b[1]===d[1]);
+    botAnswer("Solving "+display,
+     ["Move the x-terms together and they cancel completely — the x disappears.",
+      same?"What is left, "+b2FracText(b)+" = "+b2FracText(d)+", is always true, so <b>every number works</b> (infinitely many solutions)."
+          :"What is left, "+b2FracText(b)+" = "+b2FracText(d)+", is never true, so this equation has <b>no solution</b>."],
+     same?"Answer: every number is a solution":"Answer: no solution","two-step-equations");
+    return;
+  }
+  var x=b2DivFrac(f,e);
+  var leftProd=x?b2MulFrac(a,x):null,rightProd=x?b2MulFrac(c,x):null;
+  var leftVal=leftProd?b8AddFrac(leftProd,b):null;
+  var rightVal=rightProd?b8AddFrac(rightProd,d):null;
+  if(!x||!leftVal||!rightVal){b8TooBigBot(display);return;}
+  var steps=[];
+  steps.push("Goal: get x alone. Undo in <b>reverse order</b> — undo additions/subtractions before multiplications/divisions."+
+   (e[1]!==1?" A fraction multiplying x is undone by multiplying by its <b>reciprocal</b> (the fraction flipped), because a fraction times its reciprocal is exactly 1.":""));
+  var forms={},k;
+  for(k in L.forms)forms[k]=L.forms[k];
+  for(k in R.forms)if(!forms[k])forms[k]=R.forms[k];
+  if(forms.xover)steps.push("Read the division form first: <b>x/"+forms.xover+"</b> is a fraction of x — it means <b>(1/"+forms.xover+")x</b>, x split into "+forms.xover+" equal parts with one part taken.");
+  if(forms.bare)steps.push("Read <b>"+forms.bare+"x</b> as <b>("+forms.bare+")x</b> — the fraction is the number multiplying x, just written without brackets.");
+  if(L.xTerms>1||R.xTerms>1)steps.push("<b>Combine like terms first:</b> tidy each side so there is one x-term and one number per side — that gives "+b8SideText(a,b)+" = "+b8SideText(c,d)+".");
+  if(c[0]!==0)steps.push("x lives on <b>both sides</b>. Move the right-hand x-term over: "+(c[0]>0?"subtract "+b8TermText(c):"add "+b8TermText(b8NegFrac(c)))+" from both sides → "+b8SideText(e,b)+" = "+b2FracText(d)+".");
+  if(b[0]!==0){
+    var bAbs=b2FracText([Math.abs(b[0]),b[1]]);
+    steps.push("Undo the "+(b[0]>0?"+":"−")+" "+bAbs+": "+(b[0]>0?"subtract "+b2FracText(b):"add "+bAbs)+" on both sides → "+b8SideText(e,[0,1])+" = "+b2FracText(f)+".");
+  }
+  if(e[0]===1&&e[1]===1){
+    if(b[0]===0&&c[0]===0)steps.push("The number in front of x is 1, so x is already alone: x = <b>"+b2FracText(x)+"</b>.");
+  }else if(e[1]!==1){
+    var recip=b2Reduce(e[1],e[0]);
+    var recipTxt=b2FracText(recip);
+    var recipParen=recip[0]<0?"("+recipTxt+")":recipTxt;
+    var rawNum=f[0]*recip[0],rawDen=f[1]*recip[1];
+    var rawTxt=(rawDen===1?String(rawNum):rawNum+"/"+rawDen).replace("-","−");
+    steps.push("Undo the ×"+b8CoefText(e)+": multiply both sides by its <b>reciprocal</b>, "+recipTxt+" — because "+b8CoefText(e)+" × "+recipParen+" = 1, leaving x alone → x = "+b2FracText(f)+" × "+recipParen+" = "+
+     (rawTxt!==b2FracText(x)?rawTxt+" = ":"")+"<b>"+b2FracText(x)+"</b>.");
+  }else{
+    steps.push("Undo the ×"+b2FracText(e)+": divide both sides by "+b2FracText(e)+" → x = "+b2FracText(f)+" ÷ "+(e[0]<0?"("+b2FracText(e)+")":e[0])+" = <b>"+b2FracText(x)+"</b>.");
+  }
+  steps.push("<b>Plug It Back:</b> put x = "+b2FracText(x)+" into the original equation — left side = "+b8EvalText(a,b,leftProd,leftVal,x)+"; right side = "+b8EvalText(c,d,rightProd,rightVal,x)+". They match. ✔");
+  botAnswer("Solving "+display,steps,"Answer: x = "+b8RatText(x),"two-step-equations",
+   altClearFracEq(a,b,c,d,x));
+}
+/* BATCH8-FUNCTIONS-END */
 function solveIneqBot(a,b,op,c,d,display){
   var e=a-c,f=d-b;
   if(e===0){
@@ -6228,6 +6467,25 @@ function runHelper(raw){
   }
   var hasSolve=/^solve\b/i.test(s);
   var eqSides=sc.split("=");
+  /* BATCH8 dispatch — fraction-coefficient equations ((2/3)x + 4 = 10,
+     x/3 + 2 = 6, x on both sides with fractions). Only claims a single
+     equation in x that contains a fraction slash and parses completely
+     under linSideParseFrac's strict grammar, so integer/decimal equations
+     keep their existing engines below and slash neighbours (fraction
+     arithmetic, slope, percent, quadratics) never reach this code. */
+  if(eqSides.length===2&&/[\/÷]/.test(sc)){
+    var scClean=sc.replace(/[\?.]+\s*$/,"").trim();
+    var fSides=scClean.split("=");
+    if(fSides.length===2){
+      var fL=linSideParseFrac(fSides[0]),fR=linSideParseFrac(fSides[1]);
+      if(fL&&fR&&(fL.hasX||fR.hasX)){
+        if(fL.div0||fR.div0)solveFracDiv0Bot(scClean);
+        else if(fL.tooBig||fR.tooBig)b8TooBigBot(scClean);
+        else solveFracLinearBot(fL,fR,scClean);
+        return;
+      }
+    }
+  }
   if(eqSides.length===2){
     var xL=(eqSides[0].match(/x/g)||[]).length,xR=(eqSides[1].match(/x/g)||[]).length;
     if(hasSolve||(xL>0&&xR>0)||xL>1||xR>1){
@@ -6295,7 +6553,7 @@ function runHelper(raw){
     }
   }
   botAnswer("Let’s set that one up together",
-   ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17","<b>Percents:</b> 25% of 80 · 15 is what percent of 60?","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","<b>Rounding & factors:</b> round 4,672 to the nearest hundred · GCF of 12, 18 and 24 · LCM of 4, 6 and 8","<b>Decimals & mixed numbers:</b> 3.5 + 1.25 · 2.4 x 3 · 7.5 / 3 · 7/4 as a mixed number · 2 1/3 as an improper fraction · 1/2 divided by 1/4","<b>Algebra family:</b> solve 2x + 3 = x + 9 · solve x + 4 &gt; 7 · -2x ≤ 8 · |x| = 5 · |x - 2| = 3 · x + y = 10, x - y = 2 · f(x) = 2x + 1, f(3)","<b>Powers, polynomials &amp; quadratics:</b> x^2 * x^3 · (x^2)^3 · x^-2 · write 4500000 in scientific notation · 3.2 x 10^-4 as a normal number · (2x + 3) + (x + 5) · (x + 2)(x + 3) · factor x^2 + 5x + 6 · factor 6x + 9 · solve x^2 + 5x + 6 = 0 · use the quadratic formula for x^2 - 3x - 4 = 0","<b>Geometry:</b> circumference of a circle radius 5 · area of a circle with diameter 10 · circle r=3 area · volume of a box 3 by 4 by 5 · surface area of a box 3 4 5 · volume of a cylinder radius 2 height 7 · triangle angles 50 and 60 find the third · similar triangles 3 4 and 6 find the missing side · scale factor 2, side 5 · distance between (1, 2) and (4, 6) · midpoint of (1, 2) and (5, 6) · slope through (1, 2) and (5, 10) · point (2, 3) moves 3 right and 1 up","<b>Trigonometry:</b> sin if opposite 3 hypotenuse 5 · tan opposite 3 adjacent 4 · cos adjacent 4 hypotenuse 5 · angle 30 hypotenuse 10 find opposite · angle 40 adjacent 8 find hypotenuse · opposite 3 hypotenuse 5 find the angle","<b>Statistics &amp; probability:</b> mean of 4, 8, 6, 8, 10 · median of 3, 7, 5 · mode of 2, 2, 3, 5 · range of 4, 9, 1, 7 · probability of red if 3 red out of 10 marbles · probability of two heads","<b>Paychecks, loans &amp; scale:</b> 45 hours at $16 an hour with overtime · gross pay 760 minus 10% tax · borrow 2000 at 6% for 2 years · monthly payment on 2400 for 24 months · map scale 1 inch = 5 miles, 3 inches","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
+   ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17 · (2/3)x + 4 = 10 · x/3 + 2 = 6","<b>Percents:</b> 25% of 80 · 15 is what percent of 60?","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","<b>Rounding & factors:</b> round 4,672 to the nearest hundred · GCF of 12, 18 and 24 · LCM of 4, 6 and 8","<b>Decimals & mixed numbers:</b> 3.5 + 1.25 · 2.4 x 3 · 7.5 / 3 · 7/4 as a mixed number · 2 1/3 as an improper fraction · 1/2 divided by 1/4","<b>Algebra family:</b> solve 2x + 3 = x + 9 · solve x + 4 &gt; 7 · -2x ≤ 8 · |x| = 5 · |x - 2| = 3 · x + y = 10, x - y = 2 · f(x) = 2x + 1, f(3)","<b>Powers, polynomials &amp; quadratics:</b> x^2 * x^3 · (x^2)^3 · x^-2 · write 4500000 in scientific notation · 3.2 x 10^-4 as a normal number · (2x + 3) + (x + 5) · (x + 2)(x + 3) · factor x^2 + 5x + 6 · factor 6x + 9 · solve x^2 + 5x + 6 = 0 · use the quadratic formula for x^2 - 3x - 4 = 0","<b>Geometry:</b> circumference of a circle radius 5 · area of a circle with diameter 10 · circle r=3 area · volume of a box 3 by 4 by 5 · surface area of a box 3 4 5 · volume of a cylinder radius 2 height 7 · triangle angles 50 and 60 find the third · similar triangles 3 4 and 6 find the missing side · scale factor 2, side 5 · distance between (1, 2) and (4, 6) · midpoint of (1, 2) and (5, 6) · slope through (1, 2) and (5, 10) · point (2, 3) moves 3 right and 1 up","<b>Trigonometry:</b> sin if opposite 3 hypotenuse 5 · tan opposite 3 adjacent 4 · cos adjacent 4 hypotenuse 5 · angle 30 hypotenuse 10 find opposite · angle 40 adjacent 8 find hypotenuse · opposite 3 hypotenuse 5 find the angle","<b>Statistics &amp; probability:</b> mean of 4, 8, 6, 8, 10 · median of 3, 7, 5 · mode of 2, 2, 3, 5 · range of 4, 9, 1, 7 · probability of red if 3 red out of 10 marbles · probability of two heads","<b>Paychecks, loans &amp; scale:</b> 45 hours at $16 an hour with overtime · gross pay 760 minus 10% tax · borrow 2000 at 6% for 2 years · monthly payment on 2400 for 24 months · map scale 1 inch = 5 miles, 3 inches","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
 }
 document.getElementById("helperForm").addEventListener("submit",function(e){e.preventDefault();runHelper(hInput.value);hInput.value="";});
 
@@ -11250,6 +11508,12 @@ var SW={
 "trig-graphs":{"title":"Build the Wave From Five Key Points","intro":"Instead of memorising wave shapes, mark five points — start, peak, middle, trough, end — spaced a quarter-period apart, then draw one smooth wave through them.","steps":["<b>Example:</b> y = 3 sin(2x) has amplitude 3 and period 360 ÷ 2 = 180°, so a quarter-period is 45°.","<b>Mark the five key points</b> every 45°: start (0°, 0), peak (45°, 3), middle (90°, 0), trough (135°, −3), end (180°, 0).","<b>Draw one smooth wave</b> through them — rounded at peak and trough, never pointed — then repeat every 180°.","<b>Cosine starts at the peak:</b> y = ½ cos(3x) has period 120°, quarter-period 30°, key points (0°, ½), (30°, 0), (60°, −½), (90°, 0), (120°, ½) — same habit, shifted start."],"limit":"Five points fix one full period; a negative sign in front flips peak and trough, so mark the first point from the equation, not from habit."},
 "budgeting":{title:"Alternative Method — One Multiplier Does It All",intro:"The main lesson takes the discount off, then adds tax on. This road keeps a percent each time and multiplies once per stage — the same till price with fewer subtractions.",steps:["<b>The problem:</b> a $120 coat, 30% off, then 10% tax. <b>What you KEEP after the discount:</b> 100% − 30% = 70%, so you pay 120 × 0.70 = <b>$84</b>.","<b>What you pay after tax:</b> 100% + 10% = 110% of the sale price: 84 × 1.10 = <b>$92.40</b> ✔ — the same final price as the step-by-step road.","<b>Why tax still falls on the reduced price:</b> the second multiplier acts on $84, the amount actually being paid — the multiplier road cannot accidentally tax the old price, because the old price is no longer in the calculation.","<b>Test the budget:</b> $100 − $92.40 = <b>$7.60 left</b>. Affordable — decided by the final price, never the shelf price."],limit:"Multipliers are fastest when the percents are tidy. When you need to SEE the discount amount or the tax amount separately — a receipt, a refund — the step-by-step road in the main lesson shows each piece."},
 "pemdas":{title:"Alternative Method — Box the Terms",intro:"The main lesson scans the expression in passes. This road boxes what the plus and minus signs separate: each box is one amount, worked out on its own, and only then do the boxes combine.",steps:["<b>The problem:</b> 5 + 2 × (3 + 1)² − 8 ÷ 4. Brackets and exponents live INSIDE terms: (3 + 1)² = 4² = <b>16</b>.","<b>Box what + and − separate:</b> [5] + [2 × 16] − [8 ÷ 4]. Three boxes, three amounts waiting to be valued.","<b>Value each box:</b> 5, then 2 × 16 = 32, then 8 ÷ 4 = 2. Now only adding and subtracting remain: 5 + 32 − 2 = <b>35</b>, left to right ✔ — the same answer as the scanning road.","<b>The chain rescue:</b> 12 ÷ 3 × 2 is ONE box. Inside a box, equal partners go left to right: 12 ÷ 3 = 4, then 4 × 2 = <b>8</b>. The box is why multiplication never jumps ahead of division."],visual:vWrap('<rect x="34" y="30" width="44" height="44" rx="10" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2.5"/><text x="56" y="59" text-anchor="middle" font-size="17" font-weight="800" fill="#1C2B3A">5</text><text x="92" y="59" text-anchor="middle" font-size="17" font-weight="800" fill="#1C2B3A">+</text><rect x="106" y="30" width="86" height="44" rx="10" fill="#FEF3D3" stroke="#E9A820" stroke-width="3"/><text x="149" y="59" text-anchor="middle" font-size="17" font-weight="800" fill="#1C2B3A">2 × 16</text><text x="206" y="59" text-anchor="middle" font-size="17" font-weight="800" fill="#1C2B3A">−</text><rect x="220" y="30" width="76" height="44" rx="10" fill="#FDECE7" stroke="#1C2B3A" stroke-width="2.5"/><text x="258" y="59" text-anchor="middle" font-size="17" font-weight="800" fill="#1C2B3A">8 ÷ 4</text><text x="160" y="102" text-anchor="middle" font-size="13" font-weight="800" fill="#1C2B3A">value each box first: 5 + 32 − 2 = 35</text>',112,"The expression 5 plus 2 times 16 minus 8 divided by 4 drawn as three boxes, one for each term, valued as 5, 32 and 2 before combining to 35"),limit:"Plus and minus signs INSIDE brackets do not start a new box — the bracket is one amount. And an exponent binds to its base before its box is valued: 2 × 4² is 2 × 16, never 8²."},
+"conic-sections":{title:"Show me another way — the Two-Pins-and-String Test",intro:"The lesson named the curve by reading the equation’s shape. This second road names it by what the curve DOES: an ellipse is the path a pencil traces keeping a loop of string taut around two pins. The two pins are its <b>foci</b> (say FOE-sy), and every point on the curve keeps the same TOTAL distance from the two pins. Here it is on this lesson’s problem, (x² ÷ 9) + (y² ÷ 4) = 1.",visual:'<svg viewBox="0 0 320 190" role="img" aria-label="The ellipse x squared over 9 plus y squared over 4 equals 1, reaching 3 across and 2 up, with two focus pins on the x-axis and lines from the top point 0, 2 to each pin, each line 3 long so the distances add to 6"><rect x="0" y="0" width="320" height="190" fill="#FFFBF3"/><line x1="20" y1="95" x2="300" y2="95" stroke="#1C2B3A" stroke-width="2"/><line x1="160" y1="15" x2="160" y2="168" stroke="#1C2B3A" stroke-width="2"/><ellipse cx="160" cy="95" rx="90" ry="60" fill="#FEF3D3" stroke="#B8860B" stroke-width="3"/><line x1="160" y1="35" x2="93" y2="95" stroke="#0E7C6B" stroke-width="2.5"/><line x1="160" y1="35" x2="227" y2="95" stroke="#0E7C6B" stroke-width="2.5"/><circle cx="93" cy="95" r="5" fill="#E85D3F" stroke="#1C2B3A" stroke-width="1.5"/><circle cx="227" cy="95" r="5" fill="#E85D3F" stroke="#1C2B3A" stroke-width="1.5"/><circle cx="160" cy="35" r="5" fill="#0E7C6B" stroke="#1C2B3A" stroke-width="1.5"/><circle cx="250" cy="95" r="5" fill="#0E7C6B" stroke="#1C2B3A" stroke-width="1.5"/><text x="160" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#1C2B3A">(0, 2)</text><text x="112" y="60" font-size="13" font-weight="800" fill="#0E7C6B">3</text><text x="202" y="60" font-size="13" font-weight="800" fill="#0E7C6B">3</text><text x="93" y="118" text-anchor="middle" font-size="11.5" font-weight="800" fill="#C0392B">(−√5, 0)</text><text x="227" y="118" text-anchor="middle" font-size="11.5" font-weight="800" fill="#C0392B">(√5, 0)</text><text x="264" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#1C2B3A">(3, 0)</text><text x="160" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2B3A">3 + 3 = 6 at the top point</text></svg>',
+  steps:["<b>Read the reaches:</b> the denominators are squares — 9 = 3² and 4 = 2² — so the curve reaches 3 across and 2 up from the centre. The longer reach, 3, is half the string total: every point’s two distances to the pins will add to 2 × 3 = <b>6</b>.","<b>Place the pins from the top point (0, 2):</b> by symmetry its distances to the two pins are equal, so each one is half of 6, which is 3 — exactly the two lines in the picture. That makes a right triangle with hypotenuse 3 and one leg 2 (the height), so the pin’s distance c from the centre satisfies c² + 2² = 3², giving c² = 5 and c = √5 ≈ 2.24. The pins sit at <b>(−√5, 0)</b> and <b>(√5, 0)</b>.","<b>Check a different point — the rightmost point (3, 0):</b> its distance to the near pin is 3 − √5 and to the far pin is 3 + √5. Add them: (3 − √5) + (3 + √5) = <b>6</b> ✔ — the root terms cancel and the total is the same 6 as at the top. That unchanging total is the string staying taut.","<b>Name it by its behaviour:</b> a constant SUM of distances to two pins is the definition of an <b>ellipse</b> — the same answer the recognition table gave, now proved by measuring distances instead of reading signs. The family fits the same picture: a circle is the special case where the two pins merge into one at the centre, a hyperbola keeps a constant DIFFERENCE of distances, and a parabola keeps equal distances to one pin and one straight line. Same curve, same name — reached by measuring instead of recognising."],
+  limit:"The string test needs the equation in tidy form — equals 1, with square denominators — before you can read the reaches and place the pins, so an untidy equation must be tidied first. For naming alone, the lesson’s recognition table is faster; the string test earns its keep when a question asks about the foci, or when you want to know WHY an ellipse carries a whisper from one focus to the other."},
+"polar-coordinates":{title:"Show me another way — Walk the Special Triangle",intro:"The lesson converted (4, 60°) with cosine and sine. But 60° hides a friendly triangle, and friendly triangles need no calculator: drop a straight line down from the point to the x-axis and the polar arrow becomes the hypotenuse of a right triangle whose two legs are exactly the across-and-up numbers you want.",visual:'<svg viewBox="0 0 320 200" role="img" aria-label="The polar point 4, 60 degrees drawn as a right triangle: hypotenuse 4 at 60 degrees from the x-axis, across leg 2, up leg 2 root 3, about 3.46, ending at the point 2, 3.46"><rect x="0" y="0" width="320" height="200" fill="#FFFBF3"/><line x1="30" y1="160" x2="290" y2="160" stroke="#1C2B3A" stroke-width="2"/><line x1="70" y1="182" x2="70" y2="20" stroke="#1C2B3A" stroke-width="2"/><line x1="70" y1="160" x2="130" y2="56" stroke="#E85D3F" stroke-width="3.5"/><line x1="130" y1="160" x2="130" y2="56" stroke="#0E7C6B" stroke-width="3"/><line x1="70" y1="160" x2="130" y2="160" stroke="#0E7C6B" stroke-width="3"/><path d="M118 160 L118 148 L130 148" fill="none" stroke="#1C2B3A" stroke-width="1.8"/><path d="M104 160 A34 34 0 0 0 87 131" fill="none" stroke="#1C2B3A" stroke-width="2"/><circle cx="130" cy="56" r="5" fill="#E85D3F" stroke="#1C2B3A" stroke-width="1.5"/><text x="108" y="152" font-size="12" font-weight="800" fill="#1C2B3A">60°</text><text x="74" y="102" font-size="12.5" font-weight="800" fill="#C0392B">r = 4</text><text x="140" y="112" font-size="12.5" font-weight="800" fill="#0E7C6B">y = 2 × √3 ≈ 3.46</text><text x="140" y="50" font-size="12.5" font-weight="800" fill="#C0392B">(2, 3.46)</text><text x="100" y="178" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0E7C6B">x = 2</text><text x="160" y="195" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2B3A">short leg = half the hypotenuse</text></svg>',
+  steps:["<b>Drop the perpendicular:</b> the arrow of length r = 4 at 60° is the hypotenuse. The leg along the ground is the across number x, and the upright leg is the up number y — the picture shows both. The angles of this triangle are 60° at the origin, 90° at the foot, and so 30° at the top.","<b>The short leg is half the hypotenuse:</b> in a 30-60-90 triangle, the side opposite the 30° angle is always half the hypotenuse. Here the side opposite the top 30° angle is the across leg, so x = half of 4 = <b>2</b>. (That is exactly what cos 60° = 1/2 was telling you.)","<b>The long leg by Pythagoras:</b> y² = 4² − 2² = 16 − 4 = 12, so y = √12 = 2 × √3 ≈ <b>3.46</b> — positive, because the point sits above the axis. So (4, 60°) is the point <b>(2, 3.46)</b>, the same answer the cosine-and-sine road gave.","<b>Walk a second one — (6, 30°):</b> now the up leg is opposite the 30° angle at the origin, so y = half of 6 = <b>3</b>, and x² = 6² − 3² = 27 gives x = 3 × √3 ≈ <b>5.20</b>. The point is <b>(5.20, 3)</b>. Notice the legs swapped jobs — the angle decides which leg is the short one, so check which side faces the 30° before you halve anything.","<b>Check it back:</b> square the legs of (2, 2 × √3) and add: 2² + (2 × √3)² = 4 + 12 = 16, and √16 = <b>4</b>, the original distance ✔, and the across leg 2 is half of that distance, which is the fingerprint of the 60° angle ✔. Same point, same address — walked as a triangle instead of computed with cosine and sine."],
+  limit:"The special-triangle walk only works at the friendly angles — 30°, 45° and 60° (at 45° the two legs are equal). For an angle like 50° there is no friendly triangle, and the lesson’s cosine-and-sine road is the way. The triangle’s gift is meaning: it shows WHY cos 60° is one half, instead of asking you to trust a button."}
 };
 function makeReveal(steps,mount){
   if(!mount||!steps||!steps.length)return;
@@ -12519,6 +12783,16 @@ document.getElementById("runTests").addEventListener("click",function(){
   ["Batch 7 parallel lines — point-slope another way present with narration script",(function(){
     return !!(SW["parallel-perpendicular-lines"]&&/Point-Slope/.test(SW["parallel-perpendicular-lines"].title))
       && enrichWayText(topicById("parallel-perpendicular-lines")).length>500;})()],
+  ["Batch 8 conic another way — two-pins-and-string test with aria visual and narration script",(function(){
+    var sw=SW["conic-sections"];
+    return !!(sw&&/Two-Pins-and-String/.test(sw.title)&&sw.visual&&/role="img"/.test(sw.visual)&&/aria-label="[^"]{20,}"/.test(sw.visual))
+      && enrichWayText(topicById("conic-sections")).length>500
+      && /constant SUM/.test(sw.steps.join(" "))&&/3 \u2212 \u221a5/.test(sw.steps.join(" "));})()],
+  ["Batch 8 polar another way — special-triangle walk with aria visual and narration script",(function(){
+    var sw=SW["polar-coordinates"];
+    return !!(sw&&/Special Triangle/.test(sw.title)&&sw.visual&&/role="img"/.test(sw.visual)&&/aria-label="[^"]{20,}"/.test(sw.visual))
+      && enrichWayText(topicById("polar-coordinates")).length>500
+      && /half the hypotenuse/.test(sw.steps.join(" "))&&/5\.20/.test(sw.steps.join(" "));})()],
   ["Batch 7 practice widening — prime-factors, mixed-numbers, polynomials, conic-sections, polar-coordinates self-verify with 100% slip-naming at every level",(function(){
     var ids=["prime-factors","mixed-numbers","polynomials","conic-sections","polar-coordinates"];
     for(var i=0;i<ids.length;i++){for(var lv=0;lv<3;lv++){for(var j=0;j<25;j++){
