@@ -244,6 +244,13 @@ ol.steps li b{color:var(--teal-dark)}
 .lq-guided-step.on{display:block}
 .lq-guided-step b{color:var(--teal-dark)}
 .lq-kind{margin-top:10px;font-size:15.5px;background:var(--teal-soft);border-radius:12px;padding:10px 14px}
+.fb-reflect{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+.fb-reflect h2{font-size:22px;margin:0 0 6px}
+.fb-reflect .fb-local{color:var(--muted);font-size:14.5px;margin:0 0 12px}
+.fb-reflect .fb-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fb-reflect .fb-opt[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.fb-reflect .fb-response{margin-top:12px;font-size:16px}
+.fb-reflect .fb-response .fb-row{margin-top:10px}
 .lq-kind .lq-slip{display:block;margin-bottom:4px}
 .lq-practice-q{background:var(--surface2);border-radius:14px;padding:16px;margin-top:12px}
 .lq-practice-q p.q{font-weight:700;margin:0 0 12px;font-size:17px}
@@ -1108,6 +1115,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <a href="/tools/percent-calculator">Percent calculator</a>
     <a href="/tools/quadratic-formula-calculator">Quadratic formula calculator</a>
     <a href="/tools/gcf-lcm-calculator">GCF &amp; LCM calculator</a>
+    <a href="/learn/numbers-and-operations/long-division">Long division</a>
     <a href="/tools/long-division-calculator">Long division calculator</a>
     <a href="/learn/algebra/">Algebra</a>
     <a href="/learn/algebra/solving-linear-equations">Solving linear equations</a>
@@ -3077,7 +3085,7 @@ function openLesson(id){
    '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" id="ldHelper">✦ Try one like this in the Helper</button>'+(SW[L.id]&&!SW[L.id].enrich?'<button class="btn btn-ghost btn-sm" type="button" id="ldAnotherWay">🔀 Show me another way</button>':"")+videoBtnHTML(L.id)+'<button class="btn btn-ghost btn-sm" type="button" data-nav="notebook">📓 Write it in my Notebook</button></div>'+
    '<div class="check-box"><p class="q">✅ Check yourself — '+esc(L.check.q)+'</p>'+(L.id==="big-numbers"?"":'<div style="margin-bottom:10px"><button type="button" class="rec-listen-btn" data-rec-scene="'+(L.steps.length+1)+'">🔊 Listen to the question</button></div>')+'<div class="opt-row">'+
    L.check.opts.map(function(o,oi){return '<button type="button" class="opt-btn" data-oi="'+oi+'">'+esc(o)+'</button>';}).join("")+
-   '</div><div class="feedback" id="ldFeedback" role="status"></div></div><div id="ldQuality"></div>';
+   '</div><div class="feedback" id="ldFeedback" role="status"></div></div><div id="ldQuality"></div><div id="ldFeedbackReflect"></div>';
   var fb=d.querySelector("#ldFeedback");
   d.querySelectorAll(".opt-btn").forEach(function(btn){
     btn.addEventListener("click",function(){
@@ -3088,6 +3096,7 @@ function openLesson(id){
     });
   });
   try{renderLessonQuality(L,d.querySelector("#ldQuality"));}catch(e){/* the quality sections enrich the lesson — if they ever hiccup, the lesson itself still stands */}
+  try{renderFeedbackReflect(L,d.querySelector("#ldFeedbackReflect"));}catch(e){/* the reflection enriches the lesson — if it ever hiccups, the lesson itself still stands */}
   if(L.id==="big-numbers"){try{bnInit();}catch(e){/* the recorded player enriches this lesson — if it ever hiccups, the lesson itself still stands */}}
   else{try{recInit(L.id);}catch(e){/* the recorded player enriches this lesson — if it ever hiccups, the lesson itself still stands */}}
   if(L.id==="fractions-intro"||L.id==="fractions-add"){try{cfLessonMount(d);}catch(e){}}
@@ -11831,6 +11840,115 @@ document.getElementById("runTests").addEventListener("click",function(){
   var passed=tests.filter(function(t){return t[1];}).length;
   document.getElementById("testResults").innerHTML=tests.map(function(t){return '<div class="test-row"><span>'+t[0]+'</span><span class="'+(t[1]?"pass":"fail")+'">'+(t[1]?"PASS":"FAIL")+'</span></div>';}).join("")+'<p style="font-weight:800;margin-top:10px">'+passed+" / "+tests.length+" accuracy tests passed in your browser just now.</p>";
 });
+
+/* ================= FEEDBACK REFLECTION — Stage 1, on-device only =================
+   "Did this help you understand?" after each lesson. The answer is stored
+   ONLY in this device's localStorage under its own key: no backend, no
+   aggregate counting, no analytics, nothing sent anywhere. Progress and
+   notebook storage are never touched. Partly / Not yet answers lead to
+   another explanation or more practice, never to a dead end. */
+var FEEDBACK_KEY="mathsteps_feedback_v1";
+var FEEDBACK_ANSWERS=["yes","partly","notyet"];
+function freshFeedback(){return {version:1,byTopic:{},dismissed:{}};}
+function loadFeedback(){
+  try{
+    var raw=localStorage.getItem(FEEDBACK_KEY);
+    if(!raw)return freshFeedback();
+    var fb=JSON.parse(raw);
+    if(!fb||fb.version!==1||typeof fb.byTopic!=="object"||fb.byTopic===null||typeof fb.dismissed!=="object"||fb.dismissed===null)return freshFeedback();
+    var clean=freshFeedback();
+    Object.keys(fb.byTopic).forEach(function(id){
+      var e=fb.byTopic[id];
+      if(e&&FEEDBACK_ANSWERS.indexOf(e.answer)>-1)clean.byTopic[id]={answer:e.answer,at:(typeof e.at==="number"?e.at:0)};
+    });
+    Object.keys(fb.dismissed).forEach(function(id){if(fb.dismissed[id]===true)clean.dismissed[id]=true;});
+    return clean;
+  }catch(e){return freshFeedback();}
+}
+function saveFeedback(fb){
+  try{localStorage.setItem(FEEDBACK_KEY,JSON.stringify(fb));return true;}catch(e){return false;}
+}
+function recordFeedback(id,answer){
+  if(FEEDBACK_ANSWERS.indexOf(answer)===-1)return null;
+  var fb=loadFeedback();
+  fb.byTopic[id]={answer:answer,at:Date.now()};
+  delete fb.dismissed[id];
+  saveFeedback(fb);
+  return fb.byTopic[id];
+}
+function dismissFeedback(id){
+  var fb=loadFeedback();
+  fb.dismissed[id]=true;
+  saveFeedback(fb);
+  return true;
+}
+function feedbackFor(id){
+  var fb=loadFeedback();
+  if(fb.byTopic[id])return fb.byTopic[id];
+  if(fb.dismissed[id])return {dismissed:true};
+  return null;
+}
+function renderFeedbackReflect(L,host){
+  if(!host)return;
+  var state=feedbackFor(L.id);
+  if(state&&state.dismissed){host.innerHTML="";return;}
+  var labels={yes:"Yes",partly:"Partly",notyet:"Not yet"};
+  function responseHTML(answer){
+    if(answer==="yes")return "<p style=\"margin:0\">Thank you — <b>\u201cNow I understand\u201d</b> is exactly the goal. The next lessons are waiting below whenever you are ready.</p>";
+    var lead=(answer==="partly")
+      ?"Thank you for saying so honestly. A second look from a different angle often lands it:"
+      :"Thank you for saying so honestly — that is useful, not a failure. Let us come at it another way:";
+    var btns="";
+    if(SW[L.id])btns+='<button type="button" class="btn btn-ghost btn-sm" data-fb-go="way">🔀 Show me another way</button>';
+    btns+='<button type="button" class="btn btn-ghost btn-sm" data-fb-go="guided">🤝 Guided practice, together</button>';
+    btns+='<button type="button" class="btn btn-ghost btn-sm" data-fb-go="helper">✦ Ask the Helper</button>';
+    var found=FOUNDATION[L.id];
+    if(found&&found!==L.id&&topicById(found))btns+='<button type="button" class="btn btn-ghost btn-sm" data-fb-go="foundation">🧱 Strengthen the foundation first: '+esc(topicById(found).title)+'</button>';
+    return "<p style=\"margin:0\">"+lead+'</p><div class="fb-row">'+btns+"</div>";
+  }
+  function wireResponse(box){
+    box.querySelectorAll("[data-fb-go]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var go=b.getAttribute("data-fb-go");
+        if(go==="helper"){showView("helper");return;}
+        if(go==="foundation"){openLesson(FOUNDATION[L.id]);return;}
+        var t=document.getElementById(go==="way"?"lqSecondWay":"lqGuided");
+        if(t)bringIntoView(t);
+      });
+    });
+  }
+  function draw(editing){
+    var cur=feedbackFor(L.id);
+    var answered=cur&&cur.answer?cur.answer:null;
+    var html='<section class="fb-reflect" aria-labelledby="fbReflectTitle"><h2 id="fbReflectTitle">Did this help you understand?</h2>'+
+      '<p class="fb-local">Your answer stays on this device — nothing is sent anywhere. It is simply here so you can notice your own progress.</p>';
+    if(answered&&!editing){
+      html+='<p style="margin:0 0 10px">On this device, you answered: <b>'+labels[answered]+'</b>. <button type="button" class="btn btn-ghost btn-sm" data-fb-change="1">Change my answer</button></p>'+
+        '<div class="fb-response" role="status">'+responseHTML(answered)+"</div>";
+    }else{
+      html+='<div class="fb-row" role="group" aria-label="Did this lesson help you understand?">'+
+        FEEDBACK_ANSWERS.map(function(a){return '<button type="button" class="btn btn-ghost btn-sm fb-opt" data-fb-answer="'+a+'" aria-pressed="'+String(answered===a)+'">'+labels[a]+"</button>";}).join("")+
+        '<button type="button" class="btn btn-ghost btn-sm" data-fb-dismiss="1">Not now</button></div>'+
+        '<div class="fb-response" role="status"></div>';
+    }
+    html+="</section>";
+    host.innerHTML=html;
+    wireResponse(host);
+    host.querySelectorAll("[data-fb-answer]").forEach(function(b){
+      b.addEventListener("click",function(){
+        recordFeedback(L.id,b.getAttribute("data-fb-answer"));
+        draw(false);
+        var t=host.querySelector(".fb-response");
+        if(t&&t.setAttribute)t.setAttribute("tabindex","-1");
+      });
+    });
+    var dis=host.querySelector("[data-fb-dismiss]");
+    if(dis)dis.addEventListener("click",function(){dismissFeedback(L.id);host.innerHTML="";});
+    var ch=host.querySelector("[data-fb-change]");
+    if(ch)ch.addEventListener("click",function(){draw(true);});
+  }
+  draw(false);
+}
 
 /* ================= NOTEBOOK — save on this device + gallery ================= */
 var noteArea=document.getElementById("noteArea");
