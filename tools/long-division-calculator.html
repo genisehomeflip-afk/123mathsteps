@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Division Calculator — With Steps Shown Free | Math Steps</title>
+<meta name="description" content="Free long division calculator that shows every step: the four moves — Divide, Multiply, Subtract, Bring down — with the working laid out in columns, place value explained, answers with remainders or as decimals, and a multiplication check. Teachers can embed it free.">
+<link rel="canonical" href="https://123mathsteps.com/tools/long-division-calculator">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#111922">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Steps">
+<meta property="og:title" content="Long Division Calculator — With Steps Shown Free | Math Steps">
+<meta property="og:description" content="Divide big numbers move by move — Divide, Multiply, Subtract, Bring down — and see every step of the working, free.">
+<meta property="og:url" content="https://123mathsteps.com/tools/long-division-calculator">
+<meta property="og:image" content="https://123mathsteps.com/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://123mathsteps.com/"},
+{"@type":"ListItem","position":2,"name":"Learn","item":"https://123mathsteps.com/learn/"},
+{"@type":"ListItem","position":3,"name":"Long Division Calculator","item":"https://123mathsteps.com/tools/long-division-calculator"}
+]}
+</script>
+<style>
+:root{--bg:#111922;--surface:#1B2836;--surface2:#22344A;--ink:#F2EDE3;--muted:#B9C4CE;--line:#33465C;--teal:#3EC6AE;--teal-btn:#0E7C6B;--mustard:#F2C14E;--coral:#FF8A6B}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.2}
+a{color:var(--teal)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+header.site{border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:8px}
+header.site .wrap{padding-bottom:0;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-family:Georgia,serif;font-size:24px}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;background:var(--teal-btn);color:#fff;font-size:26px;font-family:Georgia,serif}
+nav.crumbs{font-size:14px;color:var(--muted);margin:18px 0 6px}
+nav.crumbs a{color:var(--muted)}
+h1{font-size:36px;margin:8px 0 12px}
+h2{font-size:27px;margin:36px 0 10px}
+.lede{color:var(--muted);font-size:19px}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;margin:22px 0}
+.calcrow{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.field legend{font-size:14px;font-weight:700;color:var(--muted)}
+.field input[type=number]{width:150px;height:52px;font-size:22px;text-align:center;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)}
+fieldset.field{border:none;margin:0;padding:0}
+.radios{display:flex;gap:14px;align-items:center;min-height:52px;flex-wrap:wrap}
+.radios label{font-size:16px;font-weight:400;color:var(--ink);display:flex;gap:6px;align-items:center;cursor:pointer}
+.radios input{width:20px;height:20px;accent-color:var(--teal-btn)}
+.btn{background:var(--teal-btn);color:#fff;border:none;font-weight:700;font-size:17px;padding:14px 26px;border-radius:999px;min-height:52px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#0a5e51}
+.qline{font-size:20px;margin:0 0 16px}
+.steps{margin-top:18px}
+.steps .st{background:var(--surface2);border-radius:12px;padding:12px 18px;margin:0 0 10px}
+.result{font-size:22px;background:#173D36;border:2px solid var(--teal-btn);border-radius:14px;padding:16px 20px;margin-top:14px}
+.err{color:var(--coral);font-weight:700;margin-top:12px}
+.layout{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0 4px;overflow-x:auto}
+.layout pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:20px;line-height:1.45;letter-spacing:2px}
+.rep{text-decoration:overline}
+video{width:100%;border-radius:14px;border:1px solid var(--line);background:#000}
+textarea{width:100%;min-height:92px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-family:ui-monospace,Menlo,monospace;font-size:13.5px;padding:12px}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:22px 0;color:var(--muted);font-size:15px}
+.skip-link{position:absolute;left:16px;top:-64px;z-index:50;background:var(--teal-btn);color:#fff;padding:12px 20px;border-radius:0 0 12px 12px;font-weight:700;text-decoration:none}
+.skip-link:focus{top:0}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><span class="badge">Σ</span> Math Steps</a>
+</div></header>
+<div class="wrap" id="mainContent" tabindex="-1">
+<nav class="crumbs"><a href="/">Home</a> › <a href="/learn/">Learn</a> › Long Division Calculator</nav>
+<h1>Long Division Calculator — With Steps</h1>
+<p class="lede">Most calculators only give the answer. This one shows <strong>every step of the working</strong> — the same four moves we teach in our lessons: <strong>Divide, Multiply, Subtract, Bring down</strong> — with the columns laid out so you can see <em>why</em> each digit lands where it does. Free, no sign-up.</p>
+
+<div class="calc">
+<p class="qline" id="qline">Work out 952 ÷ 28</p>
+<div class="calcrow">
+  <div class="field"><label for="dividend">Number to divide (dividend)</label><input id="dividend" type="number" value="952" step="1"></div>
+  <div class="field"><label for="divisor">Divide by (divisor)</label><input id="divisor" type="number" value="28" step="1"></div>
+  <fieldset class="field"><legend>Show the answer as</legend>
+    <div class="radios">
+      <label><input type="radio" name="mode" value="both" checked> Both</label>
+      <label><input type="radio" name="mode" value="remainder"> Remainder</label>
+      <label><input type="radio" name="mode" value="decimal"> Decimal</label>
+    </div>
+  </fieldset>
+  <button class="btn" id="go" type="button">Show the steps →</button>
+</div>
+<div id="err" class="err" role="alert"></div>
+<div id="out" class="steps" aria-live="polite"></div>
+</div>
+
+<h2>How the steps work</h2>
+<p><strong>What to do.</strong> Long division shares a big number out in pieces, one place at a time — hundreds first, then tens, then ones. At each place you repeat the same four moves: <strong>Divide</strong> (how many of the divisor fit into the piece in front of you?), <strong>Multiply</strong> (that many divisors, written underneath), <strong>Subtract</strong> (what is left over), <strong>Bring down</strong> (the next digit joins what is left, making the next piece). Repeat until there are no digits left to bring down.</p>
+<p><strong>Why it works.</strong> Each quotient digit is written above the place it belongs to, so its position <em>is</em> its value: a 3 written above the tens place means 30. Subtracting removes exactly the part you have already shared out, and bringing down the next digit turns the leftover into the next smaller place — 1 hundred left over becomes 10 tens, ready to share. Nothing is ever lost: every part of the dividend is either shared out or still waiting in the leftover, which is why the check at the end (quotient × divisor + remainder = dividend) always balances.</p>
+<p><strong>Remainder or decimal?</strong> If something is left over at the ones place, you can stop and name it: 7 ÷ 2 = 3 remainder 1. Or keep going — put a decimal point in the answer, bring down zeros (each zero turns the leftover into the next smaller place: 1 one = 10 tenths), and continue the same four moves. Sometimes the decimal ends exactly (7 ÷ 2 = 3.5); sometimes a leftover repeats, and then the decimal digits repeat forever (1 ÷ 3 = 0.333…). This calculator shows both forms and tells you honestly which kind you have.</p>
+<p><strong>What this calculator accepts.</strong> Whole numbers, including negatives (the sign is settled first: different signs give a negative answer, same signs a positive one, then the sharing is done with the sizes of the numbers). The number being divided can be up to 999,999,999 and the divisor up to 999,999. Dividing by zero is refused, honestly: no number of zeros ever adds up to anything, so the question has no answer. If your numbers have decimal points, multiply both by the same power of ten first — 4.5 ÷ 0.5 is the same sharing as 45 ÷ 5.</p>
+
+<h3>Worked examples</h3>
+<p><strong>96 ÷ 4 = 24.</strong> How many 4s in 9? 2 (worth 20, written above the 9). 2 × 4 = 8, subtract: 9 − 8 = 1. Bring down the 6 → 16. How many 4s in 16? Exactly 4. Answer 24, nothing left over. <strong>816 ÷ 4 = 204</strong> — watch the zero: after 8 ÷ 4 = 2, bring down the 1; how many 4s in 1? <em>None</em> — so a 0 must be written in the tens place of the answer before bringing down the 6. Skipping that zero is the most common long-division mistake of all. <strong>1234 ÷ 7 = 176 remainder 2</strong>, and as a decimal 176.285714285714… — the block 285714 repeats forever, because a leftover eventually repeats and the same moves must follow.</p>
+<p>New to long division? Learn it first, step by step, in the free Math Steps app: the <a href="/#lesson=long-division">Long Division lesson</a> — the link opens that exact lesson — then practise from the <a href="/#subject=numbers-and-operations">Numbers &amp; Operations path</a>, or browse <a href="/learn/">all the lesson topics</a>.</p>
+
+<h2>Watch the video lesson</h2>
+<video controls preload="metadata" poster="/videos/poster-long-division.jpg" src="/videos/long-division.mp4">
+<track kind="captions" srclang="en" label="English" src="/videos/long-division.vtt">
+Your browser cannot play this video. You can read the steps above and open the lesson in the free app instead.
+</video>
+
+<h2>Common mistakes — and how to catch them</h2>
+<p><strong>Skipping a zero in the answer.</strong> If the divisor does not fit into the piece in front of you, the quotient digit for that place is 0 — write it. 816 ÷ 4 is 204, not 24. The columns protect you: every place of the dividend needs a digit above it in the answer.</p>
+<p><strong>A leftover bigger than the divisor.</strong> After subtracting, what is left must be smaller than the divisor. If it is not, your quotient digit was too small — one more divisor still fits. This is the fastest self-check in long division.</p>
+<p><strong>Subtracting the wrong way round.</strong> The product always comes off the piece you are sharing, never the other way. If the product is bigger than the piece, the quotient digit was too big.</p>
+<p><strong>Forgetting to bring down.</strong> Each move uses exactly one new digit. If you bring down two at once, or none, the places stop lining up and the answer's digits land in the wrong places.</p>
+<p><strong>The decimal point.</strong> When you continue past the ones, the decimal point in the answer goes directly above the decimal point in the dividend — before you bring down the first zero. 7 ÷ 2: the 3 is ones, then the point, then 5 tenths.</p>
+
+<h2>Teachers: embed this calculator free</h2>
+<p>You are welcome to put this calculator on your class page or school site — free, no account, no permission needed. Copy this code:</p>
+<textarea id="embed" readonly>&lt;iframe src="https://123mathsteps.com/tools/long-division-calculator" width="100%" height="640" style="border:1px solid #ccc;border-radius:12px" title="Long Division Calculator with Steps — Math Steps" loading="lazy"&gt;&lt;/iframe&gt;</textarea>
+<p><button class="btn" id="copy" type="button">Copy the embed code</button></p>
+
+<footer class="site">
+<p>Math Steps — math, one step at a time. Free step-by-step math help for kids, teens and adults at <a href="/">123MathSteps.com</a>. No account, nothing collected, nothing shared. More: <a href="/learn/">all topics</a> · <a href="/tools/fraction-calculator">fraction calculator</a> · <a href="/tools/percent-calculator">percent calculator</a> · <a href="/tools/quadratic-formula-calculator">quadratic formula calculator</a> · <a href="/tools/gcf-lcm-calculator">GCF &amp; LCM calculator</a>.</p>
+</footer>
+</div>
+
+<script>
+// Long division calculator logic — pure functions, verified math, step-by-step working.
+// Domain: whole-number dividend and divisor (negatives allowed), divisor not 0.
+// mode: 'remainder' | 'decimal' | 'both' — controls which answer form is
+// narrated; both forms are always computed and returned.
+function placeName(colFromRight, isDecimal) {
+  var names = ['ones', 'tens', 'hundreds', 'thousands', 'ten-thousands',
+    'hundred-thousands', 'millions', 'ten-millions', 'hundred-millions'];
+  var decNames = ['tenths', 'hundredths', 'thousandths', 'ten-thousandths',
+    'hundred-thousandths', 'millionths'];
+  if (isDecimal) return decNames[colFromRight] || ('10^-' + (colFromRight + 1) + ' place');
+  return names[colFromRight] || ('10^' + colFromRight + ' place');
+}
+function calcLongDivision(dividend, divisor, mode) {
+  mode = mode || 'both';
+  var sign = (dividend < 0) !== (divisor < 0) ? -1 : 1;
+  var A = Math.abs(dividend), B = Math.abs(divisor);
+  var steps = [];
+  if (dividend < 0 || divisor < 0) {
+    steps.push('<strong>Settle the sign first.</strong> ' +
+      (sign < 0
+        ? 'The signs are different, so the answer will be negative. Share out the sizes of the numbers, ' + A + ' ÷ ' + B + ', and put the minus sign on at the end.'
+        : 'Both signs are the same, so the answer will be positive. Share out the sizes of the numbers, ' + A + ' ÷ ' + B + '.'));
+  }
+  if (A === 0) {
+    steps.push('<strong>Divide:</strong> sharing nothing into ' + B + ' equal parts gives nothing in each part. 0 ÷ ' + B + ' = 0, with nothing left over.');
+    return { steps: steps, quotient: 0, remainder: 0, sign: 1, decimalText: '0',
+      terminating: true, repetend: '', layout: '0\n' + B + ' ) 0',
+      answer: dividend + ' ÷ ' + divisor + ' = 0' };
+  }
+  var digits = String(A).split('').map(Number);
+  var nInt = digits.length;
+  // Whole-number part, digit by digit.
+  var partial = 0, started = false, qDigits = [], records = [];
+  for (var i = 0; i < nInt; i++) {
+    partial = partial * 10 + digits[i];
+    var q = Math.floor(partial / B);
+    if (!started && q === 0 && i < nInt - 1) continue; // leading places: keep gathering
+    started = true;
+    var product = q * B, rem = partial - product;
+    records.push({ col: i, partial: partial, q: q, product: product, rem: rem, decimal: false });
+    qDigits.push(q);
+    partial = rem;
+  }
+  var quotient = Number(qDigits.join(''));
+  var remainder = partial;
+  // Decimal continuation: bring down zeros until exact, repeating, or capped.
+  var decDigits = [], repetend = '', terminating = remainder === 0;
+  if (remainder !== 0) {
+    var seen = {}, p = remainder;
+    while (decDigits.length < 12) {
+      if (seen[p] !== undefined) { repetend = decDigits.slice(seen[p]).join(''); break; }
+      seen[p] = decDigits.length;
+      p = p * 10;
+      var dq = Math.floor(p / B);
+      decDigits.push(dq);
+      records.push({ col: nInt + decDigits.length, partial: p, q: dq, product: dq * B, rem: p - dq * B, decimal: true });
+      p = p - dq * B;
+      if (p === 0) { terminating = true; break; }
+    }
+  }
+  var decimalText = String(quotient) + (decDigits.length ? '.' + decDigits.join('') : '');
+  if (!terminating && !repetend && decDigits.length) decimalText += '…';
+  // Narrate the four moves for each recorded quotient digit. Decimal moves
+  // are narrated only when the decimal form was asked for.
+  var showDecimal = mode !== 'remainder';
+  records.forEach(function (r, idx) {
+    if (r.decimal && !showDecimal) return;
+    var place = r.decimal ? placeName(r.col - nInt - 1, true) : placeName(nInt - 1 - r.col, false);
+    var next = records[idx + 1];
+    var s = '';
+    if (r.decimal && (idx === 0 || !records[idx - 1].decimal)) {
+      s += '<strong>Keep going past the ones.</strong> Something is still left over, so put a decimal point in the answer — directly above where the dividend\'s point belongs — and bring down a zero: the leftover ' +
+        records[idx - 1].rem + ' one' + (records[idx - 1].rem === 1 ? '' : 's') + ' become' + (records[idx - 1].rem === 1 ? 's' : '') + ' ' + r.partial + ' tenths. ';
+    }
+    s += '<strong>Divide:</strong> how many ' + B + 's fit into ' + r.partial + '? <strong>' + r.q + '</strong>' +
+      (r.q === 0 ? ' — none fit, so this place of the answer honestly gets a 0. Skipping it would shift every later digit into the wrong place.' :
+        ' (' + (r.q + 1) + ' × ' + B + ' = ' + ((r.q + 1) * B) + ' would be too many).') +
+      ' Write ' + r.q + ' above the ' + place + ' place, so it is worth ' +
+      (r.decimal ? r.q + ' ' + place : (r.q * Math.pow(10, nInt - 1 - r.col)).toLocaleString('en-US')) + '. ';
+    s += '<strong>Multiply:</strong> ' + r.q + ' × ' + B + ' = ' + r.product + ', written under the ' + r.partial + '. ';
+    s += '<strong>Subtract:</strong> ' + r.partial + ' − ' + r.product + ' = ' + r.rem +
+      (r.rem === 0 ? ' — nothing left over at this place. ' :
+        ' — and ' + r.rem + ' is smaller than ' + B + ', so the digit was right: no more whole ' + B + 's fit. ');
+    if (next && !next.decimal) {
+      s += '<strong>Bring down</strong> the ' + digits[next.col] + ' → ' + next.partial + '.';
+    } else if (next && next.decimal && showDecimal) {
+      s += 'There are no more whole-number digits to bring down, and ' + r.rem + ' is still left over.';
+    } else if (next && next.decimal && !showDecimal) {
+      s += 'There are no more digits to bring down.';
+    }
+    steps.push(s);
+  });
+  // Answer forms.
+  var signedQ = sign * quotient;
+  var signedR = dividend - signedQ * divisor;
+  var decShown = (sign < 0 ? '−' : '') + decimalText;
+  var answerParts = [];
+  if (mode !== 'decimal') {
+    answerParts.push(dividend + ' ÷ ' + divisor + ' = ' + signedQ +
+      (signedR !== 0 ? ' remainder ' + signedR : ' exactly, with nothing left over'));
+  }
+  if (mode !== 'remainder' && remainder !== 0) {
+    answerParts.push(dividend + ' ÷ ' + divisor + ' = ' + decShown +
+      (repetend ? ' — the digits ' + repetend + ' repeat forever, because a leftover repeated and the same moves must follow' :
+        terminating ? ' exactly' : ' (shown to 12 decimal places; it keeps going)'));
+  }
+  if (remainder !== 0 && mode === 'remainder') {
+    steps.push('<strong>The remainder.</strong> After the ones place, ' + remainder + ' is left over and there are no more digits to bring down, so we stop and name it: ' +
+      A + ' ÷ ' + B + ' = ' + quotient + ' remainder ' + remainder + '. The remainder must always be smaller than the divisor — ' + remainder + ' &lt; ' + B + ' ✓.');
+  }
+  steps.push('<strong>Check it backwards.</strong> Quotient × divisor + remainder must rebuild the dividend: ' +
+    signedQ + ' × ' + divisor + (signedR !== 0 ? ' + ' + signedR : '') + ' = ' + (signedQ * divisor + signedR) +
+    (signedQ * divisor + signedR === dividend ? ' ✓ — exactly the number we started with, so the sharing is right.' : ''));
+  // Column layout (absolute values; sign settled in the steps).
+  var dc = showDecimal ? decDigits.length : 0;
+  var width = nInt + (dc ? 1 + dc : 0);
+  var blank = function () { return new Array(width).fill(' '); };
+  var put = function (row, col, str) { for (var k = 0; k < str.length; k++) row[col + k] = str[k]; };
+  var putRight = function (row, endCol, str) { put(row, endCol - str.length + 1, str); };
+  var rows = [];
+  var qRow = blank();
+  records.forEach(function (r) {
+    if (r.decimal && !showDecimal) return;
+    qRow[r.col] = String(r.q);
+  });
+  if (dc) qRow[nInt] = '.';
+  rows.push(qRow);
+  var dRow = blank();
+  digits.forEach(function (d, i) { dRow[i] = String(d); });
+  if (dc) { dRow[nInt] = '.'; for (var j = 0; j < dc; j++) dRow[nInt + 1 + j] = '0'; }
+  rows.push(dRow);
+  var shown = records.filter(function (r) { return !r.decimal || showDecimal; });
+  shown.forEach(function (r, idx) {
+    var pRow = blank(); putRight(pRow, r.col, String(r.product)); rows.push(pRow);
+    var rule = blank();
+    var span = Math.max(String(r.partial).length, String(r.product).length);
+    for (var c = r.col - span + 1; c <= r.col; c++) if (c >= 0) rule[c] = '-';
+    rows.push(rule);
+    var next = shown[idx + 1];
+    var rRow = blank();
+    if (next) {
+      // remainder, with the brought-down digit appended at its own column
+      var remStr = String(r.rem);
+      putRight(rRow, r.col, remStr);
+      rRow[next.col] = String(next.decimal ? 0 : digits[next.col]);
+      if (dc && next.decimal && r.col < nInt) rRow[nInt] = '.';
+    } else {
+      putRight(rRow, r.col, String(r.rem));
+    }
+    rows.push(rRow);
+  });
+  var prefix = B + ' ) ';
+  var pad = new Array(prefix.length).fill(' ').join('');
+  var layout = rows.map(function (row, i) {
+    return (i === 1 ? prefix : pad) + row.join('').replace(/\s+$/, '');
+  }).join('\n');
+  return { steps: steps, quotient: signedQ, remainder: signedR, sign: sign,
+    decimalText: (sign < 0 ? '-' : '') + decimalText, terminating: terminating,
+    repetend: repetend, layout: layout, answer: answerParts.join(' &nbsp;·&nbsp; ') };
+}
+if (typeof module !== 'undefined') module.exports = { calcLongDivision: calcLongDivision };
+
+function readWhole(id) {
+  var raw = document.getElementById(id).value;
+  if (raw === '') return { bad: 'blank' };
+  var v = Number(raw);
+  if (!isFinite(v)) return { bad: 'nan' };
+  if (Math.floor(v) !== v) return { bad: 'decimal' };
+  return { value: v };
+}
+function run() {
+  var err = document.getElementById('err'), out = document.getElementById('out');
+  err.textContent = ''; out.innerHTML = '';
+  var rd = readWhole('dividend'), rv = readWhole('divisor');
+  var mode = document.querySelector('input[name="mode"]:checked').value;
+  var badMsgs = {
+    blank: 'Please fill in both boxes — the number to divide, and the number to divide by.',
+    nan: 'Please enter whole numbers — the boxes need numbers, not letters or symbols.',
+    decimal: 'This calculator shares whole numbers. If your numbers have decimal points, multiply both by the same power of ten first — 4.5 ÷ 0.5 is the same sharing as 45 ÷ 5 — then enter those whole numbers.'
+  };
+  if (rd.bad) { err.textContent = badMsgs[rd.bad]; return; }
+  if (rv.bad) { err.textContent = badMsgs[rv.bad]; return; }
+  if (rv.value === 0) {
+    err.textContent = 'Dividing by zero has no answer — honestly. Sharing ' + rd.value + ' into groups of 0 never gets anywhere: no number of zeros ever adds up to ' + rd.value + '. Please use a divisor other than 0.';
+    return;
+  }
+  if (Math.abs(rd.value) > 999999999) { err.textContent = 'That number is bigger than this calculator lays out step by step — please keep the number being divided at or below 999,999,999.'; return; }
+  if (Math.abs(rv.value) > 999999) { err.textContent = 'That divisor is bigger than this calculator lays out step by step — please keep the divisor at or below 999,999.'; return; }
+  document.getElementById('qline').textContent = 'Work out ' + rd.value + ' ÷ ' + rv.value;
+  var r = calcLongDivision(rd.value, rv.value, mode);
+  var html = '<div class="layout" role="img" aria-label="Long division column layout for ' + rd.value + ' divided by ' + rv.value + '"><pre aria-hidden="true">' + r.layout + '</pre></div>';
+  r.steps.forEach(function (s, i) { html += '<div class="st"><strong>Step ' + (i + 1) + '.</strong> ' + s + '</div>'; });
+  html += '<div class="result"><strong>Answer:</strong> ' + r.answer + '</div>';
+  out.innerHTML = html;
+}
+document.getElementById('go').addEventListener('click', run);
+document.getElementById('copy').addEventListener('click', function () {
+  var t = document.getElementById('embed'); t.select();
+  if (navigator.clipboard) navigator.clipboard.writeText(t.value);
+  this.textContent = 'Copied ✓';
+});
+run();
+</script>
+</body>
+</html>
