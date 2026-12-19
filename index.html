@@ -379,8 +379,8 @@ ol.steps li b{color:var(--teal-dark)}
 .vid-narr{font-size:17.5px;margin:14px 0 4px;min-height:54px}
 .vid-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .vid-dots{display:flex;gap:6px;align-items:center;margin:12px 0 2px}
-.vid-dot{width:24px;height:24px;border:none;border-radius:50%;background:transparent;padding:0;cursor:pointer;position:relative;flex:0 0 auto}
-.vid-dot::after{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid var(--teal);background:transparent}
+.vid-dot{width:24px;height:40px;border:none;border-radius:50%;background:transparent;padding:0;cursor:pointer;position:relative;flex:0 0 auto}
+.vid-dot::after{content:"";position:absolute;inset:14px 6px;border-radius:50%;border:2px solid var(--teal);background:transparent}
 .vid-dot.on::after{background:var(--teal)}
 .vid-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}
 .vid-bar>i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .4s ease}
@@ -870,7 +870,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 </div></section></div></div>
 
 <!-- ================= UNLIMITED PRACTICE ================= -->
-<div class="view" id="view-unlimited"><div class="wrap"><div class="page-head"><div class="kicker">Unlimited · Adaptive</div><h1>Unlimited Practice</h1><p>New questions every time — generated and checked by exact math, never made up. Do well and Level goes up; struggle and it eases back and reteaches. No timer pressure.</p></div><section style="padding-top:16px"><div class="quiz" aria-live="polite"><div class="quiz-meta"><span id="upMeta">Level 1</span><span id="upScore">0 correct</span></div><div class="quiz-q" id="upQ">Tap Start</div><div id="upBody"><button class="btn btn-primary" id="upStart" type="button">Start practicing →</button></div><div class="feedback" id="upFb"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-ghost btn-sm" id="upHint" type="button" style="display:none">💡 Hint (no answer given)</button><button class="btn btn-ghost btn-sm" id="upNext" type="button" style="display:none">Next question →</button></div></div>
+<div class="view" id="view-unlimited"><div class="wrap"><div class="page-head"><div class="kicker">Unlimited · Adaptive</div><h1>Unlimited Practice</h1><p>New questions every time — generated and checked by exact math, never made up. Do well and Level goes up; struggle and it eases back and reteaches. No timer pressure.</p></div><section style="padding-top:16px"><div class="quiz" aria-live="polite"><div class="quiz-meta"><span id="upMeta">Level 1</span><span id="upScore">0 correct</span></div><div class="quiz-q" id="upQ">Tap Start</div><div id="upBody"><button class="btn btn-primary" id="upStart" type="button">Start practicing →</button></div><div class="feedback" id="upFb" role="status"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-ghost btn-sm" id="upHint" type="button" style="display:none">💡 Hint (no answer given)</button><button class="btn btn-ghost btn-sm" id="upNext" type="button" style="display:none">Next question →</button></div></div>
 <div class="lab-card" style="margin-top:16px"><h3>Reliability check — math accuracy self-test</h3><p>These tests run right here in your browser every time you tap the button, checking our fraction, percent, equation and arithmetic engines against known answers.</p><button class="btn btn-primary btn-sm" id="runTests" type="button">Run accuracy tests</button><div id="testResults" style="margin-top:10px"></div></div>
 </section></div></div>
 
@@ -1692,11 +1692,11 @@ var BN_SCENES=[
 ];
 var BN_RECORDED_NOTE="Recorded in our two platform voices — Female Teacher and Male Teacher. Other voices arrive as their lessons are recorded.";
 var BN_PLAYER_HTML='<div class="rec-box" id="bnPlayer">'
- +'<span class="meta" style="font-size:13px;font-weight:700;color:var(--coral)">🎙 RECORDED LESSON — OUR OWN VOICES, THE SAME ON EVERY DEVICE</span>'
+ +'<span class="meta" style="font-size:13px;font-weight:700;color:var(--coral)"><span aria-hidden="true">🎙</span> RECORDED LESSON — OUR OWN VOICES, THE SAME ON EVERY DEVICE</span>'
  +'<h3 style="margin:6px 0 2px">Hear the whole lesson</h3>'
  +'<p style="color:var(--muted);margin:0;font-size:14.5px">Recorded voice: <b id="bnRecVoice">Female Teacher</b></p>'
  +'<p class="vid-narr" id="bnNarr"></p>'
- +'<div class="vid-bar"><i id="bnBar" style="width:10%"></i></div>'
+ +'<div class="vid-bar" aria-hidden="true"><i id="bnBar" style="width:10%"></i></div>'
  +'<div class="vid-dots" id="bnDots"></div>'
  +'<div class="vid-controls"><button class="btn btn-ghost btn-sm" id="bnPrev" type="button">⏮ Back</button><button class="btn btn-primary btn-sm" id="bnPlay" type="button">▶ Listen to the lesson</button><button class="btn btn-ghost btn-sm" id="bnNext" type="button">Next ⏭</button></div>'
  +'<p class="rec-note" id="bnVoiceNote"></p>'
@@ -1826,11 +1826,11 @@ function recScenes(L){
   return sc;
 }
 var REC_PLAYER_HTML='<div class="rec-box" id="recPlayer">'
- +'<span class="meta" style="font-size:13px;font-weight:700;color:var(--coral)">🎙 RECORDED LESSON — OUR OWN VOICES, THE SAME ON EVERY DEVICE</span>'
+ +'<span class="meta" style="font-size:13px;font-weight:700;color:var(--coral)"><span aria-hidden="true">🎙</span> RECORDED LESSON — OUR OWN VOICES, THE SAME ON EVERY DEVICE</span>'
  +'<h3 style="margin:6px 0 2px">Hear the whole lesson</h3>'
  +'<p style="color:var(--muted);margin:0;font-size:14.5px">Recorded voice: <b id="recRecVoice">Female Teacher</b></p>'
  +'<p class="vid-narr" id="recNarr"></p>'
- +'<div class="vid-bar"><i id="recBar" style="width:10%"></i></div>'
+ +'<div class="vid-bar" aria-hidden="true"><i id="recBar" style="width:10%"></i></div>'
  +'<div class="vid-dots" id="recDots"></div>'
  +'<div class="vid-controls"><button class="btn btn-ghost btn-sm" id="recPrev" type="button">⏮ Back</button><button class="btn btn-primary btn-sm" id="recPlay" type="button">▶ Listen to the lesson</button><button class="btn btn-ghost btn-sm" id="recNext" type="button">Next ⏭</button></div>'
  +'<p class="rec-note" id="recVoiceNote"></p>'
@@ -1861,6 +1861,7 @@ function recHalt(){
 }
 function recStop(){recHalt();}
 function recPlayCurrent(){
+  if(typeof enrichStop==="function")enrichStop();
   if(typeof bnStopChunks==="function")bnStopChunks();
   if(typeof bnHalt==="function")bnHalt();
   var i=recState.scene;
@@ -1932,6 +1933,97 @@ if(typeof document!=="undefined")document.addEventListener("click",function(e){
   if(b){recPlayScene(parseInt(b.getAttribute("data-rec-scene")||"0",10));return;}
   var pk=e.target.closest("[data-voice-pick]");
   if(pk&&document.getElementById("recPlayer")){recHalt();recRender();recSyncPill();}
+});
+/* ================= ENRICHMENT NARRATION (Batch 5, Phase 1) =================
+   The classic slip and the another-way sections are recorded too, in the
+   same two voices, from the page's own words via narrText() — so a learner
+   who listens instead of reading hears the mistake to avoid and the second
+   road, not only the core procedure. Files live beside the core scenes as
+   audio/lessons/<topic-id>/x-slip-<voice>.mp3 and x-way-<voice>.mp3, so
+   core scene numbering, files and progress are untouched. One shared audio
+   element; starting any player stops the others. If a recording cannot
+   load, a note says so and the words stay on screen — never a robot voice. */
+function enrichSlipText(L){var q=LQ[L.id];return (q&&q.slip)?narrText("The classic slip in this lesson: "+q.slip):"";}
+function enrichWayText(L){
+  var sw=SW[L.id];if(!sw)return "";
+  var title=String(sw.title||"").replace(/^Show me another way\s*—\s*/,"");
+  var parts=["Show me another way: "+title+"."];
+  if(sw.methods){
+    if(sw.focus)parts.push(sw.focus);
+    sw.methods.forEach(function(m){
+      parts.push(m.label+".");
+      if(m.intro)parts.push(m.intro);
+      (m.steps||[]).forEach(function(s){parts.push(s);});
+      if(m.why)parts.push(m.why);
+      if(m.limit)parts.push("Where this way stops: "+m.limit);
+    });
+  }else{
+    if(sw.intro)parts.push(sw.intro);
+    (sw.steps||[]).forEach(function(s){parts.push(s);});
+    if(sw.limit)parts.push("Where this way stops: "+sw.limit);
+    if(sw.extraTitle){
+      parts.push(sw.extraTitle+".");
+      if(sw.extraIntro)parts.push(sw.extraIntro);
+      (sw.extraSteps||[]).forEach(function(s){parts.push(s);});
+    }
+  }
+  return narrText(parts.join(" "));
+}
+function enrichSrc(id,kind){return "audio/lessons/"+id+"/x-"+kind+"-"+recVoiceKey()+".mp3";}
+function enrichBtnHTML(L,kind,label){
+  return '<div style="margin-top:10px"><button type="button" class="btn btn-ghost btn-sm enrich-listen-btn" data-enrich="'+kind+'" data-enrich-id="'+L.id+'" data-enrich-label="'+label+'" aria-pressed="false">▶ '+label+'</button> <span class="enrich-note" role="status" style="color:var(--muted);font-size:14px"></span></div>';
+}
+var enrichState={id:null,kind:null,playing:false};
+var enrichAudioEl=null;
+function enrichResetBtns(){
+  if(typeof document==="undefined")return;
+  document.querySelectorAll(".enrich-listen-btn").forEach(function(b){
+    b.textContent="▶ "+b.getAttribute("data-enrich-label");
+    b.setAttribute("aria-pressed","false");
+  });
+}
+function enrichStop(){
+  enrichState.playing=false;
+  if(enrichAudioEl){try{enrichAudioEl.pause();}catch(e){}}
+  enrichResetBtns();
+}
+function enrichAudio(){
+  if(enrichAudioEl)return enrichAudioEl;
+  var a=new Audio();a.preload="auto";
+  a.addEventListener("ended",function(){enrichState.playing=false;enrichResetBtns();});
+  a.addEventListener("error",function(){if(enrichState.playing)enrichShowFb();});
+  enrichAudioEl=a;return a;
+}
+function enrichShowFb(){
+  enrichState.playing=false;enrichResetBtns();
+  if(typeof document==="undefined")return;
+  var b=document.querySelector('.enrich-listen-btn[data-enrich="'+enrichState.kind+'"][data-enrich-id="'+enrichState.id+'"]');
+  var note=b&&b.parentNode?b.parentNode.querySelector(".enrich-note"):null;
+  if(note)note.textContent="That recording could not load just now — the words are on screen above, so you can read along here.";
+}
+function enrichToggle(btn){
+  var id=btn.getAttribute("data-enrich-id"),kind=btn.getAttribute("data-enrich");
+  if(enrichState.playing&&enrichState.id===id&&enrichState.kind===kind){enrichStop();return;}
+  if(typeof recHalt==="function"){recHalt();if(typeof recRender==="function")recRender();}
+  if(typeof bnStopChunks==="function")bnStopChunks();
+  if(typeof bnHalt==="function")bnHalt();
+  enrichResetBtns();
+  enrichState.id=id;enrichState.kind=kind;enrichState.playing=true;
+  var note=btn.parentNode?btn.parentNode.querySelector(".enrich-note"):null;
+  if(note)note.textContent="";
+  btn.textContent="⏸ Pause";
+  btn.setAttribute("aria-pressed","true");
+  var a=enrichAudio();
+  try{a.pause();}catch(e){}
+  a.src=enrichSrc(id,kind);
+  var p=null;
+  try{p=a.play();}catch(e){enrichShowFb();return;}
+  if(p&&typeof p.catch==="function")p.catch(function(){if(enrichState.playing&&enrichState.id===id&&enrichState.kind===kind&&(a.error||a.readyState===0))enrichShowFb();});
+}
+if(typeof document!=="undefined")document.addEventListener("click",function(e){
+  if(!e.target.closest)return;
+  var b=e.target.closest(".enrich-listen-btn");
+  if(b)enrichToggle(b);
 });
 function parseBigQuery(low){
   if(!low)return null;
@@ -2163,6 +2255,7 @@ function showView(name){
   if(name!=="videos"&&typeof stopVideoPlayback==="function")stopVideoPlayback();
   if(name!=="lesson"&&typeof bnStop==="function")bnStop();
   if(name!=="lesson"&&typeof recStop==="function")recStop();
+  if(name!=="lesson"&&typeof enrichStop==="function")enrichStop();
   window.scrollTo({top:0,behavior:"instant"});
   closeDrawer();
 }
@@ -2971,6 +3064,7 @@ function openLesson(id){
   routeSet("#lesson="+L.id);
   if(typeof bnStop==="function")bnStop();
   if(typeof recStop==="function")recStop();
+  if(typeof enrichStop==="function")enrichStop();
   document.getElementById("lessonCrumb").textContent=L.title;
   var d=document.getElementById("lessonDetail");
   d.innerHTML='<span class="tag" style="font-size:12.5px;font-weight:800;color:var(--teal-dark);text-transform:uppercase;letter-spacing:.06em">'+esc(L.level)+'</span>'+
@@ -2983,7 +3077,7 @@ function openLesson(id){
    '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" id="ldHelper">✦ Try one like this in the Helper</button>'+(SW[L.id]&&!SW[L.id].enrich?'<button class="btn btn-ghost btn-sm" type="button" id="ldAnotherWay">🔀 Show me another way</button>':"")+videoBtnHTML(L.id)+'<button class="btn btn-ghost btn-sm" type="button" data-nav="notebook">📓 Write it in my Notebook</button></div>'+
    '<div class="check-box"><p class="q">✅ Check yourself — '+esc(L.check.q)+'</p>'+(L.id==="big-numbers"?"":'<div style="margin-bottom:10px"><button type="button" class="rec-listen-btn" data-rec-scene="'+(L.steps.length+1)+'">🔊 Listen to the question</button></div>')+'<div class="opt-row">'+
    L.check.opts.map(function(o,oi){return '<button type="button" class="opt-btn" data-oi="'+oi+'">'+esc(o)+'</button>';}).join("")+
-   '</div><div class="feedback" id="ldFeedback"></div></div><div id="ldQuality"></div>';
+   '</div><div class="feedback" id="ldFeedback" role="status"></div></div><div id="ldQuality"></div>';
   var fb=d.querySelector("#ldFeedback");
   d.querySelectorAll(".opt-btn").forEach(function(btn){
     btn.addEventListener("click",function(){
@@ -6728,7 +6822,7 @@ var LQ={
 "long-division":{life:"<b>Sharing fairly:</b> 96 raffle tickets must be split evenly between 4 classrooms. Long division is just fair sharing done carefully: each classroom gets 24 tickets, and the four moves — divide, multiply, subtract, bring down — keep the sharing honest.",slip:"skipping the Multiply or Subtract move and guessing the next digit. The four moves repeat in the same order every time — say them as you go: divide, multiply, subtract, bring down.",visual:vWrap('<text x="52" y="86" text-anchor="middle" font-size="30" font-weight="800" fill="#1C2B3A">4</text><path d="M78 44 Q94 68 78 94" fill="none" stroke="#1C2B3A" stroke-width="3"/><line x1="84" y1="42" x2="196" y2="42" stroke="#1C2B3A" stroke-width="3"/><text x="112" y="88" text-anchor="middle" font-size="30" font-weight="800" fill="#1C2B3A">9</text><text x="152" y="88" text-anchor="middle" font-size="30" font-weight="800" fill="#1C2B3A">6</text><text x="112" y="32" text-anchor="middle" font-size="26" font-weight="800" fill="#0E7C6B">2</text><text x="152" y="32" text-anchor="middle" font-size="26" font-weight="800" fill="#0E7C6B">4</text><text x="238" y="76" font-size="15" font-weight="800" fill="#1C2B3A">96 ÷ 4 = 24</text>',110,"Long division picture: 4 into 96 gives 2, then 4 — the answer 24")},
 "place-value-rounding":{life:"<b>Reading the news:</b> when a report says “about 4,700 people came,” that is 4,672 rounded to the nearest hundred — close enough to picture the crowd, and honest about not being exact. Rounding is how real life talks about big numbers.",slip:"rounding by looking at the wrong digit. Only the digit ONE place to the right of your target place decides: 5 or more rounds up, 4 or less stays. In 4,672 to the nearest hundred, the decider is the 7 in the tens place.",visual:vWrap('<rect x="30" y="30" width="52" height="52" fill="#0E7C6B"/><rect x="96" y="42" width="44" height="40" fill="#E9A820"/><rect x="154" y="54" width="36" height="28" fill="#E85D3F"/><rect x="204" y="64" width="28" height="18" fill="#1E3A5F"/><text x="56" y="64" text-anchor="middle" font-size="17" font-weight="800" fill="#FFFFFF">4</text><text x="118" y="68" text-anchor="middle" font-size="16" font-weight="800" fill="#1C2B3A">6</text><text x="172" y="74" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">7</text><text x="218" y="78" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">2</text><text x="56" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2B3A">1000s</text><text x="118" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2B3A">100s</text><text x="172" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2B3A">10s</text><text x="218" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2B3A">1s</text><text x="160" y="126" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">4,672 = 4,000 + 600 + 70 + 2</text>',134,"Place value picture: blocks shrinking from thousands to ones — 4,672 is 4000 plus 600 plus 70 plus 2")},
 "fractions-add":{life:"<b>Baking:</b> a recipe needs 3/4 cup of flour and then 1/6 cup more for dusting. The measuring cups are different sizes, so you cannot just add the tops — 11/12 of a cup in all. Finding a common denominator is really just agreeing on one measuring cup.",slip:"adding the tops AND the bottoms — 3/4 + 1/6 is NOT 4/10. The bottom names the size of the pieces; it never gets added. Rewrite both fractions over one common bottom first, then add only the tops.",visual:vWrap(vBarSeg(28,10,12,9,"#0E7C6B",264)+'<text x="160" y="60" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C2B3A">3/4 = 9/12</text>'+vBarSeg(28,72,12,2,"#E85D3F",264)+'<text x="160" y="122" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C2B3A">1/6 = 2/12</text>'+vBarSeg(28,134,12,11,"#E9A820",264)+'<text x="160" y="184" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C2B3A">9/12 + 2/12 = 11/12</text>',192,"Adding fractions picture: 3/4 becomes 9/12, 1/6 becomes 2/12, and together they fill 11 of 12 parts")},
-"fractions-multiply":{life:"<b>Half of a half recipe:</b> a recipe calls for 2/3 cup of sugar, but you are making only 3/5 of the batch. You need 2/3 × 3/5 = 2/5 cup. Multiplying fractions is how cooks scale recipes up and down every day.",slip:"trying to find a common denominator, the way adding does. Multiplying needs no common bottom — multiply straight across, tops with tops and bottoms with bottoms, then simplify.",visual:vWrap('<rect x="70" y="14" width="180" height="96" fill="#FFFFFF" stroke="#1C2B3A" stroke-width="2.5"/><rect x="70" y="14" width="108" height="64" fill="#0E7C6B" opacity="0.45"/><rect x="70" y="14" width="108" height="96" fill="none" stroke="#1C2B3A" stroke-width="1.5"/><line x1="130" y1="14" x2="130" y2="110" stroke="#1C2B3A" stroke-width="1.5"/><line x1="190" y1="14" x2="190" y2="110" stroke="#1C2B3A" stroke-width="1.5"/><line x1="70" y1="46" x2="250" y2="46" stroke="#1C2B3A" stroke-width="1.5"/><line x1="70" y1="78" x2="250" y2="78" stroke="#1C2B3A" stroke-width="1.5"/><text x="160" y="132" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C2B3A">2/3 of 3/5 of the whole — the overlap is the answer</text>',140,"Multiplying fractions picture: a rectangle split into thirds one way and fifths the other — the overlap shows the product")},
+"fractions-multiply":{life:"<b>Half of a half recipe:</b> a recipe calls for 2/3 cup of sugar, but you are making only 3/5 of the batch. You need 2/3 × 3/5 = 2/5 cup. Multiplying fractions is how cooks scale recipes up and down every day.",slip:"trying to find a common denominator, the way adding does. Multiplying needs no common bottom — multiply straight across, tops with tops and bottoms with bottoms, then simplify.",visual:vWrap('<rect x="70" y="14" width="180" height="96" fill="#FFFFFF" stroke="#1C2B3A" stroke-width="2.5"/><rect x="70" y="14" width="108" height="64" fill="#0E7C6B" opacity="0.45"/><rect x="70" y="14" width="108" height="96" fill="none" stroke="#1C2B3A" stroke-width="1.5"/><line x1="130" y1="14" x2="130" y2="110" stroke="#1C2B3A" stroke-width="1.5"/><line x1="190" y1="14" x2="190" y2="110" stroke="#1C2B3A" stroke-width="1.5"/><line x1="70" y1="46" x2="250" y2="46" stroke="#1C2B3A" stroke-width="1.5"/><line x1="70" y1="78" x2="250" y2="78" stroke="#1C2B3A" stroke-width="1.5"/><text x="160" y="132" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1C2B3A">2/3 of 3/5 of the whole — the overlap is the answer</text>',140,"Multiplying fractions picture: a rectangle with 3/5 of its width and 2/3 of its height shaded — the overlap is 2/3 of 3/5, which is 2/5 of the whole")},
 "prime-factors":{life:"<b>Packing boxes:</b> 12 bottles and 18 cans must be packed into identical gift boxes with nothing left over. The GCF — 6 — is the biggest number of boxes that works for both. And the LCM tells two buses leaving together (every 12 and every 18 minutes) when they will next leave at the same moment: 36 minutes.",slip:"stopping at A common factor instead of the GREATEST one. 2 and 3 both divide 12 and 18, but the GCF is 6 — always ask: is there a bigger one they share?",visual:vWrap('<circle cx="160" cy="24" r="16" fill="#FEF3D3" stroke="#1C2B3A" stroke-width="2"/><text x="160" y="30" text-anchor="middle" font-size="15" font-weight="800" fill="#1C2B3A">12</text><line x1="148" y1="38" x2="104" y2="62" stroke="#1C2B3A" stroke-width="2"/><line x1="172" y1="38" x2="216" y2="62" stroke="#1C2B3A" stroke-width="2"/><circle cx="98" cy="76" r="14" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><text x="98" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">3</text><circle cx="222" cy="76" r="14" fill="#E6F4F0" stroke="#1C2B3A" stroke-width="2"/><text x="222" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">4</text><line x1="214" y1="88" x2="192" y2="108" stroke="#1C2B3A" stroke-width="2"/><line x1="230" y1="88" x2="252" y2="108" stroke="#1C2B3A" stroke-width="2"/><circle cx="186" cy="120" r="12" fill="#FDECE7" stroke="#1C2B3A" stroke-width="2"/><text x="186" y="125" text-anchor="middle" font-size="13" font-weight="800" fill="#1C2B3A">2</text><circle cx="258" cy="120" r="12" fill="#FDECE7" stroke="#1C2B3A" stroke-width="2"/><text x="258" y="125" text-anchor="middle" font-size="13" font-weight="800" fill="#1C2B3A">2</text><text x="60" y="125" font-size="13.5" font-weight="800" fill="#1C2B3A">12 = 3 × 2 × 2</text>',140,"Factor tree picture: 12 splits into 3 and 4, and 4 splits into 2 and 2")},
 "decimal-operations":{life:"<b>Paying at the store:</b> a notebook costs $3.50 and a pen $1.25 — $4.75 in all, and the points must line up or the money comes out wrong. Decimals are money math wearing a different coat; every price you have ever paid used them.",slip:"not lining up the decimal points. 3.5 + 1.25 written carelessly becomes 3.5 + 125 in disguise. Write 3.50 over 1.25, points in a straight line, then add.",visual:vWrap('<rect x="28" y="16" width="210" height="26" fill="#0E7C6B"/><rect x="28" y="52" width="75" height="26" fill="#E85D3F"/><line x1="28" y1="94" x2="292" y2="94" stroke="#1C2B3A" stroke-width="2.5"/><rect x="28" y="104" width="264" height="10" fill="none"/><text x="248" y="36" font-size="14" font-weight="800" fill="#1C2B3A">3.50</text><text x="113" y="72" font-size="14" font-weight="800" fill="#1C2B3A">1.25</text><text x="160" y="118" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1C2B3A">together: 4.75 — the points stay in one line</text>',126,"Decimal addition picture: a bar of 3.50 and a bar of 1.25 end to end make 4.75")},
 "mixed-numbers":{life:"<b>Serving cake:</b> one whole cake plus 3/4 of another is 1 3/4 cakes — and the bakery writes it as 7/4 when it counts quarters. Mixed numbers and improper fractions are the same amount in two outfits; parties and recipes swap between them constantly.",slip:"in 2 1/3, multiplying 2 × 1 and adding 3, or some other shuffle. The rule never changes: whole × bottom + top, over the same bottom: 2 × 3 + 1 = 7, so 7/3.",visual:vWrap(vBarSeg(28,16,1,1,"#0E7C6B",120)+vBarSeg(172,16,4,3,"#E85D3F",120)+'<text x="88" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">1 whole</text><text x="232" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#1C2B3A">3/4 more</text><text x="160" y="94" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1C2B3A">1 3/4 = 7/4 — the same amount</text>',102,"Mixed number picture: one full bar and three quarters of another bar make 1 and 3/4")},
@@ -6816,15 +6910,20 @@ function pqOpts(correct,wrongs){
   var all=[{t:String(correct),slip:""}],seen={};seen[String(correct)]=1;
   wrongs.forEach(function(w){var s=String(w[0]);if(!seen[s]){seen[s]=1;all.push({t:s,slip:w[1]||""});}});
   if(all.length>3)all.length=3;
-  if(all.length<3&&!seen["None of these"]){seen["None of these"]=1;all.push({t:"None of these",slip:""});}
-  while(all.length<3){
-    var cs=String(correct),pad=null,fm2=cs.match(/^(-?\d+)\/(\d+)$/),nm2=Number(cs);
-    if(fm2)pad=(parseInt(fm2[1],10)+1)+"/"+fm2[2];
-    else if(cs.trim()!==""&&isFinite(nm2))pad=String(nm2+1);
-    if(pad===null||seen[pad])pad="No other answer fits";
-    if(seen[pad])break;
-    seen[pad]=1;all.push({t:pad,slip:""});
-  }
+  /* Batch 5: when the designed distractors collide with each other or with
+     the answer, fallbacks must still teach. Near-miss numbers come before
+     any filler, and every fallback carries a truthful slip — a wrong choice
+     must never meet silence. */
+  var cs=String(correct),fm2=cs.match(/^(-?\d+)\/(\d+)$/),nm2=cs.match(/^-?\d+(\.\d+)?$/);
+  function padPush(t,slip){if(all.length<3&&!seen[t]){seen[t]=1;all.push({t:t,slip:slip});}}
+  if(nm2){var dec=nm2[1]?nm2[1].length-1:0,v=parseFloat(cs);
+    padPush((v+1).toFixed(dec),"That is exactly one more than the answer — a counting slip near the end. Recheck the last step.");
+    padPush((v-1).toFixed(dec),"That is exactly one less than the answer — a counting slip near the end. Recheck the last step.");}
+  else if(fm2){var pn=parseInt(fm2[1],10),pd=parseInt(fm2[2],10);
+    padPush((pn+1)+"/"+pd,"That is one extra piece of size 1/"+pd+" — recount how many pieces the answer really has.");
+    padPush((pn-1)+"/"+pd,"That is one piece of size 1/"+pd+" short — recount how many pieces the answer really has.");}
+  padPush("None of these","One of the listed answers IS correct — this choice says none of them work. Work it through once more and compare: the answer is among the choices.");
+  padPush("No other answer fits","One of the listed answers IS correct — this choice says none of them work. Work it through once more and compare: the answer is among the choices.");
   drillShuffle(all);
   var opts=[],slips={},a=-1;
   all.forEach(function(o,i){opts.push(o.t);if(o.slip)slips[o.t]=o.slip;if(o.t===String(correct))a=i;});
@@ -7120,13 +7219,13 @@ var PQ={
 "function-transformations":function(){var id="function-transformations";var h=xpPick([-5,-4,-3,-2,-1,1,2,3,4,5]),k=xpPick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);
  function g(x){return (x-h)*(x-h)+k;}
  var eq="y = (x "+(h>0?"− "+h:"+ "+Math.abs(h))+")² "+(k>0?"+ "+k:"− "+Math.abs(k));var mode=rnd(0,2);
- if(mode===0){var ok=g(h)===k&&g(h-1)>g(h)&&g(h+1)>g(h);return pqQ(id,"The vertex of "+eq+" is at x = …",pqOpts(String(h),[[String(-h),"Inside signs read backwards: the bracket (x "+(h>0?"− "+h:"+ "+Math.abs(h))+") is 0 when x = "+h+"." ],[String(k),"That is the vertex's y-value — the question asks for x."]]),["The vertex sits where the bracket equals 0.","x "+(h>0?"− "+h:"+ "+Math.abs(h))+" = 0 → x = "+h+".","Vertex: ("+h+", "+k+")."],ok);}
- if(mode===1){var ok1=g(h)===k;return pqQ(id,"The vertex of "+eq+" is at y = …",pqOpts(String(k),[[String(-k),"The outside number moves the graph directly: "+(k>0?"+ "+k+" means UP "+k:"− "+Math.abs(k)+" means DOWN "+Math.abs(k))+", so the vertex's y is "+k+"." ],[String(h),"That is the vertex's x-value — the question asks for y."]]),["The number outside the bracket is added to every y.","Vertex y = "+k+" (the parent's 0, moved by "+k+").","Together with x = "+h+", the vertex is ("+h+", "+k+")."],ok1);}
+ if(mode===0){var ok=g(h)===k&&g(h-1)>g(h)&&g(h+1)>g(h);return pqQ(id,"The vertex of "+eq+" is at x = …",pqOpts(String(h),[[String(-h),"Inside signs read backwards: the bracket (x "+(h>0?"− "+h:"+ "+Math.abs(h))+") is 0 when x = "+h+"." ],[String(k),"That is the vertex's y-value — the question asks for x."],[String(0),"That is the PARENT bowl's vertex x — this bowl has moved sideways by "+Math.abs(h)+"."]]),["The vertex sits where the bracket equals 0.","x "+(h>0?"− "+h:"+ "+Math.abs(h))+" = 0 → x = "+h+".","Vertex: ("+h+", "+k+")."],ok);}
+ if(mode===1){var ok1=g(h)===k;return pqQ(id,"The vertex of "+eq+" is at y = …",pqOpts(String(k),[[String(-k),"The outside number moves the graph directly: "+(k>0?"+ "+k+" means UP "+k:"− "+Math.abs(k)+" means DOWN "+Math.abs(k))+", so the vertex's y is "+k+"." ],[String(h),"That is the vertex's x-value — the question asks for y."],[String(0),"That is the PARENT bowl's vertex y — this bowl has moved "+(k>0?"up":"down")+" by "+Math.abs(k)+"."]]),["The number outside the bracket is added to every y.","Vertex y = "+k+" (the parent's 0, moved by "+k+").","Together with x = "+h+", the vertex is ("+h+", "+k+")."],ok1);}
  var dirH=h>0?"Right "+h:"Left "+Math.abs(h),dirV=k>0?"up "+k:"down "+Math.abs(k);var correct=dirH+", "+dirV;var wrongH=h>0?"Left "+h:"Right "+Math.abs(h);var ok2=(g(h)===k&&((h>0)===(dirH.indexOf("Right")===0)));
  return pqQ(id,eq+" is the bowl y = x² moved…",pqOpts(correct,[[wrongH+", "+dirV,"The horizontal direction is backwards: inside "+(h>0?"− "+h:"+ "+Math.abs(h))+" moves the graph "+dirH.toLowerCase()+"." ],[dirH+", "+(k>0?"down "+k:"up "+Math.abs(k)),"The vertical move follows the outside sign directly: it is "+dirV+"."]]),["Inside change: "+dirH.toLowerCase()+" (inside signs read backwards).","Outside change: "+dirV+".","Vertex lands at ("+h+", "+k+")."],ok2);},
 "composition-inverse":function(){var id="composition-inverse";var a=rnd(2,4),b=xpPick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]),c=xpPick([-5,-4,-3,-2,-1,1,2,3,4,5]),n=rnd(2,7);
  function F(x){return a*x+b;} function G(x){return x+c;} var mode=rnd(0,2);
- if(mode===0){var ans=F(G(n));var ok=(ans===a*(n+c)+b);return pqQ(id,"f(x) = "+a+"x "+(b>0?"+ "+b:"− "+Math.abs(b))+", g(x) = x "+(c>0?"+ "+c:"− "+Math.abs(c))+". Find f(g("+n+")).",pqOpts(String(ans),[[String(G(F(n))),"That runs the machines in the wrong order — f(g(x)) means g FIRST, then f."],[String(F(n)+c),"That adds c at the end instead of feeding g's output into f."]]),["Inside first: g("+n+") = "+n+" "+(c>0?"+ "+c:"− "+Math.abs(c))+" = "+G(n)+".","Feed it into f: f("+G(n)+") = "+a+" × "+G(n)+" "+(b>0?"+ "+b:"− "+Math.abs(b))+" = "+ans+".","Order matters: running f first would give "+G(F(n))+" instead — a different answer."],ok);}
+ if(mode===0){var ans=F(G(n));var ok=(ans===a*(n+c)+b);return pqQ(id,"f(x) = "+a+"x "+(b>0?"+ "+b:"− "+Math.abs(b))+", g(x) = x "+(c>0?"+ "+c:"− "+Math.abs(c))+". Find f(g("+n+")).",pqOpts(String(ans),[[String(G(F(n))),"That runs the machines in the wrong order — f(g(x)) means g FIRST, then f."],[String(F(n)),"That runs f on "+n+" directly and never runs g — f(g(x)) means g first, then f on g's output."]]),["Inside first: g("+n+") = "+n+" "+(c>0?"+ "+c:"− "+Math.abs(c))+" = "+G(n)+".","Feed it into f: f("+G(n)+") = "+a+" × "+G(n)+" "+(b>0?"+ "+b:"− "+Math.abs(b))+" = "+ans+".","Order matters: running f first would give "+G(F(n))+" instead — a different answer."],ok);}
  if(mode===1){var ans2=G(F(n));var ok2=(ans2===(a*n+b)+c);return pqQ(id,"f(x) = "+a+"x "+(b>0?"+ "+b:"− "+Math.abs(b))+", g(x) = x "+(c>0?"+ "+c:"− "+Math.abs(c))+". Find g(f("+n+")).",pqOpts(String(ans2),[[String(F(G(n))),"That is f(g("+n+")) — this question runs f FIRST, then g. Order matters."],[String(F(n)),"That stops after f — g still has to run on f's output."]]),["Inside first: f("+n+") = "+a+" × "+n+" "+(b>0?"+ "+b:"− "+Math.abs(b))+" = "+F(n)+".","Feed it into g: g("+F(n)+") = "+F(n)+" "+(c>0?"+ "+c:"− "+Math.abs(c))+" = "+ans2+".","Running the machines in the other order would give "+F(G(n))+" — composition is not commutative."],ok2);}
  var y=F(n);var ansI=n;var okI=(F(ansI)===y);return pqQ(id,"f(x) = "+a+"x "+(b>0?"+ "+b:"− "+Math.abs(b))+". What is f⁻¹("+y+") — the input that produces "+y+"?",pqOpts(String(ansI),[[String((y-b)/a+a),"Undo in REVERSE order: first undo "+(b>0?"the +"+b:"the −"+Math.abs(b))+", then undo the ×"+a+"." ],[String(ansI-1),"Close — recheck the two undo steps: "+(b>0?"subtract "+b:"add "+Math.abs(b))+" first, then divide by "+a+"."]]),["f does: ×"+a+", then "+(b>0?"+"+b:"−"+Math.abs(b))+". The inverse undoes in reverse: "+(b>0?"−"+b:"+"+Math.abs(b))+", then ÷"+a+".","f⁻¹("+y+") = ("+y+" "+(b>0?"− "+b:"+ "+Math.abs(b))+") ÷ "+a+" = "+ansI+".","Check: f("+ansI+") = "+y+" ✔ — home again."],okI);},
 "conic-sections":function(){var id="conic-sections";var type=xpPick(["circle","parabola","ellipse","hyperbola"]);var p=rnd(2,5),q=rnd(2,6);if(q===p)q=p+1;var eq,feat;
@@ -7149,7 +7248,7 @@ var PQ={
  return pqQ(id,"From the unit circle, "+fn+" "+ang+"° = …",pqOpts(ansL,[[wA,"On the unit circle, "+fn+" is the "+(fn==="sin"?"y":"x")+"-coordinate of the "+ang+"° point."],[wB,"Check the landmark point at "+ang+"°: its coordinates are (cos, sin) — "+fn+" picks the "+(fn==="sin"?"second":"first")+" one."]]),["The "+ang+"° point on the unit circle has coordinates (cos "+ang+"°, sin "+ang+"°).",""+fn+" "+ang+"° = "+ansL+".","Landmark pairs: 30° → (√3/2, 1/2), 45° → (√2/2, √2/2), 60° → (1/2, √3/2), 90° → (0, 1)."],okL);},
 "law-of-sines-cosines":function(){var id="law-of-sines-cosines";var mode=rnd(0,1);
  if(mode===0){var a=rnd(3,9),b=rnd(3,9),C=xpPick([60,90,120]);var cosC=(C===60)?0.5:(C===90)?0:-0.5;var c2=a*a+b*b-2*a*b*cosC;var ok=Math.abs(a*a+b*b-2*a*b*Math.cos(C*Math.PI/180)-c2)<1e-9;
-  return pqQ(id,"Sides a = "+a+" and b = "+b+" meet at angle C = "+C+"°. Using the Law of Cosines, c² = …",pqOpts(String(c2),[[String(a*a+b*b),"That forgets the correction term −2ab·cos C. With C = "+C+"°, cos C = "+cosC+"." ],[String((a+b)*(a+b)),"That is (a + b)² — the Law of Cosines is a² + b² − 2ab·cos C."]]),["c² = a² + b² − 2ab·cos C, and cos "+C+"° = "+cosC+".","= "+(a*a)+" + "+(b*b)+" − "+(2*a*b)+" × "+cosC+" = "+(a*a+b*b)+" − "+(2*a*b*cosC)+".","c² = "+c2+" (so c = √"+c2+" ≈ "+Math.sqrt(c2).toFixed(2)+")."],ok);}
+  return pqQ(id,"Sides a = "+a+" and b = "+b+" meet at angle C = "+C+"°. Using the Law of Cosines, c² = …",pqOpts(String(c2),[[String(a*a+b*b),"That forgets the correction term −2ab·cos C. With C = "+C+"°, cos C = "+cosC+"." ],[String((a+b)*(a+b)),"That is (a + b)² — the Law of Cosines is a² + b² − 2ab·cos C."],[String(Math.abs(a*a-b*b)),"That subtracts the squares — the Law of Cosines ADDS a² + b², then applies the correction −2ab·cos C."],[String(a*b),"That is just a × b — the Law of Cosines needs a² + b² − 2ab·cos C."]]),["c² = a² + b² − 2ab·cos C, and cos "+C+"° = "+cosC+".","= "+(a*a)+" + "+(b*b)+" − "+(2*a*b)+" × "+cosC+" = "+(a*a+b*b)+" − "+(2*a*b*cosC)+".","c² = "+c2+" (so c = √"+c2+" ≈ "+Math.sqrt(c2).toFixed(2)+")."],ok);}
  var A=30,aS=xpPick([5,10,20]),B=xpPick([45,60,90]);var bv=aS*Math.sin(B*Math.PI/180)/Math.sin(A*Math.PI/180);var ans=bv.toFixed(2);var ok2=Math.abs(aS*Math.sin(B*Math.PI/180)/0.5-bv)<0.005;
  return pqQ(id,"Angle A = 30° with opposite side a = "+aS+", and angle B = "+B+"°. Using the Law of Sines, side b ≈ …",pqOpts(ans,[[(aS*Math.sin(A*Math.PI/180)/Math.sin(B*Math.PI/180)).toFixed(2),"That divides the wrong way — b = a × sin B ÷ sin A."],[String(aS),"b is longer than a here because B is the bigger angle — bigger angle, bigger opposite side."]]),["b = a × sin B ÷ sin A, with sin 30° = 0.5.","≈ "+aS+" × "+Math.sin(B*Math.PI/180).toFixed(4)+" ÷ 0.5.","≈ "+ans+"."],ok2);},
 "compound-probability-counting":function(level){
@@ -7306,10 +7405,10 @@ var PQ={
 "matrices":function(){var id="matrices";var mode=rnd(0,2);var A=[[rnd(0,6),rnd(0,6)],[rnd(0,6),rnd(0,6)]],B=[[rnd(0,6),rnd(0,6)],[rnd(0,6),rnd(0,6)]];var pos=[[0,0],[0,1],[1,0],[1,1]][rnd(0,3)];var names=["top-left","top-right","bottom-left","bottom-right"];
  function ms(M){return "[["+M[0][0]+", "+M[0][1]+"], ["+M[1][0]+", "+M[1][1]+"]]";}
  if(mode===0){var ans=A[pos[0]][pos[1]]+B[pos[0]][pos[1]];var ok=(ans===A[pos[0]][pos[1]]+B[pos[0]][pos[1]]);
-  return pqQ(id,"In "+ms(A)+" + "+ms(B)+", the "+names[pos[0]*2+pos[1]]+" entry of the sum is…",pqOpts(String(ans),[[String(A[pos[0]][pos[1]]*B[pos[0]][pos[1]]),"Addition is address-by-address — no multiplying."],[String(A[pos[0]][pos[1]]+B[(pos[0]+1)%2][pos[1]]),"That adds an entry from the wrong row — addresses must match exactly."]]),["Addition: same address + same address.",""+names[pos[0]*2+pos[1]]+": "+A[pos[0]][pos[1]]+" + "+B[pos[0]][pos[1]]+" = "+ans+".","The full sum is "+ms([[A[0][0]+B[0][0],A[0][1]+B[0][1]],[A[1][0]+B[1][0],A[1][1]+B[1][1]]])+"."],ok);}
- if(mode===1){var kk=rnd(2,4);var ans2=kk*A[pos[0]][pos[1]];return pqQ(id,"In "+kk+" × "+ms(A)+", the "+names[pos[0]*2+pos[1]]+" entry is…",pqOpts(String(ans2),[[String(A[pos[0]][pos[1]]+kk),"Scaling multiplies EVERY entry by "+kk+" — it does not add."],[String(kk*A[(pos[0]+1)%2][pos[1]]),"That scales the wrong row's entry — check the address."]]),["A scalar multiplies every entry.",""+names[pos[0]*2+pos[1]]+": "+kk+" × "+A[pos[0]][pos[1]]+" = "+ans2+".","Every other entry is multiplied by "+kk+" in exactly the same way."],ans2===kk*A[pos[0]][pos[1]]);}
+  return pqQ(id,"In "+ms(A)+" + "+ms(B)+", the "+names[pos[0]*2+pos[1]]+" entry of the sum is…",pqOpts(String(ans),[[String(A[pos[0]][pos[1]]*B[pos[0]][pos[1]]),"Addition is address-by-address — no multiplying."],[String(A[pos[0]][pos[1]]+B[(pos[0]+1)%2][pos[1]]),"That adds an entry from the wrong row — addresses must match exactly."],[String(A[pos[0]][pos[1]]),"That is only the first matrix's entry — the sum adds the matching entry from the second matrix too."],[String(B[pos[0]][pos[1]]),"That is only the second matrix's entry — the sum adds the matching entry from the first matrix too."]]),["Addition: same address + same address.",""+names[pos[0]*2+pos[1]]+": "+A[pos[0]][pos[1]]+" + "+B[pos[0]][pos[1]]+" = "+ans+".","The full sum is "+ms([[A[0][0]+B[0][0],A[0][1]+B[0][1]],[A[1][0]+B[1][0],A[1][1]+B[1][1]]])+"."],ok);}
+ if(mode===1){var kk=rnd(2,4);var ans2=kk*A[pos[0]][pos[1]];return pqQ(id,"In "+kk+" × "+ms(A)+", the "+names[pos[0]*2+pos[1]]+" entry is…",pqOpts(String(ans2),[[String(A[pos[0]][pos[1]]+kk),"Scaling multiplies EVERY entry by "+kk+" — it does not add."],[String(kk*A[(pos[0]+1)%2][pos[1]]),"That scales the wrong row's entry — check the address."],[String(A[pos[0]][pos[1]]),"That entry was never scaled — the "+kk+" multiplies EVERY entry, this one included."]]),["A scalar multiplies every entry.",""+names[pos[0]*2+pos[1]]+": "+kk+" × "+A[pos[0]][pos[1]]+" = "+ans2+".","Every other entry is multiplied by "+kk+" in exactly the same way."],ans2===kk*A[pos[0]][pos[1]]);}
  var ansP=A[pos[0]][0]*B[0][pos[1]]+A[pos[0]][1]*B[1][pos[1]];var okP=(ansP===(A[pos[0]][0]*B[0][pos[1]]+A[pos[0]][1]*B[1][pos[1]]));
- return pqQ(id,"In "+ms(A)+" × "+ms(B)+", the "+names[pos[0]*2+pos[1]]+" entry of the product is…",pqOpts(String(ansP),[[String(A[pos[0]][pos[1]]*B[pos[0]][pos[1]]),"That multiplies matching addresses — matrix multiplication is row-meets-column: multiply across, then add."],[String(A[pos[0]][0]*B[pos[1]][0]+A[pos[0]][1]*B[pos[1]][1]),"That pairs the row with the wrong column — entry (row "+(pos[0]+1)+", column "+(pos[1]+1)+") needs column "+(pos[1]+1)+" of the second matrix."]]),["Entry = (row "+(pos[0]+1)+" of the first) dotted with (column "+(pos[1]+1)+" of the second).","= "+A[pos[0]][0]+" × "+B[0][pos[1]]+" + "+A[pos[0]][1]+" × "+B[1][pos[1]]+" = "+(A[pos[0]][0]*B[0][pos[1]])+" + "+(A[pos[0]][1]*B[1][pos[1]])+".","= "+ansP+"."],okP);},
+ return pqQ(id,"In "+ms(A)+" × "+ms(B)+", the "+names[pos[0]*2+pos[1]]+" entry of the product is…",pqOpts(String(ansP),[[String(A[pos[0]][pos[1]]*B[pos[0]][pos[1]]),"That multiplies matching addresses — matrix multiplication is row-meets-column: multiply across, then add."],[String(A[pos[0]][0]*B[pos[1]][0]+A[pos[0]][1]*B[pos[1]][1]),"That pairs the row with the wrong column — entry (row "+(pos[0]+1)+", column "+(pos[1]+1)+") needs column "+(pos[1]+1)+" of the second matrix."],[String(A[pos[0]][0]*B[0][pos[1]]),"That stops after the first multiply — row-meets-column multiplies BOTH pairs and then adds them."]]),["Entry = (row "+(pos[0]+1)+" of the first) dotted with (column "+(pos[1]+1)+" of the second).","= "+A[pos[0]][0]+" × "+B[0][pos[1]]+" + "+A[pos[0]][1]+" × "+B[1][pos[1]]+" = "+(A[pos[0]][0]*B[0][pos[1]])+" + "+(A[pos[0]][1]*B[1][pos[1]])+".","= "+ansP+"."],okP);},
 "vectors":function(){var id="vectors";var mode=rnd(0,2);
  if(mode===0){var pairs=[[3,4],[6,8],[5,12],[8,15],[9,12],[12,16]];var pr=xpPick(pairs);var ans=Math.sqrt(pr[0]*pr[0]+pr[1]*pr[1]);var ok=Math.abs(ans*ans-(pr[0]*pr[0]+pr[1]*pr[1]))<1e-9&&ans===Math.round(ans);
   return pqQ(id,"The magnitude of ⟨"+pr[0]+", "+pr[1]+"⟩ is…",pqOpts(String(ans),[[String(pr[0]+pr[1]),"That adds the components — magnitude is Pythagoras: √(x² + y²)."],[String(pr[0]*pr[0]+pr[1]*pr[1]),"That forgets the square root at the end."]]),["|⟨x, y⟩| = √(x² + y²) = √("+pr[0]+"² + "+pr[1]+"²).","= √"+(pr[0]*pr[0]+pr[1]*pr[1])+" = "+ans+".","The components are the legs of a right triangle — the vector itself is the hypotenuse."],ok);}
@@ -7324,16 +7423,16 @@ var PQ={
 "derivatives-idea":function(){var id="derivatives-idea";var mode=rnd(0,2);var x0,pw,f;
  if(mode===0){pw=2;x0=rnd(2,6);f=function(x){return x*x;};}else if(mode===1){pw=3;x0=rnd(2,4);f=function(x){return x*x*x;};}else{pw=xpPick([4,5,6]);x0=1;f=function(x){return Math.pow(x,pw);};}
  var ans=pw*Math.pow(x0,pw-1);var h=0.0001;var num=(f(x0+h)-f(x0-h))/(2*h);var ok=Math.abs(num-ans)<0.01;
- return pqQ(id,"The derivative (slope) of x^"+(pw===2?"²":pw===3?"³":pw)+" at x = "+x0+" is…",pqOpts(String(ans),[[String(Math.pow(x0,pw)),"That is the function's VALUE at "+x0+" — the derivative is its SLOPE there."],[String(pw*Math.pow(x0,pw)),"The power drops by 1 in the derivative: "+pw+"x^"+(pw-1)+", not "+pw+"x^"+pw+"." ]]),["Power rule: x^"+pw+" → "+pw+"x^"+(pw-1)+".","At x = "+x0+": "+pw+" × "+x0+"^"+(pw-1)+" = "+pw+" × "+Math.pow(x0,pw-1)+" = "+ans+".","Secant check: slopes from either side close in on "+ans+" ✔."],ok);},
+ return pqQ(id,"The derivative (slope) of x^"+(pw===2?"²":pw===3?"³":pw)+" at x = "+x0+" is…",pqOpts(String(ans),[[String(Math.pow(x0,pw)),"That is the function's VALUE at "+x0+" — the derivative is its SLOPE there."],[String(pw*Math.pow(x0,pw)),"The power drops by 1 in the derivative: "+pw+"x^"+(pw-1)+", not "+pw+"x^"+pw+"." ],[String(pw-1),"That is the exponent left after the power drops — the derivative also multiplies by the old power: "+pw+"x^"+(pw-1)+"."],[String(x0),"That is the x-value where you are measuring — the derivative is the SLOPE at that x."]]),["Power rule: x^"+pw+" → "+pw+"x^"+(pw-1)+".","At x = "+x0+": "+pw+" × "+x0+"^"+(pw-1)+" = "+pw+" × "+Math.pow(x0,pw-1)+" = "+ans+".","Secant check: slopes from either side close in on "+ans+" ✔."],ok);},
 "integrals-idea":function(){var id="integrals-idea";var mode=rnd(0,1);
  if(mode===0){var k=xpPick([1,2,3]),a=xpPick([2,3,4]);var ans=k*a*a/2;var N=4000,sum=0;for(var i=0;i<N;i++){var xx=(i+0.5)*a/N;sum+=k*xx;}sum*=a/N;var ok=Math.abs(sum-ans)<0.01;var ansS=(ans%1===0)?String(ans):String(ans);
-  return pqQ(id,"The area under y = "+(k===1?"x":k+"x")+" from x = 0 to x = "+a+" is…",pqOpts(ansS,[[String(k*a),"That is the triangle’s HEIGHT at x = "+a+" ("+k+" × "+a+"), not its area. The region is a triangle: area = ½ × base × height."],[String(k*a*a),"That forgets the ½ in the triangle's area."]]),["The region is a triangle: base "+a+", height "+k+" × "+a+" = "+(k*a)+".","Area = ½ × "+a+" × "+(k*a)+" = "+ansS+".","(Thousands of thin slices agree ✔.)"],ok);}
+  return pqQ(id,"The area under y = "+(k===1?"x":k+"x")+" from x = 0 to x = "+a+" is…",pqOpts(ansS,[[String(k*a),"That is the triangle’s HEIGHT at x = "+a+" ("+k+" × "+a+"), not its area. The region is a triangle: area = ½ × base × height."],[String(k*a*a),"That forgets the ½ in the triangle's area."],[String(a*a),"That is the base squared — the area is ½ × base × height, and the height here is "+(k*a)+"."],[String(k),"That is the slope of the line, not an area — the region is a triangle: ½ × base × height."]]),["The region is a triangle: base "+a+", height "+k+" × "+a+" = "+(k*a)+".","Area = ½ × "+a+" × "+(k*a)+" = "+ansS+".","(Thousands of thin slices agree ✔.)"],ok);}
  var c2=xpPick([1,2]),a2=xpPick([2,3]);var ans2=a2*c2+a2*a2/2;var N2=4000,sum2=0;for(var j=0;j<N2;j++){var xx2=(j+0.5)*a2/N2;sum2+=(xx2+c2);}sum2*=a2/N2;var ok2b=Math.abs(sum2-ans2)<0.01;var ans2S=(ans2%1===0)?String(ans2):String(ans2);
  return pqQ(id,"The area under y = x + "+c2+" from x = 0 to x = "+a2+" is…",pqOpts(ans2S,[[String(a2*c2),"That is only the rectangle part — the triangle on top of it also counts."],[String(a2*(a2+c2)),"That is the full rectangle to the TOP height — the region's top edge slopes, so split it: rectangle + triangle."]]),["Split the region: a rectangle "+a2+" × "+c2+" = "+(a2*c2)+", plus a triangle ½ × "+a2+" × "+a2+" = "+(a2*a2/2)+".","Total = "+(a2*c2)+" + "+(a2*a2/2)+" = "+ans2S+".","Thin slices under the same region close in on exactly this total — the geometry and the integral agree."],ok2b);},
 "polar-coordinates":function(){var id="polar-coordinates";var r=xpPick([2,4,6,8,10]),th=xpPick([0,30,45,60,90,180]);var askX=Math.random()<0.5;var rad=th*Math.PI/180;var xv=r*Math.cos(rad),yv=r*Math.sin(rad);var val=askX?xv:yv;
  function fmt(v){return Math.abs(v-Math.round(v))<1e-9?String(Math.round(v)):v.toFixed(2);}
  var ans=fmt(val);var ok=Math.abs(parseFloat(ans)-val)<0.011;var other=fmt(askX?yv:xv);
- var exactCoord=Math.abs(val-parseFloat(ans))<1e-9;return pqQ(id,"The polar point ("+r+", "+th+"°) has "+(askX?"x":"y")+"-coordinate… (Round to 2 decimal places if needed.)",pqOpts(ans,[[other,"That is the "+(askX?"y":"x")+"-coordinate — "+(askX?"x = r·cos θ":"y = r·sin θ")+" for the one asked."],[String(r),"That is r itself — the coordinate needs "+(askX?"cos":"sin")+" "+th+"° applied."]]),[""+(askX?"x = r·cos θ":"y = r·sin θ")+" = "+r+" × "+(askX?"cos":"sin")+" "+th+"°.","≈ "+r+" × "+(askX?Math.cos(rad):Math.sin(rad)).toFixed(4)+".",(exactCoord?"= ":"≈ ")+ans+"."],ok);},
+ var exactCoord=Math.abs(val-parseFloat(ans))<1e-9;return pqQ(id,"The polar point ("+r+", "+th+"°) has "+(askX?"x":"y")+"-coordinate… (Round to 2 decimal places if needed.)",pqOpts(ans,[[other,"That is the "+(askX?"y":"x")+"-coordinate — "+(askX?"x = r·cos θ":"y = r·sin θ")+" for the one asked."],[String(r),"That is r itself — the coordinate needs "+(askX?"cos":"sin")+" "+th+"° applied."],[fmt(-val),"That has the sign flipped — check which side of the axis the point lands on."],[fmt(r/2),"That is half of r — the coordinate is r × "+(askX?"cos":"sin")+" "+th+"°, not r ÷ 2."]]),[""+(askX?"x = r·cos θ":"y = r·sin θ")+" = "+r+" × "+(askX?"cos":"sin")+" "+th+"°.","≈ "+r+" × "+(askX?Math.cos(rad):Math.sin(rad)).toFixed(4)+".",(exactCoord?"= ":"≈ ")+ans+"."],ok);},
 "trig-graphs":function(){var id="trig-graphs";var A=xpPick([2,3,4,5]),B=xpPick([2,3,4,6]);var fn=Math.random()<0.5?"sin":"cos";var askAmp=Math.random()<0.5;var per=360/B;var ok=(per*B===360);
  if(askAmp)return pqQ(id,"The amplitude of y = "+A+" "+fn+"("+B+"x) is…",pqOpts(String(A),[[String(B),"That is B — it sets the PERIOD (360 ÷ "+B+" = "+per+"°), not the height."],[String(per),"That is the period. Amplitude is the height: |A| = "+A+"." ]]),["Amplitude = |A|, the number in front.","A = "+A+", so the wave peaks at "+A+" and troughs at −"+A+".","Its period is a separate fact: 360 ÷ "+B+" = "+per+"° — height and rhythm are set by different numbers."],ok);
  return pqQ(id,"The period of y = "+A+" "+fn+"("+B+"x) is…",pqOpts(per+"°",[[(360*B)+"°","That MULTIPLIES by B — period is 360° DIVIDED by B. A bigger B repeats sooner."],[A+"°","That is the amplitude's number — period comes from B: 360 ÷ "+B+"."]]),["Period = 360° ÷ B.","= 360 ÷ "+B+" = "+per+"°.","So "+B+" full waves fit inside 360° — a bigger B means a faster, shorter wave."],ok);},
@@ -7743,7 +7842,11 @@ var PQ={
 "fractions-divide":function(){
   var d1=rnd(2,5),d2=rnd(2,5),n1=rnd(1,3),n2=rnd(1,3),sg=fracDiv(n1,d1,n2,d2),correct=fracStr(sg[0],sg[1]);
   var flipFirst=simplify(d1*n2,n1*d2),noFlip=simplify(n1*n2,d1*d2);
-  var o=pqOpts(correct,[[fracStr(flipFirst[0],flipFirst[1]),"the FIRST fraction was flipped — only the fraction you are dividing BY (the second one) flips."],[fracStr(noFlip[0],noFlip[1]),"the second fraction was never flipped — the rule is Keep, Change, Flip: keep the first, change ÷ to ×, flip the second."]]);
+  var fdWrongs=[[fracStr(flipFirst[0],flipFirst[1]),"the FIRST fraction was flipped — only the fraction you are dividing BY (the second one) flips."],[fracStr(noFlip[0],noFlip[1]),"the second fraction was never flipped — the rule is Keep, Change, Flip: keep the first, change ÷ to ×, flip the second."]];
+  /* adding tops and bottoms is the classic adding slip; only offer it when
+     its value truly differs from the correct quotient */
+  if((n1+n2)*(d1*n2)!==(n1*d2)*(d1+d2)){var addTB=simplify(n1+n2,d1+d2);fdWrongs.push([fracStr(addTB[0],addTB[1]),"the tops and bottoms were added as if this were an addition — dividing fractions is Keep, Change, Flip, then multiply."]);}
+  var o=pqOpts(correct,fdWrongs);
   return pqQ("fractions-divide","What is "+n1+"/"+d1+" ÷ "+n2+"/"+d2+"?",o,["Keep the first fraction: "+n1+"/"+d1+".","Change ÷ to ×, and flip the second fraction: "+n2+"/"+d2+" becomes "+d2+"/"+n2+".","Multiply straight across: "+n1+"/"+d1+" × "+d2+"/"+n2+" = "+(n1*d2)+"/"+(d1*n2)+".",(sg[0]!==n1*d2||sg[1]!==d1*n2?"Simplify: "+(n1*d2)+"/"+(d1*n2)+" = "+correct+".":"That fraction is already in simplest form: "+correct+"."),"Answer: "+n1+"/"+d1+" ÷ "+n2+"/"+d2+" = "+correct+"."],sg[0]*(d1*n2)===sg[1]*(n1*d2));
 },
 "decimals-percents":function(level){
@@ -8008,7 +8111,7 @@ var PQ={
 },
 "ratios":function(){
   var bases=[[2,3],[3,4],[4,1],[2,5],[3,5],[5,2]],bs=bases[rnd(0,bases.length-1)],x=bs[0],y=bs[1],k=rnd(2,6),given=x*k,ans=y*k;
-  var o=pqOpts(ans,[[y+k,"that ADDS the multiplier to the second side — ratios scale by MULTIPLYING both sides by the same number."],[x+y,"that just adds the two sides of the original ratio together — find the multiplier first: "+given+" ÷ "+x+" = "+k+"."]]);
+  var o=pqOpts(ans,[[y+k,"that ADDS the multiplier to the second side — ratios scale by MULTIPLYING both sides by the same number."],[x+y,"that just adds the two sides of the original ratio together — find the multiplier first: "+given+" ÷ "+x+" = "+k+"."],[given,"that copies the first amount — the second side scales by the same multiplier, it does not become equal to the first."],[y*(k+1),"that is one group too many — the multiplier is "+k+", found from "+given+" ÷ "+x+"."]]);
   return pqQ("ratios","A ratio is "+x+" : "+y+". If the first amount is "+given+", what is the second amount?",o,["Find the multiplier: "+given+" ÷ "+x+" = "+k+" — the first side was multiplied by "+k+".","Multiply the second side by the SAME number: "+y+" × "+k+" = "+ans+".","Answer: "+given+" : "+ans+" — the same ratio, scaled."],given/x===k&&ans===y*k&&(ans*x)===(given*y));
 },
 "first-equations":function(){
@@ -9017,7 +9120,7 @@ var PQ2={
 },
 "similar-congruent-figures":function(){
   var s1=[2,3,4,5][rnd(0,3)],s2=s1+rnd(1,3),f=[2,3,4][rnd(0,2)],big1=s1*f,ans=similarMissingSide(s1,s2,big1);
-  var o=pqOpts(ans,[[s2+(big1-s1),"that ADDS the growth ("+(big1-s1)+") to the second side — similar figures grow by MULTIPLYING every side by the scale factor, never by adding."],[big1+s2,"the two known sides were added together — find the scale factor first: "+big1+" ÷ "+s1+" = "+f+", then multiply."]]);
+  var o=pqOpts(ans,[[s2+(big1-s1),"that ADDS the growth ("+(big1-s1)+") to the second side — similar figures grow by MULTIPLYING every side by the scale factor, never by adding."],[big1+s2,"the two known sides were added together — find the scale factor first: "+big1+" ÷ "+s1+" = "+f+", then multiply."],[big1,"that is the big side you were GIVEN — the unknown side is "+s2+" scaled by the same factor "+f+"."],[s1+s2,"that adds the two small sides — similar figures scale by multiplying, never by adding sides together."]]);
   return pqQ("similar-congruent-figures","Two triangles are similar. The small one has sides "+s1+" and "+s2+". The side matching "+s1+" on the big one is "+big1+". What is the side matching "+s2+"?",o,["Find the scale factor from the pair you know: "+big1+" ÷ "+s1+" = "+f+".","Multiply the other small side by the SAME factor: "+s2+" × "+f+" = "+ans+".","Answer: "+ans+"."],scaleFactorOf(s1,big1)===f&&ans===s2*f);
 },
 "coordinate-geometry":function(){
@@ -9587,11 +9690,11 @@ var PQ2={
 "exponents":function(){
   if(Math.random()<0.5){
     var b=[2,3][rnd(0,1)],e1=rnd(2,3),e2=rnd(2,3),ans=Math.pow(b,e1+e2);
-    var o=pqOpts(ans,[[Math.pow(b,e1*e2),"the exponents were MULTIPLIED — that rule is for a power of a power. Multiplying powers with the same base ADDS the exponents."],[b*(e1+e2),"that treats the answer as base × exponent-count — an exponent counts copies MULTIPLIED together."]]);
+    var o=pqOpts(ans,[[Math.pow(b,e1*e2),"the exponents were MULTIPLIED — that rule is for a power of a power. Multiplying powers with the same base ADDS the exponents."],[b*(e1+e2),"that treats the answer as base × exponent-count — an exponent counts copies MULTIPLIED together."],[Math.pow(b,e1)+Math.pow(b,e2),"the two powers were ADDED — the question multiplies them, so the exponents add instead."]]);
     return pqQ("exponents","What is "+b+"^"+e1+" × "+b+"^"+e2+"?",o,["Same base, multiplying: add the exponents: "+e1+" + "+e2+" = "+(e1+e2)+".","So the answer is "+b+"^"+(e1+e2)+".","Work it out: "+b+"^"+(e1+e2)+" = "+ans+".","Answer: "+ans+"."],Math.pow(b,e1)*Math.pow(b,e2)===ans);
   }
   var b2=rnd(2,4),rr=[3,4,5,6][rnd(0,3)],n=rr*rr,ans2=b2*b2+rr;
-  var o2=pqOpts(ans2,[[b2*b2+n,"√"+n+" is "+rr+" — the root UNDOES the square; it does not leave "+n+" standing."],[2*b2+rr,b2+"² means "+b2+" × "+b2+" = "+(b2*b2)+", not 2 × "+b2+"."]]);
+  var o2=pqOpts(ans2,[[b2*b2+n,"√"+n+" is "+rr+" — the root UNDOES the square; it does not leave "+n+" standing."],[2*b2+rr,b2+"² means "+b2+" × "+b2+" = "+(b2*b2)+", not 2 × "+b2+"."],[(b2+rr)*(b2+rr),"that squares the SUM — work the power and the root separately, then add the two results."]]);
   return pqQ("exponents","What is "+b2+"² + √"+n+"?",o2,["Work the power: "+b2+"² = "+b2+" × "+b2+" = "+(b2*b2)+".","Work the root: √"+n+" = "+rr+", because "+rr+" × "+rr+" = "+n+".","Add: "+(b2*b2)+" + "+rr+" = "+ans2+".","Answer: "+ans2+"."],b2*b2+rr===ans2&&rr*rr===n);
 },
 "word-problems":function(level){
@@ -10467,16 +10570,16 @@ var SW={
 "compound-probability-counting":{title:"Show me another way — Listing & Trees",intro:"Formulas count fast, but for small cases you can LIST the outcomes or grow a tree — the surest way to feel why the formula divides or multiplies.",steps:["<b>Listing a combination:</b> choose 2 toppings from {A, B, C, D}. The pairs: AB, AC, AD, BC, BD, CD — exactly 6, matching C(4, 2) = 6. Notice no pair repeats in another order: that is what ‘order doesn’t matter’ looks like on paper.","<b>Listing the permutation version:</b> if order mattered, AB and BA would both appear — 12 ordered pairs, matching P(4, 2) = 12. The factor of 2 between them is 2!, the arrangements of each chosen pair.","<b>A tree for two steps:</b> two coin flips branch H/T then H/T again — 4 leaves (HH, HT, TH, TT), so P(two heads) = 1/4. Each new step multiplies the branches — the multiplication principle, drawn.","<b>When to list:</b> small sets and checking. The moment the list would fill a page, the formulas take over."],limit:"Listing explodes quickly — C(10, 4) has 210 outcomes. List to understand, formula to compute."},
 "word-problems":{title:"Visual Method — Bar Model",intro:"One drawing tool for almost every word problem. Instead of hunting for a keyword (“altogether means add”), you DRAW the relationship first — and the picture tells you the operation. The routine is the same every time: <b>read → draw the bar → label what you know and put ? on what you don't → find 1 unit → compute → answer in a sentence.</b>",
   steps:["<b>Read:</b> “After spending $7 on lunch, Sam has $13 left. How much did Sam start with?” The starting amount is the WHOLE; the $7 spent and the $13 left are its two PARTS.","<b>Draw the bar:</b> one long bar for the starting money, split into two parts — the picture above.","<b>Label:</b> $7 on the spent part, $13 on the left part, and a big <b>?</b> over the whole bar.","<b>Find the whole:</b> this is a part-whole bar with no equal units to find — when the WHOLE is unknown, you add the parts.","<b>Compute:</b> 7 + 13 = <b>20</b>.","<b>Answer in a sentence:</b> Sam started with <b>$20</b>. Check against the words: $20 − $7 = $13 left. ✔ The bar chose “add” for you — no keyword guessing."],
-  visual:unitsBarSVG(2,["#FDECE7","#E6F4F0"],["$7 spent","$13 left"],"the whole bar is the starting money: ?"),
+  visual:unitsBarSVG(2,["#FDECE7","#E6F4F0"],["$7 spent","$13 left"],"Bar model picture: one long bar for Sam's starting money, split into 7 dollars spent and 13 dollars left, with a question mark over the whole bar"),
   limit:"Bars are strongest for part-whole and comparison stories. When a problem has negative numbers or several unknowns tangled together, the standard symbolic method takes over — the bar is the bridge that gets you there."},
 "placement-review":{title:"Mental Math — Think Backwards",intro:"The lesson solved equations by undoing operations on both sides — the balance method, which always works. This second road thinks backwards from the answer: ask what number, after the operation, would give the result. Fast for one-step equations, and a built-in check for everything else.",steps:["<b>Read:</b> solve x/2 = 7. Think backwards: what number, split in 2, gives 7? Double 7 is <b>14</b>, so x = 14.","<b>Same road, other operations:</b> x + 5 = 12 — what number, plus 5, gives 12? <b>7</b>. 3x = 21 — what number, tripled, gives 21? <b>7</b>.","<b>Fractions backwards too:</b> 5/6 − 1/3 — think in sixths: 1/3 is 2/6, and 5 sixths take away 2 sixths leaves 3 sixths, which is <b>1/2</b>. Counting pieces of one size is the whole trick.","<b>Use it as the check:</b> whatever method found your answer, think it forwards once — 14 split in 2 is 7 ✔; 1/2 plus 1/3 should rebuild 5/6: 3/6 + 2/6 = 5/6 ✔. Thinking backwards finds it, thinking forwards proves it."],limit:"Thinking backwards is quickest when the numbers are friendly and there is one unknown. Two-step equations and unfriendly numbers are safer with the balance method from the lesson — undo in reverse, both sides, then Plug It Back."},
 "fractions-intro":{title:"Visual Method — Bar Model",intro:"For fraction-of-an-amount problems, draw the whole as a bar cut into equal units. The routine: <b>read → draw the bar → label knowns and the ? → find 1 unit → compute → answer in a sentence.</b>",
   steps:["<b>Read:</b> “Priya spent 2/5 of her money. She has $36 left. How much did she start with?”","<b>Draw the bar:</b> the whole is her starting money — cut it into <b>5 equal units</b>, because the fraction's bottom number is 5.","<b>Label:</b> 2 units are spent; the other <b>3 units are the $36 left</b>. The ? sits over the whole bar.","<b>Find 1 unit:</b> 3 units = $36, so 1 unit = 36 ÷ 3 = <b>$12</b>.","<b>Compute:</b> the whole is 5 units: 5 × $12 = <b>$60</b>.","<b>Answer in a sentence:</b> Priya started with <b>$60</b>. Check: 2/5 of $60 is $24 spent, and $60 − $24 = $36 left. ✔"],
-  visual:unitsBarSVG(5,["#FDECE7","#FDECE7","#E6F4F0","#E6F4F0","#E6F4F0"],["spent","spent","$36","left","left"],"2 of 5 units spent — the 3 left are $36 — the whole is ?"),
+  visual:unitsBarSVG(5,["#FDECE7","#FDECE7","#E6F4F0","#E6F4F0","#E6F4F0"],["spent","spent","$36","left","left"],"Bar model picture: a bar of 5 equal units with 2 units spent; the 3 units left are worth 36 dollars, and the whole bar is the unknown"),
   limit:"The bar model is for fraction-of-an-amount and remainder problems. Pure fraction computation — like adding 3/4 + 1/6 — still uses the common-denominator method in the main lesson; the bar shows you what the numbers MEAN."},
 "ratios":{title:"Visual Method — Bar Model",intro:"Ratios become two bars of equal units — one row per group. The routine: <b>read → draw the bars → label knowns and the ? → find 1 unit → compute → answer in a sentence.</b>",
   steps:["<b>Read:</b> “Boys and girls are in the ratio 3 : 4. There are 12 boys. How many students are there in all?”","<b>Draw the bars:</b> boys get <b>3 units</b>, girls get <b>4 units</b> — every unit the same size, because a ratio compares equal shares.","<b>Label:</b> the boys' 3 units are worth 12. The ? is the whole class: 3 + 4 = <b>7 units</b>.","<b>Find 1 unit:</b> 3 units = 12, so 1 unit = 12 ÷ 3 = <b>4</b>.","<b>Compute:</b> 7 units × 4 = <b>28</b>. (Girls alone: 4 units × 4 = 16 — and 12 + 16 = 28 ✔.)","<b>Answer in a sentence:</b> there are <b>28 students</b> in all. And notice what the bar protects you from: boys are 3 of the 7 units — <b>3/7 of the class, not 3/4</b>. The ratio's whole is 3 + 4, and the drawing makes that impossible to miss."],
-  visual:twoBarsSVG(["unit","unit","unit"],"Boys",["unit","unit","unit","unit"],"Girls","boys: 3 units = 12 · girls: 4 units · the whole class is 7 units"),
+  visual:twoBarsSVG(["unit","unit","unit"],"Boys",["unit","unit","unit","unit"],"Girls","Bar model picture: boys take 3 units worth 12, girls take 4 units, and the whole class is 7 units"),
   limit:"Bars handle ratios of two or three groups beautifully. When a ratio problem brings in changes over time or percents of changing wholes, draw a fresh bar for each stage — or switch to the proportion method in the main lesson."},
 "percents-number":{title:"More Ways to Find a Percent of a Number",
   focus:"Two <b>Quick Methods</b> first — short, visual, one move each, with their honest why and their honest limit — working this lesson's own problem, <b>20% of 50</b>. Then the Bar Model, on a money story. Every way is checked against the Standard Method above.",
@@ -10494,12 +10597,12 @@ var SW={
    {label:"Visual Method — Bar Model",
     intro:"Draw the whole amount as one bar and call it 100%. Equal slices of the bar are equal percents — so a percent becomes a unit problem. The routine: <b>read → draw the bar → label knowns and the ? → find 1 unit → compute → answer in a sentence.</b>",
     steps:["<b>Read:</b> “What is 25% of $60?” The whole is $60 — that is 100%.","<b>Draw the bar:</b> one bar for $60, split into <b>4 equal units</b> — because 25% is a quarter of 100%, each unit is 25%.","<b>Label:</b> the whole bar is $60 = 100%; the ? is one unit — the 25% slice.","<b>Find 1 unit:</b> 4 units = $60, so 1 unit = 60 ÷ 4 = <b>$15</b>.","<b>Compute:</b> 25% is exactly 1 unit: <b>$15</b>. (The same bar runs backwards, too: if you were told 80% of a price is $48, then 1% = 48 ÷ 80 = $0.60 and the whole 100% is $60.)","<b>Answer in a sentence:</b> 25% of $60 is <b>$15</b>. Check: $15 × 4 = $60 — the whole bar. ✔"],
-    visual:unitsBarSVG(4,["#FEF3D3","#E6F4F0","#E6F4F0","#E6F4F0"],["25% = ?","25%","25%","25%"],"the whole bar is $60 = 100% — four units of 25%"),
+    visual:unitsBarSVG(4,["#FEF3D3","#E6F4F0","#E6F4F0","#E6F4F0"],["25% = ?","25%","25%","25%"],"Bar model picture: the whole bar is 60 dollars, which is 100 percent, split into four units of 25 percent; the unknown is one unit"),
     limit:"The bar shines on percent word problems — especially finding the whole when you know a percent part. For a plain “percent of a number” calculation with no story, the decimal method in the main lesson is quicker."}
   ]},
 "first-equations":{title:"Visual Method — Bar Model",intro:"Beginner equations are unit problems in disguise. Draw each unknown amount as equal units and the equation solves itself — the drawing approach developed in Singapore’s schools to prepare young students for algebra. The routine: <b>read → draw the units → label the total and the ? → find 1 unit → compute → answer in a sentence.</b>",
   steps:["<b>Read:</b> “Bala has some stamps. Ahmad has 3 times as many. Together they have 48 stamps. How many does each have?”","<b>Draw the units:</b> Bala is <b>1 unit</b>. Ahmad is 3 times as many — <b>3 units</b> of exactly the same size.","<b>Label:</b> together the bars hold 48, so 1 + 3 = <b>4 units = 48</b>. The ? is 1 unit — Bala's stamps.","<b>Find 1 unit:</b> 48 ÷ 4 = <b>12</b>.","<b>Compute:</b> Bala has 12 stamps; Ahmad has 3 × 12 = <b>36</b>.","<b>Answer in a sentence:</b> Bala has <b>12</b> stamps and Ahmad has <b>36</b>. Now look at the symbols for the same problem: <b>x + 3x = 48</b> — the bar IS that equation, drawn. Check: 12 + 36 = 48 ✔."],
-  visual:twoBarsSVG(["1 unit = ?"],"Bala",["unit","unit","unit"],"Ahmad","4 units together = 48 — so 1 unit = 12"),
+  visual:twoBarsSVG(["1 unit = ?"],"Bala",["unit","unit","unit"],"Ahmad","Bar model picture: 4 equal units together make 48, so 1 unit is 12"),
   limit:"Be honest about where bars stop: they cannot hold negative numbers, and when x appears on BOTH sides of an equation (like 3x + 2 = x + 10) the drawing gets confusing. That is exactly where the standard symbolic method — keep the balance, undo step by step — takes over. Bar first, symbols next: that is the path."},
 "multiplication":{title:"Grid Method — Lattice Multiplication",intro:"Used for centuries in <b>China, the Islamic world and Italy</b> (where it was called <i>gelosia</i>, “window grille”). Its gift to struggling learners: it does <b>all the multiplying first</b> — one small digit-product per cell, no carrying — and <b>all the adding afterwards</b>, along the diagonals. The grid, not your memory, keeps the place values lined up.",
   steps:["<b>The problem:</b> 38 × 54. <b>Draw the grid:</b> one column for each digit of 38 across the top, one row for each digit of 54 down the side, and split every cell with a diagonal.","<b>One product per cell:</b> 3×5 = 15, 8×5 = 40, 3×4 = 12, 8×4 = 32. Write each product as TWO digits — tens above the diagonal, ones below (a product like 6 is written 06, never just 6). No carrying yet — that is the relief.","<b>Add along the diagonals,</b> starting from the bottom-right: the stripes hold 2 · 5 · 10 · 1. Only NOW does carrying happen: the 10 gives 0 and carries 1 into the next stripe, making it 2.","<b>Read the answer</b> off the stripes: 2, 0, 5, 2 → <b>2,052</b>.","<b>Check with the Standard Method:</b> 38 × 54 = 38 × 50 + 38 × 4 = 1,900 + 152 = 2,052 ✔. Same partial products — the grid just organises them so nothing is carried mid-multiplication."],
@@ -10653,12 +10756,12 @@ function renderSecondWay(L,container){
   altBody+='<div class="swMain"></div>';
   if(sw.limit)altBody+='<div class="lq-kind"><b>Where this way stops:</b> '+sw.limit+"</div>";
   if(sw.extraTitle){
-    altBody+='<h2 style="margin-top:18px">👀 '+esc(sw.extraTitle)+'</h2><p class="lq-sub">'+sw.extraIntro+"</p>";
+    altBody+='<h2 style="margin-top:18px"><span aria-hidden="true">👀</span> '+esc(sw.extraTitle)+'</h2><p class="lq-sub">'+sw.extraIntro+"</p>";
     if(sw.extraVisual)altBody+='<div class="lq-visual">'+sw.extraVisual+"</div>";
     altBody+='<div class="swExtra"></div>';
   }
   if(sw.enrich){
-    container.innerHTML='<h2>🧮 '+esc(sw.title)+'</h2>'+altBody;
+    container.innerHTML='<h2><span aria-hidden="true">🧮</span> '+esc(sw.title)+'</h2>'+enrichBtnHTML(L,"way","Listen — this other way")+altBody;
     makeReveal(sw.steps,container.querySelector(".swMain"));
     if(sw.extraSteps)makeReveal(sw.extraSteps,container.querySelector(".swExtra"));
     return;
@@ -10669,7 +10772,7 @@ function renderSecondWay(L,container){
      roots are the first. Single-method entries keep the shape below. */
   if(sw.methods){
     var mlist=[{label:"Standard Method"}].concat(sw.methods);
-    container.innerHTML='<h2>🔀 Show me another way — '+esc(sw.title)+'</h2>'+
+    container.innerHTML='<h2><span aria-hidden="true">🔀</span> Show me another way — '+esc(sw.title)+'</h2>'+enrichBtnHTML(L,"way","Listen — these other ways")+
      '<p class="lq-sub">'+(sw.focus||('The problem at the top of this lesson — <b>'+esc(L.problem)+'</b> — solved more than one way. Every way lands on the same answer; pick the one that makes it click for you.'))+'</p>'+
      '<div class="method-box"><div class="method-rows" role="group" aria-label="Ways to solve this problem">'+
      mlist.map(function(m,mi){return '<button type="button" class="method-row'+(mi===1?" on":"")+'" data-mi="'+mi+'">'+(mi===1?"✓ ":"")+esc(m.label)+"</button>";}).join("")+
@@ -10699,7 +10802,7 @@ function renderSecondWay(L,container){
      the chosen method's worked steps below, and a "Show me another way"
      button that moves to the next method. Same problem, same numbers. */
   var methods=[{label:"Standard Method"},{label:sw.title}];
-  container.innerHTML='<h2>🔀 Show me another way — '+esc(sw.title)+'</h2>'+
+  container.innerHTML='<h2><span aria-hidden="true">🔀</span> Show me another way — '+esc(sw.title)+'</h2>'+enrichBtnHTML(L,"way","Listen — this other way")+
    '<p class="lq-sub">The problem at the top of this lesson — <b>'+esc(L.problem)+'</b> — solved more than one way. Every way lands on the same answer; pick the one that makes it click for you.</p>'+
    '<div class="method-box"><div class="method-rows" role="group" aria-label="Ways to solve this problem">'+
    methods.map(function(m,mi){return '<button type="button" class="method-row'+(mi===1?" on":"")+'" data-mi="'+mi+'">'+(mi===1?"✓ ":"")+esc(m.label)+"</button>";}).join("")+
@@ -10729,17 +10832,17 @@ function renderLessonQuality(L,container){
   if(topicMisses(L.id)>=3)html+=struggleBoxHTML(L.id);
   var stepsHaveVisual=L.steps.join(" ").indexOf("<svg")>-1;
   if(!stepsHaveVisual&&q.visual){
-    html+='<div class="lq-sec lq-visual"><h2>👀 See it — a picture of the idea</h2><p class="lq-sub">Before the words, look at the picture. This is what the lesson is really about.</p>'+q.visual+'</div>';
+    html+='<div class="lq-sec lq-visual"><h2><span aria-hidden="true">👀</span> See it — a picture of the idea</h2><p class="lq-sub">Before the words, look at the picture. This is what the lesson is really about.</p>'+q.visual+'</div>';
   }
   if(q.life){
-    html+='<div class="lq-sec"><h2>🌍 In real life</h2><div class="lq-life">'+q.life+"</div>";
+    html+='<div class="lq-sec"><h2><span aria-hidden="true">🌍</span> In real life</h2><div class="lq-life">'+q.life+"</div>";
     var le=LIFE_EXTRA[L.id];
     if(le)html+='<div class="life-extra"><p>'+le.health+'</p><p>'+le.home+'</p></div>';
     html+="</div>";
   }
   if(SW[L.id]){html+='<div class="lq-sec" id="lqSecondWay"></div>';}
-  html+='<div class="lq-sec" id="lqGuided"><h2>🤝 Guided practice — we do one together</h2><p class="lq-sub">Here is a fresh problem on this exact topic. Think about each step BEFORE you tap — the steps appear one at a time, only when you ask.</p><div id="lqGuidedBody"></div></div>';
-  html+='<div class="lq-sec" id="lqPractice"><h2>✏️ Independent practice — your turn</h2><p class="lq-sub">Three fresh questions on this topic, generated just now. Answer each one, then open the steps whether you were right or not — that is where the learning lives.</p><div id="lqPracticeBody"></div><button class="btn btn-ghost btn-sm" id="lqNewSet" type="button" style="margin-top:12px">↺ Give me 3 new questions</button></div>';
+  html+='<div class="lq-sec" id="lqGuided"><h2><span aria-hidden="true">🤝</span> Guided practice — we do one together</h2><p class="lq-sub">Here is a fresh problem on this exact topic. Think about each step BEFORE you tap — the steps appear one at a time, only when you ask.</p><div id="lqGuidedBody"></div></div>';
+  html+='<div class="lq-sec" id="lqPractice"><h2><span aria-hidden="true">✏️</span> Independent practice — your turn</h2><p class="lq-sub">Three fresh questions on this topic, generated just now. Answer each one, then open the steps whether you were right or not — that is where the learning lives.</p><div id="lqPracticeBody"></div><button class="btn btn-ghost btn-sm" id="lqNewSet" type="button" style="margin-top:12px">↺ Give me 3 new questions</button></div>';
   html+='<div class="lq-sec" id="lqSummary"></div>';
   container.innerHTML=html;
   if(SW[L.id]){try{renderSecondWay(L,container.querySelector("#lqSecondWay"));}catch(e){}}
@@ -10776,8 +10879,8 @@ function renderGuided(L,body){
 function renderSummary(L,container){
   if(!container)return;
   var q=LQ[L.id]||{};
-  var html='<h2>📝 Lesson summary</h2><p style="font-size:16.5px;margin:0 0 6px">You set out to '+(OBJ[L.id]||"work through this topic")+' The picture, the worked examples and the guided practice above are the road — and the slip below is the one pothole to watch for.</p>';
-  if(q.slip)html+='<div class="lq-kind"><b>The classic slip in this lesson:</b> '+q.slip+'</div>';
+  var html='<h2><span aria-hidden="true">📝</span> Lesson summary</h2><p style="font-size:16.5px;margin:0 0 6px">You set out to '+(OBJ[L.id]||"work through this topic")+' The picture, the worked examples and the guided practice above are the road — and the slip below is the one pothole to watch for.</p>';
+  if(q.slip)html+='<div class="lq-kind"><b>The classic slip in this lesson:</b> '+q.slip+enrichBtnHTML(L,"slip","Listen — the classic slip")+'</div>';
   html+='<h3 style="font-size:18.5px;margin:16px 0 2px">Knowledge check — one last question</h3><p class="lq-sub">Fresh from this topic, with the full steps behind it either way.</p><div id="sumCheck"></div>';
   container.innerHTML=html;
   var body=container.querySelector("#sumCheck");
@@ -10786,7 +10889,7 @@ function renderSummary(L,container){
   var Q=freshPracticeQ(L,undefined,rec.practice||[]);
   rec.summary=Q.q;
   var box=document.createElement("div");box.className="lq-practice-q";
-  box.innerHTML='<p class="q">'+esc(Q.q)+'</p><div class="opt-row">'+Q.opts.map(function(o,oi){return '<button type="button" class="opt-btn" data-oi="'+oi+'">'+esc(o)+"</button>";}).join("")+'</div><div class="feedback"></div>';
+  box.innerHTML='<p class="q">'+esc(Q.q)+'</p><div class="opt-row">'+Q.opts.map(function(o,oi){return '<button type="button" class="opt-btn" data-oi="'+oi+'">'+esc(o)+"</button>";}).join("")+'</div><div class="feedback" role="status"></div>';
   var fb=box.querySelector(".feedback");
   box.querySelectorAll(".opt-btn").forEach(function(btn){
     btn.addEventListener("click",function(){
@@ -10825,7 +10928,7 @@ function renderPractice(L,body){
       var approx=/≈|round/i.test(Q.q);
       var typeable=(idx===0&&typedTargetOf(correctStr)!==null);
       if(typeable){
-        box.innerHTML='<p class="q">Question '+(idx+1)+" of 3 — type your answer: "+esc(Q.q)+'</p>'+(formHint(correctStr,Q.q)?'<div class="form-hint">'+formHint(correctStr,Q.q)+"</div>":"")+'<div class="typed-row"><input type="text" inputmode="text" autocomplete="off" aria-label="Type your answer" placeholder="Type your answer — e.g. 12, 0.5, 1/2, 50%"><button type="button" class="btn btn-primary btn-sm tq-check">Check</button></div><div class="feedback"></div>';
+        box.innerHTML='<p class="q">Question '+(idx+1)+" of 3 — type your answer: "+esc(Q.q)+'</p>'+(formHint(correctStr,Q.q)?'<div class="form-hint">'+formHint(correctStr,Q.q)+"</div>":"")+'<div class="typed-row"><input type="text" inputmode="text" autocomplete="off" aria-label="Type your answer" placeholder="Type your answer — e.g. 12, 0.5, 1/2, 50%"><button type="button" class="btn btn-primary btn-sm tq-check">Check</button></div><div class="feedback" role="status"></div>';
         fb=box.querySelector(".feedback");
         var inp=box.querySelector("input"),chk=box.querySelector(".tq-check");
         var doCheck=function(){
@@ -10844,7 +10947,7 @@ function renderPractice(L,body){
         chk.addEventListener("click",doCheck);
         inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();doCheck();}});
       }else{
-        box.innerHTML='<p class="q">Question '+(idx+1)+" of 3 — "+esc(Q.q)+'</p><div class="opt-row">'+Q.opts.map(function(o,oi){return '<button type="button" class="opt-btn" data-oi="'+oi+'">'+esc(o)+"</button>";}).join("")+'</div><div class="feedback"></div>';
+        box.innerHTML='<p class="q">Question '+(idx+1)+" of 3 — "+esc(Q.q)+'</p><div class="opt-row">'+Q.opts.map(function(o,oi){return '<button type="button" class="opt-btn" data-oi="'+oi+'">'+esc(o)+"</button>";}).join("")+'</div><div class="feedback" role="status"></div>';
         fb=box.querySelector(".feedback");
         box.querySelectorAll(".opt-btn").forEach(function(btn){
           btn.addEventListener("click",function(){
@@ -11675,7 +11778,11 @@ document.getElementById("runTests").addEventListener("click",function(){
 ["Subject Tiles — all 8 subjects carry a drawn glyph, and both tile grids (Home + Full Curriculum) render 8 tappable tiles",(function(){if(Object.keys(SUBJECT_GLYPHS).length!==8)return false;for(var i=0;i<SUBJECTS.length;i++){var g=SUBJECT_GLYPHS[SUBJECTS[i].name];if(!g||g.indexOf("<svg")!==0)return false;}var a=document.getElementById("homeSubjects"),b=document.getElementById("curriculumSubjects");if(!a||!b)return false;var ah=a.innerHTML,bh=b.innerHTML;if((ah.match(/data-subject=/g)||[]).length!==8||(bh.match(/data-subject=/g)||[]).length!==8)return false;return ah.indexOf('data-subject="0"')>-1&&ah.indexOf('data-subject="7"')>-1&&ah.indexOf("subj-tile")>-1&&bh.indexOf("subj-tile")>-1;})()],
 ["Subject Tiles — the subject view exists, and each subject's next-step helper names one of its own topics (or none, when finished)",(function(){if(!document.getElementById("view-subject")||views.indexOf("subject")<0)return false;for(var i=0;i<SUBJECTS.length;i++){var nx=subjectNextTopic(SUBJECTS[i]);if(nx===null)continue;var ok=false;SUBJECTS[i].topics.forEach(function(tp){if(tp[0]===nx.id)ok=true;});if(!ok)return false;}return true;})()],
 ["Subject Practice — scoped practice asks ONLY that subject's topics (40 draws on Calculus Foundations), then unscoped practice is untouched",(function(){var keep=UP_SCOPE;try{UP_SCOPE=["limits-idea","derivatives-idea","integrals-idea"];for(var i=0;i<40;i++){var q=genQ();if(UP_SCOPE.indexOf(q.topic)<0||q.review)return false;}}finally{UP_SCOPE=keep;}var q2=genQ();return !!q2&&typeof q2.q==="string"&&q2.q.length>0;})()],
-["Subject Practice — every one of the 8 subjects has practice questions to cycle (no empty subject)",(function(){for(var i=0;i<SUBJECTS.length;i++){var ids=SUBJECTS[i].topics.map(function(tp){return tp[0];});var has=TYPE_DEFS.some(function(d){return ids.indexOf(d[2])>-1;});if(!has)return false;}return true;})()]];
+["Subject Practice — every one of the 8 subjects has practice questions to cycle (no empty subject)",(function(){for(var i=0;i<SUBJECTS.length;i++){var ids=SUBJECTS[i].topics.map(function(tp){return tp[0];});var has=TYPE_DEFS.some(function(d){return ids.indexOf(d[2])>-1;});if(!has)return false;}return true;})()],
+  ["Batch 5 slip-naming — pqOpts fallbacks always carry a truthful slip (near-miss numbers and filler alike)",(function(){var o1=pqOpts("5",[]);if(o1.opts.length!==3)return false;for(var i=0;i<3;i++){if(i!==o1.a&&!o1.slips[o1.opts[i]])return false;}var o2=pqOpts("x + 2",[["x + 2","dup"]]);if(o2.opts.indexOf("None of these")<0||!o2.slips["None of these"])return false;var o3=pqOpts("3/4",[]);for(var j=0;j<3;j++){if(j!==o3.a&&!o3.slips[o3.opts[j]])return false;}return true;})()],
+  ["Batch 5 enrichment narration — every lesson's classic slip and every another-way section has a recording script from its own words",(function(){for(var i=0;i<TOPICS.length;i++){var t=TOPICS[i];var st=enrichSlipText(t);if(!st||st.length<20||st.indexOf("<svg")>-1)return false;if(SW[t.id]){var wt=enrichWayText(t);if(!wt||wt.length<50||wt.indexOf("<svg")>-1)return false;}}return true;})()],
+  ["Batch 5 enrichment narration — file naming: x-slip / x-way beside the core scenes, voice follows the saved pick",(function(){var keep=P.voice;P.voice="female";var a=enrichSrc("counting","slip")==="audio/lessons/counting/x-slip-bella.mp3";P.voice="male";var b=enrichSrc("counting","way")==="audio/lessons/counting/x-way-michael.mp3";P.voice=keep;return a&&b;})()],
+  ["Batch 5 visual aria — every lesson picture (main visual, step picture, another-way picture) carries role=img and a real aria-label",(function(){function check(html){if(!html)return true;var tags=String(html).match(/<svg\b[^>]*>/gi)||[];for(var i=0;i<tags.length;i++){if(!/role\s*=\s*(["'])img\1/i.test(tags[i]))return false;var m=tags[i].match(/aria-label\s*=\s*(["'])([\s\S]*?)\1/i);if(!m||m[2].trim().length<10)return false;}return true;}for(var i=0;i<TOPICS.length;i++){var t=TOPICS[i],q=LQ[t.id]||{};if(!check(q.visual))return false;for(var s=0;s<t.steps.length;s++)if(!check(t.steps[s]))return false;var sw=SW[t.id];if(sw){if(!check(sw.visual)||!check(sw.extraVisual))return false;var coll=function(o){if(typeof o==="string")return check(o);if(Array.isArray(o))return o.every(coll);if(o&&typeof o==="object")return Object.keys(o).every(function(k){return coll(o[k]);});return true;};if(!coll(sw.methods||[]))return false;}}return true;})()]];
   var passed=tests.filter(function(t){return t[1];}).length;
   document.getElementById("testResults").innerHTML=tests.map(function(t){return '<div class="test-row"><span>'+t[0]+'</span><span class="'+(t[1]?"pass":"fail")+'">'+(t[1]?"PASS":"FAIL")+'</span></div>';}).join("")+'<p style="font-weight:800;margin-top:10px">'+passed+" / "+tests.length+" accuracy tests passed in your browser just now.</p>";
 });
