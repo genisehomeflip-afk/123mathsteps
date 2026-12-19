@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pythagorean Theorem Calculator — a² + b² = c², With Steps Shown Free | Math Steps</title>
+<meta name="description" content="Free Pythagorean theorem calculator that shows every step: find the hypotenuse from two legs or a missing leg from the hypotenuse, with exact radical answers (5√2) distinguished from decimal approximations, impossible triangles refused honestly, and a substitution check. Teachers can embed it free.">
+<link rel="canonical" href="https://123mathsteps.com/tools/pythagorean-theorem-calculator">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#111922">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Steps">
+<meta property="og:title" content="Pythagorean Theorem Calculator — a² + b² = c², With Steps Shown Free | Math Steps">
+<meta property="og:description" content="Find the missing side of a right triangle step by step — exact radicals and honest decimals, free.">
+<meta property="og:url" content="https://123mathsteps.com/tools/pythagorean-theorem-calculator">
+<meta property="og:image" content="https://123mathsteps.com/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://123mathsteps.com/"},
+{"@type":"ListItem","position":2,"name":"Learn","item":"https://123mathsteps.com/learn/"},
+{"@type":"ListItem","position":3,"name":"Pythagorean Theorem Calculator","item":"https://123mathsteps.com/tools/pythagorean-theorem-calculator"}
+]}
+</script>
+<style>
+:root{--bg:#111922;--surface:#1B2836;--surface2:#22344A;--ink:#F2EDE3;--muted:#B9C4CE;--line:#33465C;--teal:#3EC6AE;--teal-btn:#0E7C6B;--mustard:#F2C14E;--coral:#FF8A6B}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.2}
+a{color:var(--teal)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+header.site{border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:8px}
+header.site .wrap{padding-bottom:0;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-family:Georgia,serif;font-size:24px}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;background:var(--teal-btn);color:#fff;font-size:26px;font-family:Georgia,serif}
+nav.crumbs{font-size:14px;color:var(--muted);margin:18px 0 6px}
+nav.crumbs a{color:var(--muted)}
+h1{font-size:36px;margin:8px 0 12px}
+h2{font-size:27px;margin:36px 0 10px}
+.lede{color:var(--muted);font-size:19px}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;margin:22px 0}
+.calcrow{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.field legend{font-size:14px;font-weight:700;color:var(--muted)}
+.field input[type=number]{width:150px;height:52px;font-size:22px;text-align:center;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)}
+fieldset.field{border:none;margin:0;padding:0}
+.radios{display:flex;gap:14px;align-items:center;min-height:52px;flex-wrap:wrap}
+.radios label{font-size:16px;font-weight:400;color:var(--ink);display:flex;gap:6px;align-items:center;cursor:pointer}
+.radios input{width:20px;height:20px;accent-color:var(--teal-btn)}
+.btn{background:var(--teal-btn);color:#fff;border:none;font-weight:700;font-size:17px;padding:14px 26px;border-radius:999px;min-height:52px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#0a5e51}
+.qline{font-size:20px;margin:0 0 16px}
+.steps{margin-top:18px}
+.steps .st{background:var(--surface2);border-radius:12px;padding:12px 18px;margin:0 0 10px}
+.result{font-size:22px;background:#173D36;border:2px solid var(--teal-btn);border-radius:14px;padding:16px 20px;margin-top:14px}
+.err{color:var(--coral);font-weight:700;margin-top:12px}
+textarea{width:100%;min-height:92px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-family:ui-monospace,Menlo,monospace;font-size:13.5px;padding:12px}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:22px 0;color:var(--muted);font-size:15px}
+.skip-link{position:absolute;left:16px;top:-64px;z-index:50;background:var(--teal-btn);color:#fff;padding:12px 20px;border-radius:0 0 12px 12px;font-weight:700;text-decoration:none}
+.skip-link:focus{top:0}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><span class="badge">Σ</span> Math Steps</a>
+</div></header>
+<div class="wrap" id="mainContent" tabindex="-1">
+<nav class="crumbs"><a href="/">Home</a> › <a href="/learn/">Learn</a> › Pythagorean Theorem Calculator</nav>
+<h1>Pythagorean Theorem Calculator — With Steps</h1>
+<p class="lede">In a right triangle, the two shorter sides (the <strong>legs</strong>, a and b) and the longest side (the <strong>hypotenuse</strong>, c, opposite the square corner) always obey one rule: <strong>a² + b² = c²</strong>. This calculator finds the missing side in the open — squaring, adding or subtracting, then the square root — and tells you honestly whether the answer is <strong>exact</strong> or only <strong>approximate</strong>. Free, no sign-up.</p>
+
+<div class="calc">
+<p class="qline" id="qline">Legs 3 and 4 — find the hypotenuse</p>
+<fieldset class="field" style="margin-bottom:14px"><legend>What are you finding?</legend>
+  <div class="radios">
+    <label><input type="radio" name="mode" value="hypotenuse" checked> The hypotenuse (from two legs)</label>
+    <label><input type="radio" name="mode" value="leg"> A missing leg (from hypotenuse + one leg)</label>
+  </div>
+</fieldset>
+<div class="calcrow">
+  <div class="field"><label for="sideA" id="labelA">First leg, a</label><input id="sideA" type="number" value="3" step="any" min="0"></div>
+  <div class="field"><label for="sideB" id="labelB">Second leg, b</label><input id="sideB" type="number" value="4" step="any" min="0"></div>
+  <button class="btn" id="go" type="button">Show the steps →</button>
+</div>
+<div id="err" class="err" role="alert"></div>
+<div id="out" class="steps" aria-live="polite"></div>
+</div>
+
+<h2>How the steps work</h2>
+<p><strong>Name the sides first.</strong> The hypotenuse is always the side opposite the right angle, and it is always the longest side. The other two sides are the legs. Every mistake with this theorem begins with naming the hypotenuse wrong, so the calculator names them out loud before it calculates anything.</p>
+<p><strong>Finding the hypotenuse.</strong> Square each leg, add the squares, then take the square root of the total: c = √(a² + b²). The squaring is the whole point — the theorem is about the <em>areas</em> of the squares built on each side: the square on the hypotenuse has exactly the area of the two leg-squares combined.</p>
+<p><strong>Finding a missing leg.</strong> Rearrange the same rule: b² = c² − a². Square the hypotenuse, <em>subtract</em> the known leg's square, then take the square root. Adding when you should subtract is the classic slip here — the missing leg must come out <em>shorter</em> than the hypotenuse, which is your instant sanity check.</p>
+<p><strong>Exact versus approximate — labelled honestly.</strong> Sometimes the root comes out whole: legs 3 and 4 give c = 5 exactly. Sometimes it does not: legs 1 and 7 give c = √50, which simplifies to <strong>5√2</strong> — that radical is the <em>exact</em> answer. The decimal 7.07 is an approximation, useful for measuring but not the true value, and this calculator always says which is which. When the sides are decimals rather than whole numbers, only the decimal answer is claimed, again labelled approximate.</p>
+<p><strong>What this calculator accepts.</strong> Positive side lengths up to 1,000,000, decimals welcome. A side of zero or less is refused — that is not a triangle. In missing-leg mode, a known leg as long as (or longer than) the hypotenuse is refused too: the hypotenuse is the longest side, so no such right triangle exists, and the calculator says so instead of inventing a number.</p>
+
+<h3>Worked examples</h3>
+<p><strong>Legs 3 and 4:</strong> c² = 3² + 4² = 9 + 16 = 25, so c = √25 = <strong>5</strong> exactly. The 3-4-5 triangle is the most famous right triangle in the world — builders have used it for thousands of years to check that a corner is truly square.</p>
+<p><strong>Legs 5 and 12:</strong> c² = 25 + 144 = 169, so c = √169 = <strong>13</strong> exactly. Whole-number triples like 3-4-5 and 5-12-13 are called Pythagorean triples.</p>
+<p><strong>Legs 1 and 7:</strong> c² = 1 + 49 = 50, so c = √50 = <strong>5√2</strong> exactly, which is about <strong>7.07</strong>. Most right triangles are like this one — no whole-number answer — and the radical is the honest exact form.</p>
+<p><strong>Hypotenuse 10, one leg 6:</strong> the other leg squared is 10² − 6² = 100 − 36 = 64, so the leg is √64 = <strong>8</strong>. Check: 6² + 8² = 36 + 64 = 100 = 10² ✓.</p>
+<p>Learn it from the beginning in the free Math Steps app: the <a href="/#lesson=pythagorean-theorem">Pythagorean Theorem lesson</a> — the link opens that exact lesson, squares-on-sides picture and all — or follow the whole <a href="/#subject=geometry">Geometry path</a>. Distance between two points is this same theorem on a grid; see <a href="/#lesson=coordinate-geometry">Coordinate Geometry</a>.</p>
+
+<h2>Common mistakes — and how to catch them</h2>
+<p><strong>Adding the legs without squaring.</strong> 3 + 4 = 7 is not the hypotenuse of anything. Square first (9 + 16 = 25), then root (5). If your answer is bigger than the two legs added together, something is certainly wrong — the hypotenuse is always shorter than a + b.</p>
+<p><strong>Forgetting the square root at the end.</strong> c² = 25 means c = 5, not 25. The last step undoes the squaring. Ask yourself: "the answer squared should give the number I just found."</p>
+<p><strong>Adding when finding a leg.</strong> Missing leg means subtract: b² = c² − a². If your "leg" comes out longer than the hypotenuse, you added — the hypotenuse is the longest side, no exceptions.</p>
+<p><strong>Using the theorem on a triangle with no right angle.</strong> a² + b² = c² holds only when the corner between the legs is exactly 90°. For other triangles the rule changes (the law of cosines is its grown-up form).</p>
+<p><strong>Reporting a rounded decimal as exact.</strong> 7.07 is not √50; it is √50 rounded. In school work, give the exact radical when one exists and mark decimals with ≈.</p>
+
+<h2>Teachers: embed this calculator free</h2>
+<p>You are welcome to put this calculator on your class page or school site — free, no account, no permission needed. Copy this code:</p>
+<textarea id="embed" readonly>&lt;iframe src="https://123mathsteps.com/tools/pythagorean-theorem-calculator" width="100%" height="640" style="border:1px solid #ccc;border-radius:12px" title="Pythagorean Theorem Calculator with Steps — Math Steps" loading="lazy"&gt;&lt;/iframe&gt;</textarea>
+<p><button class="btn" id="copy" type="button">Copy the embed code</button></p>
+
+<footer class="site">
+<p>Math Steps — math, one step at a time. Free step-by-step math help for kids, teens and adults at <a href="/">123MathSteps.com</a>. No account, nothing collected, nothing shared. More: <a href="/learn/">all topics</a> · <a href="/learn/algebra/">algebra lessons</a> · <a href="/tools/fraction-calculator">fraction calculator</a> · <a href="/tools/percent-calculator">percent calculator</a> · <a href="/tools/quadratic-formula-calculator">quadratic formula calculator</a> · <a href="/tools/gcf-lcm-calculator">GCF &amp; LCM calculator</a> · <a href="/tools/long-division-calculator">long division calculator</a> · <a href="/tools/slope-calculator">slope calculator</a>.</p>
+</footer>
+</div>
+
+<script>
+// Pythagorean theorem calculator logic — pure functions.
+// mode 'hypotenuse': x and y are the legs a and b; find c.
+// mode 'leg': x is the hypotenuse c, y is the known leg a; find b.
+// Exact radical form is claimed only when the squared answer is a whole
+// number; decimals are always labelled approximate.
+function simplifyRadical(n) {
+  // n is a positive integer. Returns [k, m] with sqrt(n) = k*sqrt(m), m squarefree.
+  var k = 1, m = n;
+  for (var p = 2; p * p <= m; p++) {
+    while (m % (p * p) === 0) { m = m / (p * p); k = k * p; }
+  }
+  return [k, m];
+}
+function fmtNum(v) {
+  if (Number.isInteger(v)) return String(v);
+  var r = Math.round(v * 10000) / 10000;
+  return String(r);
+}
+function calcPythagoras(mode, x, y) {
+  var steps = [];
+  if (!(x > 0) || !(y > 0)) {
+    return { kind: 'invalid', steps: steps, value: null, exactText: null,
+      squared: null, coefficient: null, radicand: null,
+      answer: 'Side lengths must be positive — a side of zero or less is not a triangle.' };
+  }
+  if (mode === 'leg' && y >= x) {
+    steps.push('<strong>Honest stop.</strong> The hypotenuse is always the longest side of a right triangle. Here the known leg (' + fmtNum(y) + ') is ' +
+      (y === x ? 'exactly as long as' : 'longer than') + ' the hypotenuse (' + fmtNum(x) + '), so no such right triangle exists' +
+      (y === x ? ' — the other leg would have to be 0, which collapses the triangle into a line segment.' : '.') +
+      ' Check which side is really the hypotenuse: it is the one opposite the square corner.');
+    return { kind: 'impossible', steps: steps, value: null, exactText: null,
+      squared: null, coefficient: null, radicand: null,
+      answer: 'No such right triangle: a leg cannot be as long as the hypotenuse.' };
+  }
+  var squared, symbol;
+  if (mode === 'hypotenuse') {
+    symbol = 'c';
+    steps.push('<strong>Name the sides.</strong> The legs are a = ' + fmtNum(x) + ' and b = ' + fmtNum(y) + '; the hypotenuse c — opposite the right angle, and the longest side — is what we want.');
+    steps.push('<strong>The rule.</strong> a² + b² = c²: the square on the hypotenuse has the same area as the squares on the two legs combined.');
+    steps.push('<strong>Substitute and square:</strong> c² = ' + fmtNum(x) + '² + ' + fmtNum(y) + '² = ' + fmtNum(x * x) + ' + ' + fmtNum(y * y) + '.');
+    squared = x * x + y * y;
+    steps.push('<strong>Add:</strong> c² = ' + fmtNum(squared) + '.');
+  } else {
+    symbol = 'b';
+    steps.push('<strong>Name the sides.</strong> The hypotenuse is c = ' + fmtNum(x) + ' (opposite the right angle, the longest side), one leg is a = ' + fmtNum(y) + ', and the missing leg b is what we want.');
+    steps.push('<strong>The rule, rearranged.</strong> a² + b² = c², so b² = c² − a². Finding a leg means <em>subtracting</em> — the answer must come out shorter than the hypotenuse.');
+    steps.push('<strong>Substitute and square:</strong> b² = ' + fmtNum(x) + '² − ' + fmtNum(y) + '² = ' + fmtNum(x * x) + ' − ' + fmtNum(y * y) + '.');
+    squared = x * x - y * y;
+    steps.push('<strong>Subtract:</strong> b² = ' + fmtNum(squared) + '.');
+  }
+  var value = Math.sqrt(squared);
+  var exactText = null, coefficient = null, radicand = null;
+  if (Number.isInteger(squared)) {
+    var km = simplifyRadical(squared);
+    coefficient = km[0]; radicand = km[1];
+    if (radicand === 1) {
+      exactText = String(coefficient);
+      steps.push('<strong>Take the square root:</strong> ' + symbol + ' = √' + squared + ' = <strong>' + coefficient + '</strong> exactly, because ' + coefficient + '² = ' + squared + '.');
+    } else {
+      exactText = (coefficient === 1 ? '' : coefficient) + '√' + radicand;
+      steps.push('<strong>Take the square root:</strong> ' + symbol + ' = √' + squared +
+        (coefficient > 1 ? ' = <strong>' + exactText + '</strong> exactly (because ' + squared + ' = ' + (coefficient * coefficient) + ' × ' + radicand + ', and √' + (coefficient * coefficient) + ' = ' + coefficient + ')' : ' = <strong>' + exactText + '</strong> exactly') +
+        '. As a decimal that is <strong>≈ ' + fmtNum(Math.round(value * 100) / 100) + '</strong> — an approximation, labelled as one; the radical is the true value.');
+    }
+  } else {
+    steps.push('<strong>Take the square root:</strong> ' + symbol + ' = √' + fmtNum(squared) + ' ≈ <strong>' + fmtNum(Math.round(value * 10000) / 10000) + '</strong>. With decimal side lengths there is no exact radical form to claim, so this decimal is honestly an approximation.');
+  }
+  if (mode === 'hypotenuse') {
+    steps.push('<strong>Check it backwards.</strong> ' + fmtNum(x) + '² + ' + fmtNum(y) + '² = ' + fmtNum(x * x) + ' + ' + fmtNum(y * y) + ' = ' + fmtNum(squared) + ', and the answer squared is ' + fmtNum(squared) + ' ✓. Also sanity-check the size: the hypotenuse (' + fmtNum(Math.round(value * 100) / 100) + ') is longer than each leg and shorter than the legs added together (' + fmtNum(x + y) + ') ✓.');
+  } else {
+    steps.push('<strong>Check it backwards.</strong> ' + fmtNum(y) + '² + ' + fmtNum(squared) + ' = ' + fmtNum(y * y + squared) + ' = ' + fmtNum(x) + '² ✓ — the two legs rebuild the hypotenuse. And the leg found (' + fmtNum(Math.round(value * 100) / 100) + ') is shorter than the hypotenuse (' + fmtNum(x) + '), as it must be ✓.');
+  }
+  var answer = (mode === 'hypotenuse' ? 'Hypotenuse c = ' : 'Missing leg b = ') +
+    (exactText !== null
+      ? exactText + (radicand > 1 ? ' exactly (≈ ' + fmtNum(Math.round(value * 100) / 100) + ')' : ' exactly')
+      : '≈ ' + fmtNum(Math.round(value * 10000) / 10000));
+  return { kind: 'ok', steps: steps, value: value, exactText: exactText,
+    squared: squared, coefficient: coefficient, radicand: radicand, answer: answer };
+}
+if (typeof module !== 'undefined') module.exports = { calcPythagoras: calcPythagoras, simplifyRadical: simplifyRadical };
+
+function readSide(id) {
+  var raw = document.getElementById(id).value;
+  if (raw === '') return { bad: 'blank' };
+  var v = Number(raw);
+  if (!isFinite(v)) return { bad: 'nan' };
+  if (v <= 0) return { bad: 'nonpositive' };
+  if (v > 1000000) return { bad: 'big' };
+  return { value: v };
+}
+function run() {
+  var err = document.getElementById('err'), out = document.getElementById('out');
+  err.textContent = ''; out.innerHTML = '';
+  var mode = document.querySelector('input[name="mode"]:checked').value;
+  var ra = readSide('sideA'), rb = readSide('sideB');
+  var msgs = {
+    blank: 'Please fill in both boxes with the two side lengths you know.',
+    nan: 'Please enter numbers for the side lengths — decimals are welcome.',
+    nonpositive: 'Side lengths must be positive — a side of zero or less is not a triangle. Please enter lengths greater than 0.',
+    big: 'That side is bigger than this calculator works with step by step — please keep each side at or below 1,000,000.'
+  };
+  if (ra.bad) { err.textContent = msgs[ra.bad]; return; }
+  if (rb.bad) { err.textContent = msgs[rb.bad]; return; }
+  document.getElementById('qline').textContent = mode === 'hypotenuse'
+    ? 'Legs ' + ra.value + ' and ' + rb.value + ' — find the hypotenuse'
+    : 'Hypotenuse ' + ra.value + ', one leg ' + rb.value + ' — find the other leg';
+  var r = calcPythagoras(mode, ra.value, rb.value);
+  var html = '';
+  r.steps.forEach(function (s, i) { html += '<div class="st"><strong>Step ' + (i + 1) + '.</strong> ' + s + '</div>'; });
+  html += '<div class="result"><strong>Answer:</strong> ' + r.answer + '</div>';
+  out.innerHTML = html;
+}
+function syncMode() {
+  var mode = document.querySelector('input[name="mode"]:checked').value;
+  document.getElementById('labelA').textContent = mode === 'hypotenuse' ? 'First leg, a' : 'Hypotenuse, c';
+  document.getElementById('labelB').textContent = mode === 'hypotenuse' ? 'Second leg, b' : 'Known leg, a';
+  run();
+}
+document.querySelectorAll('input[name="mode"]').forEach(function (el) { el.addEventListener('change', syncMode); });
+document.getElementById('go').addEventListener('click', run);
+document.getElementById('copy').addEventListener('click', function () {
+  var t = document.getElementById('embed'); t.select();
+  if (navigator.clipboard) navigator.clipboard.writeText(t.value);
+  this.textContent = 'Copied ✓';
+});
+run();
+</script>
+</body>
+</html>

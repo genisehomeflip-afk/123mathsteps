@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slope Calculator — Rise Over Run, With Steps Shown Free | Math Steps</title>
+<meta name="description" content="Free slope calculator that shows every step: rise and run worked out separately, the exact simplified fraction and the decimal, horizontal and vertical lines explained honestly, and the equation y = mx + b checked against both points. Teachers can embed it free.">
+<link rel="canonical" href="https://123mathsteps.com/tools/slope-calculator">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#111922">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Steps">
+<meta property="og:title" content="Slope Calculator — Rise Over Run, With Steps Shown Free | Math Steps">
+<meta property="og:description" content="Find the slope of a line from two points — rise, run, exact fraction, and the equation — every step shown, free.">
+<meta property="og:url" content="https://123mathsteps.com/tools/slope-calculator">
+<meta property="og:image" content="https://123mathsteps.com/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://123mathsteps.com/"},
+{"@type":"ListItem","position":2,"name":"Learn","item":"https://123mathsteps.com/learn/"},
+{"@type":"ListItem","position":3,"name":"Slope Calculator","item":"https://123mathsteps.com/tools/slope-calculator"}
+]}
+</script>
+<style>
+:root{--bg:#111922;--surface:#1B2836;--surface2:#22344A;--ink:#F2EDE3;--muted:#B9C4CE;--line:#33465C;--teal:#3EC6AE;--teal-btn:#0E7C6B;--mustard:#F2C14E;--coral:#FF8A6B}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.2}
+a{color:var(--teal)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+header.site{border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:8px}
+header.site .wrap{padding-bottom:0;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-family:Georgia,serif;font-size:24px}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;background:var(--teal-btn);color:#fff;font-size:26px;font-family:Georgia,serif}
+nav.crumbs{font-size:14px;color:var(--muted);margin:18px 0 6px}
+nav.crumbs a{color:var(--muted)}
+h1{font-size:36px;margin:8px 0 12px}
+h2{font-size:27px;margin:36px 0 10px}
+.lede{color:var(--muted);font-size:19px}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;margin:22px 0}
+.calcrow{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.field legend{font-size:14px;font-weight:700;color:var(--muted)}
+.field input[type=number]{width:110px;height:52px;font-size:22px;text-align:center;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)}
+fieldset.field{border:none;margin:0;padding:0}
+.radios{display:flex;gap:14px;align-items:center;min-height:52px;flex-wrap:wrap}
+.radios label{font-size:16px;font-weight:400;color:var(--ink);display:flex;gap:6px;align-items:center;cursor:pointer}
+.radios input{width:20px;height:20px;accent-color:var(--teal-btn)}
+.btn{background:var(--teal-btn);color:#fff;border:none;font-weight:700;font-size:17px;padding:14px 26px;border-radius:999px;min-height:52px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#0a5e51}
+.qline{font-size:20px;margin:0 0 16px}
+.steps{margin-top:18px}
+.steps .st{background:var(--surface2);border-radius:12px;padding:12px 18px;margin:0 0 10px}
+.result{font-size:22px;background:#173D36;border:2px solid var(--teal-btn);border-radius:14px;padding:16px 20px;margin-top:14px}
+.err{color:var(--coral);font-weight:700;margin-top:12px}
+textarea{width:100%;min-height:92px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-family:ui-monospace,Menlo,monospace;font-size:13.5px;padding:12px}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:22px 0;color:var(--muted);font-size:15px}
+.skip-link{position:absolute;left:16px;top:-64px;z-index:50;background:var(--teal-btn);color:#fff;padding:12px 20px;border-radius:0 0 12px 12px;font-weight:700;text-decoration:none}
+.skip-link:focus{top:0}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><span class="badge">Σ</span> Math Steps</a>
+</div></header>
+<div class="wrap" id="mainContent" tabindex="-1">
+<nav class="crumbs"><a href="/">Home</a> › <a href="/learn/">Learn</a> › Slope Calculator</nav>
+<h1>Slope Calculator — With Steps</h1>
+<p class="lede">Slope is <strong>steepness</strong>: how much a line climbs for each step across. This calculator works it out in the open — <strong>rise</strong> and <strong>run</strong> separately, the exact simplified fraction, what the sign means, and the line's equation <strong>y = mx + b</strong> checked against both of your points. Free, no sign-up.</p>
+
+<div class="calc">
+<p class="qline" id="qline">Slope of the line through (1, 2) and (5, 10)</p>
+<fieldset class="field" style="margin-bottom:14px"><legend>What do you know?</legend>
+  <div class="radios">
+    <label><input type="radio" name="mode" value="points" checked> Two points</label>
+    <label><input type="radio" name="mode" value="riserun"> Rise and run</label>
+  </div>
+</fieldset>
+<div class="calcrow" id="pointsRow">
+  <div class="field"><label for="x1">First point, x₁</label><input id="x1" type="number" value="1" step="any"></div>
+  <div class="field"><label for="y1">First point, y₁</label><input id="y1" type="number" value="2" step="any"></div>
+  <div class="field"><label for="x2">Second point, x₂</label><input id="x2" type="number" value="5" step="any"></div>
+  <div class="field"><label for="y2">Second point, y₂</label><input id="y2" type="number" value="10" step="any"></div>
+  <button class="btn" id="go" type="button">Show the steps →</button>
+</div>
+<div class="calcrow" id="riseRunRow" hidden>
+  <div class="field"><label for="rise">Rise (change in y)</label><input id="rise" type="number" value="6" step="any"></div>
+  <div class="field"><label for="runIn">Run (change in x)</label><input id="runIn" type="number" value="4" step="any"></div>
+  <button class="btn" id="go2" type="button">Show the steps →</button>
+</div>
+<div id="err" class="err" role="alert"></div>
+<div id="out" class="steps" aria-live="polite"></div>
+</div>
+
+<h2>How the steps work</h2>
+<p><strong>What to do.</strong> Slope compares two changes: how much <em>y</em> changed (the <strong>rise</strong>) against how much <em>x</em> changed (the <strong>run</strong>). From two points (x₁, y₁) and (x₂, y₂):</p>
+<p style="font-size:21px;text-align:center"><strong>m = (y₂ − y₁) ÷ (x₂ − x₁)</strong> &nbsp;—&nbsp; rise over run.</p>
+<p>Subtract in the same order top and bottom — second point minus first point in both places — then simplify the fraction. The answer is exact: a slope of 2/3 is exactly two-thirds, and the decimal 0.666… is only its shadow. This calculator keeps the fraction exact, including when your coordinates are decimals (1.5 is treated as exactly 3/2, never as a rounded float).</p>
+<p><strong>Why it works.</strong> A straight line climbs at a constant rate — that is what makes it straight. Between any two points on it, the climb per step across is the same, so the ratio rise ÷ run never changes no matter which two points you pick. A slope of 2 means: every 1 step right, the line climbs 2. A slope of 1/2 means: every 2 steps right, it climbs 1. The sign tells the direction: <strong>positive</strong> climbs left-to-right, <strong>negative</strong> falls, <strong>zero</strong> is flat.</p>
+<p><strong>The two honest special cases.</strong> A <strong>horizontal</strong> line never climbs: rise is 0, so the slope is exactly 0. A <strong>vertical</strong> line never moves across: run is 0, and dividing by zero has no answer, so its slope is <strong>undefined</strong> — not "infinity", which is not a number you can calculate with. The line still has an equation, x = (its x-value); it just cannot be written as y = mx + b, because one x has every y.</p>
+<p><strong>What this calculator accepts.</strong> Any coordinates up to 1,000,000 in size, decimals included. If you enter the same point twice, it will tell you honestly: one point does not fix a line — infinitely many lines pass through a single point, each with its own slope.</p>
+
+<h3>Worked examples</h3>
+<p><strong>Through (1, 2) and (5, 10):</strong> rise = 10 − 2 = 8, run = 5 − 1 = 4, slope = 8/4 = <strong>2</strong>. The line climbs 2 for every 1 across. Its equation: b = y₁ − m·x₁ = 2 − 2×1 = 0, so <strong>y = 2x</strong>. Check the second point: 2 × 5 = 10 ✓.</p>
+<p><strong>Through (0, 1) and (4, −1):</strong> rise = −1 − 1 = −2, run = 4 − 0 = 4, slope = −2/4 = <strong>−1/2</strong>. The minus sign says the line <em>falls</em> as x grows: down 1 for every 2 across. Equation: <strong>y = −½x + 1</strong>. Check: at x = 4, −½×4 + 1 = −1 ✓.</p>
+<p><strong>Through (3, 1) and (3, 7):</strong> rise = 6, run = 0 — the line goes straight up. Slope <strong>undefined</strong>; equation <strong>x = 3</strong>.</p>
+<p>Learn it from the beginning in the free Math Steps app: the <a href="/#lesson=graphing">Graphing Lines lesson</a> — the link opens that exact lesson — then <a href="/#lesson=parallel-perpendicular-lines">Parallel &amp; Perpendicular Lines</a> for what slopes say about two lines together, or follow the whole <a href="/#subject=algebra-foundations">Algebra Foundations path</a>. The written <a href="/learn/algebra/">Algebra lessons</a> and the <a href="/tools/quadratic-formula-calculator">quadratic formula calculator</a> live nearby.</p>
+
+<h2>Common mistakes — and how to catch them</h2>
+<p><strong>Run over rise.</strong> Slope is rise <em>over</em> run — the y-change on top. Through (1, 2) and (5, 10) the slope is 8/4 = 2, not 4/8 = 1/2. Catch it with the picture: the line climbs steeply, so the slope should be bigger than 1, not smaller.</p>
+<p><strong>Subtracting in different orders.</strong> (y₂ − y₁) ÷ (x₁ − x₂) flips the sign and turns a climbing line into a falling one. Pick an order — second minus first — and use it in both places. (First minus second in both places is equally correct: both signs flip and the ratio is unchanged.)</p>
+<p><strong>Dropping the minus sign.</strong> If the line falls left-to-right, the slope is negative, always. Before you calculate, look: does y grow or shrink as x grows? Your sign must match that.</p>
+<p><strong>Calling a vertical slope "infinity" or 0.</strong> Flat is 0; vertical is undefined. They are opposites, not the same: a horizontal line has no climb at all, a vertical line has climb with no across at all.</p>
+<p><strong>Forgetting to simplify — or simplifying wrong.</strong> 6/4 and 3/2 are the same slope, but 3/2 is the finished answer. Divide top and bottom by their greatest common factor, and never cancel digits that merely look alike.</p>
+
+<h2>Teachers: embed this calculator free</h2>
+<p>You are welcome to put this calculator on your class page or school site — free, no account, no permission needed. Copy this code:</p>
+<textarea id="embed" readonly>&lt;iframe src="https://123mathsteps.com/tools/slope-calculator" width="100%" height="640" style="border:1px solid #ccc;border-radius:12px" title="Slope Calculator with Steps — Math Steps" loading="lazy"&gt;&lt;/iframe&gt;</textarea>
+<p><button class="btn" id="copy" type="button">Copy the embed code</button></p>
+
+<footer class="site">
+<p>Math Steps — math, one step at a time. Free step-by-step math help for kids, teens and adults at <a href="/">123MathSteps.com</a>. No account, nothing collected, nothing shared. More: <a href="/learn/">all topics</a> · <a href="/learn/algebra/">algebra lessons</a> · <a href="/tools/fraction-calculator">fraction calculator</a> · <a href="/tools/percent-calculator">percent calculator</a> · <a href="/tools/quadratic-formula-calculator">quadratic formula calculator</a> · <a href="/tools/gcf-lcm-calculator">GCF &amp; LCM calculator</a> · <a href="/tools/long-division-calculator">long division calculator</a> · <a href="/tools/pythagorean-theorem-calculator">Pythagorean theorem calculator</a>.</p>
+</footer>
+</div>
+
+<script>
+// Slope calculator logic — pure functions, exact fraction arithmetic.
+// Coordinates are converted to exact fractions from their decimal text
+// (1.5 is exactly 3/2), so the slope and intercept are exact, never
+// rounded floats. Kinds: 'slope' | 'horizontal' | 'vertical' | 'same-point'.
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
+function toFraction(v) {
+  var s = String(v);
+  var neg = false;
+  if (s.charAt(0) === '-') { neg = true; s = s.slice(1); }
+  var parts = s.split('.');
+  var whole = parts[0] === '' ? 0 : parseInt(parts[0], 10);
+  var fracDigits = parts[1] || '';
+  var den = Math.pow(10, fracDigits.length);
+  var num = whole * den + (fracDigits === '' ? 0 : parseInt(fracDigits, 10));
+  if (neg) num = -num;
+  return reduceFrac(num, den);
+}
+function reduceFrac(n, d) {
+  if (d < 0) { n = -n; d = -d; }
+  if (n === 0) return [0, 1];
+  var g = gcd(n, d);
+  return [n / g, d / g];
+}
+function subFrac(a, b) { return reduceFrac(a[0] * b[1] - b[0] * a[1], a[1] * b[1]); }
+function mulFrac(a, b) { return reduceFrac(a[0] * b[0], a[1] * b[1]); }
+function divFrac(a, b) { return reduceFrac(a[0] * b[1], a[1] * b[0]); }
+function fracText(f) { return f[1] === 1 ? String(f[0]) : f[0] + '/' + f[1]; }
+function numText(v) { return String(v).replace('-', '−'); }
+function fracSignedText(f) { return fracText(f).replace('-', '−'); }
+function decimalText(f) {
+  var v = f[0] / f[1];
+  if (f[1] === 1) return String(f[0]);
+  var r = Math.round(v * 10000) / 10000;
+  return (Math.abs(r - v) < 1e-12 ? String(r) : r.toFixed(4).replace(/0+$/, '').replace(/\.$/, '') + '…').replace('-', '−');
+}
+function slopeMeaning(m) {
+  if (m[0] === 0) return 'The line is <strong>flat</strong> — it neither climbs nor falls, so the slope is exactly 0.';
+  var dir = m[0] > 0 ? 'climbs' : 'falls';
+  var a = Math.abs(m[0]), d = m[1];
+  var per = d === 1
+    ? 'every 1 step right, the line ' + dir + ' ' + a
+    : 'every ' + d + ' steps right, the line ' + dir + ' ' + a + ' (that is ' + decimalText([a, d]) + ' per single step)';
+  return 'The slope is ' + (m[0] > 0 ? '<strong>positive</strong>' : '<strong>negative</strong>') +
+    ', so the line ' + dir + ' as x grows: ' + per + '.';
+}
+function calcSlope(x1, y1, x2, y2) {
+  var steps = [];
+  var fx1 = toFraction(x1), fy1 = toFraction(y1), fx2 = toFraction(x2), fy2 = toFraction(y2);
+  var rise = subFrac(fy2, fy1), run = subFrac(fx2, fx1);
+  steps.push('<strong>The formula.</strong> Slope m = rise ÷ run = (y₂ − y₁) ÷ (x₂ − x₁), subtracting in the same order — second point minus first point — in both places.');
+  steps.push('<strong>Rise</strong> (how much y changed): y₂ − y₁ = ' + numText(y2) + ' − (' + numText(y1) + ') = <strong>' + fracSignedText(rise) + '</strong>.');
+  steps.push('<strong>Run</strong> (how much x changed): x₂ − x₁ = ' + numText(x2) + ' − (' + numText(x1) + ') = <strong>' + fracSignedText(run) + '</strong>.');
+  if (rise[0] === 0 && run[0] === 0) {
+    steps.push('<strong>Honest stop.</strong> Both changes are zero, which means the two points are the same point, (' + numText(x1) + ', ' + numText(y1) + '). One point does not fix a line — infinitely many lines pass through it, each with its own slope — so there is no single slope to report. Give two different points on the line.');
+    return { kind: 'same-point', steps: steps, rise: rise, run: run, slope: null,
+      slopeDecimal: null, intercept: null, equation: null,
+      answer: 'One point does not determine a slope — two different points are needed.' };
+  }
+  if (run[0] === 0) {
+    steps.push('<strong>The run is zero.</strong> x never changes, so the line goes straight up and down: it is <strong>vertical</strong>. Slope would mean dividing the rise by 0, and division by zero has no answer — so the slope is <strong>undefined</strong>. (Not "infinity": infinity is not a number you can calculate with, and no steepness value describes a line with no across at all.)');
+    steps.push('<strong>The equation.</strong> Every point on the line has x = ' + numText(x1) + ', so the equation is <strong>x = ' + numText(x1) + '</strong>. It cannot be written as y = mx + b, because that form gives one y for each x, and here one x has every y.');
+    return { kind: 'vertical', steps: steps, rise: rise, run: run, slope: null,
+      slopeDecimal: null, intercept: null, equation: 'x = ' + numText(x1),
+      answer: 'Vertical line — slope undefined. Equation: x = ' + numText(x1) + '.' };
+  }
+  var m = divFrac(rise, run);
+  steps.push('<strong>Divide:</strong> m = rise ÷ run = ' + fracSignedText(rise) + ' ÷ ' + fracSignedText(run) + ' = <strong>' + fracSignedText(m) + '</strong>' +
+    (m[1] !== 1 ? ' exactly (as a decimal, ' + decimalText(m) + ').' : '.'));
+  steps.push('<strong>What it means.</strong> ' + slopeMeaning(m));
+  var intercept = subFrac(fy1, mulFrac(m, fx1));
+  var mText = m[0] === 0 ? '' : (m[0] === 1 && m[1] === 1 ? 'x' : m[0] === -1 && m[1] === 1 ? '−x' : fracSignedText(m) + 'x');
+  var equation;
+  if (m[0] === 0) equation = 'y = ' + fracSignedText(intercept);
+  else if (intercept[0] === 0) equation = 'y = ' + mText;
+  else equation = 'y = ' + mText + (intercept[0] > 0 ? ' + ' : ' − ') + fracText([Math.abs(intercept[0]), intercept[1]]);
+  steps.push('<strong>The equation.</strong> In y = mx + b, b is where the line crosses the y-axis. From the first point: b = y₁ − m·x₁ = ' + numText(y1) + ' − (' + fracSignedText(m) + ') × (' + numText(x1) + ') = <strong>' + fracSignedText(intercept) + '</strong>. So the line is <strong>' + equation + '</strong>.');
+  var checkY = subFrac(fy2, mulFrac(m, fx2));
+  steps.push('<strong>Check it backwards.</strong> The second point must satisfy the equation too: b from (' + numText(x2) + ', ' + numText(y2) + ') is y₂ − m·x₂ = ' + fracSignedText(checkY) +
+    (checkY[0] === intercept[0] && checkY[1] === intercept[1]
+      ? ' — the same b ✓. Both points sit on ' + equation + ', so the slope and equation are right.'
+      : ' — which does not match, so something is wrong.'));
+  return { kind: m[0] === 0 ? 'horizontal' : 'slope', steps: steps, rise: rise, run: run,
+    slope: m, slopeDecimal: m[0] / m[1], intercept: intercept, equation: equation,
+    answer: 'Slope m = ' + fracSignedText(m) + (m[1] !== 1 ? ' (' + decimalText(m) + ')' : '') + '. Equation: ' + equation + '.' };
+}
+function calcSlopeRiseRun(riseIn, runIn) {
+  var steps = [];
+  var rise = toFraction(riseIn), run = toFraction(runIn);
+  steps.push('<strong>The formula.</strong> Slope m = rise ÷ run — the change in y over the change in x.');
+  if (rise[0] === 0 && run[0] === 0) {
+    steps.push('<strong>Honest stop.</strong> A rise of 0 and a run of 0 describe no movement at all, so no line and no slope can be read from them. Give the change in y and the change in x between two different points.');
+    return { kind: 'same-point', steps: steps, rise: rise, run: run, slope: null,
+      slopeDecimal: null, intercept: null, equation: null,
+      answer: 'Rise 0 and run 0 determine no slope.' };
+  }
+  if (run[0] === 0) {
+    steps.push('<strong>The run is zero.</strong> With no change in x, the line is <strong>vertical</strong> and its slope is <strong>undefined</strong> — dividing by zero has no answer, and "infinity" is not a number you can calculate with.');
+    return { kind: 'vertical', steps: steps, rise: rise, run: run, slope: null,
+      slopeDecimal: null, intercept: null, equation: null,
+      answer: 'Vertical line — slope undefined.' };
+  }
+  var m = divFrac(rise, run);
+  steps.push('<strong>Divide:</strong> m = ' + fracSignedText(rise) + ' ÷ ' + fracSignedText(run) + ' = <strong>' + fracSignedText(m) + '</strong>' +
+    (m[1] !== 1 ? ' exactly (as a decimal, ' + decimalText(m) + ').' : '.'));
+  steps.push('<strong>What it means.</strong> ' + slopeMeaning(m));
+  steps.push('<strong>About the equation.</strong> Rise and run alone fix the steepness but not the line\'s position — parallel lines share this slope at every height. Give two points (switch modes above) and the calculator will also find b and the full equation y = mx + b.');
+  return { kind: m[0] === 0 ? 'horizontal' : 'slope', steps: steps, rise: rise, run: run,
+    slope: m, slopeDecimal: m[0] / m[1], intercept: null, equation: null,
+    answer: 'Slope m = ' + fracSignedText(m) + (m[1] !== 1 ? ' (' + decimalText(m) + ')' : '') + '.' };
+}
+if (typeof module !== 'undefined') module.exports = { calcSlope: calcSlope, calcSlopeRiseRun: calcSlopeRiseRun, gcd: gcd };
+
+function readNum(id) {
+  var raw = document.getElementById(id).value;
+  if (raw === '') return { bad: 'blank' };
+  var v = Number(raw);
+  if (!isFinite(v)) return { bad: 'nan' };
+  if (Math.abs(v) > 1000000) return { bad: 'big' };
+  return { value: v };
+}
+function showResult(r) {
+  var html = '';
+  r.steps.forEach(function (s, i) { html += '<div class="st"><strong>Step ' + (i + 1) + '.</strong> ' + s + '</div>'; });
+  html += '<div class="result"><strong>Answer:</strong> ' + r.answer + '</div>';
+  document.getElementById('out').innerHTML = html;
+}
+function runPoints() {
+  var err = document.getElementById('err');
+  err.textContent = ''; document.getElementById('out').innerHTML = '';
+  var vals = {}, ids = ['x1', 'y1', 'x2', 'y2'];
+  for (var i = 0; i < ids.length; i++) {
+    var r = readNum(ids[i]);
+    if (r.bad === 'blank') { err.textContent = 'Please fill in all four boxes — both points need an x and a y.'; return; }
+    if (r.bad === 'nan') { err.textContent = 'Please enter numbers for the coordinates — decimals and negatives are welcome.'; return; }
+    if (r.bad === 'big') { err.textContent = 'That coordinate is bigger than this calculator works with step by step — please keep each one at or below 1,000,000 in size.'; return; }
+    vals[ids[i]] = r.value;
+  }
+  document.getElementById('qline').textContent =
+    'Slope of the line through (' + vals.x1 + ', ' + vals.y1 + ') and (' + vals.x2 + ', ' + vals.y2 + ')';
+  showResult(calcSlope(vals.x1, vals.y1, vals.x2, vals.y2));
+}
+function runRiseRun() {
+  var err = document.getElementById('err');
+  err.textContent = ''; document.getElementById('out').innerHTML = '';
+  var rr = readNum('rise'), rn = readNum('runIn');
+  if (rr.bad || rn.bad) {
+    err.textContent = (rr.bad === 'big' || rn.bad === 'big')
+      ? 'Those changes are bigger than this calculator works with step by step — please keep each at or below 1,000,000 in size.'
+      : 'Please fill in both boxes — the rise (change in y) and the run (change in x).';
+    return;
+  }
+  document.getElementById('qline').textContent = 'Slope from rise ' + rr.value + ' and run ' + rn.value;
+  showResult(calcSlopeRiseRun(rr.value, rn.value));
+}
+function syncMode() {
+  var mode = document.querySelector('input[name="mode"]:checked').value;
+  document.getElementById('pointsRow').hidden = mode !== 'points';
+  document.getElementById('riseRunRow').hidden = mode !== 'riserun';
+  if (mode === 'points') runPoints(); else runRiseRun();
+}
+document.querySelectorAll('input[name="mode"]').forEach(function (el) { el.addEventListener('change', syncMode); });
+document.getElementById('go').addEventListener('click', runPoints);
+document.getElementById('go2').addEventListener('click', runRiseRun);
+document.getElementById('copy').addEventListener('click', function () {
+  var t = document.getElementById('embed'); t.select();
+  if (navigator.clipboard) navigator.clipboard.writeText(t.value);
+  this.textContent = 'Copied ✓';
+});
+runPoints();
+</script>
+</body>
+</html>
