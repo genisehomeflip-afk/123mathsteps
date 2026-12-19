@@ -3681,16 +3681,30 @@ function solveLinearBot(a,b,c,d,display,hadLikeTerms){
    fraction helpers), so an answer like 9/2 is printed as 9/2, never as a
    rounded decimal. The dispatch in runHelper only claims a single equation
    in x that contains a fraction slash and parses completely under the
-   strict grammar in linSideParseFrac; integer/decimal-only equations keep
+   strict grammar in linSideParseFrac; integer-only equations keep
    their existing engines (solveEquation / solveLinearBot) untouched, and
    fraction arithmetic, slope, percent and quadratic inputs never reach
    this code. A bottom of 0 is refused as undefined, equal coefficients
    give the honest no-solution / every-number answers, and any product
    that would leave the safe-integer range is refused rather than printed
-   with digits that cannot be stood behind. */
+   with digits that cannot be stood behind.
+   BATCH9 (workstream 1) extends the same exact engine to the remaining
+   Helper gaps: decimal equations/inequalities (0.1x = 0.3 used to print
+   2.9999999999999996 from float arithmetic — decimals are now read as
+   exact fractions, 0.1 = 1/10), mixed-number coefficients/constants
+   (1 1/2x + 1 = 4, converted to an improper fraction first),
+   parenthesised numerators ((x+1)/3 = 4, every bracket term divided),
+   and fraction-coefficient inequalities ((2/3)x < 6, -(1/2)x >= 4 with
+   the sign-flip why). The dispatch claims an equation/inequality only
+   when a side carries one of those triggers (slash, decimal point,
+   mixed number, bracket numerator) and parses completely, so integer
+   equations and integer inequalities keep their existing engines and
+   every neighbour keeps its routing. */
 function b8AddFrac(a,b){
   if(!b2SafeProd(a[0],b[1])||!b2SafeProd(b[0],a[1])||!b2SafeProd(a[1],b[1]))return null;
-  return b2Reduce(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
+  var p1=a[0]*b[1],p2=b[0]*a[1];
+  if(Math.abs(p1)>9007199254740991-Math.abs(p2))return null;
+  return b2Reduce(p1+p2,a[1]*b[1]);
 }
 function b8NegFrac(a){return [-a[0],a[1]];}
 /* Answer-line text: ASCII hyphen, so the printed answer stays machine-
@@ -3729,104 +3743,532 @@ function b8FracPair(nTxt,dTxt){
   if(d===0)return "div0";
   return b2Reduce(n,d);
 }
-function b8TermResult(kind,val,form,formText){
-  if(val==="div0")return {div0:true,hasX:kind==="x"};
-  if(val==="tooBig"||val===null)return {tooBig:true,hasX:kind==="x"};
-  return {kind:kind,val:val,form:form,formText:formText};
+function b8TermResult(kind,val,form,formText,extra){
+  var r,i;
+  if(val==="div0"||val==="tooBig"||val===null){
+    r={div0:val==="div0",tooBig:val!=="div0",hasX:kind==="x"||kind==="both"};
+  }else{
+    r={kind:kind,val:val,form:form,formText:formText,hasX:kind==="x"||kind==="both"};
+  }
+  if(extra)for(i in extra)r[i]=extra[i];
+  return r;
 }
-/* One unsigned term body (its leading + or - already removed). Returns
-   {kind:"x"|"cons", val:[n,d], form, formText}, a refusal marker
-   {div0|tooBig, hasX}, or null when the shape is not claimed at all —
-   so 3/x, (x+1)/3 and friends fall through to the existing fallback
-   instead of being guessed at. */
-function b8TermParse(body){
-  var m,v;
-  if(m=body.match(/^(\d*)[xX]\/(\d+)$/)){ /* x/3 and 2x/3 */
-    v=b8FracPair(m[1]===""?"1":m[1],m[2]);
-    return b8TermResult("x",v,"xover",(m[1]===""||m[1]==="1")?m[2]:null);
+/* BATCH9 parsing helpers. A decimal token is read from its typed digits
+   as an exact fraction (0.1 = 1/10, 2.25 = 225/100 = 9/4) — never via
+   parseFloat — and a mixed number as whole + part = one improper
+   fraction. Notes record each conversion so the solver can teach it. */
+function b9DecInfo(txt){
+  var parts=txt.split("."),whole=parts[0]===""?0:parseInt(parts[0],10),frac=parts[1]||"";
+  var den=Math.pow(10,frac.length);
+  var rawNum=whole*den+(frac===""?0:parseInt(frac,10));
+  return {text:whole+"."+frac,rawNum:rawNum,rawDen:den,frac:b2Reduce(rawNum,den)};
+}
+function b9NumParse(txt){
+  /* Unsigned integer / decimal / .decimal token. */
+  if(!/^(\d+(?:\.\d+)?|\.\d+)$/.test(txt))return null;
+  if(txt.replace(".","").length>12)return "tooBig";
+  if(txt.indexOf(".")>-1){
+    var dec=b9DecInfo(txt);
+    return {val:dec.frac,isDecimal:true,dec:dec,text:dec.text,
+      notes:[{type:"decimal",text:dec.text,rawNum:dec.rawNum,rawDen:dec.rawDen,frac:dec.frac}],
+      hasDecimal:true};
   }
-  if(m=body.match(/^\((-?)(\d+)\/(\d+)\)[*×]?[xX]$/)){ /* (2/3)x, (-1/2)x */
-    v=b8FracPair(m[2],m[3]);
-    if(Array.isArray(v)&&m[1]==="-")v=b8NegFrac(v);
-    return b8TermResult("x",v,"paren",null);
-  }
-  if(m=body.match(/^(\d+)\/(\d+)[*×]?[xX]$/)){ /* 2/3x, read as (2/3)x */
-    v=b8FracPair(m[1],m[2]);
-    return b8TermResult("x",v,"bare",m[1]+"/"+m[2]);
-  }
-  if(m=body.match(/^\((-?)(\d+(?:\.\d+)?)\)[*×]?[xX]$/)){ /* (0.5)x */
-    v=b8NumFrac(m[2]);
-    if(v&&m[1]==="-")v=b8NegFrac(v);
-    return b8TermResult("x",v,"paren",null);
-  }
-  if(m=body.match(/^(\d+(?:\.\d+)?)?[xX]$/)){ /* 3x, 0.5x, x */
-    return b8TermResult("x",m[1]===undefined?[1,1]:b8NumFrac(m[1]),"plain",null);
-  }
-  if(m=body.match(/^\((-?)(\d+)\/(\d+)\)$/)){ /* constant (1/2), (-1/2) */
-    v=b8FracPair(m[2],m[3]);
-    if(Array.isArray(v)&&m[1]==="-")v=b8NegFrac(v);
-    return b8TermResult("cons",v,"paren",null);
-  }
-  if(m=body.match(/^(\d+)\/(\d+)$/)){ /* constant 1/2 */
-    return b8TermResult("cons",b8FracPair(m[1],m[2]),"bare",null);
-  }
-  if(/^\d+(?:\.\d+)?$/.test(body)){ /* constant 4, 0.5 */
-    return b8TermResult("cons",b8NumFrac(body),"plain",null);
+  var n=parseInt(txt,10);
+  return {val:[n,1],isDecimal:false,text:String(n),notes:[]};
+}
+function b9MixedParse(wTxt,nTxt,dTxt){
+  if(wTxt.length>12||nTxt.length>12||dTxt.length>12)return "tooBig";
+  var w=parseInt(wTxt,10),n=parseInt(nTxt,10),d=parseInt(dTxt,10);
+  if(d===0)return "div0";
+  if(!b2SafeProd(w,d)||w*d>9007199254740991-n)return "tooBig";
+  var raw=w*d+n,val=b2Reduce(raw,d);
+  return {val:val,whole:w,num:n,den:d,raw:raw,text:w+" "+n+"/"+d,
+    notes:[{type:"mixed",text:w+" "+n+"/"+d,whole:w,num:n,den:d,raw:raw,val:val}],
+    hasMixed:true,hasSlash:true};
+}
+function b9FlagsOf(info){
+  var f={};
+  if(!info||typeof info!=="object")return f;
+  if(info.hasDecimal)f.hasDecimal=true;
+  if(info.hasMixed)f.hasMixed=true;
+  if(info.hasParenNum)f.hasParenNum=true;
+  if(info.hasSlash)f.hasSlash=true;
+  if(info.notes)f.notes=info.notes;
+  return f;
+}
+function b9MergeInto(dst,src){
+  if(!src)return dst;
+  if(src.hasDecimal)dst.hasDecimal=true;
+  if(src.hasMixed)dst.hasMixed=true;
+  if(src.hasParenNum)dst.hasParenNum=true;
+  if(src.hasSlash)dst.hasSlash=true;
+  if(src.notes)dst.notes=(dst.notes||[]).concat(src.notes);
+  return dst;
+}
+/* Matching close bracket for a body starting with "(": {inside, rest}. */
+function b9SplitParen(body){
+  var depth=0,i,ch;
+  for(i=0;i<body.length;i++){
+    ch=body.charAt(i);
+    if(ch==="(")depth++;
+    else if(ch===")"){depth--;if(depth===0)return {inside:body.slice(1,i),rest:body.slice(i+1).trim()};}
   }
   return null;
 }
-/* Parse one side of a linear equation in x with fraction coefficients:
-   returns {coef, cons, hasX, forms, xTerms} with coef/cons exact reduced
-   pairs, a refusal marker {div0|tooBig, hasX, forms}, or null. Spaced
-   digits ("1 1/2", a mixed number) are never claimed, so removing spaces
-   can never silently turn a mixed number into a different fraction. */
+/* A signed number written inside brackets: (2/3), (-1/2), (0.5),
+   (1 1/2), (3). Returns {val, display, notes, flags...}, a refusal
+   string, or null when the inside is not a plain number. */
+function b9ParenNumber(inside){
+  var t=inside.trim(),m,info,sign=1;
+  if(m=t.match(/^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/)){
+    info=b9MixedParse(m[2],m[3],m[4]);
+    if(typeof info==="string")return info;
+    if(m[1]==="-"){info.val=b8NegFrac(info.val);info.display="−"+info.text;}
+    else info.display=info.text;
+    return info;
+  }
+  if(m=t.match(/^(-?)(\d+)\s*\/\s*(\d+)$/)){
+    var v=b8FracPair(m[2],m[3]);
+    if(typeof v==="string")return v;
+    if(m[1]==="-")v=b8NegFrac(v);
+    return {val:v,display:b2FracText(v),notes:[],hasSlash:true};
+  }
+  if(m=t.match(/^(-?)(\d+(?:\.\d+)?|\.\d+)$/)){
+    info=b9NumParse(m[2]);
+    if(typeof info==="string")return info;
+    if(m[1]==="-"){info.val=b8NegFrac(info.val);info.display="−"+info.text;}
+    else info.display=info.text;
+    return info;
+  }
+  return null;
+}
+/* Denominator after a bracket numerator: 3, 0.5, 1/2, 1 1/2, (1/2),
+   (-3). A zero denominator is the honest div0 refusal. */
+function b9Denominator(txt){
+  var t=txt.trim(),m,info;
+  if(t.charAt(0)==="("){
+    var sp=b9SplitParen(t);
+    if(!sp||sp.rest!=="")return null;
+    info=b9ParenNumber(sp.inside);
+    if(!info||typeof info==="string")return info;
+    info.denomText="("+info.display+")";
+    if(info.val[0]===0)return {div0:true,notes:info.notes,hasDecimal:info.hasDecimal,hasMixed:info.hasMixed,hasSlash:true};
+    return info;
+  }
+  if(m=t.match(/^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/)){
+    info=b9MixedParse(m[2],m[3],m[4]);
+    if(typeof info==="string")return info;
+    if(m[1]==="-")info.val=b8NegFrac(info.val);
+    info.denomText=info.val[0]<0?"(−"+info.text+")":"("+info.text+")";
+    if(info.val[0]===0)return {div0:true,notes:info.notes,hasMixed:true,hasSlash:true};
+    return info;
+  }
+  if(m=t.match(/^(-?)(\d+)\s*\/\s*(\d+)$/)){
+    var v=b8FracPair(m[2],m[3]);
+    if(typeof v==="string")return v;
+    if(m[1]==="-")v=b8NegFrac(v);
+    if(v[0]===0)return {div0:true,notes:[],hasSlash:true};
+    return {val:v,denomText:"("+b2FracText(v)+")",notes:[],hasSlash:true};
+  }
+  if(m=t.match(/^(-?)(\d+(?:\.\d+)?|\.\d+)$/)){
+    info=b9NumParse(m[2]);
+    if(typeof info==="string")return info;
+    if(m[1]==="-")info.val=b8NegFrac(info.val);
+    info.denomText=info.val[0]<0?"(−"+info.text+")":info.text;
+    if(info.val[0]===0)return {div0:true,notes:info.notes,hasDecimal:info.hasDecimal,hasSlash:true};
+    info.hasSlash=true;
+    return info;
+  }
+  return null;
+}
+/* One unsigned term body (its leading + or - already removed). Returns
+   {kind:"x"|"cons"|"both", val, form, formText, notes, flags, term}
+   ("both" is a bracket numerator, which contributes a coefficient AND
+   a constant once divided out), a refusal marker {div0|tooBig, hasX},
+   or null when the shape is not claimed at all — so 3/x, 2(x+1) and
+   friends fall through to the existing fallback instead of being
+   guessed at. Spaces are meaningful only inside a mixed number, so
+   "1 1/2" can never be misread as 11/2. */
+function b8TermParse(bodyRaw){
+  var body=bodyRaw.trim(),m,v,info,extra;
+  if(!body)return null;
+  if(body.charAt(0)==="("){
+    var sp=b9SplitParen(body);
+    if(!sp)return null;
+    var inside=sp.inside.trim(),rest=sp.rest;
+    if(rest.charAt(0)==="/"){
+      /* Parenthesised numerator: (x+1)/3, (2x-4)/2, -(x+2)/3 (the sign
+         was stripped by the side parser), (x+1)/(1/2). The numerator
+         is itself a linear side, parsed recursively. */
+      var inner=linSideParseFrac(inside);
+      if(!inner)return null;
+      extra=b9FlagsOf(inner);extra.hasParenNum=true;extra.hasSlash=true;
+      if(inner.div0||inner.tooBig){
+        return b8TermResult(inner.hasX?"both":"cons",inner.div0?"div0":"tooBig","parenNum",null,extra);
+      }
+      var den=b9Denominator(rest.slice(1));
+      if(den===null)return null;
+      if(typeof den==="string"){
+        b9MergeInto(extra,den==="div0"?{hasSlash:true}:null);
+        return b8TermResult(inner.hasX?"both":"cons",den,"parenNum",null,extra);
+      }
+      b9MergeInto(extra,den);
+      if(den.div0)return b8TermResult(inner.hasX?"both":"cons","div0","parenNum",null,extra);
+      var dCoef=b2DivFrac(inner.coef,den.val),dCons=b2DivFrac(inner.cons,den.val);
+      if(!dCoef||!dCons)return b8TermResult(inner.hasX?"both":"cons","tooBig","parenNum",null,extra);
+      var pText="("+inside.replace(/\s+/g," ")+")/"+den.denomText.replace("−","-");
+      extra.notes=(extra.notes||[]).concat([{type:"parenNum",text:pText,
+        denomText:den.denomText,denom:den.val,distCoef:dCoef,distCons:dCons}]);
+      extra.term={type:"parenNum",innerTerms:inner.terms,innerCoef:inner.coef,
+        innerCons:inner.cons,denom:den.val,denomText:den.denomText};
+      var r=b8TermResult("both",{coef:dCoef,cons:dCons},"parenNum",null,extra);
+      r.hasX=inner.hasX;
+      return r;
+    }
+    if(rest===""||/^(?:[*×]\s*)?[xX]$/.test(rest)){
+      /* Bracketed number: (2/3)x, (-1/2)x, (0.5)x, (1 1/2)x, (1/2). */
+      info=b9ParenNumber(inside);
+      if(!info)return null;
+      if(typeof info==="string"){
+        return b8TermResult(rest===""?"cons":"x",info,"paren",null,
+          {hasSlash:/\//.test(inside),hasDecimal:/\./.test(inside),hasMixed:/\d\s+\d/.test(inside)});
+      }
+      extra=b9FlagsOf(info);
+      extra.term={type:"plain",coefText:"("+info.display+")",consText:"("+info.display+")"};
+      return b8TermResult(rest===""?"cons":"x",info.val,"paren",null,extra);
+    }
+    return null;
+  }
+  if(m=body.match(/^(\d+)\s+(\d+)\s*\/\s*(\d+)(?:\s*(?:[*×]\s*)?([xX]))?$/)){
+    /* Mixed number: 1 1/2x, 1 1/2 x, or a mixed constant. */
+    info=b9MixedParse(m[1],m[2],m[3]);
+    if(typeof info==="string"){
+      return b8TermResult(m[4]?"x":"cons",info,"mixed",null,{hasMixed:true,hasSlash:true});
+    }
+    extra=b9FlagsOf(info);
+    extra.term={type:"plain",coefText:info.text,consText:info.text};
+    return b8TermResult(m[4]?"x":"cons",info.val,"mixed",null,extra);
+  }
+  if(m=body.match(/^(\d+(?:\.\d+)?|\.\d+)?\s*[xX]\s*\/\s*(\d+(?:\.\d+)?|\.\d+)$/)){
+    /* x/3, 2x/3, and decimal variants 0.5x/2, x/0.5. */
+    var coefInfo=m[1]===undefined?{val:[1,1],text:"",notes:[]}:b9NumParse(m[1]);
+    var denInfo=b9NumParse(m[2]);
+    if(typeof coefInfo==="string"||typeof denInfo==="string"){
+      return b8TermResult("x","tooBig","xover",null,{hasSlash:true,hasDecimal:/\./.test(body)});
+    }
+    extra={hasSlash:true,notes:(coefInfo.notes||[]).concat(denInfo.notes||[])};
+    if(coefInfo.hasDecimal||denInfo.hasDecimal)extra.hasDecimal=true;
+    if(denInfo.val[0]===0)return b8TermResult("x","div0","xover",null,extra);
+    v=b2DivFrac(coefInfo.val,denInfo.val);
+    if(!v)return b8TermResult("x","tooBig","xover",null,extra);
+    extra.term={type:"xover",coefText:coefInfo.text,denomText:denInfo.text};
+    var plainXover=(m[1]===undefined||m[1]==="1")&&!denInfo.isDecimal;
+    return b8TermResult("x",v,"xover",plainXover?denInfo.text:null,extra);
+  }
+  if(m=body.match(/^(\d+)\s*\/\s*(\d+)\s*(?:[*×]\s*)?[xX]$/)){
+    /* Bare fraction coefficient: 2/3x, read as (2/3)x. */
+    v=b8FracPair(m[1],m[2]);
+    return b8TermResult("x",v,"bare",m[1]+"/"+m[2],
+      {hasSlash:true,term:{type:"plain",coefText:"("+m[1]+"/"+m[2]+")"}});
+  }
+  if(m=body.match(/^(\d+)\s*\/\s*(\d+)$/)){
+    /* Bare fraction constant: 1/2. */
+    v=b8FracPair(m[1],m[2]);
+    return b8TermResult("cons",v,"bare",null,
+      {hasSlash:true,term:{type:"plain",consText:m[1]+"/"+m[2]}});
+  }
+  if(m=body.match(/^(\d+(?:\.\d+)?|\.\d+)?\s*[xX]$/)){
+    /* Plain coefficient: 3x, 0.5x, .5x, x. */
+    if(m[1]===undefined){
+      return b8TermResult("x",[1,1],"plain",null,{term:{type:"plain",coefText:""}});
+    }
+    info=b9NumParse(m[1]);
+    if(typeof info==="string")return b8TermResult("x",info,"plain",null,{hasDecimal:/\./.test(m[1])});
+    extra=b9FlagsOf(info);
+    extra.term={type:"plain",coefText:info.text};
+    return b8TermResult("x",info.val,"plain",null,extra);
+  }
+  if(/^(\d+(?:\.\d+)?|\.\d+)$/.test(body)){
+    /* Plain constant: 4, 0.5, .5. */
+    info=b9NumParse(body);
+    if(typeof info==="string")return b8TermResult("cons",info,"plain",null,{hasDecimal:/\./.test(body)});
+    extra=b9FlagsOf(info);
+    extra.term={type:"plain",consText:info.text};
+    return b8TermResult("cons",info.val,"plain",null,extra);
+  }
+  return null;
+}
+/* Parse one side of a linear equation/inequality in x with exact
+   coefficients: returns {coef, cons, hasX, forms, xTerms, notes, terms,
+   hasDecimal, hasMixed, hasParenNum, hasSlash} with coef/cons exact
+   reduced pairs, a refusal marker {div0|tooBig, hasX, ...flags}, or
+   null. Terms split on top-level + and - (a sign inside brackets or
+   straight after a slash belongs to its term); spaces survive so a
+   mixed number "1 1/2" is read as 1 + 1/2, never as 11/2. The trigger
+   flags tell the dispatch whether this side carries a slash, a decimal
+   point, a mixed number or a bracket numerator — an all-integer side
+   carries none and keeps its existing engine. */
 function linSideParseFrac(str){
-  var raw=String(str);
-  if(/\d\s+\d/.test(raw))return null;
-  var t=raw.replace(/\s+/g,"").replace(/÷/g,"/");
-  if(!t||/[^0-9xX+\-.()\/\*×]/.test(t))return null;
-  var terms=[],depth=0,start=0,i,ch;
+  var t=String(str).replace(/÷/g,"/");
+  if(!t.trim()||/[^0-9xX+\-.()\/\*×\s]/.test(t))return null;
+  var terms=[],depth=0,start=0,i,ch,prev;
   for(i=0;i<t.length;i++){
     ch=t.charAt(i);
     if(ch==="(")depth++;
     else if(ch===")"){depth--;if(depth<0)return null;}
-    else if((ch==="+"||ch==="-")&&depth===0&&i>0){terms.push(t.slice(start,i));start=i;}
+    else if((ch==="+"||ch==="-")&&depth===0&&i>0){
+      prev=t.slice(0,i).replace(/\s+$/,"").slice(-1);
+      if(prev!==""&&prev!=="/"&&prev!=="*"&&prev!=="×"&&prev!=="+"&&prev!=="-"){
+        terms.push(t.slice(start,i));start=i;
+      }
+    }
   }
   if(depth!==0)return null;
   terms.push(t.slice(start));
-  var coef=[0,1],cons=[0,1],hasX=false,forms={},xTerms=0;
+  var coef=[0,1],cons=[0,1],hasX=false,forms={},xTerms=0,notes=[],termList=[];
+  var flags={};
   for(i=0;i<terms.length;i++){
-    var body=terms[i],sign=1;
-    if(body.charAt(0)==="+")body=body.slice(1);
-    else if(body.charAt(0)==="-"){sign=-1;body=body.slice(1);}
+    var body=terms[i].trim(),sign=1;
+    if(body.charAt(0)==="+")body=body.slice(1).trim();
+    else if(body.charAt(0)==="-"){sign=-1;body=body.slice(1).trim();}
     if(!body)return null;
     var p=b8TermParse(body);
     if(!p)return null;
-    if(p.div0||p.tooBig)return {div0:!!p.div0,tooBig:!!p.tooBig,hasX:hasX||!!p.hasX,forms:forms};
-    if(sign<0)p.val=b8NegFrac(p.val);
-    if(p.kind==="x"){
-      hasX=true;xTerms++;
-      if(p.formText&&!forms[p.form])forms[p.form]=p.formText;
-      coef=b8AddFrac(coef,p.val);
-    }else{
-      cons=b8AddFrac(cons,p.val);
+    b9MergeInto(flags,p);
+    if(p.notes)notes=notes.concat(p.notes);
+    if(p.div0||p.tooBig){
+      /* Keep scanning the remaining terms for trigger flags only, so a
+         refusal later in the side (e.g. a huge coefficient before a
+         decimal constant) is still claimed by the exact dispatch
+         instead of falling through to float arithmetic. */
+      var scanHasX=hasX||!!p.hasX;
+      for(var j=i+1;j<terms.length;j++){
+        var rest=terms[j].trim().replace(/^[+-]/,"").trim();
+        var rp=rest?b8TermParse(rest):null;
+        if(rp){b9MergeInto(flags,rp);if(rp.hasX)scanHasX=true;}
+        else if(/[xX]/.test(rest))scanHasX=true;
+      }
+      var marker={div0:!!p.div0,tooBig:!!p.tooBig,hasX:scanHasX,forms:forms,notes:notes,terms:termList};
+      b9MergeInto(marker,flags);marker.notes=notes;
+      return marker;
     }
-    if(!coef||!cons)return {tooBig:true,hasX:hasX,forms:forms};
+    var coefContrib,consContrib;
+    if(p.kind==="x"){coefContrib=sign<0?b8NegFrac(p.val):p.val;consContrib=[0,1];hasX=true;xTerms++;}
+    else if(p.kind==="cons"){coefContrib=[0,1];consContrib=sign<0?b8NegFrac(p.val):p.val;}
+    else{
+      coefContrib=sign<0?b8NegFrac(p.val.coef):p.val.coef;
+      consContrib=sign<0?b8NegFrac(p.val.cons):p.val.cons;
+      if(p.hasX){hasX=true;xTerms++;}
+    }
+    var desc=p.term||{type:"plain"};
+    desc.sign=sign;desc.kind=p.kind;desc.coef=coefContrib;desc.cons=consContrib;
+    termList.push(desc);
+    if(p.formText&&!forms[p.form])forms[p.form]=p.formText;
+    coef=b8AddFrac(coef,coefContrib);
+    cons=b8AddFrac(cons,consContrib);
+    if(!coef||!cons){
+      var big={tooBig:true,hasX:hasX,forms:forms,notes:notes,terms:termList};
+      b9MergeInto(big,flags);big.notes=notes;
+      return big;
+    }
   }
-  return {coef:coef,cons:cons,hasX:hasX,forms:forms,xTerms:xTerms};
+  var side={coef:coef,cons:cons,hasX:hasX,forms:forms,xTerms:xTerms,notes:notes,terms:termList};
+  b9MergeInto(side,flags);side.notes=notes;
+  return side;
 }
-function b8TooBigBot(display){
+function b8TooBigBot(display,isIneq){
   botAnswer("Solving "+display+" — too big to keep exact here",
-   ["Those numbers are so large that I cannot keep every fraction in this equation exact digit for digit here, so I will not print an answer I cannot stand behind.",
-    "Try smaller numbers — for example: <b>(2/3)x + 4 = 10</b> — and I will work it through step by step."],
-   "","two-step-equations");
+   ["Those numbers are so large that I cannot keep every fraction in this "+(isIneq?"inequality":"equation")+" exact digit for digit here, so I will not print an answer I cannot stand behind.",
+    "Try smaller numbers — for example: <b>"+(isIneq?"(2/3)x &lt; 6":"(2/3)x + 4 = 10")+"</b> — and I will work it through step by step."],
+   "",isIneq?"inequalities":"two-step-equations");
 }
-function solveFracDiv0Bot(display){
+function solveFracDiv0Bot(display,isIneq){
   botAnswer("Solving "+display,
    ["Look at the fraction first: its bottom is <b>0</b>. A fraction's bottom says how many equal parts the whole was cut into — 0 parts is impossible, so a fraction with a bottom of 0 is <b>undefined</b>.",
-    "That makes the whole equation undefined as written: there is no value of x to find, because one side of the equation has no value at all. It is not 0 and not infinity.",
-    "Check the bottom of the fraction and try again — for example: <b>(2/3)x + 4 = 10</b>."],
+    "That makes the whole "+(isIneq?"inequality":"equation")+" undefined as written: there is no value of x to find, because one side has no value at all. It is not 0 and not infinity.",
+    "Check the bottom of the fraction and try again — for example: <b>"+(isIneq?"(2/3)x &lt; 6":"(2/3)x + 4 = 10")+"</b>."],
    "Answer: undefined — the bottom of a fraction can never be 0","fractions-add");
+}
+/* BATCH9 presentation. The answer is always exact: a decimal-primary
+   problem (decimals typed, no mixed number or bracket numerator) gets
+   an exact terminating decimal with its fraction beside it, or the
+   exact fraction with an honestly marked ≈ decimal companion when the
+   decimal would repeat. Fraction/mixed/bracket problems keep the
+   exact fraction, with an exact decimal beside it when decimals were
+   typed and the value terminates. */
+function b9Mode(L,R){
+  var mode={
+    hasDecimal:!!(L.hasDecimal||R.hasDecimal),
+    hasMixed:!!(L.hasMixed||R.hasMixed),
+    hasParenNum:!!(L.hasParenNum||R.hasParenNum),
+    hasSlash:!!(L.hasSlash||R.hasSlash)
+  };
+  mode.decimalPrimary=mode.hasDecimal&&!mode.hasMixed&&!mode.hasParenNum;
+  mode.isNew=mode.hasDecimal||mode.hasMixed||mode.hasParenNum;
+  return mode;
+}
+function b9TerminatingPlaces(f){
+  var d=f[1],a=0,b=0;
+  while(d%2===0){d/=2;a++;}
+  while(d%5===0){d/=5;b++;}
+  return d===1?Math.max(a,b):-1;
+}
+function b9DecimalText(f){
+  /* Exact decimal text (ASCII hyphen) or null when it would repeat. */
+  var places=b9TerminatingPlaces(f);
+  if(places<0)return null;
+  if(places===0)return String(f[0]);
+  var d=f[1],a=0,b=0;
+  while(d%2===0){d/=2;a++;}
+  while(d%5===0){d/=5;b++;}
+  var factor=Math.pow(2,places-a)*Math.pow(5,places-b);
+  if(!b2SafeProd(f[0],factor))return null;
+  var scaled=f[0]*factor,sign=scaled<0?"-":"";
+  var digits=String(Math.abs(scaled));
+  while(digits.length<=places)digits="0"+digits;
+  return sign+digits.slice(0,digits.length-places)+"."+digits.slice(digits.length-places);
+}
+function b9ApproxText(f){
+  /* Rounded to 4 decimal places from the exact fraction, or null. */
+  if(!b2SafeProd(Math.abs(f[0]),10000))return null;
+  var scaled=Math.abs(f[0])*10000;
+  var q=Math.floor(scaled/f[1]),r=scaled-q*f[1];
+  if(2*r>=f[1])q++;
+  var digits=String(q);
+  while(digits.length<=4)digits="0"+digits;
+  var text=digits.slice(0,digits.length-4)+"."+digits.slice(digits.length-4);
+  text=text.replace(/0+$/,"").replace(/\.$/,"");
+  return (f[0]<0&&q!==0?"-":"")+text;
+}
+function b9ValueText(f,mode,ascii){
+  var frac=ascii?b8RatText(f):b2FracText(f);
+  if(f[1]===1)return frac;
+  var dec=b9DecimalText(f),places=b9TerminatingPlaces(f);
+  var decTxt=dec===null?null:(ascii?dec:dec.replace("-","−"));
+  if(mode.decimalPrimary&&decTxt!==null&&places<=10){
+    return decTxt+" (exactly "+frac+")";
+  }
+  if(mode.hasDecimal&&decTxt!==null&&places<=10){
+    return frac+" (exactly "+decTxt+")";
+  }
+  if(mode.decimalPrimary){
+    var approx=b9ApproxText(f);
+    if(approx!==null)return frac+" (≈ "+(ascii?approx:approx.replace("-","−"))+")";
+  }
+  return frac;
+}
+function b9PlugValueText(f,mode){
+  if(mode.decimalPrimary&&f[1]!==1){
+    var dec=b9DecimalText(f);
+    if(dec!==null&&b9TerminatingPlaces(f)<=10)return dec.replace("-","−");
+  }
+  return b2FracText(f);
+}
+function b9FirstMove(mode){
+  var parts=[];
+  if(mode.hasDecimal)parts.push("write each decimal as an exact fraction");
+  if(mode.hasMixed)parts.push("turn each mixed number into one improper fraction");
+  if(mode.hasParenNum)parts.push("divide every term inside the bracket by its denominator");
+  if(!parts.length)return "";
+  var joined=parts.length===1?parts[0]:
+    parts.slice(0,-1).join(", ")+" and "+parts[parts.length-1];
+  return " First move: "+joined+".";
+}
+/* Conversion teaching steps from the parser's notes, deduplicated.
+   Decimals and mixed numbers are grouped into one step each; each
+   bracket numerator gets its own divide-every-term step. */
+function b9NoteSteps(L,R){
+  var seen={},notes=[],i;
+  var all=(L.notes||[]).concat(R.notes||[]);
+  for(i=0;i<all.length;i++){
+    var key=all[i].type+"|"+all[i].text;
+    if(!seen[key]){seen[key]=true;notes.push(all[i]);}
+  }
+  var steps=[];
+  var decs=notes.filter(function(n){return n.type==="decimal";});
+  if(decs.length){
+    var conv=decs.map(function(n){
+      var raw=n.rawNum+"/"+n.rawDen,red=b2FracText(n.frac);
+      return "<b>"+n.text+" = "+raw+(raw!==red?" = "+red:"")+"</b>";
+    }).join(", ");
+    steps.push("Write each decimal as an <b>exact fraction</b> — a decimal point is place value, not an approximation: "+conv+". From here every step is exact fraction arithmetic, so no rounded decimal can creep into the answer.");
+  }
+  var mixed=notes.filter(function(n){return n.type==="mixed";});
+  if(mixed.length){
+    var mconv=mixed.map(function(n){
+      var raw=n.raw+"/"+n.den,red=b2FracText(n.val);
+      return "<b>"+n.text+"</b> means "+n.whole+" + "+n.num+"/"+n.den+", so "+n.text+" = ("+n.whole+" × "+n.den+" + "+n.num+")/"+n.den+" = "+raw+(raw!==red?" = <b>"+red+"</b>":"");
+    }).join("; ");
+    steps.push("Turn the mixed number"+(mixed.length>1?"s":"")+" into <b>one improper fraction</b> first: "+mconv+". Why first? A mixed number is a sum (whole + part); written as a single fraction it can be moved, combined and undone by its reciprocal exactly like any other fraction.");
+  }
+  notes.filter(function(n){return n.type==="parenNum";}).forEach(function(n){
+    var recip=b2Reduce(n.denom[1],n.denom[0]);
+    steps.push("Read <b>"+n.text+"</b> as the <b>whole bracket divided by "+n.denomText+"</b>. Dividing by "+n.denomText+" is multiplying by its reciprocal, "+b2FracText(recip)+", and multiplication <b>distributes</b> over addition — so every term in the bracket gets divided, not just the first: "+n.text+" = <b>"+b8SideText(n.distCoef,n.distCons)+"</b>.");
+  });
+  return steps;
+}
+/* Plug It Back rendering of one original side at a chosen x, term by
+   term as typed (0.1 × 3, 1 1/2 × 2, (11 + 1)/3), with the exact term
+   values and total. Returns {text,total} or null if any product would
+   leave the safe-integer range. */
+function b9XText(x,mode){
+  var t=b9PlugValueText(x,mode);
+  return (x[0]<0||x[1]!==1)?"("+t+")":t;
+}
+function b9TermExpr(term,x,mode){
+  if(term.type==="parenNum"){
+    var inner=b9SideExpr(term.innerTerms,x,mode);
+    if(term.denom[1]===1&&term.denom[0]>0)return "("+inner+")/"+term.denom[0];
+    return "("+inner+") ÷ "+term.denomText;
+  }
+  if(term.kind==="cons")return term.consText;
+  if(term.type==="xover"){
+    var num=term.coefText===""||term.coefText==="1"?b9XText(x,mode):
+      "("+term.coefText+" × "+b9XText(x,mode)+")";
+    return num+"/"+term.denomText;
+  }
+  if(term.coefText===""||term.coefText==="1")return b9XText(x,mode);
+  return term.coefText+" × "+b9XText(x,mode);
+}
+function b9SideExpr(terms,x,mode){
+  var out="";
+  terms.forEach(function(term,i){
+    var expr=b9TermExpr(term,x,mode);
+    if(i===0)out=(term.sign<0?"−":"")+expr;
+    else out+=(term.sign<0?" − ":" + ")+expr;
+  });
+  return out||"0";
+}
+function b9SideEval(terms,x,mode){
+  var values=[],total=[0,1],i,prod,val;
+  for(i=0;i<terms.length;i++){
+    prod=b2MulFrac(terms[i].coef,x);
+    val=prod?b8AddFrac(prod,terms[i].cons):null;
+    if(!val)return null;
+    values.push(val);
+    total=b8AddFrac(total,val);
+    if(!total)return null;
+  }
+  var expr=b9SideExpr(terms,x,mode),totalText=b9PlugValueText(total,mode);
+  if(terms.length===1&&terms[0].type==="parenNum"){
+    var t=terms[0];
+    var innerProd=b2MulFrac(t.innerCoef,x);
+    var innerVal=innerProd?b8AddFrac(innerProd,t.innerCons):null;
+    if(!innerVal)return null;
+    var innerText=b9PlugValueText(innerVal,mode);
+    if(innerVal[0]<0||innerVal[1]!==1)innerText="("+innerText+")";
+    var middle=(t.sign<0?"−":"")+(t.denom[1]===1&&t.denom[0]>0?
+      innerText+"/"+t.denom[0]:innerText+" ÷ "+t.denomText);
+    return {text:expr+" = "+middle+(middle!==totalText?" = "+totalText:""),total:total};
+  }
+  if(terms.length>1){
+    var mid=values.map(function(v,i){
+      if(i===0)return b9PlugValueText(v,mode);
+      return (v[0]<0?" − ":" + ")+b9PlugValueText([Math.abs(v[0]),v[1]],mode);
+    }).join("");
+    return {text:expr+" = "+mid+(mid!==totalText?" = "+totalText:""),total:total};
+  }
+  return {text:expr===totalText?totalText:expr+" = "+totalText,total:total};
 }
 /* Plug It Back expression for one side at the found x: the product, the
    constant, and the exact total, e.g. "(2/3) × 9 + 4 = 6 + 4 = 10". */
@@ -3842,9 +4284,11 @@ function b8EvalText(coef,cons,prod,val,x){
   var ct=b2FracText([Math.abs(cons[0]),cons[1]]),sep=cons[0]>0?" + ":" − ";
   return term+sep+ct+" = "+b2FracText(prod)+sep+ct+" = "+b2FracText(val);
 }
-/* Another way: clear the fractions first. Offered only when there is a
-   denominator to clear and every scaled term stays exact. */
-function altClearFracEq(a,b,c,d,x){
+/* Another way: clear the fractions (or decimals) first. Offered only
+   when there is a denominator to clear and every scaled term stays
+   exact. For an inequality the clearing multiplier is positive, so
+   the symbol does not flip — that is the teaching point. */
+function b9ScaledTerms(a,b,c,d){
   var dens=[a[1],b[1],c[1],d[1]],L=1,i;
   for(i=0;i<dens.length;i++)L=lcm(L,dens[i]);
   if(L<=1||!b2SafeProd(L,L))return null;
@@ -3853,24 +4297,44 @@ function altClearFracEq(a,b,c,d,x){
     return b2SafeProd(f[0],mult)?f[0]*mult:null;
   });
   if(scaled.indexOf(null)>-1)return null;
-  var A=scaled[0],B=scaled[1],C=scaled[2],D=scaled[3],E=A-C,F=D-B;
-  var steps=["Multiply <b>every term on both sides</b> by <b>"+L+"</b> — the lowest common multiple of the denominators — and the fractions clear in one move: <b>"+b8SideText([A,1],[B,1])+" = "+b8SideText([C,1],[D,1])+"</b>. Nothing was added or taken away; both sides grew by the same factor, so the balance still holds."];
+  return {L:L,A:scaled[0],B:scaled[1],C:scaled[2],D:scaled[3]};
+}
+function altClearFracEq(a,b,c,d,x,mode){
+  var sc=b9ScaledTerms(a,b,c,d);
+  if(!sc)return null;
+  var A=sc.A,B=sc.B,C=sc.C,D=sc.D,E=A-C,F=D-B;
+  var steps=["Multiply <b>every term on both sides</b> by <b>"+sc.L+"</b> — the lowest common multiple of the denominators — and the "+(mode.decimalPrimary?"decimals":"fractions")+" clear in one move: <b>"+b8SideText([A,1],[B,1])+" = "+b8SideText([C,1],[D,1])+"</b>. Nothing was added or taken away; both sides grew by the same factor, so the balance still holds."];
   if(C!==0||B!==0)steps.push("Now it is a whole-number equation: gather the x-terms on one side and undo the number term → <b>"+b8TermText([E,1])+" = "+b2FracText([F,1])+"</b>.");
-  if(E!==1)steps.push("Divide both sides by "+b2FracText([E,1])+": x = "+b2FracText([F,1])+" ÷ "+(E<0?"("+b2FracText([E,1])+")":E)+" = <b>"+b2FracText(x)+"</b> — the same answer, reached by clearing the fractions first instead of multiplying by a reciprocal.");
-  else steps.push("So x = <b>"+b2FracText(x)+"</b> — the same answer, reached by clearing the fractions first instead of multiplying by a reciprocal.");
-  return {label:"Alternative Method — Clear the Fractions First",steps:steps,
-   answer:"Answer (another way): x = "+b8RatText(x)};
+  if(E!==1)steps.push("Divide both sides by "+b2FracText([E,1])+": x = "+b2FracText([F,1])+" ÷ "+(E<0?"("+b2FracText([E,1])+")":E)+" = <b>"+b9ValueText(x,mode,false)+"</b> — the same answer, reached by clearing the "+(mode.decimalPrimary?"decimals":"fractions")+" first instead of multiplying by a reciprocal.");
+  else steps.push("So x = <b>"+b9ValueText(x,mode,false)+"</b> — the same answer, reached by clearing the "+(mode.decimalPrimary?"decimals":"fractions")+" first instead of multiplying by a reciprocal.");
+  return {label:mode.decimalPrimary?"Alternative Method — Clear the Decimals First":"Alternative Method — Clear the Fractions First",
+   steps:steps,answer:"Answer (another way): x = "+b9ValueText(x,mode,true)};
+}
+function altClearFracIneq(a,b,c,d,op,bound,finalOp,mode){
+  var sc=b9ScaledTerms(a,b,c,d);
+  if(!sc)return null;
+  var A=sc.A,B=sc.B,C=sc.C,D=sc.D,E=A-C,F=D-B;
+  var steps=["Multiply <b>every term on both sides</b> by <b>"+sc.L+"</b> — the lowest common multiple of the denominators — and the "+(mode.decimalPrimary?"decimals":"fractions")+" clear in one move, giving <b>"+b8SideText([A,1],[B,1])+" "+b9OpText(op)+" "+b8SideText([C,1],[D,1])+"</b>. The multiplier "+sc.L+" is <b>positive</b>, and multiplying by a positive number keeps the order, so the symbol does <b>not</b> flip."];
+  if(C!==0||B!==0)steps.push("Now it is a whole-number inequality: gather the x-terms on one side and undo the number term → <b>"+b8TermText([E,1])+" "+b9OpText(op)+" "+b2FracText([F,1])+"</b>.");
+  if(E!==1)steps.push("Divide both sides by "+b2FracText([E,1])+(E<0?" — a <b>negative</b> number, so the sign <b>FLIPS</b> to "+b9OpText(finalOp):" (positive, so the sign stays the same)")+": x "+b9OpText(finalOp)+" <b>"+b9ValueText(bound,mode,false)+"</b> — the same answer, reached by clearing the "+(mode.decimalPrimary?"decimals":"fractions")+" first.");
+  else steps.push("So x "+b9OpText(finalOp)+" <b>"+b9ValueText(bound,mode,false)+"</b> — the same answer, reached by clearing the "+(mode.decimalPrimary?"decimals":"fractions")+" first.");
+  return {label:mode.decimalPrimary?"Alternative Method — Clear the Decimals First":"Alternative Method — Clear the Fractions First",
+   steps:steps,answer:"Answer (another way): x "+finalOp+" "+b9ValueText(bound,mode,true)};
 }
 function solveFracLinearBot(L,R,display){
   var a=L.coef,b=L.cons,c=R.coef,d=R.cons;
+  var mode=b9Mode(L,R);
   var e=b2SubFrac(a,c),f=b2SubFrac(d,b);
   if(!e||!f){b8TooBigBot(display);return;}
+  var noteSteps=b9NoteSteps(L,R);
   if(e[0]===0){
     var same=(b[0]===d[0]&&b[1]===d[1]);
-    botAnswer("Solving "+display,
-     ["Move the x-terms together and they cancel completely — the x disappears.",
-      same?"What is left, "+b2FracText(b)+" = "+b2FracText(d)+", is always true, so <b>every number works</b> (infinitely many solutions)."
-          :"What is left, "+b2FracText(b)+" = "+b2FracText(d)+", is never true, so this equation has <b>no solution</b>."],
+    var idSteps=noteSteps.slice();
+    if(mode.isNew)idSteps.push("So the equation becomes <b>"+b8SideText(a,b)+" = "+b8SideText(c,d)+"</b> — the same equation, in exact fraction form.");
+    idSteps.push("Move the x-terms together and they cancel completely — the x disappears.");
+    idSteps.push(same?"What is left, "+b2FracText(b)+" = "+b2FracText(d)+", is always true, so <b>every number works</b> (infinitely many solutions)."
+          :"What is left, "+b2FracText(b)+" = "+b2FracText(d)+", is never true, so this equation has <b>no solution</b>.");
+    botAnswer("Solving "+display,idSteps,
      same?"Answer: every number is a solution":"Answer: no solution","two-step-equations");
     return;
   }
@@ -3879,22 +4343,33 @@ function solveFracLinearBot(L,R,display){
   var leftVal=leftProd?b8AddFrac(leftProd,b):null;
   var rightVal=rightProd?b8AddFrac(rightProd,d):null;
   if(!x||!leftVal||!rightVal){b8TooBigBot(display);return;}
+  var plugL=null,plugR=null;
+  if(mode.isNew){
+    plugL=b9SideEval(L.terms,x,mode);
+    plugR=b9SideEval(R.terms,x,mode);
+    if(!plugL||!plugR){b8TooBigBot(display);return;}
+  }
   var steps=[];
   steps.push("Goal: get x alone. Undo in <b>reverse order</b> — undo additions/subtractions before multiplications/divisions."+
-   (e[1]!==1?" A fraction multiplying x is undone by multiplying by its <b>reciprocal</b> (the fraction flipped), because a fraction times its reciprocal is exactly 1.":""));
+   (e[1]!==1?" A fraction multiplying x is undone by multiplying by its <b>reciprocal</b> (the fraction flipped), because a fraction times its reciprocal is exactly 1.":"")+
+   b9FirstMove(mode));
   var forms={},k;
   for(k in L.forms)forms[k]=L.forms[k];
   for(k in R.forms)if(!forms[k])forms[k]=R.forms[k];
   if(forms.xover)steps.push("Read the division form first: <b>x/"+forms.xover+"</b> is a fraction of x — it means <b>(1/"+forms.xover+")x</b>, x split into "+forms.xover+" equal parts with one part taken.");
   if(forms.bare)steps.push("Read <b>"+forms.bare+"x</b> as <b>("+forms.bare+")x</b> — the fraction is the number multiplying x, just written without brackets.");
-  if(L.xTerms>1||R.xTerms>1)steps.push("<b>Combine like terms first:</b> tidy each side so there is one x-term and one number per side — that gives "+b8SideText(a,b)+" = "+b8SideText(c,d)+".");
+  noteSteps.forEach(function(st){steps.push(st);});
+  if(mode.isNew)steps.push("So the equation becomes <b>"+b8SideText(a,b)+" = "+b8SideText(c,d)+"</b> — the same equation, in exact fraction form.");
+  else if(L.xTerms>1||R.xTerms>1)steps.push("<b>Combine like terms first:</b> tidy each side so there is one x-term and one number per side — that gives "+b8SideText(a,b)+" = "+b8SideText(c,d)+".");
   if(c[0]!==0)steps.push("x lives on <b>both sides</b>. Move the right-hand x-term over: "+(c[0]>0?"subtract "+b8TermText(c):"add "+b8TermText(b8NegFrac(c)))+" from both sides → "+b8SideText(e,b)+" = "+b2FracText(d)+".");
   if(b[0]!==0){
     var bAbs=b2FracText([Math.abs(b[0]),b[1]]);
     steps.push("Undo the "+(b[0]>0?"+":"−")+" "+bAbs+": "+(b[0]>0?"subtract "+b2FracText(b):"add "+bAbs)+" on both sides → "+b8SideText(e,[0,1])+" = "+b2FracText(f)+".");
   }
+  var xText=b9ValueText(x,mode,false);
   if(e[0]===1&&e[1]===1){
-    if(b[0]===0&&c[0]===0)steps.push("The number in front of x is 1, so x is already alone: x = <b>"+b2FracText(x)+"</b>.");
+    if(b[0]===0&&c[0]===0)steps.push("The number in front of x is 1, so x is already alone: x = <b>"+xText+"</b>.");
+    else steps.push("Now x stands alone: x = <b>"+xText+"</b>.");
   }else if(e[1]!==1){
     var recip=b2Reduce(e[1],e[0]);
     var recipTxt=b2FracText(recip);
@@ -3902,13 +4377,91 @@ function solveFracLinearBot(L,R,display){
     var rawNum=f[0]*recip[0],rawDen=f[1]*recip[1];
     var rawTxt=(rawDen===1?String(rawNum):rawNum+"/"+rawDen).replace("-","−");
     steps.push("Undo the ×"+b8CoefText(e)+": multiply both sides by its <b>reciprocal</b>, "+recipTxt+" — because "+b8CoefText(e)+" × "+recipParen+" = 1, leaving x alone → x = "+b2FracText(f)+" × "+recipParen+" = "+
-     (rawTxt!==b2FracText(x)?rawTxt+" = ":"")+"<b>"+b2FracText(x)+"</b>.");
+     (rawTxt!==b2FracText(x)?rawTxt+" = ":"")+"<b>"+xText+"</b>.");
   }else{
-    steps.push("Undo the ×"+b2FracText(e)+": divide both sides by "+b2FracText(e)+" → x = "+b2FracText(f)+" ÷ "+(e[0]<0?"("+b2FracText(e)+")":e[0])+" = <b>"+b2FracText(x)+"</b>.");
+    steps.push("Undo the ×"+b2FracText(e)+": divide both sides by "+b2FracText(e)+" → x = "+b2FracText(f)+" ÷ "+(e[0]<0?"("+b2FracText(e)+")":e[0])+" = <b>"+xText+"</b>.");
   }
-  steps.push("<b>Plug It Back:</b> put x = "+b2FracText(x)+" into the original equation — left side = "+b8EvalText(a,b,leftProd,leftVal,x)+"; right side = "+b8EvalText(c,d,rightProd,rightVal,x)+". They match. ✔");
-  botAnswer("Solving "+display,steps,"Answer: x = "+b8RatText(x),"two-step-equations",
-   altClearFracEq(a,b,c,d,x));
+  if(mode.isNew){
+    steps.push("<b>Plug It Back:</b> put x = "+b9PlugValueText(x,mode)+" into the original equation — left side = "+plugL.text+"; right side = "+plugR.text+". They match. ✔");
+  }else{
+    steps.push("<b>Plug It Back:</b> put x = "+b2FracText(x)+" into the original equation — left side = "+b8EvalText(a,b,leftProd,leftVal,x)+"; right side = "+b8EvalText(c,d,rightProd,rightVal,x)+". They match. ✔");
+  }
+  botAnswer("Solving "+display,steps,"Answer: x = "+b9ValueText(x,mode,true),"two-step-equations",
+   altClearFracEq(a,b,c,d,x,mode));
+}
+/* BATCH9 — fraction/decimal/mixed/bracket-numerator inequalities, exact
+   throughout. Same parser and presentation as the equation engine;
+   the sign flips exactly when the gathered coefficient is negative,
+   with the why stated, and the answer family is verified with a test
+   number substituted into the original inequality plus the boundary. */
+function b9OpText(op){return op==="<"?"&lt;":op;}
+function solveFracIneqBot(L,R,op,display){
+  var a=L.coef,b=L.cons,c=R.coef,d=R.cons;
+  var mode=b9Mode(L,R);
+  var e=b2SubFrac(a,c),f=b2SubFrac(d,b);
+  if(!e||!f){b8TooBigBot(display,true);return;}
+  var noteSteps=b9NoteSteps(L,R);
+  var meanings={"<":"less than",">":"greater than","≤":"less than or equal to","≥":"greater than or equal to"};
+  if(e[0]===0){
+    if(!b2SafeProd(b[0],d[1])||!b2SafeProd(d[0],b[1])){b8TooBigBot(display,true);return;}
+    var cmp=b[0]*d[1]-d[0]*b[1];
+    var holds=(op==="<"&&cmp<0)||(op===">"&&cmp>0)||(op==="≤"&&cmp<=0)||(op==="≥"&&cmp>=0);
+    var idSteps=["Read the symbol: <b>"+b9OpText(op)+"</b> means “"+meanings[op]+".”"+b9FirstMove(mode)];
+    noteSteps.forEach(function(st){idSteps.push(st);});
+    if(mode.isNew)idSteps.push("So the inequality becomes <b>"+b8SideText(a,b)+" "+b9OpText(op)+" "+b8SideText(c,d)+"</b> — the same inequality, in exact fraction form.");
+    idSteps.push("The x-terms cancel completely, leaving "+b2FracText(b)+" "+b9OpText(op)+" "+b2FracText(d)+", which is "+(holds?"<b>always true</b> — every number is a solution.":"<b>never true</b> — there is no solution."));
+    botAnswer("Solving "+display,idSteps,
+     holds?"Answer: all numbers work":"Answer: no solution","inequalities");
+    return;
+  }
+  var bound=b2DivFrac(f,e);
+  if(!bound){b8TooBigBot(display,true);return;}
+  var flipped=e[0]<0,finalOp=flipped?flipOp(op):op;
+  var dir=(finalOp==="<"||finalOp==="≤")?-1:1;
+  var testVal=b8AddFrac(bound,[dir,1]);
+  var boundProd=b2MulFrac(a,bound);
+  var boundVal=boundProd?b8AddFrac(boundProd,b):null;
+  if(!testVal||!boundVal){b8TooBigBot(display,true);return;}
+  var plugL=b9SideEval(L.terms,testVal,mode);
+  var plugR=b9SideEval(R.terms,testVal,mode);
+  if(!plugL||!plugR){b8TooBigBot(display,true);return;}
+  var steps=[];
+  steps.push("Read the symbol: <b>"+b9OpText(op)+"</b> means “"+meanings[op]+".” Solve it just like an equation — the answer will be a family of numbers, not one number."+(e[1]!==1?" A fraction multiplying x is undone by multiplying by its <b>reciprocal</b> — and watch the sign: multiplying by a negative flips the symbol.":"")+b9FirstMove(mode));
+  var forms={},k;
+  for(k in L.forms)forms[k]=L.forms[k];
+  for(k in R.forms)if(!forms[k])forms[k]=R.forms[k];
+  if(forms.xover)steps.push("Read the division form first: <b>x/"+forms.xover+"</b> is a fraction of x — it means <b>(1/"+forms.xover+")x</b>, x split into "+forms.xover+" equal parts with one part taken.");
+  if(forms.bare)steps.push("Read <b>"+forms.bare+"x</b> as <b>("+forms.bare+")x</b> — the fraction is the number multiplying x, just written without brackets.");
+  noteSteps.forEach(function(st){steps.push(st);});
+  if(mode.isNew)steps.push("So the inequality becomes <b>"+b8SideText(a,b)+" "+b9OpText(op)+" "+b8SideText(c,d)+"</b> — the same inequality, in exact fraction form.");
+  else if(L.xTerms>1||R.xTerms>1)steps.push("<b>Combine like terms first:</b> tidy each side so there is one x-term and one number per side — that gives "+b8SideText(a,b)+" "+b9OpText(op)+" "+b8SideText(c,d)+".");
+  if(c[0]!==0)steps.push("Move the right-hand x-term over: "+(c[0]>0?"subtract "+b8TermText(c):"add "+b8TermText(b8NegFrac(c)))+" from both sides → "+b8SideText(e,b)+" "+b9OpText(op)+" "+b2FracText(d)+". Adding or subtracting the same thing on both sides keeps the order, so the symbol does not flip here.");
+  if(b[0]!==0){
+    var bAbs=b2FracText([Math.abs(b[0]),b[1]]);
+    steps.push("Undo the "+(b[0]>0?"+":"−")+" "+bAbs+": "+(b[0]>0?"subtract "+b2FracText(b):"add "+bAbs)+" on both sides → "+b8SideText(e,[0,1])+" "+b9OpText(op)+" "+b2FracText(f)+".");
+  }
+  var boundText=b9ValueText(bound,mode,false);
+  var flipWhy=" Why flip? Take the true statement −2 &lt; 4 and multiply both sides by −1 without flipping: you would get 2 &lt; −4, which is <b>false</b>. Flipping gives 2 &gt; −4, which is <b>true</b>. Multiplying or dividing by a negative reverses the order on the number line, so the symbol must reverse too.";
+  var keepWhy=" Multiplying by a positive number keeps the order (2 &lt; 4 stays 6 &lt; 12 after ×3), so the symbol stays the same.";
+  if(e[0]===1&&e[1]===1){
+    steps.push("Now x stands alone: x "+b9OpText(finalOp)+" <b>"+boundText+"</b>.");
+  }else if(e[1]!==1){
+    var recip=b2Reduce(e[1],e[0]);
+    var recipTxt=b2FracText(recip);
+    var recipParen=recip[0]<0?"("+recipTxt+")":recipTxt;
+    steps.push("Undo the ×"+b8CoefText(e)+": multiply both sides by its <b>reciprocal</b>, "+recipTxt+" — because "+b8CoefText(e)+" × "+recipParen+" = 1, leaving x alone."+
+     (flipped?" But "+recipTxt+" is <b>negative</b>, so the sign <b>FLIPS</b>: "+b9OpText(op)+" becomes "+b9OpText(finalOp)+"."+flipWhy:keepWhy)+
+     " That gives x "+b9OpText(finalOp)+" "+b2FracText(f)+" × "+recipParen+" = <b>"+boundText+"</b>.");
+  }else{
+    steps.push("Undo the ×"+b2FracText(e)+": divide both sides by "+b2FracText(e)+
+     (flipped?" — a <b>negative</b> number, so the sign <b>FLIPS</b>: "+b9OpText(op)+" becomes "+b9OpText(finalOp)+"."+flipWhy:" (positive, so the sign stays the same)."+keepWhy)+
+     " That gives x "+b9OpText(finalOp)+" "+b2FracText(f)+" ÷ "+(e[0]<0?"("+b2FracText(e)+")":e[0])+" = <b>"+boundText+"</b>.");
+  }
+  var closed=(finalOp==="≤"||finalOp==="≥"),right=(finalOp===">"||finalOp==="≥");
+  steps.push("<b>Graph it:</b> put "+(closed?"a ":"an ")+(closed?"<b>closed (filled) circle</b> at "+boundText+" — the number IS included":"<b>open circle</b> at "+boundText+" — the number is NOT included")+" — and shade to the "+(right?"right, toward the bigger numbers":"left, toward the smaller numbers")+".");
+  steps.push("<b>Check with a test number:</b> x = "+b9PlugValueText(testVal,mode)+" is inside the answer family, so it must satisfy the original inequality — left side = "+plugL.text+"; right side = "+plugR.text+", and "+b9PlugValueText(plugL.total,mode)+" "+b9OpText(op)+" "+b9PlugValueText(plugR.total,mode)+" ✔. At the boundary x = "+b9PlugValueText(bound,mode)+" both sides equal "+b9PlugValueText(boundVal,mode)+" — the boundary is "+(closed?"included, matching the closed circle":"not included, matching the open circle")+".");
+  botAnswer("Solving "+display,steps,"Answer: x "+finalOp+" "+b9ValueText(bound,mode,true),"inequalities",
+   altClearFracIneq(a,b,c,d,op,bound,finalOp,mode));
 }
 /* BATCH8-FUNCTIONS-END */
 function solveIneqBot(a,b,op,c,d,display){
@@ -5171,7 +5724,9 @@ function b2FracFromText(txt){
 function b2SafeProd(a,b){return Math.abs(a)<=9007199254740991/Math.max(1,Math.abs(b));}
 function b2SubFrac(a,b){
   if(!b2SafeProd(a[0],b[1])||!b2SafeProd(b[0],a[1])||!b2SafeProd(a[1],b[1]))return null;
-  return b2Reduce(a[0]*b[1]-b[0]*a[1],a[1]*b[1]);
+  var p1=a[0]*b[1],p2=b[0]*a[1];
+  if(Math.abs(p1)>9007199254740991-Math.abs(p2))return null;
+  return b2Reduce(p1-p2,a[1]*b[1]);
 }
 function b2MulFrac(a,b){
   if(!b2SafeProd(a[0],b[0])||!b2SafeProd(a[1],b[1]))return null;
@@ -6462,23 +7017,43 @@ function runHelper(raw){
   var ineqStr=sc.replace(/<=/g,"≤").replace(/>=/g,"≥");
   var inM=ineqStr.match(/^(.+?)(≤|≥|<|>)(.+)$/);
   if(inM){
+    /* BATCH9 dispatch — exact inequalities: only claimed when a side
+       carries a slash, decimal point, mixed number or bracket numerator
+       and both sides parse completely under linSideParseFrac, so integer
+       inequalities keep solveIneqBot below untouched. */
+    var inRight=inM[3].replace(/[\?.]+\s*$/,"");
+    var iFL=linSideParseFrac(inM[1]),iFR=linSideParseFrac(inRight);
+    var inTrigger=iFL&&iFR&&(iFL.hasSlash||iFR.hasSlash||iFL.hasDecimal||iFR.hasDecimal||
+      iFL.hasMixed||iFR.hasMixed||iFL.hasParenNum||iFR.hasParenNum);
+    if(inTrigger&&(iFL.hasX||iFR.hasX)){
+      var inDisplay=inM[1].trim()+" "+inM[2]+" "+inRight.trim();
+      if(iFL.div0||iFR.div0)solveFracDiv0Bot(inDisplay,true);
+      else if(iFL.tooBig||iFR.tooBig)b8TooBigBot(inDisplay,true);
+      else solveFracIneqBot(iFL,iFR,inM[2],inDisplay);
+      return;
+    }
     var iL=linSideParse(inM[1]),iR=linSideParse(inM[3]);
     if(iL&&iR&&(iL.coef!==0||iR.coef!==0)){solveIneqBot(iL.coef,iL.cons,inM[2],iR.coef,iR.cons,ineqStr);return;}
   }
   var hasSolve=/^solve\b/i.test(s);
   var eqSides=sc.split("=");
-  /* BATCH8 dispatch — fraction-coefficient equations ((2/3)x + 4 = 10,
-     x/3 + 2 = 6, x on both sides with fractions). Only claims a single
-     equation in x that contains a fraction slash and parses completely
-     under linSideParseFrac's strict grammar, so integer/decimal equations
-     keep their existing engines below and slash neighbours (fraction
-     arithmetic, slope, percent, quadratics) never reach this code. */
-  if(eqSides.length===2&&/[\/÷]/.test(sc)){
+  /* BATCH8+BATCH9 dispatch — exact-rational equations: fraction
+     coefficients ((2/3)x + 4 = 10, x/3 + 2 = 6), decimals (0.1x = 0.3,
+     read as exact fractions so no float tail can print), mixed numbers
+     (1 1/2x + 1 = 4) and bracket numerators ((x+1)/3 = 4). Only claims
+     a single equation in x where a side carries one of those triggers
+     and both sides parse completely under linSideParseFrac's strict
+     grammar, so integer equations keep their existing engines below
+     and neighbours (fraction arithmetic, slope, percent, quadratics)
+     never reach this code. */
+  if(eqSides.length===2){
     var scClean=sc.replace(/[\?.]+\s*$/,"").trim();
     var fSides=scClean.split("=");
     if(fSides.length===2){
       var fL=linSideParseFrac(fSides[0]),fR=linSideParseFrac(fSides[1]);
-      if(fL&&fR&&(fL.hasX||fR.hasX)){
+      var eqTrigger=fL&&fR&&(fL.hasSlash||fR.hasSlash||fL.hasDecimal||fR.hasDecimal||
+        fL.hasMixed||fR.hasMixed||fL.hasParenNum||fR.hasParenNum);
+      if(eqTrigger&&(fL.hasX||fR.hasX)){
         if(fL.div0||fR.div0)solveFracDiv0Bot(scClean);
         else if(fL.tooBig||fR.tooBig)b8TooBigBot(scClean);
         else solveFracLinearBot(fL,fR,scClean);
@@ -6553,7 +7128,7 @@ function runHelper(raw){
     }
   }
   botAnswer("Let’s set that one up together",
-   ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17 · (2/3)x + 4 = 10 · x/3 + 2 = 6","<b>Percents:</b> 25% of 80 · 15 is what percent of 60?","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","<b>Rounding & factors:</b> round 4,672 to the nearest hundred · GCF of 12, 18 and 24 · LCM of 4, 6 and 8","<b>Decimals & mixed numbers:</b> 3.5 + 1.25 · 2.4 x 3 · 7.5 / 3 · 7/4 as a mixed number · 2 1/3 as an improper fraction · 1/2 divided by 1/4","<b>Algebra family:</b> solve 2x + 3 = x + 9 · solve x + 4 &gt; 7 · -2x ≤ 8 · |x| = 5 · |x - 2| = 3 · x + y = 10, x - y = 2 · f(x) = 2x + 1, f(3)","<b>Powers, polynomials &amp; quadratics:</b> x^2 * x^3 · (x^2)^3 · x^-2 · write 4500000 in scientific notation · 3.2 x 10^-4 as a normal number · (2x + 3) + (x + 5) · (x + 2)(x + 3) · factor x^2 + 5x + 6 · factor 6x + 9 · solve x^2 + 5x + 6 = 0 · use the quadratic formula for x^2 - 3x - 4 = 0","<b>Geometry:</b> circumference of a circle radius 5 · area of a circle with diameter 10 · circle r=3 area · volume of a box 3 by 4 by 5 · surface area of a box 3 4 5 · volume of a cylinder radius 2 height 7 · triangle angles 50 and 60 find the third · similar triangles 3 4 and 6 find the missing side · scale factor 2, side 5 · distance between (1, 2) and (4, 6) · midpoint of (1, 2) and (5, 6) · slope through (1, 2) and (5, 10) · point (2, 3) moves 3 right and 1 up","<b>Trigonometry:</b> sin if opposite 3 hypotenuse 5 · tan opposite 3 adjacent 4 · cos adjacent 4 hypotenuse 5 · angle 30 hypotenuse 10 find opposite · angle 40 adjacent 8 find hypotenuse · opposite 3 hypotenuse 5 find the angle","<b>Statistics &amp; probability:</b> mean of 4, 8, 6, 8, 10 · median of 3, 7, 5 · mode of 2, 2, 3, 5 · range of 4, 9, 1, 7 · probability of red if 3 red out of 10 marbles · probability of two heads","<b>Paychecks, loans &amp; scale:</b> 45 hours at $16 an hour with overtime · gross pay 760 minus 10% tax · borrow 2000 at 6% for 2 years · monthly payment on 2400 for 24 months · map scale 1 inch = 5 miles, 3 inches","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
+   ["I solve these step by step — try one of these shapes:","<b>Fractions:</b> 2/3 + 1/4 · 3/4 − 1/6 · 2/3 × 3/5","<b>Equations:</b> 3x + 5 = 20 · x + 9 = 17 · (2/3)x + 4 = 10 · x/3 + 2 = 6 · 0.1x + 0.2 = 0.5 · 1 1/2x + 1 = 4 · (x + 1)/3 = 4","<b>Percents:</b> 25% of 80 · 15 is what percent of 60?","<b>Division & arithmetic:</b> 96 / 4 · 3 + 4 × 2 · 2^5 · √144","<b>Rounding & factors:</b> round 4,672 to the nearest hundred · GCF of 12, 18 and 24 · LCM of 4, 6 and 8","<b>Decimals & mixed numbers:</b> 3.5 + 1.25 · 2.4 x 3 · 7.5 / 3 · 7/4 as a mixed number · 2 1/3 as an improper fraction · 1/2 divided by 1/4","<b>Algebra family:</b> solve 2x + 3 = x + 9 · solve x + 4 &gt; 7 · -2x ≤ 8 · (2/3)x &lt; 6 · -(1/2)x ≥ 4 · |x| = 5 · |x - 2| = 3 · x + y = 10, x - y = 2 · f(x) = 2x + 1, f(3)","<b>Powers, polynomials &amp; quadratics:</b> x^2 * x^3 · (x^2)^3 · x^-2 · write 4500000 in scientific notation · 3.2 x 10^-4 as a normal number · (2x + 3) + (x + 5) · (x + 2)(x + 3) · factor x^2 + 5x + 6 · factor 6x + 9 · solve x^2 + 5x + 6 = 0 · use the quadratic formula for x^2 - 3x - 4 = 0","<b>Geometry:</b> circumference of a circle radius 5 · area of a circle with diameter 10 · circle r=3 area · volume of a box 3 by 4 by 5 · surface area of a box 3 4 5 · volume of a cylinder radius 2 height 7 · triangle angles 50 and 60 find the third · similar triangles 3 4 and 6 find the missing side · scale factor 2, side 5 · distance between (1, 2) and (4, 6) · midpoint of (1, 2) and (5, 6) · slope through (1, 2) and (5, 10) · point (2, 3) moves 3 right and 1 up","<b>Trigonometry:</b> sin if opposite 3 hypotenuse 5 · tan opposite 3 adjacent 4 · cos adjacent 4 hypotenuse 5 · angle 30 hypotenuse 10 find opposite · angle 40 adjacent 8 find hypotenuse · opposite 3 hypotenuse 5 find the angle","<b>Statistics &amp; probability:</b> mean of 4, 8, 6, 8, 10 · median of 3, 7, 5 · mode of 2, 2, 3, 5 · range of 4, 9, 1, 7 · probability of red if 3 red out of 10 marbles · probability of two heads","<b>Paychecks, loans &amp; scale:</b> 45 hours at $16 an hour with overtime · gross pay 760 minus 10% tax · borrow 2000 at 6% for 2 years · monthly payment on 2400 for 24 months · map scale 1 inch = 5 miles, 3 inches","Or type just a topic word — <b>fractions</b>, <b>algebra</b>, <b>ratios</b> — and I’ll open the lesson."],"");
 }
 document.getElementById("helperForm").addEventListener("submit",function(e){e.preventDefault();runHelper(hInput.value);hInput.value="";});
 
