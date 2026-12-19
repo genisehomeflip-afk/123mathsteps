@@ -1108,6 +1108,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
     <a href="/tools/percent-calculator">Percent calculator</a>
     <a href="/tools/quadratic-formula-calculator">Quadratic formula calculator</a>
     <a href="/tools/gcf-lcm-calculator">GCF &amp; LCM calculator</a>
+    <a href="/tools/long-division-calculator">Long division calculator</a>
   </div>
 </nav>
 
@@ -2150,6 +2151,49 @@ function closeDrawer(){
   document.getElementById("drawerOverlay").classList.remove("open");
   document.getElementById("burgerBtn").setAttribute("aria-expanded","false");
 }
+/* Deep links (Stage 4 R10) — one centralized hash router.
+   #lesson=<topic-id> opens that lesson, #subject=<slug> opens a subject,
+   #view=<name> opens a main view. Links are shareable and reload-safe;
+   Back/Forward work through hashchange. An unknown lesson, subject or
+   view falls back to Home and the bad hash is cleaned from the address
+   bar — never an error state. Hashes that are not routes (the skip
+   link's #mainContent) are left completely alone. These are in-page
+   links into this one page, not separate SEO pages. */
+var routeApplying=false;
+function subjectSlug(name){return String(name).toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");}
+function routeParse(hash){
+  var m=/^#(lesson|subject|view)=([A-Za-z0-9-]+)$/.exec(hash||"");
+  return m?{kind:m[1],id:m[2]}:null;
+}
+function routeSet(hash){
+  if(routeApplying||location.hash===hash)return;
+  try{history.pushState(null,"",hash||(location.pathname+location.search));}
+  catch(e){if(hash)location.hash=hash;}
+}
+function applyRoute(){
+  var r=routeParse(location.hash);
+  if(!r){
+    /* Back/Forward to the plain address (no hash) means Home. A non-empty
+       non-route hash (skip link) is not navigation — leave it alone. */
+    if(!location.hash)showView("home");
+    return false;
+  }
+  routeApplying=true;
+  try{
+    if(r.kind==="lesson"&&topicById(r.id)){openLesson(r.id);return true;}
+    if(r.kind==="subject"){
+      for(var i=0;i<SUBJECTS.length;i++)
+        if(subjectSlug(SUBJECTS[i].name)===r.id){openSubject(i);return true;}
+    }
+    if(r.kind==="view"&&views.indexOf(r.id)>=0&&r.id!=="lesson"&&r.id!=="subject"&&r.id!=="level"){
+      showView(r.id);return true;
+    }
+  }finally{routeApplying=false;}
+  showView("home");
+  try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}
+  return true;
+}
+window.addEventListener("hashchange",applyRoute);
 document.getElementById("burgerBtn").addEventListener("click",function(){
   var d=document.getElementById("drawer"),o=document.getElementById("drawerOverlay"),open=d.classList.contains("open");
   d.classList.toggle("open",!open); o.classList.toggle("open",!open);
@@ -2162,7 +2206,7 @@ document.addEventListener("click",function(e){
   var badge=e.target.closest("[data-badge]"); if(badge){openBadgeDetail(badge.getAttribute("data-badge"));return;}
   var lvls=e.target.closest("[data-levels]"); if(lvls){openLevelsChooser();return;}
   var info=e.target.closest("[data-info]"); if(info){openInfoSheet(info.getAttribute("data-info"));return;}
-  var nav=e.target.closest("[data-nav]"); if(nav){closeSheet();showView(nav.getAttribute("data-nav"));return;}
+  var nav=e.target.closest("[data-nav]"); if(nav){closeSheet();var nv=nav.getAttribute("data-nav");showView(nv);routeSet(nv==="home"?"":"#view="+nv);return;}
   var lvl=e.target.closest("[data-level]"); if(lvl){openLevel(lvl.getAttribute("data-level"));return;}
   var top=e.target.closest("[data-topic]"); if(top){openLesson(top.getAttribute("data-topic"));return;}
   var vid=e.target.closest("[data-video]"); if(vid){openVideoForTopic(vid.getAttribute("data-video"));return;}
@@ -2252,6 +2296,7 @@ function openGameLink(id){
 var currentSubject=-1;
 function openSubject(idx){
   var sub=SUBJECTS[idx];if(!sub)return;currentSubject=idx;
+  routeSet("#subject="+subjectSlug(sub.name));
   document.getElementById("subjectCrumb").textContent=sub.name;
   document.getElementById("subjectGlyph").innerHTML='<span class="subj-glyph">'+SUBJECT_GLYPHS[sub.name]+"</span>";
   document.getElementById("subjectTitle").textContent=sub.icon+" "+sub.name;
@@ -2903,6 +2948,7 @@ function solveMult(a,b){
 /* ================= LESSON PAGE ================= */
 function openLesson(id){
   var L=topicById(id); if(!L)return;
+  routeSet("#lesson="+L.id);
   if(typeof bnStop==="function")bnStop();
   if(typeof recStop==="function")recStop();
   document.getElementById("lessonCrumb").textContent=L.title;
@@ -8969,6 +9015,9 @@ if(LOADED.up&&!LOADED.up.answered){
   document.getElementById("upInput").addEventListener("keydown",function(e){if(e.key==="Enter")checkUP();});
 }
 updateProgress();
+/* Deep link on first load (shared/reloaded #lesson=, #subject=, #view=).
+   No hash or a non-route hash leaves the normal Home start untouched. */
+if(routeParse(location.hash))applyRoute();
 })();
 </script>
 </body>
