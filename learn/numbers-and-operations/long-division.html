@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Division — Step by Step, With Remainders, Free | Math Steps</title>
+<meta name="description" content="Learn long division from the very beginning, free: what division really asks, fair sharing place by place, the four moves — Divide, Multiply, Subtract, Bring down — and why bringing down works, remainders, the zero-in-the-answer trap, chunking as a second way, the Multiply Back check, and guided practice with hints before answers.">
+<link rel="canonical" href="https://123mathsteps.com/learn/numbers-and-operations/long-division">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#111922">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Steps">
+<meta property="og:title" content="Long Division — Step by Step, With Remainders, Free | Math Steps">
+<meta property="og:description" content="Long division taught as fair sharing: the four moves, why bringing down works, remainders, chunking, and how to check your answer — one small step at a time.">
+<meta property="og:url" content="https://123mathsteps.com/learn/numbers-and-operations/long-division">
+<meta property="og:image" content="https://123mathsteps.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Long Division — Step by Step, With Remainders, Free | Math Steps">
+<meta name="twitter:description" content="Long division taught as fair sharing: the four moves, why bringing down works, remainders, chunking, and how to check your answer.">
+<meta name="twitter:image" content="https://123mathsteps.com/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://123mathsteps.com/"},
+{"@type":"ListItem","position":2,"name":"Learn","item":"https://123mathsteps.com/learn/"},
+{"@type":"ListItem","position":3,"name":"Long Division","item":"https://123mathsteps.com/learn/numbers-and-operations/long-division"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Long Division — Step by Step","description":"Long division taught as fair sharing place by place: the four moves (Divide, Multiply, Subtract, Bring down), why bringing down works, remainders, chunking as a second method, the Multiply Back check, common mistakes, and guided practice with hints before answers.","url":"https://123mathsteps.com/learn/numbers-and-operations/long-division","learningResourceType":"Lesson","educationalLevel":"Elementary to adult","teaches":"Long division with one-digit and two-digit divisors, remainders, and answer checking","isAccessibleForFree":true,"inLanguage":"en","provider":{"@type":"Organization","name":"Math Steps","url":"https://123mathsteps.com/"}}
+</script>
+<style>
+:root{--bg:#111922;--surface:#1B2836;--surface2:#22344A;--ink:#F2EDE3;--muted:#B9C4CE;--line:#33465C;--teal:#3EC6AE;--teal-btn:#0E7C6B;--mustard:#F2C14E;--coral:#FF8A6B}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.2}
+a{color:var(--teal)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+header.site{border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:8px}
+header.site .wrap{padding-bottom:0;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-family:Georgia,serif;font-size:24px}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;background:var(--teal-btn);color:#fff;font-size:26px;font-family:Georgia,serif}
+nav.crumbs{font-size:14px;color:var(--muted);margin:18px 0 6px}
+nav.crumbs a{color:var(--muted)}
+h1{font-size:36px;margin:8px 0 12px}
+h2{font-size:27px;margin:36px 0 10px}
+.lede{color:var(--muted);font-size:19px}
+.work{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:14px 0}
+.work .eq{font-size:21px;text-align:center;margin:6px 0}
+.work .why{color:var(--muted);font-size:15.5px}
+.house{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:20px;line-height:1.5;background:var(--surface2);border-radius:12px;padding:16px 20px;margin:12px 0;overflow-x:auto;white-space:pre}
+.practice{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:18px 0}
+.practice .q{font-size:23px;margin:0 0 14px}
+.practice .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.practice input{width:170px;height:52px;font-size:22px;text-align:center;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)}
+.btn{background:var(--teal-btn);color:#fff;border:none;font-weight:700;font-size:16px;padding:13px 24px;border-radius:999px;min-height:52px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#0a5e51}
+.btn.ghost{background:transparent;border:1.5px solid var(--teal-btn);color:var(--teal)}
+.feedback{margin-top:14px;font-size:17px}
+.feedback.good{color:var(--teal);font-weight:700}
+.feedback.try{color:var(--mustard)}
+.hint{margin-top:12px;color:var(--muted);background:var(--surface2);border-radius:12px;padding:12px 16px}
+.psteps{margin-top:12px}
+.psteps .st{background:var(--surface2);border-radius:12px;padding:10px 16px;margin:0 0 8px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:10px 0}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:22px 0;color:var(--muted);font-size:15px}
+.skip-link{position:absolute;left:16px;top:-64px;z-index:50;background:var(--teal-btn);color:#fff;padding:12px 20px;border-radius:0 0 12px 12px;font-weight:700;text-decoration:none}
+.skip-link:focus{top:0}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><span class="badge">Σ</span> Math Steps</a>
+</div></header>
+<div class="wrap" id="mainContent" tabindex="-1">
+<nav class="crumbs"><a href="/">Home</a> › <a href="/learn/">Learn</a> › Long Division</nav>
+<h1>Long Division</h1>
+<p class="lede">Long division is <strong>fair sharing, done carefully</strong>. You have a pile — say 96 tickets — and 4 classrooms to share it between, equally. Long division is the written method that keeps the sharing honest, place by place: tens first, then ones. This lesson teaches what the method means, the four moves and <em>why</em> each one works, what to do with leftovers, a second way called chunking, and how to prove your answer is right.</p>
+
+<h2>What division asks</h2>
+<p><strong>96 ÷ 4</strong> asks: <em>if 96 is shared equally among 4, how much does each one get?</em> It also asks the twin question: <em>how many groups of 4 fit inside 96?</em> Both questions have the same answer, and both are useful — sharing explains the written method, and groups explain the check at the end.</p>
+<p>The names are worth knowing once: in 96 ÷ 4, <strong>96</strong> is the <em>dividend</em> (the pile being shared), <strong>4</strong> is the <em>divisor</em> (how many shares), and the answer is the <em>quotient</em>. Anything left over that cannot be shared equally is the <em>remainder</em>.</p>
+<p><strong>Why we share the biggest place first.</strong> 96 is 9 tens and 6 ones. Sharing the 9 tens among 4 gives 2 tens each, with 1 ten left over. That leftover ten is not stuck — we break it into 10 ones and join it to the 6 ones, making 16 ones, and share those: 4 each. So each share is 2 tens and 4 ones — <strong>24</strong>. Every move in long division is just this sharing, written down. Nothing is magic.</p>
+
+<h2>The four moves</h2>
+<p>The written method repeats four moves in the same order until there is nothing left to share: <strong>Divide, Multiply, Subtract, Bring down.</strong> Say them as you go — the rhythm is what stops steps being skipped.</p>
+<div class="work">
+<p class="eq">96 ÷ 4</p>
+<div class="house" role="img" aria-label="Long division working for 96 divided by 4: 4 into 9 is 2, 2 times 4 is 8, 9 minus 8 is 1, bring down the 6 to make 16, 4 into 16 is 4. The quotient is 24.">    2 4
+  ┌─────
+4 │ 9 6
+  − 8
+    ─
+    1 6
+  − 1 6
+    ───
+      0</div>
+<p><strong>Divide:</strong> how many 4s in 9? <strong>2</strong> — write 2 above the 9, because it is really 2 <em>tens</em> each. <strong>Multiply:</strong> 2 × 4 = 8 (8 tens shared out). <strong>Subtract:</strong> 9 − 8 = 1 ten left over. <strong>Bring down</strong> the 6: the leftover ten breaks into 10 ones and joins the 6 ones, making 16 ones. Then the moves repeat: <strong>Divide</strong> 16 ÷ 4 = 4, write 4 above the 6. <strong>Multiply</strong> 4 × 4 = 16. <strong>Subtract</strong> 16 − 16 = 0. Nothing left: <strong>96 ÷ 4 = 24</strong>.</p>
+<p class="why"><strong>Why "bring down" works:</strong> it is not a rule to memorise — it is the moment a leftover bigger unit is exchanged for smaller ones so sharing can continue. 1 ten becomes 10 ones; 10 ones and the waiting 6 ones are 16 ones. Every "bring down" in every long division is that same exchange.</p>
+</div>
+<div class="work">
+<p class="eq">95 ÷ 5</p>
+<p><strong>Divide:</strong> 9 tens shared among 5 — 1 ten each (2 tens each would need 10 tens, and we only have 9). Write 1 above the 9. <strong>Multiply:</strong> 1 × 5 = 5. <strong>Subtract:</strong> 9 − 5 = 4 tens left. <strong>Bring down</strong> the 5: 4 tens become 40 ones, plus 5 ones is 45 ones. <strong>Divide:</strong> 45 ÷ 5 = 9. <strong>Multiply:</strong> 9 × 5 = 45. <strong>Subtract:</strong> 0. So <strong>95 ÷ 5 = 19</strong> — 1 ten and 9 ones each.</p>
+<p class="why">Notice the first digit of the answer came from sharing tens, so it sits above the tens digit. Each answer digit sits above the place it came from — that is what keeps the places honest.</p>
+</div>
+
+<h2>When there is something left over — remainders</h2>
+<div class="work">
+<p class="eq">97 ÷ 4</p>
+<p>Share exactly as before: 9 tens among 4 is 2 tens each, 1 ten left; bring down the 7 to make 17 ones; 17 ÷ 4 is 4 each, using 16 ones. Subtract: 17 − 16 = <strong>1 one left over</strong>. There is nothing more to bring down, and 1 cannot be shared equally among 4 as whole ones. So <strong>97 ÷ 4 = 24 remainder 1</strong>, often written <strong>24 r 1</strong>.</p>
+<p class="why"><strong>The remainder must always be smaller than the divisor.</strong> If 4 or more were left over, each share could take one more — you stopped too early. A remainder of 4, 5 or 6 when dividing by 4 is the method telling you the last digit is too small.</p>
+</div>
+<p>If the sharing must continue past whole numbers — money, measurements — the leftover can be split further: 97 ÷ 4 = <strong>24.25</strong>, because the leftover 1 shared among 4 is a quarter each. Remainder form and decimal form are the same truth in different clothes; which one is wanted depends on the question. Tickets and classrooms want remainders; dollars and metres want decimals.</p>
+
+<h2>Bigger numbers, same moves</h2>
+<div class="work">
+<p class="eq">864 ÷ 6</p>
+<p>Now there are hundreds to share first. <strong>Divide:</strong> 8 hundreds among 6 is 1 hundred each. <strong>Multiply:</strong> 1 × 6 = 6. <strong>Subtract:</strong> 8 − 6 = 2 hundreds left. <strong>Bring down</strong> the 6: 2 hundreds become 20 tens, plus 6 tens is 26 tens. <strong>Divide:</strong> 26 ÷ 6 = 4 (4 × 6 = 24; 5 × 6 = 30 is too many). <strong>Multiply:</strong> 24. <strong>Subtract:</strong> 26 − 24 = 2 tens left. <strong>Bring down</strong> the 4: 2 tens become 20 ones, plus 4 is 24 ones. <strong>Divide:</strong> 24 ÷ 6 = 4. <strong>Multiply:</strong> 24. <strong>Subtract:</strong> 0. So <strong>864 ÷ 6 = 144</strong>.</p>
+<p class="why">Three places, three rounds of the same four moves. A longer number never needs a new method — just more rounds.</p>
+</div>
+<p>Two-digit divisors work the same way; only the "how many fit?" question needs a little estimating. For <strong>156 ÷ 12</strong>: 15 tens shared among 12 is 1 ten each (1 × 12 = 12, subtract to leave 3 tens), bring down the 6 to make 36 ones, and 36 ÷ 12 = 3. So 156 ÷ 12 = <strong>13</strong>. Estimating, then checking with Multiply, is the whole skill — if the product is bigger than what you are sharing, the digit was too big; step it down by one and try again.</p>
+
+<h2>Show me another way — Chunking (Partial Quotients)</h2>
+<p>The four moves share place by place. <strong>Chunking</strong> asks the twin question — <em>how many 4s are inside 96?</em> — and takes away friendly chunks of 4s that you already know. You choose the chunk sizes, so there is no single "right" path.</p>
+<div class="work">
+<p class="eq">96 ÷ 4 by chunking</p>
+<p>Ten 4s make 40: 96 − 40 = 56 (10 fours used). Another ten 4s: 56 − 40 = 16 (10 more fours). 16 is exactly four 4s: 16 − 16 = 0 (4 more fours). Add the <em>counts</em> of fours, not the chunk sizes: 10 + 10 + 4 = <strong>24</strong>. Same answer as sharing.</p>
+<p class="why">Remainders work too: for 97 ÷ 4, take 80 (twenty 4s), then 16 (four 4s), and 1 is left — 24 r 1. Chunking is forgiving and suits mental maths; the four-moves method is more compact on paper for very large numbers. Different methods. Same answer. Real understanding.</p>
+</div>
+
+<h2>Check your answer — Multiply Back</h2>
+<p>Division and multiplication undo each other, so every long division carries its own proof: <strong>quotient × divisor + remainder = dividend</strong>. For 97 ÷ 4 = 24 r 1: 24 × 4 = 96, plus the remainder 1 makes 97 — the number we started with. ✓ For 864 ÷ 6 = 144: 144 × 6 = 864 ✓. Ten seconds of Multiply Back catches nearly every slip below, so make it the last move, every time.</p>
+
+<h2>Common mistakes — and how to catch them</h2>
+<p><strong>Skipping the Multiply or Subtract move</strong> and guessing the next digit. The four moves repeat in the same order every time — say them out loud as you write: divide, multiply, subtract, bring down.</p>
+<p><strong>A digit that is too big or too small.</strong> If Multiply gives more than the number you are sharing, the digit is too big — step it down. If Subtract leaves a remainder as big as the divisor or bigger, the digit was too small — step it up. The method corrects you if you listen to it.</p>
+<p><strong>Forgetting a zero in the answer.</strong> In <strong>816 ÷ 4</strong>: 8 hundreds among 4 is 2 each; bring down the 1 — 1 ten among 4 is <strong>0</strong> tens each, and that 0 must be written, because it holds the tens place; bring down the 6 to make 16 ones, 16 ÷ 4 = 4. The answer is <strong>204</strong>, not 24. Multiply Back proves it: 24 × 4 = 96, but 204 × 4 = 816 ✓. A missing zero is the most expensive slip in long division, and the check catches it instantly.</p>
+<p><strong>Bringing down the wrong digit, or two digits at once.</strong> Bring down exactly one digit per round, the next one waiting. Writing each digit in its own column, and each answer digit above the place it came from, keeps the columns from drifting.</p>
+
+<h2>Guided practice</h2>
+<p>Seven divisions, gentlest first — including one with the zero trap. Try each yourself; take the <strong>hint</strong> for a nudge, check your answer, and open the <strong>full steps</strong> whenever you like. Hints before solutions, always, and no penalty for looking. Write remainders like <strong>24 r 1</strong>.</p>
+<div id="practiceHost"></div>
+
+<h2>Try independently</h2>
+<p>Five more, on your own. Each has a hint and a full solution tucked away — open the hint first if you are stuck, and the solution only after you have tried. Check every answer with Multiply Back before you peek.</p>
+<details><summary>1. 63 ÷ 3 — hint</summary><p>Share the 6 tens first: 6 ÷ 3 = 2 tens each. Then the 3 ones.</p></details>
+<details><summary>1. 63 ÷ 3 — solution</summary><p>6 tens ÷ 3 = 2 tens each, nothing left. Bring down the 3: 3 ones ÷ 3 = 1. Answer <strong>21</strong>. Multiply Back: 21 × 3 = 63 ✓.</p></details>
+<details><summary>2. 92 ÷ 4 — hint</summary><p>9 tens among 4 is 2 tens each with 1 ten left over. That leftover ten joins the 2 ones.</p></details>
+<details><summary>2. 92 ÷ 4 — solution</summary><p>9 ÷ 4 = 2, multiply 8, subtract 1, bring down the 2 to make 12. 12 ÷ 4 = 3. Answer <strong>23</strong>. Multiply Back: 23 × 4 = 92 ✓.</p></details>
+<details><summary>3. 78 ÷ 5 — hint</summary><p>7 tens among 5 is 1 ten each, 2 tens left. Bring down the 8 — and expect something left over at the end.</p></details>
+<details><summary>3. 78 ÷ 5 — solution</summary><p>7 ÷ 5 = 1, multiply 5, subtract 2, bring down the 8 to make 28. 28 ÷ 5 = 5, multiply 25, subtract 3. Answer <strong>15 r 3</strong> — and 3 is smaller than 5, as a remainder must be. Multiply Back: 15 × 5 + 3 = 78 ✓.</p></details>
+<details><summary>4. 456 ÷ 4 — hint</summary><p>Three places, three rounds. The hundreds share exactly; watch what the leftover ten becomes.</p></details>
+<details><summary>4. 456 ÷ 4 — solution</summary><p>4 hundreds ÷ 4 = 1. Bring down the 5: 5 tens ÷ 4 = 1, multiply 4, subtract 1 ten. Bring down the 6: 16 ones ÷ 4 = 4. Answer <strong>114</strong>. Multiply Back: 114 × 4 = 456 ✓.</p></details>
+<details><summary>5. 905 ÷ 5 — hint</summary><p>Careful in the middle: after the hundreds, look at the tens digit and ask honestly how many 5s fit in it.</p></details>
+<details><summary>5. 905 ÷ 5 — solution</summary><p>9 hundreds ÷ 5 = 1, multiply 5, subtract 4 hundreds. Bring down the 0: 40 tens ÷ 5 = 8, multiply 40, subtract 0. Bring down the 5: 5 ones ÷ 5 = 1. Answer <strong>181</strong>. Multiply Back: 181 × 5 = 905 ✓.</p></details>
+
+<h2>Keep going</h2>
+<p>For the interactive lesson — with recorded narration in two voices, a video, guided practice and progress saved on your device — open the free Math Steps app at the <a href="/#lesson=long-division">Long Division lesson</a>. To divide any numbers and watch the four moves laid out for you, use the <a href="/tools/long-division-calculator">long division calculator</a>. Long division stands on two earlier skills: <a href="/#lesson=multiplication">Multiplication</a> (every Multiply move) and <a href="/#lesson=place-value-rounding">Place Value</a> (why we share tens before ones) — and it leads onward to <a href="/learn/fractions/dividing-fractions">dividing fractions</a>, where sharing becomes the whole story. Browse the full path on the <a href="/learn/">Learn page</a>.</p>
+
+<footer class="site">
+<p>Math Steps — math, one step at a time. Free step-by-step math help for kids, teens and adults at <a href="/">123MathSteps.com</a>. No account, nothing collected, nothing shared. More: <a href="/learn/">all topics</a> · <a href="/tools/long-division-calculator">long division calculator</a> · <a href="/learn/fractions/">fractions</a> · <a href="/learn/algebra/solving-linear-equations">solving linear equations</a> · <a href="/tools/fraction-calculator">fraction calculator</a>.</p>
+</footer>
+</div>
+
+<script>
+// Guided practice for long division. Each problem is stored as
+// {dividend, divisor} so the quotient and remainder can be recomputed
+// exactly — the quality gates re-derive every answer independently and
+// verify quotient * divisor + remainder === dividend, remainder < divisor.
+function practiceProblems() {
+  return [
+    { dividend: 84, divisor: 4,
+      hint: 'Share the 8 tens first: 8 ÷ 4 = 2 tens each. Then bring down the 4 ones.',
+      steps: ['Divide: 8 tens ÷ 4 = 2 tens each. Multiply: 2 × 4 = 8. Subtract: 8 − 8 = 0.', 'Bring down the 4: 4 ones ÷ 4 = 1. Multiply: 1 × 4 = 4. Subtract: 0.', 'Answer: 21.', 'Multiply Back check: 21 × 4 = 84 ✓.'] },
+    { dividend: 72, divisor: 3,
+      hint: '7 tens among 3 is 2 tens each, with 1 ten left over to break into ones.',
+      steps: ['Divide: 7 ÷ 3 = 2. Multiply: 2 × 3 = 6. Subtract: 7 − 6 = 1 ten left.', 'Bring down the 2: the leftover ten and 2 ones make 12 ones. Divide: 12 ÷ 3 = 4.', 'Answer: 24.', 'Multiply Back check: 24 × 3 = 72 ✓.'] },
+    { dividend: 95, divisor: 5,
+      hint: '9 tens among 5 is only 1 ten each — 2 tens each would need 10 tens.',
+      steps: ['Divide: 9 ÷ 5 = 1. Multiply: 1 × 5 = 5. Subtract: 9 − 5 = 4 tens left.', 'Bring down the 5: 40 ones + 5 ones = 45. Divide: 45 ÷ 5 = 9.', 'Answer: 19.', 'Multiply Back check: 19 × 5 = 95 ✓.'] },
+    { dividend: 86, divisor: 4,
+      hint: 'This one does not share exactly — expect a remainder, and write it like 21 r 2.',
+      steps: ['Divide: 8 ÷ 4 = 2. Multiply: 8. Subtract: 0.', 'Bring down the 6: 6 ÷ 4 = 1, using 4. Subtract: 6 − 4 = 2 left over.', 'Answer: 21 r 2 — and 2 is smaller than the divisor 4, as a remainder must be.', 'Multiply Back check: 21 × 4 + 2 = 84 + 2 = 86 ✓.'] },
+    { dividend: 735, divisor: 5,
+      hint: 'Three places, three rounds of the four moves. Start with the 7 hundreds.',
+      steps: ['Divide: 7 ÷ 5 = 1. Multiply: 5. Subtract: 2 hundreds left.', 'Bring down the 3: 23 tens ÷ 5 = 4. Multiply: 20. Subtract: 3 tens left.', 'Bring down the 5: 35 ones ÷ 5 = 7. Multiply: 35. Subtract: 0.', 'Answer: 147.', 'Multiply Back check: 147 × 5 = 735 ✓.'] },
+    { dividend: 816, divisor: 4,
+      hint: 'The zero trap: after the hundreds, ask how many whole tens each share gets from 1 ten.',
+      steps: ['Divide: 8 hundreds ÷ 4 = 2. Multiply: 8. Subtract: 0.', 'Bring down the 1: 1 ten ÷ 4 = 0 tens each — write the 0, it holds the tens place.', 'Bring down the 6: 16 ones ÷ 4 = 4.', 'Answer: 204, not 24.', 'Multiply Back check: 204 × 4 = 816 ✓.'] },
+    { dividend: 250, divisor: 6,
+      hint: '2 hundreds cannot give a whole hundred to each of 6 shares, so start by sharing 25 tens.',
+      steps: ['Divide: 25 tens ÷ 6 = 4. Multiply: 4 × 6 = 24. Subtract: 25 − 24 = 1 ten left.', 'Bring down the 0: 10 ones ÷ 6 = 1, using 6. Subtract: 10 − 6 = 4 left over.', 'Answer: 41 r 4 — and 4 is smaller than the divisor 6.', 'Multiply Back check: 41 × 6 + 4 = 246 + 4 = 250 ✓.'] }
+  ];
+}
+function solveDivision(p) {
+  var q = Math.floor(p.dividend / p.divisor);
+  return { quotient: q, remainder: p.dividend - q * p.divisor };
+}
+function parseDivisionAnswer(raw) {
+  var s = String(raw).trim().toLowerCase().replace(/,/g, '');
+  if (s === '') return null;
+  var m = s.match(/^(\d+)\s*(?:r|remainder)\s*(\d+)$/);
+  if (m) return { quotient: parseInt(m[1], 10), remainder: parseInt(m[2], 10) };
+  if (/^\d+$/.test(s)) return { quotient: parseInt(s, 10), remainder: 0 };
+  if (/^\d+\.\d+$/.test(s)) return { decimal: parseFloat(s) };
+  return null;
+}
+function checkPracticeAnswer(p, raw) {
+  var want = solveDivision(p);
+  var got = parseDivisionAnswer(raw);
+  if (got === null) return { status: 'unreadable', want: want };
+  if (typeof got.decimal === 'number') {
+    // Right value, wrong form: this practice asks for quotient + remainder.
+    var exact = want.quotient + want.remainder / p.divisor;
+    return { status: Math.abs(got.decimal - exact) < 1e-9 ? 'partial' : 'wrong', want: want };
+  }
+  if (got.quotient === want.quotient && got.remainder === want.remainder) return { status: 'correct', want: want };
+  return { status: 'wrong', want: want };
+}
+if (typeof module !== 'undefined') module.exports = { practiceProblems: practiceProblems, solveDivision: solveDivision, checkPracticeAnswer: checkPracticeAnswer, parseDivisionAnswer: parseDivisionAnswer };
+
+function buildPractice() {
+  var host = document.getElementById('practiceHost');
+  if (!host) return;
+  practiceProblems().forEach(function (p, i) {
+    var card = document.createElement('div');
+    card.className = 'practice';
+    card.innerHTML =
+      '<p class="q"><strong>Practice ' + (i + 1) + '.</strong> Work out: ' + p.dividend + ' ÷ ' + p.divisor + '</p>' +
+      '<div class="row"><label>Answer <input type="text" inputmode="text" aria-label="Your answer for practice ' + (i + 1) + ', quotient and remainder like 21 r 2"></label>' +
+      '<button class="btn" type="button" data-act="check">Check</button>' +
+      '<button class="btn ghost" type="button" data-act="hint">Hint</button>' +
+      '<button class="btn ghost" type="button" data-act="steps">Show the steps</button></div>' +
+      '<div class="feedback" aria-live="polite"></div>' +
+      '<div class="hint" hidden></div><div class="psteps" hidden></div>';
+    var input = card.querySelector('input');
+    var feedback = card.querySelector('.feedback');
+    var hintBox = card.querySelector('.hint');
+    var stepsBox = card.querySelector('.psteps');
+    card.querySelector('[data-act="hint"]').addEventListener('click', function () {
+      hintBox.textContent = 'Hint: ' + p.hint;
+      hintBox.hidden = false;
+    });
+    card.querySelector('[data-act="steps"]').addEventListener('click', function () {
+      stepsBox.innerHTML = p.steps.map(function (s, j) {
+        return '<div class="st"><strong>Step ' + (j + 1) + '.</strong> ' + s + '</div>';
+      }).join('');
+      stepsBox.hidden = false;
+    });
+    function check() {
+      var r = checkPracticeAnswer(p, input.value);
+      if (r.status === 'unreadable') {
+        feedback.className = 'feedback try';
+        feedback.textContent = 'Type the quotient, and the remainder if there is one — like 21, or 21 r 2.';
+      } else if (r.status === 'correct') {
+        feedback.className = 'feedback good';
+        feedback.textContent = 'Exactly right — ' + p.dividend + ' ÷ ' + p.divisor + ' = ' + input.value.trim() + '. Well done. Open the steps to see the Multiply Back check, or go on to the next one.';
+      } else if (r.status === 'partial') {
+        feedback.className = 'feedback try';
+        feedback.textContent = 'Your value is right — now give it as a quotient and remainder, like ' + r.want.quotient + ' r ' + r.want.remainder + '. Same value, new form.';
+      } else {
+        feedback.className = 'feedback try';
+        feedback.textContent = 'Not yet — and that is fine, this is where learning happens. Take the hint, try once more, or open the steps and then redo it yourself. Multiply Back will tell you when it is right.';
+      }
+    }
+    card.querySelector('[data-act="check"]').addEventListener('click', check);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+    host.appendChild(card);
+  });
+}
+buildPractice();
+</script>
+</body>
+</html>
