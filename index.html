@@ -33,9 +33,24 @@
 ]}
 </script>
 <title>Math Steps — Math, One Step at a Time | 123MathSteps.com</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-serif-display-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Batch 12: fonts are self-hosted (SIL Open Font License 1.1; licence + copyright files live beside the fonts in /fonts/).
+   These are the same font files Google Fonts served for this site; nothing is loaded from Google any more. */
+@font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/dm-serif-display-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/dm-serif-display-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/plus-jakarta-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/plus-jakarta-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/plus-jakarta-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/plus-jakarta-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/plus-jakarta-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
 <style>
   svg [stroke]{stroke-linecap:round;stroke-linejoin:round}
 :root{
@@ -117,7 +132,7 @@ button{font-family:inherit;cursor:pointer}
 .hero p.lead{font-size:18.5px;color:var(--muted);margin:14px 0 20px;max-width:34em}
 .hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;font-family:inherit;color:var(--ink);cursor:pointer;text-align:left;min-height:40px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;font-family:inherit;color:var(--ink);cursor:pointer;text-align:left;min-height:44px;min-width:44px}
 .chip:hover{border-color:var(--teal);background:var(--teal-soft)}
 .chip b{color:var(--teal-dark)}
 .chip .chip-arr{color:var(--teal-dark);font-weight:800}
@@ -214,7 +229,7 @@ section{padding:40px 0}
 
 /* Lesson page */
 .crumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:22px 0 14px;font-size:14.5px;font-weight:600}
-.crumb button{background:none;border:none;color:var(--teal-dark);font-weight:700;font-size:14.5px;padding:8px 4px;min-height:40px}
+.crumb button{background:none;border:none;color:var(--teal-dark);font-weight:700;font-size:14.5px;padding:8px 4px;min-height:44px;min-width:44px}
 .lesson-hero{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}
 .lesson-hero h1{font-size:clamp(30px,5vw,42px);margin:6px 0 8px}
 .ld-problem{font-size:21px;font-weight:800;margin:10px 0 4px;background:var(--surface2);border-radius:14px;padding:16px;text-align:center}
@@ -277,7 +292,7 @@ ol.steps li b{color:var(--teal-dark)}
 .bn-reader-result .bn-reader-digits{display:block;font-size:17px}
 .bn-reader-result .bn-reader-words{display:block;font-size:22px;font-weight:800;line-height:1.4;margin-top:4px}
 .voice-row{margin:10px 0 2px}
-.voice-pill{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+.voice-pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
 .voice-pill .vp-caret{color:var(--muted);font-size:12px}
 .voice-opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:8px;background:var(--bg)}
 .voice-opt.on{border-color:var(--teal);background:var(--teal-soft)}
@@ -320,7 +335,7 @@ ol.steps li b{color:var(--teal-dark)}
 .calc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 8px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .calc-title{font-weight:800;font-size:15px}
 .calc-head-btns{display:flex;gap:6px}
-.calc-hbtn{background:var(--surface2);border:1px solid var(--line);color:var(--ink);border-radius:10px;min-width:42px;min-height:38px;padding:5px 9px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
+.calc-hbtn{background:var(--surface2);border:1px solid var(--line);color:var(--ink);border-radius:10px;min-width:44px;min-height:44px;padding:5px 9px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
 .calc-hist{min-height:18px;text-align:right;color:var(--muted);font-size:13px;font-weight:600;padding:0 4px}
 .calc-disp{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:26px;font-weight:800;text-align:right;min-height:48px;overflow-x:auto;white-space:nowrap}
 .calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
@@ -386,8 +401,9 @@ ol.steps li b{color:var(--teal-dark)}
 .vid-narr{font-size:17.5px;margin:14px 0 4px;min-height:54px}
 .vid-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .vid-dots{display:flex;gap:6px;align-items:center;margin:12px 0 2px}
-.vid-dot{width:24px;height:40px;border:none;border-radius:50%;background:transparent;padding:0;cursor:pointer;position:relative;flex:0 0 auto}
-.vid-dot::after{content:"";position:absolute;inset:14px 6px;border-radius:50%;border:2px solid var(--teal);background:transparent}
+/* Batch 12: 44x44 hit box; negative margins keep the original 24x40 layout footprint and the visual dot (12x12, centred) is unchanged */
+.vid-dot{width:44px;height:44px;margin:-2px -10px;border:none;border-radius:50%;background:transparent;padding:0;cursor:pointer;position:relative;flex:0 0 auto}
+.vid-dot::after{content:"";position:absolute;inset:16px 16px;border-radius:50%;border:2px solid var(--teal);background:transparent}
 .vid-dot.on::after{background:var(--teal)}
 .vid-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}
 .vid-bar>i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .4s ease}
@@ -427,7 +443,7 @@ footer button{background:none;border:none;color:var(--teal-dark);font-weight:600
 .progress-strip{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;box-shadow:var(--shadow)}
 .pstat{text-align:center;min-width:78px}.pstat b{display:block;font-size:24px;line-height:1}.pstat span{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .pbar{flex:1;min-width:180px}.pbar-track{height:12px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden}.pbar-fill{height:100%;background:var(--teal);width:0%;transition:width .4s}
-.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.badge{font-size:13px;font-weight:700;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);opacity:.7;font-family:inherit;color:var(--ink);cursor:pointer;min-height:38px}.badge:hover{border-color:var(--teal);opacity:1}.badge.on{opacity:1;background:var(--mustard-soft);border-color:var(--mustard)}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.badge{font-size:13px;font-weight:700;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);opacity:.7;font-family:inherit;color:var(--ink);cursor:pointer;min-height:44px;min-width:44px}.badge:hover{border-color:var(--teal);opacity:1}.badge.on{opacity:1;background:var(--mustard-soft);border-color:var(--mustard)}
 /* Guided path (level pages + chooser) */
 .level-head{display:block;width:100%;text-align:left;background:none;border:none;padding:0;margin:0 0 4px;color:var(--ink);cursor:pointer}
 .level-head:hover h3{color:var(--teal-dark)}
@@ -883,7 +899,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
 </section></div></div>
 
 <!-- ================= PROGRESS ================= -->
-<div class="view" id="view-progress"><div class="wrap"><div class="page-head"><div class="kicker">Your journey</div><h1>My Progress &amp; Badges</h1><p>Your progress is saved automatically on this device only, so it is here when you come back. Nothing is sent anywhere — no account, and no personal information is collected.</p></div><section style="padding-top:16px"><div class="progress-strip"><div class="pstat"><b id="xpVal2">0</b><span>XP</span></div><div class="pstat"><b id="corrVal">0</b><span>Correct</span></div><div class="pstat"><b id="attVal">0</b><span>Tried</span></div><div class="pstat"><b id="lvlVal">1</b><span>Practice Level</span></div></div><div class="lab-card" style="margin-top:16px;text-align:left"><h3 style="font-size:22px;margin-bottom:4px">🎯 Your next step</h3><p style="color:var(--muted);margin:0 0 12px" id="nextStepText2">Your next lesson is being worked out from what you have practised so far.</p><button class="btn btn-coral btn-sm" type="button" id="nextStepBtn2" data-topic="counting">Start →</button></div><p style="color:var(--muted);margin:14px 0 0">How Math Steps chooses what you practise next: it remembers — on this device only, never sent anywhere — which topics you have tried and how they went, gives more practice to the topics that need you most, brings missed topics back later as gentle review, and only raises the difficulty of a topic after you have shown you can do it.</p><p style="color:var(--muted);margin:10px 0 0"><b>About mastery:</b> finishing a lesson does not by itself mark a topic mastered. A topic counts as mastered only when your answers show accuracy over time — at least 3 tries on that topic with 80% or more correct — and the practice system raises a topic’s level only after you have shown that accuracy.</p><h2 style="margin:22px 0 6px;font-size:26px">Badges</h2><p style="color:var(--muted);margin:0 0 4px">Tap any badge — it will tell you what it means and exactly how to earn it.</p><div class="badge-row" id="badgeRow2" style="opacity:1"></div><h2 style="margin:22px 0 10px;font-size:26px">Real-life math to try next</h2><div class="lesson-grid"><button class="lesson-card" type="button" data-topic="budgeting"><span class="tag">College Prep · Real Life</span><h3>💰 Budgeting &amp; Shopping</h3><p>Discounts, tax, and staying inside a weekly budget.</p><div class="go">Open lesson →</div></button><button class="lesson-card" type="button" data-topic="measurement"><span class="tag">Middle School · Real Life</span><h3>📏 Measurement &amp; Cooking</h3><p>Cups, inches, feet and doubling a recipe fairly.</p><div class="go">Open lesson →</div></button><button class="lesson-card" type="button" data-nav="lab"><span class="tag">Hands-on</span><h3>🧪 Interactive Lab</h3><p>Sliders, graphs, shapes and drag-and-drop.</p><div class="go">Open Lab →</div></button></div></section></div></div>
+<div class="view" id="view-progress"><div class="wrap"><div class="page-head"><div class="kicker">Your journey</div><h1>My Progress &amp; Badges</h1><p>Your learning progress, notebook and lesson feedback are stored locally in your browser. 123MathSteps does not require an account or intentionally transmit these learning records. Our hosting provider may process standard connection information and receive automatic network-error reports.</p></div><section style="padding-top:16px"><div class="progress-strip"><div class="pstat"><b id="xpVal2">0</b><span>XP</span></div><div class="pstat"><b id="corrVal">0</b><span>Correct</span></div><div class="pstat"><b id="attVal">0</b><span>Tried</span></div><div class="pstat"><b id="lvlVal">1</b><span>Practice Level</span></div></div><div class="lab-card" style="margin-top:16px;text-align:left"><h3 style="font-size:22px;margin-bottom:4px">🎯 Your next step</h3><p style="color:var(--muted);margin:0 0 12px" id="nextStepText2">Your next lesson is being worked out from what you have practised so far.</p><button class="btn btn-coral btn-sm" type="button" id="nextStepBtn2" data-topic="counting">Start →</button></div><p style="color:var(--muted);margin:14px 0 0">How Math Steps chooses what you practise next: it remembers — on this device only — which topics you have tried and how they went, gives more practice to the topics that need you most, brings missed topics back later as gentle review, and only raises the difficulty of a topic after you have shown you can do it.</p><p style="color:var(--muted);margin:10px 0 0"><b>About mastery:</b> finishing a lesson does not by itself mark a topic mastered. A topic counts as mastered only when your answers show accuracy over time — at least 3 tries on that topic with 80% or more correct — and the practice system raises a topic’s level only after you have shown that accuracy.</p><h2 style="margin:22px 0 6px;font-size:26px">Badges</h2><p style="color:var(--muted);margin:0 0 4px">Tap any badge — it will tell you what it means and exactly how to earn it.</p><div class="badge-row" id="badgeRow2" style="opacity:1"></div><h2 style="margin:22px 0 10px;font-size:26px">Real-life math to try next</h2><div class="lesson-grid"><button class="lesson-card" type="button" data-topic="budgeting"><span class="tag">College Prep · Real Life</span><h3>💰 Budgeting &amp; Shopping</h3><p>Discounts, tax, and staying inside a weekly budget.</p><div class="go">Open lesson →</div></button><button class="lesson-card" type="button" data-topic="measurement"><span class="tag">Middle School · Real Life</span><h3>📏 Measurement &amp; Cooking</h3><p>Cups, inches, feet and doubling a recipe fairly.</p><div class="go">Open lesson →</div></button><button class="lesson-card" type="button" data-nav="lab"><span class="tag">Hands-on</span><h3>🧪 Interactive Lab</h3><p>Sliders, graphs, shapes and drag-and-drop.</p><div class="go">Open Lab →</div></button></div></section></div></div>
 
 <!-- ================= NOTEBOOK ================= -->
 <div class="view" id="view-notebook">
@@ -902,7 +918,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
           <button class="btn btn-ghost" type="button" data-nav="helper">Stuck? Ask the Helper →</button>
         </div>
         <div class="feedback" id="noteSaveFb" role="status" aria-live="polite"></div>
-        <p style="color:var(--muted);font-size:14px;margin:10px 0 0">Saved pages live only on this device, in this browser — nothing is sent anywhere.</p>
+        <p style="color:var(--muted);font-size:14px;margin:10px 0 0">Your learning progress, notebook and lesson feedback are stored locally in your browser. 123MathSteps does not require an account or intentionally transmit these learning records. Our hosting provider may process standard connection information and receive automatic network-error reports.</p>
       </div>
 
       <div class="notebook" style="margin-top:16px">
@@ -1083,7 +1099,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:36px}
       <details><summary>Is Math Steps free to use?</summary><p>The lessons, practice test, and Math Helper on this website are free to use in your browser. Math Steps is supported by advertising, so learners don’t have to pay to learn.</p></details>
       <details><summary>How is this different from a calculator?</summary><p>A calculator only gives an answer. Math Steps teaches the steps that lead to the answer — so you can solve the <i>next</i> problem on your own.</p></details>
       <details><summary>Can I use Math Steps on my phone?</summary><p>Yes. Open 123MathSteps.com in your phone browser → browser menu → “Add to Home screen.” It opens like an app, no store needed.</p></details>
-      <details><summary>Where is my progress saved?</summary><p>Your progress is saved only on your own device, in your browser — so your XP, badges, streak and unfinished practice are here when you come back. Nothing is sent anywhere: no account, no sign-in, and no personal information is collected. If you clear your browser’s site data, your saved progress is cleared too.</p></details>
+      <details><summary>Where is my progress saved?</summary><p>Your learning progress, notebook and lesson feedback are stored locally in your browser. 123MathSteps does not require an account or intentionally transmit these learning records. Our hosting provider may process standard connection information and receive automatic network-error reports. If you clear your browser’s site data, your saved progress is cleared too.</p></details>
       <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" type="button" data-nav="lessons">Start a Lesson →</button><button class="btn btn-ghost" type="button" data-nav="home">← Back to Home</button></div>
     </section>
   </div>
@@ -2194,7 +2210,7 @@ function openBadgeDetail(id){
 }
 function openInfoSheet(key){
   if(key==="browser"){
-    openSheet({title:"📱 Works in your browser",status:"No download, no install, no account",body:"Math Steps is a website that works right here in the browser on your phone, tablet, or computer — nothing to install from a store. Your XP, badges, streak and notebook are saved on this device only, in this browser, so they are here when you come back. Nothing is sent anywhere.",kind:"Tip: open this site in your phone browser and choose “Add to Home screen” — it will open like an app, with your progress still saved.",action:{label:"Browse lessons →",nav:"lessons"}});
+    openSheet({title:"📱 Works in your browser",status:"No download, no install, no account",body:"Math Steps is a website that works right here in the browser on your phone, tablet, or computer — nothing to install from a store. Your XP, badges, streak and notebook are saved on this device only, in this browser, so they are here when you come back. Your learning progress, notebook and lesson feedback are stored locally in your browser. 123MathSteps does not require an account or intentionally transmit these learning records. Our hosting provider may process standard connection information and receive automatic network-error reports.",kind:"Tip: open this site in your phone browser and choose “Add to Home screen” — it will open like an app, with your progress still saved.",action:{label:"Browse lessons →",nav:"lessons"}});
   }
 }
 function updateProgress(){
